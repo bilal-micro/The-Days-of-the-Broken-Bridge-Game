@@ -1384,7 +1384,55 @@
        "gap": 0,
        "children": [],
        "width": 1080,
-       "height": 1436
+       "height": 1318
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 16,
+       "children": [
+        {
+         "type": "button",
+         "name": "beat_next_btn",
+         "label": "ﻲﻟﺎﺘﻟﺍ",
+         "width": 250,
+         "height": 68,
+         "disabled": false
+        },
+        {
+         "type": "text",
+         "text": "",
+         "size": 28,
+         "width": 404,
+         "height": 68,
+         "name": "beat_counter_label"
+        },
+        {
+         "type": "button",
+         "name": "beat_prev_btn",
+         "label": "ﻖﺑﺎﺴﻟﺍ",
+         "width": 250,
+         "height": 68,
+         "disabled": true
+        }
+       ],
+       "width": 1080,
+       "height": 68,
+       "padding": [
+        72,
+        0,
+        72,
+        0
+       ],
+       "name": "dialogue_nav_row"
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 1080,
+       "height": 50
       },
       {
        "type": "stack",

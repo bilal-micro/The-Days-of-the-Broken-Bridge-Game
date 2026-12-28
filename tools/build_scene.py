@@ -27,6 +27,10 @@ INK_DISABLED = [0.4784, 0.3843, 0.2902, 1.0]    # #7A624A muted warm ink
 BRICK = [0.5490, 0.1529, 0.1176, 1.0]           # #8C271E deep brick-red speaker/accent
 SCRIM_WARM = [0.1176, 0.0824, 0.0627, 0.65]     # #1E1510 warm dusk scrim
 
+# Shaped Arabic Presentation Forms-B labels (all glyphs present in arabic_main.msdf.json)
+BEAT_PREV_LABEL = "ﻖﺑﺎﺴﻟﺍ"   # السابق
+BEAT_NEXT_LABEL = "ﻲﻟﺎﺘﻟﺍ"   # التالي
+
 
 def txt(text, size, width, height, name=None):
     d = {"type": "text", "text": text, "size": size, "width": width, "height": height}
@@ -160,9 +164,17 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
         button("choice_4", "", 1000, 130),
     ], width=1080, height=682, padding=[40, 14, 40, 14], gap=16, name="choices_wrap")
 
+    dialogue_nav_row = stack([
+        button("beat_next_btn", BEAT_NEXT_LABEL, 250, 68),
+        txt("", 28, 404, 68, name="beat_counter_label"),
+        button("beat_prev_btn", BEAT_PREV_LABEL, 250, 68, disabled=True),
+    ], direction="row", width=1080, height=68, padding=[72, 0, 72, 0], gap=16, name="dialogue_nav_row")
+
     game_screen = stack([
         top_bar,
-        stack([], height=1436, width=1080),
+        stack([], height=1318, width=1080),
+        dialogue_nav_row,
+        stack([], height=50, width=1080),
         choices_wrap,
         stack([], height=118, width=1080),
     ], width=1080, height=2400, padding=[0, 0, 0, 0], gap=0, name="game_screen")
