@@ -1,26 +1,26 @@
 {
  "ending_06": {
-  "end_tick": 6948,
+  "end_tick": 6895,
   "events": 212
  },
  "ending_01": {
-  "end_tick": 7007,
+  "end_tick": 6990,
   "events": 214
  },
  "ending_02": {
-  "end_tick": 6985,
+  "end_tick": 6926,
   "events": 214
  },
  "ending_03": {
-  "end_tick": 6917,
+  "end_tick": 6895,
   "events": 212
  },
  "ending_04": {
-  "end_tick": 6943,
+  "end_tick": 6899,
   "events": 212
  },
  "ending_05": {
-  "end_tick": 7027,
+  "end_tick": 7010,
   "events": 214
  }
 }
