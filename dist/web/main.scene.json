@@ -1,0 +1,1599 @@
+{
+ "version": 1,
+ "name": "Days of the Broken Bridge",
+ "demo_motion": false,
+ "canvas": {
+  "width": 1080,
+  "height": 2400,
+  "background": [
+   0.0706,
+   0.0667,
+   0.0627,
+   1.0
+  ]
+ },
+ "root_entities": [
+  {
+   "id": 1,
+   "name": "camera",
+   "components": {
+    "Transform": {
+     "x": 540.0,
+     "y": 1200.0
+    },
+    "Camera2D": {
+     "x": 540.0,
+     "y": 1200.0,
+     "zoom": 1.0
+    }
+   }
+  },
+  {
+   "id": 10,
+   "name": "bg",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1200.0,
+     "scale_x": 3.0,
+     "scale_y": 3.0
+    },
+    "SpriteRenderer": {
+     "atlas": "assets/atlases/backgrounds.atlas.json",
+     "frame": "bg_station_rain",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "z_layer": -10.0
+    }
+   }
+  },
+  {
+   "id": 11,
+   "name": "portrait",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 600.0,
+     "scale_x": 2.0,
+     "scale_y": 2.0
+    },
+    "SpriteRenderer": {
+     "atlas": "assets/atlases/portraits.atlas.json",
+     "frame": "yusuf_neutral",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      0.0
+     ],
+     "z_layer": 3.0
+    }
+   }
+  },
+  {
+   "id": 12,
+   "name": "mood_scrim",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1200.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      1080.0,
+      2400.0
+     ],
+     "corner_radius": 0.0,
+     "fill": [
+      0.03,
+      0.028,
+      0.025,
+      0.24
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 1.0
+    }
+   }
+  },
+  {
+   "id": 13,
+   "name": "dialogue_card",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1250.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      1000.0,
+      480.0
+     ],
+     "corner_radius": 22.0,
+     "fill": [
+      0.1412,
+      0.1294,
+      0.1137,
+      0.0
+     ],
+     "border": [
+      0.2431,
+      0.2196,
+      0.1882,
+      0.0
+     ],
+     "border_width": 2.5,
+     "shadow_feather": 26.0,
+     "shadow_offset": [
+      0.0,
+      8.0
+     ],
+     "shadow_strength": 0.0,
+     "z_layer": 6.0
+    }
+   }
+  },
+  {
+   "id": 14,
+   "name": "card_accent",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 946.0,
+     "y": 1030.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      120.0,
+      5.0
+     ],
+     "corner_radius": 2.0,
+     "fill": [
+      0.6196,
+      0.2314,
+      0.2,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 8.0
+    }
+   }
+  },
+  {
+   "id": 40,
+   "name": "fade",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1200.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      1080.0,
+      2400.0
+     ],
+     "corner_radius": 0.0,
+     "fill": [
+      0.04,
+      0.038,
+      0.035,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 30.0
+    }
+   }
+  },
+  {
+   "id": 20,
+   "name": "font_probe",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 0.0,
+     "y": 0.0
+    },
+    "TextMsdf": {
+     "font": "assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 24.0,
+     "color": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "z_layer": 0.0,
+     "align": "left"
+    }
+   }
+  },
+  {
+   "id": 30,
+   "name": "speaker_txt",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 1006.0,
+     "y": 1068.0
+    },
+    "TextMsdf": {
+     "font": "assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 30.0,
+     "color": [
+      0.7686,
+      0.6039,
+      0.2706,
+      0.0
+     ],
+     "z_layer": 9.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 37,
+   "name": "hint_txt",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1462.0
+    },
+    "TextMsdf": {
+     "font": "assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 23.0,
+     "color": [
+      0.651,
+      0.6078,
+      0.5412,
+      0.0
+     ],
+     "z_layer": 9.0,
+     "align": "center"
+    }
+   }
+  },
+  {
+   "id": 31,
+   "name": "line_1",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 1006.0,
+     "y": 1130.0
+    },
+    "TextMsdf": {
+     "font": "assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 33.0,
+     "color": [
+      0.9176,
+      0.8863,
+      0.8275,
+      0.0
+     ],
+     "z_layer": 9.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 32,
+   "name": "line_2",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 1006.0,
+     "y": 1190.0
+    },
+    "TextMsdf": {
+     "font": "assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 33.0,
+     "color": [
+      0.9176,
+      0.8863,
+      0.8275,
+      0.0
+     ],
+     "z_layer": 9.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 33,
+   "name": "line_3",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 1006.0,
+     "y": 1250.0
+    },
+    "TextMsdf": {
+     "font": "assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 33.0,
+     "color": [
+      0.9176,
+      0.8863,
+      0.8275,
+      0.0
+     ],
+     "z_layer": 9.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 34,
+   "name": "line_4",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 1006.0,
+     "y": 1310.0
+    },
+    "TextMsdf": {
+     "font": "assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 33.0,
+     "color": [
+      0.9176,
+      0.8863,
+      0.8275,
+      0.0
+     ],
+     "z_layer": 9.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 35,
+   "name": "line_5",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 1006.0,
+     "y": 1370.0
+    },
+    "TextMsdf": {
+     "font": "assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 33.0,
+     "color": [
+      0.9176,
+      0.8863,
+      0.8275,
+      0.0
+     ],
+     "z_layer": 9.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 36,
+   "name": "line_6",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 1006.0,
+     "y": 1430.0
+    },
+    "TextMsdf": {
+     "font": "assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 33.0,
+     "color": [
+      0.9176,
+      0.8863,
+      0.8275,
+      0.0
+     ],
+     "z_layer": 9.0,
+     "align": "right"
+    }
+   }
+  }
+ ],
+ "ui": {
+  "theme": {
+   "bg": [
+    0.0706,
+    0.0667,
+    0.0627,
+    1.0
+   ],
+   "surface": [
+    0.1412,
+    0.1294,
+    0.1137,
+    1.0
+   ],
+   "surface_pressed": [
+    0.27,
+    0.165,
+    0.135,
+    1.0
+   ],
+   "surface_disabled": [
+    0.11,
+    0.1,
+    0.09,
+    1.0
+   ],
+   "text": [
+    0.9176,
+    0.8863,
+    0.8275,
+    1.0
+   ],
+   "text_disabled": [
+    0.46,
+    0.42,
+    0.36,
+    1.0
+   ],
+   "accent": [
+    0.6196,
+    0.2314,
+    0.2,
+    1.0
+   ],
+   "border": [
+    0.2431,
+    0.2196,
+    0.1882,
+    1.0
+   ],
+   "scrim": [
+    0.03,
+    0.028,
+    0.025,
+    0.8
+   ],
+   "corner_radius": 16,
+   "border_width": 2,
+   "spacing": 10,
+   "font_size": 33,
+   "font_scale": 1.0,
+   "shadow_feather": 12
+  },
+  "root": {
+   "type": "stack",
+   "direction": "column",
+   "gap": 0,
+   "children": [
+    {
+     "type": "stack",
+     "direction": "column",
+     "gap": 18,
+     "children": [
+      {
+       "type": "text",
+       "text": "1966 ﻒﻳﺮﺧ ،ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﺔﻄﺤﻣ",
+       "size": 28,
+       "width": 968,
+       "height": 52
+      },
+      {
+       "type": "text",
+       "text": "ﻉﻮﻄﻘﻤﻟﺍ ﺮﺴﺠﻟﺍ ﻡﺎﻳﺃ",
+       "size": 66,
+       "width": 968,
+       "height": 140
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 220,
+       "height": 5,
+       "fill": [
+        0.6196,
+        0.2314,
+        0.2,
+        1.0
+       ],
+       "corner_radius": 2,
+       "name": "title_rule"
+      },
+      {
+       "type": "text",
+       "text": "ﻲﻗﻼﺧﺃﻭ ﻲﺴﻔﻧ ﻲﻠﻋﺎﻔﺗ ﺩﺮﺳ ﺔﺒﻌﻟ",
+       "size": 30,
+       "width": 968,
+       "height": 56
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 968,
+       "height": 660
+      },
+      {
+       "type": "button",
+       "name": "start_btn",
+       "label": "ﺔﻠﺣﺮﻟﺍ ﺀﺪﺑ",
+       "width": 968,
+       "height": 184,
+       "disabled": false
+      },
+      {
+       "type": "button",
+       "name": "continue_btn",
+       "label": "ﺔﻠﺣﺮﻟﺍ ﻝﺎﻤﻜﺘﺳﺍ",
+       "width": 968,
+       "height": 180,
+       "disabled": true
+      },
+      {
+       "type": "button",
+       "name": "about_btn",
+       "label": "ﺔﺼﻘﻟﺍ ﻦﻋ",
+       "width": 968,
+       "height": 180,
+       "disabled": false
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 968,
+       "height": 320
+      },
+      {
+       "type": "text",
+       "text": "ﺕﺎﻳﺎﻬﻧ ﺖﺳﻭ ...ﺎﻣﻮﻳ ﻥﻭﺮﺸﻋﻭ ﺪﺣﺍﻭ",
+       "size": 26,
+       "width": 968,
+       "height": 46
+      },
+      {
+       "type": "text",
+       "text": "ﺔﻳﺎﻜﺤﻟﺍ ﺀﺪﺒﻟ ﻥﺎﻜﻣ ﻱﺃ ﻰﻠﻋ ﻂﻐﺿﺍ",
+       "size": 23,
+       "width": 968,
+       "height": 42
+      }
+     ],
+     "width": 1080,
+     "height": 2400,
+     "padding": [
+      56,
+      200,
+      56,
+      70
+     ],
+     "name": "title_screen"
+    },
+    {
+     "type": "stack",
+     "direction": "column",
+     "gap": 0,
+     "children": [
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [
+        {
+         "type": "stack",
+         "direction": "row",
+         "gap": 12,
+         "children": [
+          {
+           "type": "button",
+           "name": "journal_btn",
+           "label": "ﺓﺮﻜﻔﻤﻟﺍ",
+           "width": 190,
+           "height": 180,
+           "disabled": false
+          },
+          {
+           "type": "button",
+           "name": "mute_btn",
+           "label": "ﺕﻮﺻ",
+           "width": 180,
+           "height": 180,
+           "disabled": false
+          },
+          {
+           "type": "stack",
+           "direction": "column",
+           "gap": 0,
+           "children": [
+            {
+             "type": "text",
+             "text": "21 ﻦﻣ 01 ﻡﻮﻴﻟﺍ",
+             "size": 30,
+             "width": 630,
+             "height": 66,
+             "name": "day_label"
+            },
+            {
+             "type": "text",
+             "text": "ﻉﻮﻄﻘﻤﻟﺍ ﺮﺴﺠﻟﺍ :ﻝﻭﻷﺍ ﻞﺼﻔﻟﺍ",
+             "size": 24,
+             "width": 630,
+             "height": 60,
+             "name": "act_label"
+            },
+            {
+             "type": "text",
+             "text": "ﺔﻄﺤﻤﻟﺍ ﻒﻴﺻﺭ",
+             "size": 25,
+             "width": 630,
+             "height": 54,
+             "name": "location_label"
+            }
+           ],
+           "width": 630,
+           "height": 180
+          }
+         ],
+         "width": 1024,
+         "height": 180
+        }
+       ],
+       "width": 1080,
+       "height": 206,
+       "padding": [
+        28,
+        16,
+        28,
+        10
+       ],
+       "fill": [
+        0.0706,
+        0.0667,
+        0.0627,
+        0.8
+       ],
+       "name": "top_bar"
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 1080,
+       "height": 1320
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 12,
+       "children": [
+        {
+         "type": "text",
+         "text": "ﻚﻔﻗﻮﻣ ﺮﺘﺧﺍ",
+         "size": 26,
+         "width": 1000,
+         "height": 42,
+         "name": "choices_hint"
+        },
+        {
+         "type": "button",
+         "name": "choice_1",
+         "label": "",
+         "width": 1000,
+         "height": 180,
+         "disabled": false
+        },
+        {
+         "type": "button",
+         "name": "choice_2",
+         "label": "",
+         "width": 1000,
+         "height": 180,
+         "disabled": false
+        },
+        {
+         "type": "button",
+         "name": "choice_3",
+         "label": "",
+         "width": 1000,
+         "height": 180,
+         "disabled": false
+        },
+        {
+         "type": "button",
+         "name": "choice_4",
+         "label": "",
+         "width": 1000,
+         "height": 180,
+         "disabled": false
+        }
+       ],
+       "width": 1080,
+       "height": 836,
+       "padding": [
+        40,
+        12,
+        40,
+        0
+       ],
+       "name": "choices_wrap"
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 1080,
+       "height": 38
+      }
+     ],
+     "width": 1080,
+     "height": 2400,
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "name": "game_screen"
+    },
+    {
+     "type": "stack",
+     "direction": "column",
+     "gap": 14,
+     "children": [
+      {
+       "type": "text",
+       "text": "ﻒﺳﻮﻳ ﺓﺮﻜﻔﻣ",
+       "size": 46,
+       "width": 984,
+       "height": 76
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 200,
+       "height": 5,
+       "fill": [
+        0.6196,
+        0.2314,
+        0.2,
+        1.0
+       ],
+       "corner_radius": 2,
+       "name": "journal_rule"
+      },
+      {
+       "type": "scroll",
+       "name": "journal_scroll",
+       "width": 984,
+       "height": 1850,
+       "max_offset": 600,
+       "children": [
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_1"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_2"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_3"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_4"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_5"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_6"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_7"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_8"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_9"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_10"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_11"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_12"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_13"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_14"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_15"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_16"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_17"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_18"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_19"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_20"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_21"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_22"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_23"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_24"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_25"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_26"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_27"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_28"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_29"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_30"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_31"
+          },
+          {
+           "type": "text",
+           "text": "",
+           "size": 29,
+           "width": 960,
+           "height": 46,
+           "name": "jr_32"
+          }
+         ],
+         "width": 960
+        }
+       ]
+      },
+      {
+       "type": "button",
+       "name": "journal_close_btn",
+       "label": "ﺓﺮﻜﻔﻤﻟﺍ ﻕﻼﻏﺇ",
+       "width": 984,
+       "height": 180,
+       "disabled": false
+      }
+     ],
+     "width": 1080,
+     "height": 2400,
+     "padding": [
+      48,
+      96,
+      48,
+      72
+     ],
+     "fill": [
+      0.0706,
+      0.0667,
+      0.0627,
+      0.94
+     ],
+     "name": "journal_screen"
+    },
+    {
+     "type": "stack",
+     "direction": "column",
+     "gap": 18,
+     "children": [
+      {
+       "type": "text",
+       "text": "ﺔﺼﻘﻟﺍ ﻦﻋ",
+       "size": 50,
+       "width": 968,
+       "height": 84
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 200,
+       "height": 5,
+       "fill": [
+        0.6196,
+        0.2314,
+        0.2,
+        1.0
+       ],
+       "corner_radius": 2,
+       "name": "about_rule"
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 968,
+       "height": 40
+      },
+      {
+       "type": "text",
+       "text": "ﻱﺪﻳﺪﺤﻟﺍ ﺮﺴﺠﻟﺍ ﻒﻴﻨﻋ ﻞﻴﺳ ﻑﺮﺠﻳ .1966 ﻒﻳﺮﺧ",
+       "size": 30,
+       "width": 968,
+       "height": 58
+      },
+      {
+       "type": "text",
+       "text": "ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﺔﻄﺤﻣ ﻂﺑﺮﻳ ﻱﺬﻟﺍ ﺪﻴﺣﻮﻟﺍ",
+       "size": 30,
+       "width": 968,
+       "height": 58
+      },
+      {
+       "type": "text",
+       "text": "ﻦﻳﺮﺻﺎﺤﻣ ﺎﺴﻔﻧ ﻥﻮﺘﺳ ﺢﺒﺼﻴﻓ ،ﻢﻟﺎﻌﻟﺎﺑ",
+       "size": 30,
+       "width": 968,
+       "height": 58
+      },
+      {
+       "type": "text",
+       "text": ".ﺎﻣﻮﻳ ﻦﻳﺮﺸﻋﻭ ﺍﺪﺣﺍﻭ",
+       "size": 30,
+       "width": 968,
+       "height": 58
+      },
+      {
+       "type": "text",
+       "text": "ﻊﺟﺍﺮﻣ ،ﻱﻭﺎﻴﻨﻤﻟﺍ ﻒﺳﻮﻳ ﺔﻴﺼﺨﺷ ﺐﻌﻠﺗ",
+       "size": 30,
+       "width": 968,
+       "height": 58
+      },
+      {
+       "type": "text",
+       "text": "ﺮﺘﻓﺩﻭ ﺎﻤﻳﺪﻗ ﺎﺣﺮﺟ ﻞﻤﺤﻳ ﺏﺎﺷ ﻱﺭﺍﺩﺇ",
+       "size": 30,
+       "width": 968,
+       "height": 58
+      },
+      {
+       "type": "text",
+       "text": ".ﺎﻴﻨﻴﺗﻭﺭ ﺩﺮﺟ",
+       "size": 30,
+       "width": 968,
+       "height": 58
+      },
+      {
+       "type": "text",
+       "text": "ﺕﻮﺻﻭ ،ﻝﺎﻤﻛ ﺭﻮﺘﻛﺪﻟﺍ ﺓﺭﻮﺜﻟﺍ ﺕﻮﺻ ﻦﻴﺑ",
+       "size": 30,
+       "width": 968,
+       "height": 58
+      },
+      {
+       "type": "text",
+       "text": "ﻚﻔﻗﻮﻣ ﺭﺎﺘﺨﺘﺳ ،ﺭﻮﺼﻨﻣ ﺫﺎﺘﺳﻷﺍ ﺭﺍﺮﺳﻷﺍ",
+       "size": 30,
+       "width": 968,
+       "height": 58
+      },
+      {
+       "type": "text",
+       "text": ".ﺲﻴﻳﺎﻘﻣ ﻭﺃ ﺎﻣﺎﻗﺭﺃ ﻯﺮﺗ ﻥﺃ ﻥﻭﺩ ﻡﻮﻳ ﻞﻛ",
+       "size": 30,
+       "width": 968,
+       "height": 58
+      },
+      {
+       "type": "text",
+       "text": "ﺖﺳﻭ ﻝﻮﺼﻓ ﺔﻌﺑﺭﺃﻭ ﺍﺪﻬﺸﻣ ﻥﻭﺮﺸﻋ",
+       "size": 30,
+       "width": 968,
+       "height": 58
+      },
+      {
+       "type": "text",
+       "text": "...ﺱﺎﻨﻟﺍ ﻲﻓ ﺍﺮﺛﺃ ﻙﺮﺘﻳ ﺭﺍﺮﻗ ﻞﻛ .ﺕﺎﻳﺎﻬﻧ",
+       "size": 30,
+       "width": 968,
+       "height": 58
+      },
+      {
+       "type": "text",
+       "text": ".ﻒﺳﻮﻳ ﺓﺮﻜﻔﻣ ﻲﻓﻭ",
+       "size": 30,
+       "width": 968,
+       "height": 58
+      },
+      {
+       "type": "text",
+       "text": "ﻒﺸﻜﻟ ﻂﻐﺿﺍ :ﺓﺭﺄﻔﻟﺍ ﻭﺃ ﺲﻤﻠﻟﺎﺑ ﺐﻌﻠﻟﺍ",
+       "size": 30,
+       "width": 968,
+       "height": 58
+      },
+      {
+       "type": "text",
+       "text": ".ﺖﻗﻮﻟﺍ ﻦﻴﺤﻳ ﻦﻴﺣ ﻚﻔﻗﻮﻣ ﺮﺘﺧﺍﻭ ،ﺭﺍﻮﺤﻟﺍ",
+       "size": 30,
+       "width": 968,
+       "height": 58
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 968,
+       "height": 150
+      },
+      {
+       "type": "button",
+       "name": "about_close_btn",
+       "label": "ﻕﻼﻏﺇ",
+       "width": 968,
+       "height": 180,
+       "disabled": false
+      }
+     ],
+     "width": 1080,
+     "height": 2400,
+     "padding": [
+      56,
+      220,
+      56,
+      100
+     ],
+     "fill": [
+      0.0706,
+      0.0667,
+      0.0627,
+      0.94
+     ],
+     "name": "about_screen"
+    },
+    {
+     "type": "stack",
+     "direction": "column",
+     "gap": 14,
+     "children": [
+      {
+       "type": "text",
+       "text": "ﻥﺍﺰﻴﻤﻟﺍ ﺮﻳﺮﻘﺗ",
+       "size": 27,
+       "width": 988,
+       "height": 44
+      },
+      {
+       "type": "text",
+       "text": "",
+       "size": 50,
+       "width": 988,
+       "height": 88,
+       "name": "ending_title"
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 200,
+       "height": 5,
+       "fill": [
+        0.6196,
+        0.2314,
+        0.2,
+        1.0
+       ],
+       "corner_radius": 2,
+       "name": "ending_rule"
+      },
+      {
+       "type": "text",
+       "text": "",
+       "size": 30,
+       "width": 988,
+       "height": 54,
+       "name": "ending_1"
+      },
+      {
+       "type": "text",
+       "text": "",
+       "size": 30,
+       "width": 988,
+       "height": 54,
+       "name": "ending_2"
+      },
+      {
+       "type": "text",
+       "text": "",
+       "size": 30,
+       "width": 988,
+       "height": 54,
+       "name": "ending_3"
+      },
+      {
+       "type": "text",
+       "text": "",
+       "size": 30,
+       "width": 988,
+       "height": 54,
+       "name": "ending_4"
+      },
+      {
+       "type": "text",
+       "text": "",
+       "size": 30,
+       "width": 988,
+       "height": 54,
+       "name": "ending_5"
+      },
+      {
+       "type": "text",
+       "text": "",
+       "size": 30,
+       "width": 988,
+       "height": 54,
+       "name": "ending_6"
+      },
+      {
+       "type": "text",
+       "text": "",
+       "size": 30,
+       "width": 988,
+       "height": 54,
+       "name": "ending_7"
+      },
+      {
+       "type": "text",
+       "text": "",
+       "size": 30,
+       "width": 988,
+       "height": 54,
+       "name": "ending_8"
+      },
+      {
+       "type": "text",
+       "text": "",
+       "size": 30,
+       "width": 988,
+       "height": 54,
+       "name": "ending_9"
+      },
+      {
+       "type": "text",
+       "text": "",
+       "size": 30,
+       "width": 988,
+       "height": 54,
+       "name": "ending_10"
+      },
+      {
+       "type": "text",
+       "text": "",
+       "size": 30,
+       "width": 988,
+       "height": 54,
+       "name": "ending_11"
+      },
+      {
+       "type": "text",
+       "text": "",
+       "size": 30,
+       "width": 988,
+       "height": 54,
+       "name": "ending_12"
+      },
+      {
+       "type": "text",
+       "text": "ﻕﺭﺎﻃ ﺮﻴﺼﻣ",
+       "size": 26,
+       "width": 988,
+       "height": 42
+      },
+      {
+       "type": "text",
+       "text": "",
+       "size": 28,
+       "width": 988,
+       "height": 50,
+       "name": "ending_tariq_1"
+      },
+      {
+       "type": "text",
+       "text": "",
+       "size": 28,
+       "width": 988,
+       "height": 50,
+       "name": "ending_tariq_2"
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 16,
+       "children": [
+        {
+         "type": "text",
+         "text": "ﺎﻧﻷﺍ ﺔﻬﺟﺍﻮﻣ ﻲﻓ ﻝﺪﻌﻟﺍ",
+         "size": 27,
+         "width": 548,
+         "height": 64
+        },
+        {
+         "type": "progress_bar",
+         "name": "axis_1_bar",
+         "value": 0.5,
+         "min": 0.0,
+         "max": 1.0,
+         "show_value": false,
+         "width": 424,
+         "height": 28
+        }
+       ],
+       "width": 988,
+       "height": 78
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 16,
+       "children": [
+        {
+         "type": "text",
+         "text": "ﻙﺍﺭﺩﻹﺍﻭ ﺔﺳﺪﻌﻟﺍ",
+         "size": 27,
+         "width": 548,
+         "height": 64
+        },
+        {
+         "type": "progress_bar",
+         "name": "axis_2_bar",
+         "value": 0.5,
+         "min": 0.0,
+         "max": 1.0,
+         "show_value": false,
+         "width": 424,
+         "height": 28
+        }
+       ],
+       "width": 988,
+       "height": 78
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 16,
+       "children": [
+        {
+         "type": "text",
+         "text": "ﺩﻭﺪﺤﻟﺍ ﻪﻘﻓ",
+         "size": 27,
+         "width": 548,
+         "height": 64
+        },
+        {
+         "type": "progress_bar",
+         "name": "axis_3_bar",
+         "value": 0.5,
+         "min": 0.0,
+         "max": 1.0,
+         "show_value": false,
+         "width": 424,
+         "height": 28
+        }
+       ],
+       "width": 988,
+       "height": 78
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 16,
+       "children": [
+        {
+         "type": "text",
+         "text": "ﻉﻭﺮﺸﻤﻟﺍﻭ ﻥﺎﺴﻧﻹﺍ",
+         "size": 27,
+         "width": 548,
+         "height": 64
+        },
+        {
+         "type": "progress_bar",
+         "name": "axis_4_bar",
+         "value": 0.5,
+         "min": 0.0,
+         "max": 1.0,
+         "show_value": false,
+         "width": 424,
+         "height": 28
+        }
+       ],
+       "width": 988,
+       "height": 78
+      },
+      {
+       "type": "text",
+       "text": "6 ﻦﻣ 0 :ﺔﻔﺸﺘﻜﻤﻟﺍ ﺕﺎﻳﺎﻬﻨﻟﺍ",
+       "size": 28,
+       "width": 988,
+       "height": 50,
+       "name": "ending_progress"
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 988,
+       "height": 30
+      },
+      {
+       "type": "button",
+       "name": "ending_restart_btn",
+       "label": "ﺓﺪﻳﺪﺟ ﺔﻠﺣﺭ ﺀﺪﺑ",
+       "width": 988,
+       "height": 180,
+       "disabled": false
+      },
+      {
+       "type": "button",
+       "name": "ending_title_btn",
+       "label": "ﻑﻼﻐﻟﺍ ﻰﻟﺇ ﺓﺩﻮﻌﻟﺍ",
+       "width": 988,
+       "height": 180,
+       "disabled": false
+      }
+     ],
+     "width": 1080,
+     "height": 2400,
+     "padding": [
+      46,
+      150,
+      46,
+      70
+     ],
+     "fill": [
+      0.0706,
+      0.0667,
+      0.0627,
+      0.86
+     ],
+     "name": "ending_screen"
+    }
+   ],
+   "width": 1080,
+   "height": 2400,
+   "padding": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "tweens": [],
+ "transitions": [],
+ "particle_emitters": []
+}

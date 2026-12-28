@@ -6,7 +6,7 @@ use crate::storage::{self, MetaState};
 use crate::story_engine::{self, BeatFilter, Flow};
 
 fn scene() -> mp_schema::Scene {
-    serde_json::from_str(include_str!("../../scenes/main.scene.json")).expect("valid scene")
+    serde_json::from_str(include_str!("../../main.scene.json")).expect("valid scene")
 }
 
 fn play_path(picks: &[usize]) -> (GameState, u8) {
