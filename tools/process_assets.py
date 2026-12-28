@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""Deterministic 1960s Egyptian monochrome / warm-sepia grading pipeline.
+"""Deterministic Stardew Valley 16-bit pixel-art processing pipeline.
 
-Reads raw CC0 plates from assets/raw/{backgrounds,portraits}, regrades them
-into one cohesive palette, writes deterministic PNGs under assets/processed/,
-and optionally invokes `mp bake atlas` to pack + inspect the sprite atlases.
+Reads raw assets from assets/raw/{backgrounds,portraits}, snaps them onto exact
+integer pixel grids with zero dithering, upscales cleanly with Image.NEAREST so
+edges remain razor-sharp even under bilinear GPU sampling, writes deterministic
+PNGs under assets/processed/, and optionally invokes `mp bake atlas`.
 
-Palette (sRGB):
-  shadows  #121110  ->  mid  #6B5A45  ->  highlights #EAE2D3
-  accent   #9E3B33 (faded brick red, used sparingly for embers)
+Exact integer grids:
+  backgrounds: 180x400 -> Image.NEAREST x2 -> 360x800 RGB
+  portraits:    64x64  -> Image.NEAREST x4 -> 256x256 RGBA
 """
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import math
 import random
 import shutil
@@ -19,7 +21,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageEnhance, ImageFilter
+from PIL import Image, ImageEnhance, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_BG = ROOT / "assets" / "raw" / "backgrounds"
@@ -28,126 +30,252 @@ OUT_BG = ROOT / "assets" / "processed" / "backgrounds"
 OUT_PORTRAIT = ROOT / "assets" / "processed" / "portraits"
 ATLAS_DIR = ROOT / "assets" / "atlases"
 
-BG_SIZE = (360, 800)  # 9:20 portrait canvas ratio; drawn at 3x
-PORTRAIT_SIZE = (256, 320)  # drawn at 2x
-SEPIA_STOPS = [
-    (0.00, (18, 17, 16)),
-    (0.22, (42, 37, 32)),
-    (0.50, (107, 90, 69)),
-    (0.74, (168, 150, 126)),
-    (0.90, (214, 202, 180)),
-    (1.00, (234, 226, 211)),
-]
-FIRE_STOPS = [
-    (0.00, (18, 12, 10)),
-    (0.35, (74, 32, 24)),
-    (0.62, (142, 55, 40)),
-    (0.82, (196, 114, 58)),
-    (1.00, (240, 214, 164)),
-]
+BG_GRID = (180, 400)
+BG_SIZE = (360, 800)  # exact x2 integer upscale; drawn at 3x -> 1080x2400
+
+PORTRAIT_GRID = (64, 64)
+PORTRAIT_SIZE = (256, 256)  # exact x4 integer upscale; square Stardew bust
+
+# Native bespoke Stardew backgrounds that already carry their final palette.
+NATIVE_STARDEW_BGS = {"bg_clinic"}
+
+# Per-scene 1960s Warm Rural Egypt Stardew palettes for legacy background plates.
+# Replaces dark horror green with cozy, clearly readable Stardew color ramps.
+BG_PALETTES: dict[str, list[tuple[float, tuple[int, int, int]]]] = {
+    "bg_station_rain": [
+        (0.00, (34, 42, 62)),
+        (0.28, (58, 72, 98)),
+        (0.55, (104, 114, 134)),
+        (0.78, (186, 152, 108)),
+        (1.00, (244, 218, 162)),
+    ],
+    "bg_audit_office": [
+        (0.00, (54, 36, 26)),
+        (0.30, (108, 74, 48)),
+        (0.58, (168, 126, 82)),
+        (0.82, (216, 184, 132)),
+        (1.00, (246, 232, 198)),
+    ],
+    "bg_mail_room": [
+        (0.00, (58, 34, 28)),
+        (0.28, (118, 68, 46)),
+        (0.56, (182, 122, 74)),
+        (0.82, (226, 180, 120)),
+        (1.00, (250, 228, 182)),
+    ],
+    "bg_water_tower": [
+        (0.00, (52, 34, 50)),
+        (0.28, (112, 66, 68)),
+        (0.56, (186, 114, 72)),
+        (0.80, (232, 164, 96)),
+        (1.00, (252, 220, 154)),
+    ],
+    "bg_courtyard": [
+        (0.00, (74, 48, 34)),
+        (0.28, (134, 92, 62)),
+        (0.55, (188, 144, 96)),
+        (0.80, (226, 194, 144)),
+        (1.00, (248, 234, 200)),
+    ],
+    "bg_director_office": [
+        (0.00, (48, 32, 24)),
+        (0.30, (98, 66, 44)),
+        (0.58, (156, 118, 78)),
+        (0.82, (206, 174, 124)),
+        (1.00, (242, 224, 184)),
+    ],
+    "bg_locomotive_shed": [
+        (0.00, (48, 42, 44)),
+        (0.30, (92, 78, 68)),
+        (0.58, (152, 124, 92)),
+        (0.82, (208, 176, 124)),
+        (1.00, (246, 224, 174)),
+    ],
+    "bg_canal_night": [
+        (0.00, (26, 34, 60)),
+        (0.30, (48, 64, 102)),
+        (0.58, (86, 108, 146)),
+        (0.82, (150, 170, 198)),
+        (1.00, (226, 232, 240)),
+    ],
+    "bg_fire_archive": [
+        (0.00, (46, 24, 28)),
+        (0.28, (118, 44, 34)),
+        (0.55, (188, 86, 44)),
+        (0.80, (236, 150, 66)),
+        (1.00, (254, 224, 146)),
+    ],
+}
 
 
-def tone_curve(lum: float, stops) -> tuple[int, int, int]:
-    x = max(0.0, min(1.0, lum))
+def _sample_ramp(t: float, stops: list[tuple[float, tuple[int, int, int]]]) -> tuple[int, int, int]:
+    x = max(0.0, min(1.0, t))
     for i in range(len(stops) - 1):
         a_pos, a_col = stops[i]
         b_pos, b_col = stops[i + 1]
         if a_pos <= x <= b_pos:
-            t = 0.0 if b_pos == a_pos else (x - a_pos) / (b_pos - a_pos)
-            t = t * t * (3.0 - 2.0 * t)  # smoothstep
+            u = 0.0 if b_pos == a_pos else (x - a_pos) / (b_pos - a_pos)
+            u = u * u * (3.0 - 2.0 * u)
             return (
-                int(round(a_col[0] + (b_col[0] - a_col[0]) * t)),
-                int(round(a_col[1] + (b_col[1] - a_col[1]) * t)),
-                int(round(a_col[2] + (b_col[2] - a_col[2]) * t)),
+                int(round(a_col[0] + (b_col[0] - a_col[0]) * u)),
+                int(round(a_col[1] + (b_col[1] - a_col[1]) * u)),
+                int(round(a_col[2] + (b_col[2] - a_col[2]) * u)),
             )
     return stops[-1][1]
 
 
-def grade_band(img: Image.Image, stops, contrast: float = 1.12, vignette: float = 0.55,
-               grain: float = 0.035, fire: bool = False, seed: int = 7,
-               darken: float = 1.0) -> Image.Image:
-    """Grade an RGB image to warm-sepia monochrome with vignette + film grain."""
-    rgb = img.convert("RGB")
-    rgb = ImageEnhance.Contrast(rgb).enhance(contrast)
-    gray = rgb.convert("L")
+def _regrade_stardew_bg(small: Image.Image, stem: str) -> Image.Image:
+    """Lift dark legacy plates into a cozy, readable 1960s Egypt Stardew palette."""
+    stops = BG_PALETTES[stem]
+    # Auto-contrast + gamma lift so dark horror corridors become bright & readable.
+    gray = ImageOps.autocontrast(small.convert("L"), cutoff=2)
+    lut = [_sample_ramp((i / 255.0) ** 0.78, stops) for i in range(256)]
     w, h = gray.size
-    px = gray.load()
+    gpx = gray.load()
     out = Image.new("RGB", (w, h))
     opx = out.load()
-    # Color lookup cache for speed + determinism.
-    lut = [tone_curve(i / 255.0, stops) for i in range(256)]
-    cx, cy = (w - 1) * 0.5, (h - 1) * 0.5
-    max_d = math.hypot(cx, cy)
-    rng = random.Random(seed)
     for y in range(h):
-        dy = (y - cy)
         for x in range(w):
-            v = px[x, y]
-            # Radial vignette (darkens corners).
-            d = math.hypot(x - cx, dy) / max_d
-            vig = 1.0 - vignette * (d ** 2.2)
-            vf = (v / 255.0) * vig * darken
-            # Subtle deterministic film grain, strongest in midtones.
-            g = (rng.random() - 0.5) * grain * (0.35 + 0.65 * (1.0 - abs(vf - 0.5) * 2.0))
-            idx = int(max(0, min(255, round((vf + g) * 255.0))))
-            opx[x, y] = lut[idx]
-    if fire:
-        # Warm ember glow rising from the lower-left + drifting sparks.
-        glow = Image.new("RGB", (w, h), (0, 0, 0))
-        gp = glow.load()
-        frng = random.Random(seed + 91)
+            opx[x, y] = lut[gpx[x, y]]
+
+    # Subtle cozy atmospheric accents (kerosene glow / stars / rain / embers).
+    if stem == "bg_station_rain":
+        # Warm lantern pool upper-center + gentle pixel rain streaks
+        rng = random.Random(1966)
         for y in range(h):
             for x in range(w):
-                # Hot zone bottom-left and top-right ceiling fire.
-                d1 = math.hypot((x - w * 0.25) / (w * 0.75), (y - h * 0.88) / (h * 0.35))
-                d2 = math.hypot((x - w * 0.78) / (w * 0.55), (y - h * 0.12) / (h * 0.22))
-                heat = max(0.0, 1.0 - d1) ** 1.8 + 0.85 * max(0.0, 1.0 - d2) ** 2.0
-                heat = min(1.0, heat)
-                if heat > 0.02:
-                    r = int(158 * heat + 90 * heat * heat)
-                    g = int(59 * heat + 78 * heat * heat)
-                    b = int(51 * heat + 14 * heat * heat)
-                    gp[x, y] = (min(255, r), min(255, g), min(255, b))
-        out = Image.blend(out, Image.blend(out, glow, 0.0), 0.0) if False else _screen_add(out, glow, 0.72)
-        spx = out.load()
-        for _ in range(140):
-            sx = frng.randint(0, w - 1)
-            sy = frng.randint(0, h - 1)
-            heat = frng.random()
-            rad = 1 if heat < 0.7 else 2
-            for yy in range(max(0, sy - rad), min(h, sy + rad + 1)):
-                for xx in range(max(0, sx - rad), min(w, sx + rad + 1)):
-                    c = spx[xx, yy]
-                    spx[xx, yy] = (
-                        min(255, c[0] + int(60 * heat)),
-                        min(255, c[1] + int(42 * heat)),
-                        min(255, c[2] + int(18 * heat)),
+                d = math.hypot((x - w * 0.50) / (w * 0.42), (y - h * 0.34) / (h * 0.24))
+                glow = max(0.0, 1.0 - d) ** 2.0
+                if glow > 0.04:
+                    r, g, b = opx[x, y]
+                    opx[x, y] = (
+                        min(255, int(r + 68 * glow)),
+                        min(255, int(g + 44 * glow)),
+                        min(255, int(b + 12 * glow)),
                     )
+        for _ in range(85):
+            rx = rng.randint(4, w - 5)
+            ry = rng.randint(4, h - 14)
+            length = rng.randint(4, 9)
+            for k in range(length):
+                nx, ny = rx - (k // 3), ry + k
+                if 0 <= nx < w and 0 <= ny < h:
+                    r, g, b = opx[nx, ny]
+                    opx[nx, ny] = (min(255, r + 34), min(255, g + 38), min(255, b + 46))
+    elif stem == "bg_canal_night":
+        # Crisp twinkling pixel stars in the upper sky
+        rng = random.Random(1967)
+        for _ in range(42):
+            sx = rng.randint(4, w - 5)
+            sy = rng.randint(6, int(h * 0.38))
+            opx[sx, sy] = (242, 240, 224)
+    elif stem in {"bg_audit_office", "bg_mail_room", "bg_director_office", "bg_water_tower"}:
+        # Warm amber lamp / golden sunset window glow
+        cx = 0.68 if stem in {"bg_audit_office", "bg_water_tower"} else 0.50
+        cy = 0.30
+        for y in range(h):
+            for x in range(w):
+                d = math.hypot((x - w * cx) / (w * 0.48), (y - h * cy) / (h * 0.26))
+                glow = max(0.0, 1.0 - d) ** 2.2
+                if glow > 0.05:
+                    r, g, b = opx[x, y]
+                    opx[x, y] = (
+                        min(255, int(r + 48 * glow)),
+                        min(255, int(g + 32 * glow)),
+                        min(255, int(b + 10 * glow)),
+                    )
+    elif stem == "bg_fire_archive":
+        # Cozy dramatic pixel embers rising
+        rng = random.Random(1968)
+        for _ in range(60):
+            ex = rng.randint(6, w - 7)
+            ey = rng.randint(20, h - 20)
+            opx[ex, ey] = (254, 212, 112)
+            if ey + 1 < h:
+                opx[ex, ey + 1] = (232, 114, 52)
+
     return out
 
 
-def _screen_add(base: Image.Image, add: Image.Image, strength: float) -> Image.Image:
-    bp = base.load()
-    ap = add.load()
-    w, h = base.size
-    out = Image.new("RGB", (w, h))
-    op = out.load()
+def _quantize_no_dither(rgb: Image.Image, colors: int = 48) -> Image.Image:
+    """Clean, zero-dither palette quantization for cohesive pixel color bands."""
+    pal = rgb.quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    return pal.convert("RGB")
+
+
+def _strip_uniform_bg(im: Image.Image, tolerance: int = 44) -> Image.Image:
+    """If a portrait lacks real transparency, flood-fill remove its border color."""
+    rgba = im.convert("RGBA")
+    w, h = rgba.size
+    px = rgba.load()
+
+    alpha_vals = rgba.getchannel("A")
+    lo, _hi = alpha_vals.getextrema()
+    if lo < 240:
+        for y in range(h):
+            for x in range(w):
+                r, g, b, a = px[x, y]
+                px[x, y] = (r, g, b, 255 if a >= 128 else 0)
+        return rgba
+
+    # Sample TOP and upper LEFT/RIGHT border pixels (avoid shoulders along bottom edge).
+    border_samples = []
+    step_x = max(1, w // 32)
+    step_y = max(1, h // 32)
+    for x in range(0, w, step_x):
+        border_samples.append(px[x, 0][:3])
+    for y in range(0, int(h * 0.65), step_y):
+        border_samples.append(px[0, y][:3])
+        border_samples.append(px[w - 1, y][:3])
+
+    def bucket(c: tuple[int, int, int]) -> tuple[int, int, int]:
+        return (c[0] // 12 * 12, c[1] // 12 * 12, c[2] // 12 * 12)
+
+    dom_bucket, count = Counter(bucket(c) for c in border_samples).most_common(1)[0]
+    if count < len(border_samples) * 0.35:
+        return rgba
+
+    matching = [c for c in border_samples if bucket(c) == dom_bucket]
+    bg_r = sum(c[0] for c in matching) / len(matching)
+    bg_g = sum(c[1] for c in matching) / len(matching)
+    bg_b = sum(c[2] for c in matching) / len(matching)
+    tol_sq = tolerance * tolerance
+
+    def is_bg(c: tuple[int, int, int, int]) -> bool:
+        dr = c[0] - bg_r
+        dg = c[1] - bg_g
+        db = c[2] - bg_b
+        return (dr * dr + dg * dg + db * db) <= tol_sq
+
+    visited = [[False] * w for _ in range(h)]
+    stack: list[tuple[int, int]] = []
+    for x in range(w):
+        for y in (0, h - 1):
+            if is_bg(px[x, y]):
+                visited[y][x] = True
+                stack.append((x, y))
     for y in range(h):
-        for x in range(w):
-            b = bp[x, y]
-            a = ap[x, y]
-            op[x, y] = (
-                min(255, int(b[0] + a[0] * strength)),
-                min(255, int(b[1] + a[1] * strength)),
-                min(255, int(b[2] + a[2] * strength)),
-            )
-    return out
+        for x in (0, w - 1):
+            if not visited[y][x] and is_bg(px[x, y]):
+                visited[y][x] = True
+                stack.append((x, y))
+
+    while stack:
+        cx, cy = stack.pop()
+        r, g, b, _ = px[cx, cy]
+        px[cx, cy] = (r, g, b, 0)
+        for nx, ny in ((cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)):
+            if 0 <= nx < w and 0 <= ny < h and not visited[ny][nx]:
+                if is_bg(px[nx, ny]):
+                    visited[ny][nx] = True
+                    stack.append((nx, ny))
+    return rgba
 
 
-def process_background(src: Path, dst: Path, fire: bool) -> None:
+def process_background(src: Path, dst: Path, colors: int = 56) -> None:
     im = Image.open(src).convert("RGB")
     w, h = im.size
-    target_ratio = BG_SIZE[0] / BG_SIZE[1]
+    target_ratio = BG_GRID[0] / BG_GRID[1]
     cur_ratio = w / h
     if cur_ratio > target_ratio:
         new_w = int(round(h * target_ratio))
@@ -157,44 +285,53 @@ def process_background(src: Path, dst: Path, fire: bool) -> None:
         new_h = int(round(w / target_ratio))
         top = (h - new_h) // 2
         im = im.crop((0, top, w, top + new_h))
-    im = im.resize(BG_SIZE, Image.LANCZOS)
-    seed = int.from_bytes(dst.stem.encode("utf-8")[:4].ljust(4, b"_"), "little") & 0xFFFF
-    graded = grade_band(
-        im,
-        FIRE_STOPS if fire else SEPIA_STOPS,
-        contrast=1.18 if not fire else 1.10,
-        vignette=0.62 if not fire else 0.55,
-        grain=0.032,
-        fire=fire,
-        seed=seed,
-    )
+    # Snap onto exact 180x400 pixel grid.
+    small = im.resize(BG_GRID, Image.Resampling.BOX)
+    if src.stem not in NATIVE_STARDEW_BGS and src.stem in BG_PALETTES:
+        small = _regrade_stardew_bg(small, src.stem)
+        if colors > 0:
+            small = _quantize_no_dither(small, colors=32)
+    elif colors > 0:
+        small = _quantize_no_dither(small, colors=colors)
+    out = small.resize(BG_SIZE, Image.Resampling.NEAREST)
     dst.parent.mkdir(parents=True, exist_ok=True)
-    graded.save(dst, format="PNG", optimize=True)
+    out.save(dst, format="PNG", optimize=True)
 
 
-def process_portrait(src: Path, dst: Path) -> None:
-    im = Image.open(src).convert("RGBA")
-    alpha = im.getchannel("A")
-    bbox = alpha.getbbox() or (0, 0, im.width, im.height)
-    im = im.crop(bbox)
-    # Fit subject inside the portrait frame, bottom aligned.
-    scale = min(PORTRAIT_SIZE[0] / im.width, PORTRAIT_SIZE[1] / im.height)
-    nw = max(1, int(round(im.width * scale)))
-    nh = max(1, int(round(im.height * scale)))
-    im = im.resize((nw, nh), Image.LANCZOS)
-    frame = Image.new("RGBA", PORTRAIT_SIZE, (0, 0, 0, 0))
-    x = (PORTRAIT_SIZE[0] - nw) // 2
-    y = PORTRAIT_SIZE[1] - nh
-    frame.paste(im, (x, y), im)
-    rgb = frame.convert("RGB")
-    graded = grade_band(rgb, SEPIA_STOPS, contrast=1.34, vignette=0.42, grain=0.028,
-                        seed=int.from_bytes(dst.stem.encode("utf-8")[:4].ljust(4, b"_"), "little") & 0xFFFF,
-                        darken=0.66)
-    # Preserve the sprite's original alpha (slightly softened edge).
-    a = frame.getchannel("A")
-    graded.putalpha(a)
+def process_portrait(src: Path, dst: Path, colors: int = 40) -> None:
+    rgba = _strip_uniform_bg(Image.open(src))
+    alpha = rgba.getchannel("A")
+    bbox = alpha.getbbox() or (0, 0, rgba.width, rgba.height)
+    cropped = rgba.crop(bbox)
+
+    inner_w = PORTRAIT_GRID[0] - 4
+    inner_h = PORTRAIT_GRID[1] - 2
+    scale = min(inner_w / cropped.width, inner_h / cropped.height)
+    nw = max(1, int(round(cropped.width * scale)))
+    nh = max(1, int(round(cropped.height * scale)))
+
+    # Separate RGB and Alpha using NEAREST so crisp outlines and eye highlights stay razor sharp.
+    rgb_small = cropped.convert("RGB").resize((nw, nh), Image.Resampling.NEAREST)
+    a_small = cropped.getchannel("A").resize((nw, nh), Image.Resampling.NEAREST)
+
+    if colors > 0:
+        rgb_small = _quantize_no_dither(rgb_small, colors=colors)
+
+    grid = Image.new("RGBA", PORTRAIT_GRID, (0, 0, 0, 0))
+    px_rgb = rgb_small.load()
+    px_a = a_small.load()
+    px_out = grid.load()
+    ox = (PORTRAIT_GRID[0] - nw) // 2
+    oy = PORTRAIT_GRID[1] - nh
+    for y in range(nh):
+        for x in range(nw):
+            if px_a[x, y] >= 128:
+                r, g, b = px_rgb[x, y]
+                px_out[ox + x, oy + y] = (r, g, b, 255)
+
+    out = grid.resize(PORTRAIT_SIZE, Image.Resampling.NEAREST)
     dst.parent.mkdir(parents=True, exist_ok=True)
-    graded.save(dst, format="PNG", optimize=True)
+    out.save(dst, format="PNG", optimize=True)
 
 
 def bake_atlases(mp: str) -> None:
@@ -217,18 +354,33 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--bake", action="store_true", help="also pack + inspect atlases with mp")
     ap.add_argument("--skip-process", action="store_true")
+    ap.add_argument("--pilot", action="store_true", help="process only pilot assets (amina_neutral + bg_clinic)")
+    ap.add_argument("--no-quantize", action="store_true", help="skip zero-dither palette quantization")
     args = ap.parse_args()
+    bg_colors = 0 if args.no_quantize else 56
+    p_colors = 0 if args.no_quantize else 40
+
     if not args.skip_process:
+        if args.pilot:
+            p_src = RAW_PORTRAIT / "amina_neutral.png"
+            bg_candidates = sorted(RAW_BG.glob("bg_clinic.*"))
+            if not p_src.exists() or not bg_candidates:
+                raise SystemExit("pilot assets missing: expected amina_neutral.png and bg_clinic.*")
+            process_portrait(p_src, OUT_PORTRAIT / "amina_neutral.png", colors=p_colors)
+            process_background(bg_candidates[0], OUT_BG / "bg_clinic.png", colors=bg_colors)
+            print(f"processed pilot: {p_src.name} -> 256x256, {bg_candidates[0].name} -> 360x800")
+            return 0
+
         bgs = sorted(RAW_BG.glob("*"))
         if len(bgs) != 10:
             raise SystemExit(f"expected 10 raw backgrounds, found {len(bgs)}")
         for src in bgs:
-            process_background(src, OUT_BG / f"{src.stem}.png", fire=src.stem == "bg_fire_archive")
+            process_background(src, OUT_BG / f"{src.stem}.png", colors=bg_colors)
         portraits = sorted(RAW_PORTRAIT.glob("*.png"))
         if len(portraits) != 24:
             raise SystemExit(f"expected 24 raw portraits (8x3), found {len(portraits)}")
         for src in portraits:
-            process_portrait(src, OUT_PORTRAIT / f"{src.stem}.png")
+            process_portrait(src, OUT_PORTRAIT / f"{src.stem}.png", colors=p_colors)
         print(f"processed {len(bgs)} backgrounds + {len(portraits)} portraits")
     if args.bake:
         mp = shutil.which("mp") or str(Path.home() / ".cargo" / "bin" / "mp")
