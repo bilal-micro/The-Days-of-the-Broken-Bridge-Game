@@ -1,0 +1,1 @@
+{"out_dir": "screenshots/tmp", "shots": [{"name": "stardew_dialogue", "scene": "scenes/main.scene.json", "width": 1080, "height": 2400, "tick": 140, "seed": 42, "input": "tests/replays/advance_scene1.json"}]}
