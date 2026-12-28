@@ -1,0 +1,12 @@
+[package]
+name = "days-of-the-broken-bridge-host"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "days-of-the-broken-bridge"
+path = "src/main.rs"
+
+[dependencies]
+days-of-the-broken-bridge-core = { path = "../core" }
+mp_runner = { package = "mindpalace-runner", path = "../../.cache/mindpalace/engine/crates/mp_runner" }
