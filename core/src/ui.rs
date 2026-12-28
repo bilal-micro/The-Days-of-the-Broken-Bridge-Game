@@ -36,7 +36,6 @@ const TRACKED: [&str; 17] = [
     "ending_title_btn",
 ];
 
-const UI_BEAT_PREV: &str = "ﻖﺑﺎﺴﻟﺍ"; // السابق
 const UI_BEAT_NEXT: &str = "ﻲﻟﺎﺘﻟﺍ"; // التالي
 const UI_BEAT_CHOICES: &str = "ﺕﺍﺭﺎﻴﺘﺧﻻﺍ"; // الاختيارات
 
@@ -171,7 +170,6 @@ fn sync_game(app: &mut GameApp, rt: &Runtime) {
 
     let counter = format!("{total_beats} ﻦﻣ {}", beat_idx + 1);
     app.ui_set_label("beat_counter_label", &counter);
-    app.ui_set_label("beat_prev_btn", UI_BEAT_PREV);
     app.ui_set_disabled("beat_prev_btn", beat_idx == 0);
     let next_label = if !show && beat_idx < last_beat && choices_unlocked {
         UI_BEAT_CHOICES
@@ -182,7 +180,6 @@ fn sync_game(app: &mut GameApp, rt: &Runtime) {
     app.ui_set_disabled("beat_next_btn", show);
 
     app.ui_set_visible("choices_hint_wrap", show);
-    app.ui_set_visible("choices_hint", show);
     if show {
         app.ui_set_label(
             "choices_hint",
@@ -210,7 +207,6 @@ fn sync_game(app: &mut GameApp, rt: &Runtime) {
             }
             None => {
                 app.ui_set_visible(name, false);
-                app.ui_set_disabled(name, true);
             }
         }
     }

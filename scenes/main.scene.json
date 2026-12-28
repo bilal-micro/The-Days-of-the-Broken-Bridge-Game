@@ -1413,7 +1413,7 @@
          "label": "ﻖﺑﺎﺴﻟﺍ",
          "width": 250,
          "height": 68,
-         "disabled": true
+         "disabled": false
         }
        ],
        "width": 1080,

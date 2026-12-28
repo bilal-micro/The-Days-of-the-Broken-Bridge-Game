@@ -167,7 +167,7 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
     dialogue_nav_row = stack([
         button("beat_next_btn", BEAT_NEXT_LABEL, 250, 68),
         txt("", 28, 404, 68, name="beat_counter_label"),
-        button("beat_prev_btn", BEAT_PREV_LABEL, 250, 68, disabled=True),
+        button("beat_prev_btn", BEAT_PREV_LABEL, 250, 68),
     ], direction="row", width=1080, height=68, padding=[72, 0, 72, 0], gap=16, name="dialogue_nav_row")
 
     game_screen = stack([
