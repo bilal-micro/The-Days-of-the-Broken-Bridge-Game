@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "image": "portraits.atlas.rgba",
+  "width": 2048,
+  "height": 2048,
+  "frames": {
+    "amina_intense": {
+      "x": 759,
+      "y": 1307,
+      "w": 245,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "amina_neutral": {
+      "x": 3,
+      "y": 3,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "amina_troubled": {
+      "x": 759,
+      "y": 1633,
+      "w": 245,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "hassan_intense": {
+      "x": 3,
+      "y": 329,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "hassan_neutral": {
+      "x": 3,
+      "y": 655,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "hassan_troubled": {
+      "x": 3,
+      "y": 981,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "kamal_intense": {
+      "x": 3,
+      "y": 1307,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "kamal_neutral": {
+      "x": 3,
+      "y": 1633,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "kamal_troubled": {
+      "x": 255,
+      "y": 3,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "mansour_intense": {
+      "x": 255,
+      "y": 329,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "mansour_neutral": {
+      "x": 255,
+      "y": 655,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "mansour_troubled": {
+      "x": 255,
+      "y": 981,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "rustum_intense": {
+      "x": 255,
+      "y": 1307,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "rustum_neutral": {
+      "x": 255,
+      "y": 1633,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "rustum_troubled": {
+      "x": 507,
+      "y": 3,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "salem_intense": {
+      "x": 507,
+      "y": 329,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "salem_neutral": {
+      "x": 507,
+      "y": 655,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "salem_troubled": {
+      "x": 507,
+      "y": 981,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "tariq_intense": {
+      "x": 507,
+      "y": 1307,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "tariq_neutral": {
+      "x": 507,
+      "y": 1633,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "tariq_troubled": {
+      "x": 759,
+      "y": 3,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "yusuf_intense": {
+      "x": 759,
+      "y": 329,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "yusuf_neutral": {
+      "x": 759,
+      "y": 655,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    },
+    "yusuf_troubled": {
+      "x": 759,
+      "y": 981,
+      "w": 246,
+      "h": 320,
+      "source_w": 256,
+      "source_h": 320,
+      "trim_x": 5,
+      "trim_y": 0
+    }
+  }
+}
