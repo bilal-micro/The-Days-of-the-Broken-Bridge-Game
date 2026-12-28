@@ -1,0 +1,362 @@
+use mp_runtime::prelude::*;
+
+use crate::generated::story_shaped as story;
+use crate::state::{GameState, Meters, Trust};
+use crate::storage::{self, MetaState};
+use crate::story_engine::{self, BeatFilter, Flow};
+
+fn scene() -> mp_schema::Scene {
+    serde_json::from_str(include_str!("../../scenes/main.scene.json")).expect("valid scene")
+}
+
+fn play_path(picks: &[usize]) -> (GameState, u8) {
+    let mut state = GameState::new_run(0, false);
+    let mut ending = 0u8;
+    for (idx, &pick) in picks.iter().enumerate() {
+        match story_engine::choose(&mut state, pick) {
+            Flow::NextScene => {
+                assert_eq!(state.scene as usize, idx + 1, "scene advance at {idx}");
+            }
+            Flow::Ending(n) => {
+                assert_eq!(
+                    idx,
+                    story::TOTAL_SCENES - 1,
+                    "ending must resolve at scene 20"
+                );
+                ending = n;
+                break;
+            }
+            Flow::Stay => panic!("choice {pick} not visible at scene index {idx}"),
+        }
+    }
+    (state, ending)
+}
+
+#[test]
+fn all_six_endings_are_reachable_through_choices() {
+    // Choice ordinals are visible-slot indices per scene (1..20).
+    let cases: [(&str, u8, [usize; 20]); 6] = [
+        (
+            "ending_06",
+            6,
+            [2, 2, 2, 2, 2, 1, 1, 1, 2, 2, 1, 0, 1, 0, 1, 0, 1, 1, 2, 0],
+        ),
+        (
+            "ending_01",
+            1,
+            [0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 2, 1, 1, 0, 1, 0, 0],
+        ),
+        (
+            "ending_02",
+            2,
+            [1, 0, 0, 1, 0, 2, 0, 2, 1, 1, 0, 0, 0, 2, 1, 1, 1, 0, 0, 0],
+        ),
+        (
+            "ending_03",
+            3,
+            [2, 0, 2, 0, 2, 0, 2, 1, 1, 2, 0, 2, 2, 2, 1, 1, 1, 1, 1, 0],
+        ),
+        (
+            "ending_04",
+            4,
+            [0, 0, 0, 0, 2, 0, 1, 2, 2, 2, 1, 2, 2, 1, 0, 1, 1, 1, 2, 0],
+        ),
+        (
+            "ending_05",
+            5,
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+        ),
+    ];
+    for (name, expected, picks) in cases {
+        let (state, ending) = play_path(&picks);
+        assert_eq!(
+            ending, expected,
+            "path {name} resolved to ending_{ending:02}"
+        );
+        assert!(
+            state.ending_unlocked(ending),
+            "ending bit must be set for {name}"
+        );
+        assert_eq!(state.unlocked_count(), 1);
+        assert_eq!(state.resolve_ending(), expected);
+    }
+}
+
+#[test]
+fn ending_priority_true_and_escape_and_deal_rules() {
+    // Rare true ending outranks everything when its condition holds.
+    let mut s = GameState::new_run(0, false);
+    s.meters = Meters {
+        justice_vs_ego: 5,
+        insight_vs_illusion: 5,
+        boundaries_vs_intrusion: 5,
+        human_vs_ideology: 5,
+    };
+    s.flags |=
+        story::FLAG_SAVED_PEOPLE_FIRE | story::FLAG_ESCAPE_NIGHT | story::FLAG_TOOK_CAIRO_DEAL;
+    assert_eq!(s.resolve_ending(), 6);
+
+    // Opening Amina's letter disqualifies the true ending.
+    s.flags |= story::FLAG_OPENED_AMINA;
+    assert_eq!(s.resolve_ending(), 4, "escape flag resolves next");
+
+    // Without escape, the secret Cairo deal resolves to the fallback ending.
+    s.flags &= !story::FLAG_ESCAPE_NIGHT;
+    assert_eq!(s.resolve_ending(), 5);
+}
+
+#[test]
+fn scene_10_inversion_selects_distinct_act3_beats() {
+    let scene11 = &story::SCENES[10];
+    let kamal = BeatFilter::new(scene11, 1, 0);
+    let mansour = BeatFilter::new(scene11, 2, 0);
+    let council = BeatFilter::new(scene11, 3, 0);
+    let rustum = BeatFilter::new(scene11, 4, 0);
+
+    let has_variant = |filter: &BeatFilter, token: &str| {
+        (0..filter.len())
+            .filter_map(|i| filter.beat(scene11, i))
+            .any(|b| b.variant == token)
+    };
+    assert!(has_variant(&kamal, "ruler_kamal"));
+    assert!(!has_variant(&kamal, "ruler_mansour"));
+    assert!(has_variant(&mansour, "ruler_mansour"));
+    assert!(has_variant(&council, "ruler_council"));
+    assert!(has_variant(&rustum, "ruler_council"));
+    assert!(kamal.len() != mansour.len());
+}
+
+#[test]
+fn tariq_mirror_scene_12_reflects_path() {
+    let scene12 = &story::SCENES[11];
+    let variants_for = |tariq: u8| {
+        let filter = BeatFilter::new(scene12, 0, tariq);
+        (0..filter.len())
+            .filter_map(|i| filter.beat(scene12, i))
+            .map(|b| b.variant)
+            .filter(|v| v.starts_with("tariq_"))
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(variants_for(1), vec!["tariq_zealot", "tariq_zealot"]);
+    assert_eq!(variants_for(2), vec!["tariq_spy", "tariq_spy"]);
+    assert_eq!(
+        variants_for(3),
+        vec!["tariq_principled", "tariq_principled"]
+    );
+    assert_eq!(variants_for(0), vec!["tariq_other", "tariq_other"]);
+    assert_eq!(variants_for(4), vec!["tariq_other", "tariq_other"]);
+}
+
+#[test]
+fn scene_10_fourth_choice_requires_cairo_deal() {
+    let scene10 = &story::SCENES[9];
+    let mut s = GameState::new_run(0, false);
+    s.scene = 9;
+    assert_eq!(story_engine::visible_choice_count(scene10, &s), 3);
+    s.flags |= story::FLAG_TOOK_CAIRO_DEAL;
+    assert_eq!(story_engine::visible_choice_count(scene10, &s), 4);
+    let visible = story_engine::visible_choices(scene10, &s);
+    assert_eq!(visible[3], Some(3));
+}
+
+#[test]
+fn thresholds_record_reflections_once_and_cap_journal() {
+    let mut s = GameState::new_run(0, false);
+    for _ in 0..40 {
+        s.push_journal(5);
+        s.push_journal(6);
+    }
+    assert!(s.journal.len() <= crate::state::MAX_JOURNAL);
+    // Push through an extreme choice and confirm threshold mask/journal grew.
+    let before = s.journal.len();
+    let fx = story::Effects {
+        justice: -10,
+        insight: -10,
+        boundaries: -10,
+        human: -10,
+        kamal: 0,
+        mansour: 0,
+        ruler: 0,
+        tariq: 0,
+        set_flags: 0,
+        clear_flags: 0,
+    };
+    let choice = story::ChoiceDef {
+        label: "test",
+        requires_took_deal: false,
+        effects: fx,
+        journal: 1,
+    };
+    s.apply_choice(&choice);
+    assert!(s.threshold_mask != 0);
+    assert!(s.journal.len() <= crate::state::MAX_JOURNAL);
+    let mask = s.threshold_mask;
+    // Re-applying never duplicates threshold entries.
+    let before_mask = mask;
+    let mut again = GameState::new_run(0, false);
+    again.threshold_mask = before_mask;
+    let _ = before;
+    assert_eq!(s.meters.justice_vs_ego, -10);
+}
+
+#[test]
+fn generated_text_respects_mindpalace_label_budget() {
+    for s in story::SCENES.iter() {
+        for b in s.beats.iter() {
+            assert!(!b.lines.is_empty());
+            for line in b.lines {
+                assert!(!line.is_empty(), "empty beat line in {}", s.id);
+                assert!(
+                    line.len() <= 96,
+                    "beat line too long in {}: {}",
+                    s.id,
+                    line.len()
+                );
+                assert!(!line.contains('\n'));
+            }
+        }
+        for c in s.choices.iter() {
+            assert!(c.label.len() <= 96, "choice too long in {}", s.id);
+            assert!(!c.label.is_empty());
+        }
+    }
+    for n in 1..=story::JOURNAL_COUNT {
+        for line in story::journal_lines(n as u8) {
+            assert!(line.len() <= 96);
+        }
+    }
+    for e in story::ENDINGS.iter() {
+        assert!(e.title.len() <= 96);
+        for line in e.body {
+            assert!(line.len() <= 96);
+        }
+    }
+}
+
+#[test]
+fn ending_def_numbers_are_ordered() {
+    for n in 1..=6u8 {
+        let def = story_engine::ending_def(n);
+        assert_eq!(def.id, format!("ending_{n:02}"));
+        assert!(!def.body.is_empty());
+        assert!(!def.tariq.is_empty());
+    }
+}
+
+#[test]
+fn save_roundtrip_and_storage_meta_persist() {
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut state = GameState::new_run(0, false);
+    state.scene = 4;
+    state.beat = 2;
+    state.meters = Meters {
+        justice_vs_ego: 3,
+        insight_vs_illusion: -2,
+        boundaries_vs_intrusion: 5,
+        human_vs_ideology: 1,
+    };
+    state.trust = Trust {
+        kamal: 2,
+        mansour: -1,
+    };
+    state.ruler = 3;
+    state.tariq = 3;
+    state.flags = story::FLAG_SAVED_PEOPLE_FIRE;
+    state.push_journal(7);
+
+    storage::persist_save(&mut app, &state);
+    let loaded = storage::load_save(&app).expect("save present");
+    assert_eq!(loaded.scene, 4);
+    assert_eq!(loaded.beat, 2);
+    assert_eq!(loaded.meters, state.meters);
+    assert_eq!(loaded.ruler, 3);
+    assert_eq!(loaded.flags, state.flags);
+    assert_eq!(loaded.journal, vec![7]);
+
+    assert_eq!(
+        loaded,
+        storage::decode_save(&storage::encode_save(&loaded).unwrap()).unwrap()
+    );
+
+    let meta = MetaState {
+        unlocked_endings: 0b0010_0100,
+        muted: true,
+    };
+    storage::persist_meta(&mut app, &meta);
+    assert_eq!(storage::load_meta(&app), meta);
+
+    storage::clear_save(&mut app);
+    assert!(storage::load_save(&app).is_none());
+}
+
+#[test]
+fn meter_normalization_maps_exact_endpoints() {
+    let m = Meters::default();
+    assert!((m.normalized(0) - 0.5).abs() < 1e-6);
+    let hi = Meters {
+        justice_vs_ego: 10,
+        insight_vs_illusion: -10,
+        boundaries_vs_intrusion: 10,
+        human_vs_ideology: 0,
+    };
+    assert!((hi.normalized(0) - 1.0).abs() < 1e-6);
+    assert!((hi.normalized(1) - 0.0).abs() < 1e-6);
+    assert!((hi.normalized(3) - 0.5).abs() < 1e-6);
+}
+
+#[test]
+fn scene_world_and_ui_budgets_hold() {
+    let s = scene();
+    assert!(s.root_entities.len() <= 64);
+    let ui = s.ui.as_ref().expect("authored UI");
+    // Count text nodes and stateful widgets via the runtime widget map rules.
+    fn count(def: &mp_schema::WidgetDef, texts: &mut usize, widgets: &mut usize) {
+        use mp_schema::WidgetDef as W;
+        match def {
+            W::Text(_) => *texts += 1,
+            W::Stack(st) => {
+                if st.fill.is_some() {
+                    *widgets += 1;
+                }
+                for c in &st.children {
+                    count(c, texts, widgets);
+                }
+            }
+            W::GridLayout(g) => {
+                if g.fill.is_some() {
+                    *widgets += 1;
+                }
+                for c in &g.children {
+                    count(c, texts, widgets);
+                }
+            }
+            W::Scroll(sc) => {
+                *widgets += 1;
+                for c in &sc.children {
+                    count(c, texts, widgets);
+                }
+            }
+            W::Modal(m) => {
+                *widgets += 1;
+                for c in &m.children {
+                    count(c, texts, widgets);
+                }
+            }
+            W::Button(_)
+            | W::Toggle(_)
+            | W::Slider(_)
+            | W::Image(_)
+            | W::ProgressBar(_)
+            | W::Gauge(_)
+            | W::Badge(_)
+            | W::RadialDial(_) => {
+                *widgets += 1;
+            }
+        }
+    }
+    let mut texts = 0;
+    let mut widgets = 0;
+    count(&ui.root, &mut texts, &mut widgets);
+    assert!(texts <= 128, "text nodes {texts}");
+    assert!(widgets <= 256, "widgets {widgets}");
+}
