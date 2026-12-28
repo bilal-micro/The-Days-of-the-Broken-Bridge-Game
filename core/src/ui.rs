@@ -217,13 +217,15 @@ fn sync_ending(app: &mut GameApp, rt: &Runtime) {
     let ending = story_engine::ending_def(rt.ending);
     app.ui_set_label("ending_title", ending.title);
     for (i, name) in ENDING_SLOTS.iter().enumerate() {
+        let has = ending.body.get(i).is_some();
+        app.ui_set_visible(name, has);
         app.ui_set_label(name, ending.body.get(i).copied().unwrap_or(""));
     }
-    app.ui_set_label(
-        "ending_tariq_1",
-        ending.tariq.first().copied().unwrap_or(""),
-    );
-    app.ui_set_label("ending_tariq_2", ending.tariq.get(1).copied().unwrap_or(""));
+    for (i, name) in ["ending_tariq_1", "ending_tariq_2"].iter().enumerate() {
+        let has = ending.tariq.get(i).is_some();
+        app.ui_set_visible(name, has);
+        app.ui_set_label(name, ending.tariq.get(i).copied().unwrap_or(""));
+    }
     let unlocked = (rt.state.unlocked_count() as usize).min(6);
     app.ui_set_label("ending_progress", story::ENDINGS_PROGRESS[unlocked]);
     for (axis, name) in AXIS_BARS.iter().enumerate() {
