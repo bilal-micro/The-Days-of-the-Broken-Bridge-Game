@@ -490,6 +490,8 @@ dependencies = [
  "mindpalace-player-host",
  "mindpalace-runtime",
  "mindpalace-schema",
+ "mindpalace-web",
+ "wasm-bindgen",
 ]
 
 [[package]]
@@ -1405,6 +1407,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mindpalace-render-3d"
+version = "0.19.0"
+dependencies = [
+ "bytemuck",
+ "ktx2",
+ "log",
+ "meshoptimizer-rs",
+ "mindpalace-core",
+ "mindpalace-render",
+ "pollster",
+ "wgpu",
+]
+
+[[package]]
 name = "mindpalace-runner"
 version = "0.19.0"
 dependencies = [
@@ -1477,6 +1493,27 @@ dependencies = [
  "log",
  "mindpalace-platform",
  "taffy",
+]
+
+[[package]]
+name = "mindpalace-web"
+version = "0.19.0"
+dependencies = [
+ "js-sys",
+ "log",
+ "mindpalace-audio",
+ "mindpalace-platform",
+ "mindpalace-render",
+ "mindpalace-render-2d",
+ "mindpalace-render-3d",
+ "mindpalace-runtime",
+ "mindpalace-schema",
+ "mindpalace-ui",
+ "serde",
+ "serde_json",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
 ]
 
 [[package]]

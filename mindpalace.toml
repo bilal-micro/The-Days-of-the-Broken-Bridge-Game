@@ -1,6 +1,6 @@
 [project]
 name = "Days of the Broken Bridge"
-main_scene = "scenes/main.scene.json"
+main_scene = "main.scene.json"
 
 [game]
 id = "com.mindpalace.days_of_the_broken_bridge"

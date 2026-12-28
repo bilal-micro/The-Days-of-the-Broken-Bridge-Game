@@ -22,7 +22,7 @@ play-games = ["mp_android/play-games"]
 # binary lives in `host/` and links the `core/` rlib instead.
 [lib]
 crate-type = ["cdylib"]
-path = "android/entry.rs"
+path = "entry.rs"
 
 [dependencies]
 days-of-the-broken-bridge-core = { path = "core" }
@@ -33,6 +33,10 @@ mp_schema = { package = "mindpalace-schema", path = "../.cache/mindpalace/engine
 mp_player_host = { package = "mindpalace-player-host", path = "../.cache/mindpalace/engine/crates/mp_player_host" }
 log = "0.4"
 mp_android = { package = "mindpalace-android", path = "../.cache/mindpalace/engine/crates/mp_android" }
+
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+mp_web = { package = "mindpalace-web", path = "../.cache/mindpalace/engine/crates/mp_web" }
+wasm-bindgen = "=0.2.130"
 
 [profile.dev]
 debug = "line-tables-only"
