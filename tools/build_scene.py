@@ -168,23 +168,23 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
     ], width=1080, height=2400, padding=[0, 0, 0, 0], gap=0, name="game_screen")
 
     # ---- Journal screen ----
-    jr_children = [txt("", 29, 960, 46, name=f"jr_{i}") for i in range(1, 33)]
-    journal_scroll = {
-        "type": "scroll",
-        "name": "journal_scroll",
-        "width": 984,
-        "height": 1900,
-        "max_offset": 600,
-        "children": [stack(jr_children, width=960, gap=0)],
-    }
-    journal_screen = stack([
-        txt(ui["journal_title"], 46, 984, 76),
+    journal_rule_row = stack([
+        stack([], width=392, height=5),
         rule("journal_rule", 200, 5),
-        journal_scroll,
+        stack([], width=392, height=5),
+    ], direction="row", width=984, height=5, gap=0)
+    journal_nav_row = stack([
+        button("journal_next_btn", ui["journal_next"], 300, 88, disabled=True),
+        txt("", 30, 352, 88, name="journal_page_label"),
+        button("journal_prev_btn", ui["journal_prev"], 300, 88, disabled=True),
+    ], direction="row", width=984, height=88, gap=16)
+    journal_screen = stack([
+        txt(ui["journal_title"], 50, 984, 76),
+        journal_rule_row,
+        stack([], width=984, height=1816),
+        journal_nav_row,
         button("journal_close_btn", ui["journal_close"], 984, 104),
-    ], width=1080, height=2400, padding=[48, 96, 48, 72], gap=14,
-        fill=[PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.96],
-        border=WOOD_DARK, border_width=6, name="journal_screen")
+    ], width=1080, height=2400, padding=[48, 88, 48, 64], gap=16, name="journal_screen")
 
     # ---- About screen ----
     about_children = [
@@ -264,14 +264,14 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
         }),
         entity(30, "speaker_txt", {
             "ScreenSpace": {},
-            "Transform": {"x": 1002.0, "y": 1114.0},
+            "Transform": {"x": 996.0, "y": 1106.0},
             "TextMsdf": {"font": font_path, "text": ".", "size": 38.0,
                          "color": [BRICK[0], BRICK[1], BRICK[2], 0.0],
                          "z_layer": 9.0, "align": "right"},
         }),
         entity(37, "hint_txt", {
             "ScreenSpace": {},
-            "Transform": {"x": 540.0, "y": 1534.0},
+            "Transform": {"x": 540.0, "y": 1536.0},
             "TextMsdf": {"font": font_path, "text": ".", "size": 28.0,
                          "color": [WOOD_DARK[0], WOOD_DARK[1], WOOD_DARK[2], 0.0],
                          "z_layer": 9.0, "align": "center"},
@@ -280,10 +280,69 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
     for i in range(6):
         text_entities.append(entity(31 + i, f"line_{i + 1}", {
             "ScreenSpace": {},
-            "Transform": {"x": 1002.0, "y": 1182.0 + i * 68.0},
-            "TextMsdf": {"font": font_path, "text": ".", "size": 42.0,
+            "Transform": {"x": 996.0, "y": 1172.0 + i * 62.0},
+            "TextMsdf": {"font": font_path, "text": ".", "size": 48.0,
                          "color": [INK_BROWN[0], INK_BROWN[1], INK_BROWN[2], 0.0],
                          "z_layer": 9.0, "align": "right"},
+        }))
+
+    # World-space Journal parchment notebook frame & right-aligned RTL entries
+    journal_entities = [
+        entity(50, "journal_outer_bg", {
+            "ScreenSpace": {},
+            "Transform": {"x": 540.0, "y": 1200.0},
+            "ShapeSdf": {"shape": "rounded_rect", "size": [1080.0, 2400.0],
+                         "corner_radius": 0.0,
+                         "fill": [PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.0],
+                         "border": [WOOD_DARK[0], WOOD_DARK[1], WOOD_DARK[2], 0.0],
+                         "border_width": 6.0, "z_layer": 14.0},
+        }),
+        entity(51, "journal_frame", {
+            "ScreenSpace": {},
+            "Transform": {"x": 540.0, "y": 1110.0},
+            "ShapeSdf": {"shape": "rounded_rect", "size": [984.0, 1780.0],
+                         "corner_radius": 18.0,
+                         "fill": [PARCHMENT_BTN[0], PARCHMENT_BTN[1], PARCHMENT_BTN[2], 0.0],
+                         "border": [WOOD_DARK[0], WOOD_DARK[1], WOOD_DARK[2], 0.0],
+                         "border_width": 5.0,
+                         "shadow_feather": 16.0, "shadow_offset": [0.0, 6.0],
+                         "shadow_strength": 0.0, "z_layer": 14.5},
+        }),
+        entity(52, "journal_frame_inner", {
+            "ScreenSpace": {},
+            "Transform": {"x": 540.0, "y": 1110.0},
+            "ShapeSdf": {"shape": "rounded_rect", "size": [960.0, 1756.0],
+                         "corner_radius": 12.0,
+                         "fill": [0.0, 0.0, 0.0, 0.0],
+                         "border": [WOOD_TRIM[0], WOOD_TRIM[1], WOOD_TRIM[2], 0.0],
+                         "border_width": 2.5, "z_layer": 14.8},
+        }),
+    ]
+    for i in range(3):
+        journal_entities.append(entity(53 + i, f"journal_div_{i + 1}", {
+            "ScreenSpace": {},
+            "Transform": {"x": 540.0, "y": 500.0 + i * 380.0},
+            "ShapeSdf": {"shape": "rounded_rect", "size": [888.0, 2.0],
+                         "corner_radius": 1.0,
+                         "fill": [WOOD_TRIM[0], WOOD_TRIM[1], WOOD_TRIM[2], 0.0],
+                         "border": [0.0, 0.0, 0.0, 0.0], "border_width": 0.0,
+                         "z_layer": 16.0},
+        }))
+    for i in range(4):
+        journal_entities.append(entity(60 + i, f"journal_hdr_{i + 1}", {
+            "ScreenSpace": {},
+            "Transform": {"x": 984.0, "y": 296.0 + i * 380.0},
+            "TextMsdf": {"font": font_path, "text": ".", "size": 36.0,
+                         "color": [BRICK[0], BRICK[1], BRICK[2], 0.0],
+                         "z_layer": 18.0, "align": "right"},
+        }))
+    for i in range(12):
+        journal_entities.append(entity(64 + i, f"journal_body_{i + 1}", {
+            "ScreenSpace": {},
+            "Transform": {"x": 984.0, "y": 350.0 + i * 56.0},
+            "TextMsdf": {"font": font_path, "text": ".", "size": 38.0,
+                         "color": [INK_BROWN[0], INK_BROWN[1], INK_BROWN[2], 0.0],
+                         "z_layer": 18.0, "align": "right"},
         }))
 
     scene = {
@@ -354,7 +413,7 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
                              "border": [0.0, 0.0, 0.0, 0.0], "border_width": 0.0,
                              "z_layer": 30.0},
             }),
-        ] + text_entities,
+        ] + text_entities + journal_entities,
         "ui": ui_doc,
         "tweens": [],
         "transitions": [],

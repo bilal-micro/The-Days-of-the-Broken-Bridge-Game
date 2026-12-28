@@ -43,8 +43,8 @@ START_XY = (540, 1295)
 REVEAL_SPEED = 2
 
 
-def variant_matches(variant, ruler, tariq):
-    return {
+def variant_matches(variant, ruler, tariq, last_choice, flags, kamal, mansour):
+    base = {
         "any": True,
         "ruler_kamal": ruler == 1,
         "ruler_mansour": ruler == 2,
@@ -56,7 +56,22 @@ def variant_matches(variant, ruler, tariq):
         "tariq_spy": tariq == 2,
         "tariq_principled": tariq == 3,
         "tariq_other": tariq in (0, 4),
-    }[variant]
+        "prev_0": last_choice == 0,
+        "prev_1": last_choice == 1,
+        "prev_2": last_choice == 2,
+        "prev_3": last_choice == 3,
+        "flag_took_deal": bool(flags & FLAGS["took_cairo_deal"]),
+        "flag_no_deal": not bool(flags & FLAGS["took_cairo_deal"]),
+        "flag_opened_amina": bool(flags & FLAGS["opened_amina_letter"]),
+        "flag_closed_amina": not bool(flags & FLAGS["opened_amina_letter"]),
+        "flag_salem_arrested": bool(flags & FLAGS["salem_arrested"]),
+        "flag_salem_free": not bool(flags & FLAGS["salem_arrested"]),
+        "flag_saved_fire": bool(flags & FLAGS["saved_people_in_fire"]),
+        "flag_files_fire": not bool(flags & FLAGS["saved_people_in_fire"]),
+        "trust_kamal_high": kamal >= mansour and kamal > 0,
+        "trust_mansour_high": mansour > kamal and mansour > 0,
+    }
+    return base[variant]
 
 
 def tap(events, tick, x, y):
@@ -71,12 +86,18 @@ def build_replay(picks):
     ruler = 0
     tariq = 0
     flags = 0
+    kamal = 0
+    mansour = 0
+    last_choice = None
     ending_determined = None
     click_up_tick = enter_tick
 
     for scene_idx, scene in enumerate(BAKED["scenes"]):
         src_scene = SOURCE["scenes"][scene_idx]
-        beats = [b for b in scene["beats"] if variant_matches(b["variant"], ruler, tariq)]
+        beats = [
+            b for b in scene["beats"]
+            if variant_matches(b["variant"], ruler, tariq, last_choice, flags, kamal, mansour)
+        ]
         pick = picks[scene_idx]
         # Walk every beat: tap once when its reveal is complete.
         for bi, beat in enumerate(beats):
@@ -88,15 +109,18 @@ def build_replay(picks):
             else:
                 # Last beat: reveal finishes (tap is harmless/ensures done), then choice.
                 tap(events, tap_tick, *ADVANCE_XY)
-                visible = [
-                    c for c in src_scene["choices"]
+                visible_pairs = [
+                    (orig_i, c) for orig_i, c in enumerate(src_scene["choices"])
                     if c.get("requires", "") != "took_cairo_deal" or (flags & FLAGS["took_cairo_deal"])
                 ]
-                assert pick < len(visible), f"scene {scene_idx + 1}: pick {pick} of {len(visible)}"
+                assert pick < len(visible_pairs), f"scene {scene_idx + 1}: pick {pick} of {len(visible_pairs)}"
                 click_tick = tap_tick + 10
                 click_up_tick = tap(events, click_tick, 540, CHOICE_Y[pick])
-                chosen = visible[pick]
+                orig_idx, chosen = visible_pairs[pick]
+                last_choice = orig_idx
                 fx = chosen["effects"]
+                kamal = max(-5, min(10, kamal + fx.get("kamal", 0)))
+                mansour = max(-5, min(10, mansour + fx.get("mansour", 0)))
                 for fl in fx.get("set", []):
                     flags |= FLAGS[fl]
                 for fl in fx.get("clear", []):

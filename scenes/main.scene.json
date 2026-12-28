@@ -277,8 +277,8 @@
    "components": {
     "ScreenSpace": {},
     "Transform": {
-     "x": 1002.0,
-     "y": 1114.0
+     "x": 996.0,
+     "y": 1106.0
     },
     "TextMsdf": {
      "font": "../assets/fonts/arabic_main.msdf.json",
@@ -302,7 +302,7 @@
     "ScreenSpace": {},
     "Transform": {
      "x": 540.0,
-     "y": 1534.0
+     "y": 1536.0
     },
     "TextMsdf": {
      "font": "../assets/fonts/arabic_main.msdf.json",
@@ -325,13 +325,13 @@
    "components": {
     "ScreenSpace": {},
     "Transform": {
-     "x": 1002.0,
-     "y": 1182.0
+     "x": 996.0,
+     "y": 1172.0
     },
     "TextMsdf": {
      "font": "../assets/fonts/arabic_main.msdf.json",
      "text": ".",
-     "size": 42.0,
+     "size": 48.0,
      "color": [
       0.1333,
       0.0863,
@@ -349,13 +349,13 @@
    "components": {
     "ScreenSpace": {},
     "Transform": {
-     "x": 1002.0,
-     "y": 1250.0
+     "x": 996.0,
+     "y": 1234.0
     },
     "TextMsdf": {
      "font": "../assets/fonts/arabic_main.msdf.json",
      "text": ".",
-     "size": 42.0,
+     "size": 48.0,
      "color": [
       0.1333,
       0.0863,
@@ -373,13 +373,13 @@
    "components": {
     "ScreenSpace": {},
     "Transform": {
-     "x": 1002.0,
-     "y": 1318.0
+     "x": 996.0,
+     "y": 1296.0
     },
     "TextMsdf": {
      "font": "../assets/fonts/arabic_main.msdf.json",
      "text": ".",
-     "size": 42.0,
+     "size": 48.0,
      "color": [
       0.1333,
       0.0863,
@@ -397,13 +397,13 @@
    "components": {
     "ScreenSpace": {},
     "Transform": {
-     "x": 1002.0,
-     "y": 1386.0
+     "x": 996.0,
+     "y": 1358.0
     },
     "TextMsdf": {
      "font": "../assets/fonts/arabic_main.msdf.json",
      "text": ".",
-     "size": 42.0,
+     "size": 48.0,
      "color": [
       0.1333,
       0.0863,
@@ -421,13 +421,13 @@
    "components": {
     "ScreenSpace": {},
     "Transform": {
-     "x": 1002.0,
-     "y": 1454.0
+     "x": 996.0,
+     "y": 1420.0
     },
     "TextMsdf": {
      "font": "../assets/fonts/arabic_main.msdf.json",
      "text": ".",
-     "size": 42.0,
+     "size": 48.0,
      "color": [
       0.1333,
       0.0863,
@@ -445,13 +445,13 @@
    "components": {
     "ScreenSpace": {},
     "Transform": {
-     "x": 1002.0,
-     "y": 1522.0
+     "x": 996.0,
+     "y": 1482.0
     },
     "TextMsdf": {
      "font": "../assets/fonts/arabic_main.msdf.json",
      "text": ".",
-     "size": 42.0,
+     "size": 48.0,
      "color": [
       0.1333,
       0.0863,
@@ -459,6 +459,594 @@
       0.0
      ],
      "z_layer": 9.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 50,
+   "name": "journal_outer_bg",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1200.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      1080.0,
+      2400.0
+     ],
+     "corner_radius": 0.0,
+     "fill": [
+      0.949,
+      0.9059,
+      0.8078,
+      0.0
+     ],
+     "border": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "border_width": 6.0,
+     "z_layer": 14.0
+    }
+   }
+  },
+  {
+   "id": 51,
+   "name": "journal_frame",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1110.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      984.0,
+      1780.0
+     ],
+     "corner_radius": 18.0,
+     "fill": [
+      0.9176,
+      0.8549,
+      0.7216,
+      0.0
+     ],
+     "border": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "border_width": 5.0,
+     "shadow_feather": 16.0,
+     "shadow_offset": [
+      0.0,
+      6.0
+     ],
+     "shadow_strength": 0.0,
+     "z_layer": 14.5
+    }
+   }
+  },
+  {
+   "id": 52,
+   "name": "journal_frame_inner",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1110.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      960.0,
+      1756.0
+     ],
+     "corner_radius": 12.0,
+     "fill": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border": [
+      0.651,
+      0.4863,
+      0.3216,
+      0.0
+     ],
+     "border_width": 2.5,
+     "z_layer": 14.8
+    }
+   }
+  },
+  {
+   "id": 53,
+   "name": "journal_div_1",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 500.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      888.0,
+      2.0
+     ],
+     "corner_radius": 1.0,
+     "fill": [
+      0.651,
+      0.4863,
+      0.3216,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 16.0
+    }
+   }
+  },
+  {
+   "id": 54,
+   "name": "journal_div_2",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 880.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      888.0,
+      2.0
+     ],
+     "corner_radius": 1.0,
+     "fill": [
+      0.651,
+      0.4863,
+      0.3216,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 16.0
+    }
+   }
+  },
+  {
+   "id": 55,
+   "name": "journal_div_3",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1260.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      888.0,
+      2.0
+     ],
+     "corner_radius": 1.0,
+     "fill": [
+      0.651,
+      0.4863,
+      0.3216,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 16.0
+    }
+   }
+  },
+  {
+   "id": 60,
+   "name": "journal_hdr_1",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 984.0,
+     "y": 296.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 36.0,
+     "color": [
+      0.549,
+      0.1529,
+      0.1176,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 61,
+   "name": "journal_hdr_2",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 984.0,
+     "y": 676.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 36.0,
+     "color": [
+      0.549,
+      0.1529,
+      0.1176,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 62,
+   "name": "journal_hdr_3",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 984.0,
+     "y": 1056.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 36.0,
+     "color": [
+      0.549,
+      0.1529,
+      0.1176,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 63,
+   "name": "journal_hdr_4",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 984.0,
+     "y": 1436.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 36.0,
+     "color": [
+      0.549,
+      0.1529,
+      0.1176,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 64,
+   "name": "journal_body_1",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 984.0,
+     "y": 350.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 65,
+   "name": "journal_body_2",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 984.0,
+     "y": 406.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 66,
+   "name": "journal_body_3",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 984.0,
+     "y": 462.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 67,
+   "name": "journal_body_4",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 984.0,
+     "y": 518.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 68,
+   "name": "journal_body_5",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 984.0,
+     "y": 574.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 69,
+   "name": "journal_body_6",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 984.0,
+     "y": 630.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 70,
+   "name": "journal_body_7",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 984.0,
+     "y": 686.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 71,
+   "name": "journal_body_8",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 984.0,
+     "y": 742.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 72,
+   "name": "journal_body_9",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 984.0,
+     "y": 798.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 73,
+   "name": "journal_body_10",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 984.0,
+     "y": 854.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 74,
+   "name": "journal_body_11",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 984.0,
+     "y": 910.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 75,
+   "name": "journal_body_12",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 984.0,
+     "y": 966.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
      "align": "right"
     }
    }
@@ -662,7 +1250,7 @@
         },
         {
          "type": "text",
-         "text": "ﺔﻳﺎﻜﺤﻟﺍ ﺀﺪﺒﻟ ﻥﺎﻜﻣ ﻱﺃ ﻰﻠﻋ ﻂﻐﺿﺍ",
+         "text": "ﺔﻳﺎﻜﺤﻟﺍ ﺀﺪﺒﻟ ﺔﻠﺣﺮﻟﺍ ﺀﺪﺑ ﻰﻠﻋ ﻂﻐﺿﺍ",
          "size": 23,
          "width": 900,
          "height": 40
@@ -754,7 +1342,7 @@
         },
         {
          "type": "text",
-         "text": "ﺔﻄﺤﻤﻟﺍ ﻒﻴﺻﺭ",
+         "text": "ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﺔﻄﺤﻣ ﻒﻴﺻﺭ",
          "size": 30,
          "width": 1024,
          "height": 48,
@@ -906,303 +1494,96 @@
     {
      "type": "stack",
      "direction": "column",
-     "gap": 14,
+     "gap": 16,
      "children": [
       {
        "type": "text",
        "text": "ﻒﺳﻮﻳ ﺓﺮﻜﻔﻣ",
-       "size": 46,
+       "size": 50,
        "width": 984,
        "height": 76
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 0,
+       "children": [
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 392,
+         "height": 5
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 200,
+         "height": 5,
+         "fill": [
+          0.549,
+          0.1529,
+          0.1176,
+          1.0
+         ],
+         "corner_radius": 2,
+         "name": "journal_rule"
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 392,
+         "height": 5
+        }
+       ],
+       "width": 984,
+       "height": 5
       },
       {
        "type": "stack",
        "direction": "column",
        "gap": 0,
        "children": [],
-       "width": 200,
-       "height": 5,
-       "fill": [
-        0.549,
-        0.1529,
-        0.1176,
-        1.0
-       ],
-       "corner_radius": 2,
-       "name": "journal_rule"
+       "width": 984,
+       "height": 1816
       },
       {
-       "type": "scroll",
-       "name": "journal_scroll",
-       "width": 984,
-       "height": 1900,
-       "max_offset": 600,
+       "type": "stack",
+       "direction": "row",
+       "gap": 16,
        "children": [
         {
-         "type": "stack",
-         "direction": "column",
-         "gap": 0,
-         "children": [
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_1"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_2"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_3"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_4"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_5"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_6"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_7"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_8"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_9"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_10"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_11"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_12"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_13"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_14"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_15"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_16"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_17"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_18"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_19"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_20"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_21"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_22"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_23"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_24"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_25"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_26"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_27"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_28"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_29"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_30"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_31"
-          },
-          {
-           "type": "text",
-           "text": "",
-           "size": 29,
-           "width": 960,
-           "height": 46,
-           "name": "jr_32"
-          }
-         ],
-         "width": 960
+         "type": "button",
+         "name": "journal_next_btn",
+         "label": "ﺔﻴﻟﺎﺘﻟﺍ ﺔﺤﻔﺼﻟﺍ",
+         "width": 300,
+         "height": 88,
+         "disabled": true
+        },
+        {
+         "type": "text",
+         "text": "",
+         "size": 30,
+         "width": 352,
+         "height": 88,
+         "name": "journal_page_label"
+        },
+        {
+         "type": "button",
+         "name": "journal_prev_btn",
+         "label": "ﺔﻘﺑﺎﺴﻟﺍ ﺔﺤﻔﺼﻟﺍ",
+         "width": 300,
+         "height": 88,
+         "disabled": true
         }
-       ]
+       ],
+       "width": 984,
+       "height": 88
       },
       {
        "type": "button",
@@ -1217,23 +1598,10 @@
      "height": 2400,
      "padding": [
       48,
-      96,
+      88,
       48,
-      72
+      64
      ],
-     "fill": [
-      0.949,
-      0.9059,
-      0.8078,
-      0.96
-     ],
-     "border": [
-      0.3608,
-      0.2275,
-      0.1294,
-      1.0
-     ],
-     "border_width": 6,
      "name": "journal_screen"
     },
     {
@@ -1274,49 +1642,42 @@
       },
       {
        "type": "text",
-       "text": "ﻱﺪﻳﺪﺤﻟﺍ ﺮﺴﺠﻟﺍ ﻒﻴﻨﻋ ﻞﻴﺳ ﻑﺮﺠﻳ .1966 ﻒﻳﺮﺧ",
+       "text": "ﺮﺴﺠﻟﺍ ﻒﻴﻨﻋ ﻞﻴﺳ ﻑﺮﺠﻳ .ﺮﺼﻣ ﻲﻓ 1966 ﻒﻳﺮﺧ",
        "size": 28,
        "width": 968,
        "height": 52
       },
       {
        "type": "text",
-       "text": "ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﺔﻄﺤﻣ ﻂﺑﺮﻳ ﻱﺬﻟﺍ ﺪﻴﺣﻮﻟﺍ",
+       "text": "،ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﺔﻄﺤﻤﻟ ﺪﻴﺣﻮﻟﺍ ﻱﺪﻳﺪﺤﻟﺍ",
        "size": 28,
        "width": 968,
        "height": 52
       },
       {
        "type": "text",
-       "text": "ﻦﻳﺮﺻﺎﺤﻣ ﺎﺴﻔﻧ ﻥﻮﺘﺳ ﺢﺒﺼﻴﻓ ،ﻢﻟﺎﻌﻟﺎﺑ",
+       "text": ".ﺎﻣﻮﻳ ﻦﻳﺮﺸﻋﻭ ﺍﺪﺣﺍﻭ ﺎﺴﻔﻧ ﻥﻮﺘﺳ ﺮﺻﺎﺤﻴﻓ",
        "size": 28,
        "width": 968,
        "height": 52
       },
       {
        "type": "text",
-       "text": ".ﺎﻣﻮﻳ ﻦﻳﺮﺸﻋﻭ ﺍﺪﺣﺍﻭ",
+       "text": "ﻱﺭﺍﺩﺇ ﻊﺟﺍﺮﻣ ،ﻱﻭﺎﻴﻨﻤﻟﺍ ﻒﺳﻮﻳ ﺭﻭﺩ ﻱﺩﺆﺗ",
        "size": 28,
        "width": 968,
        "height": 52
       },
       {
        "type": "text",
-       "text": "ﻊﺟﺍﺮﻣ ،ﻱﻭﺎﻴﻨﻤﻟﺍ ﻒﺳﻮﻳ ﺔﻴﺼﺨﺷ ﺐﻌﻠﺗ",
+       "text": "ﺔﺼﻴﻟﻮﺑﻭ ﺎﻤﻳﺪﻗ ﺎﺣﺮﺟ ﻞﻤﺤﻳ ﺓﺮﻫﺎﻘﻟﺍ ﻦﻣ",
        "size": 28,
        "width": 968,
        "height": 52
       },
       {
        "type": "text",
-       "text": "ﺮﺘﻓﺩﻭ ﺎﻤﻳﺪﻗ ﺎﺣﺮﺟ ﻞﻤﺤﻳ ﺏﺎﺷ ﻱﺭﺍﺩﺇ",
-       "size": 28,
-       "width": 968,
-       "height": 52
-      },
-      {
-       "type": "text",
-       "text": ".ﺎﻴﻨﻴﺗﻭﺭ ﺩﺮﺟ",
+       "text": ".408 ﻢﻗﺭ ﺔﻀﻣﺎﻐﻟﺍ ﺔﻨﺤﺸﻟﺍ",
        "size": 28,
        "width": 968,
        "height": 52
@@ -1330,35 +1691,35 @@
       },
       {
        "type": "text",
-       "text": "ﻚﻔﻗﻮﻣ ﺭﺎﺘﺨﺘﺳ ،ﺭﻮﺼﻨﻣ ﺫﺎﺘﺳﻷﺍ ﺭﺍﺮﺳﻷﺍ",
+       "text": "ﻞﻛ ﻚﻔﻗﻮﻣ ﺭﺎﺘﺨﺗ ،ﺭﻮﺼﻨﻣ ﺫﺎﺘﺳﻷﺍ ﺭﺍﺮﺳﻷﺍ",
        "size": 28,
        "width": 968,
        "height": 52
       },
       {
        "type": "text",
-       "text": ".ﺲﻴﻳﺎﻘﻣ ﻭﺃ ﺎﻣﺎﻗﺭﺃ ﻯﺮﺗ ﻥﺃ ﻥﻭﺩ ﻡﻮﻳ ﻞﻛ",
+       "text": ".ﺲﻴﻳﺎﻘﻣ ﻭﺃ ﺎﻣﺎﻗﺭﺃ ﻯﺮﺗ ﻥﺃ ﻥﻭﺩ ﻡﻮﻳ",
        "size": 28,
        "width": 968,
        "height": 52
       },
       {
        "type": "text",
-       "text": "ﺖﺳﻭ ﻝﻮﺼﻓ ﺔﻌﺑﺭﺃﻭ ﺍﺪﻬﺸﻣ ﻥﻭﺮﺸﻋ",
+       "text": ".ﺕﺎﻳﺎﻬﻧ ﺖﺳﻭ ﻝﻮﺼﻓ ﺔﻌﺑﺭﺃﻭ ﺍﺪﻬﺸﻣ ﻥﻭﺮﺸﻋ",
        "size": 28,
        "width": 968,
        "height": 52
       },
       {
        "type": "text",
-       "text": "...ﺱﺎﻨﻟﺍ ﻲﻓ ﺍﺮﺛﺃ ﻙﺮﺘﻳ ﺭﺍﺮﻗ ﻞﻛ .ﺕﺎﻳﺎﻬﻧ",
+       "text": "ﻲﻓﻭ ،ﺔﻄﺤﻤﻟﺍ ﻞﻫﺃ ﻲﻓ ﺍﺮﺛﺃ ﻙﺮﺘﻳ ﺭﺍﺮﻗ ﻞﻛ",
        "size": 28,
        "width": 968,
        "height": 52
       },
       {
        "type": "text",
-       "text": ".ﻒﺳﻮﻳ ﺓﺮﻜﻔﻣ ﻲﻓﻭ",
+       "text": ".ﻒﺳﻮﻳ ﺓﺮﻜﻔﻣ",
        "size": 28,
        "width": 968,
        "height": 52
@@ -1373,6 +1734,13 @@
       {
        "type": "text",
        "text": ".ﺖﻗﻮﻟﺍ ﻦﻴﺤﻳ ﻦﻴﺣ ﻚﻔﻗﻮﻣ ﺮﺘﺧﺍﻭ ،ﺭﺍﻮﺤﻟﺍ",
+       "size": 28,
+       "width": 968,
+       "height": 52
+      },
+      {
+       "type": "text",
+       "text": "",
        "size": 28,
        "width": 968,
        "height": 52

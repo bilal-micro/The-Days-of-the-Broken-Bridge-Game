@@ -26,8 +26,13 @@ from fontTools.ttLib import TTFont
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "story_source.json"
 FONT_PATH = Path("/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf")
-MAX_BYTES = 92  # headroom under MindPalace MAX_UI_LABEL_BYTES = 96
-MAX_DIALOGUE_LINES = 8
+MAX_BYTES = 94  # headroom under MindPalace MAX_UI_LABEL_BYTES = 96
+MAX_WORLD_BYTES = 180  # world-space TextMsdf entities (not subject to 96B UI cap)
+DIALOGUE_WRAP_PX = 880.0
+DIALOGUE_REF_SIZE = 48.0
+JOURNAL_WRAP_PX = 860.0
+JOURNAL_REF_SIZE = 38.0
+MAX_DIALOGUE_LINES = 6
 MAX_JOURNAL_LINES = 3
 MAX_ENDING_LINES = 16
 MAX_ABOUT_LINES = 14
@@ -73,15 +78,25 @@ def shape_line(logical_line: str) -> str:
 
 
 class Shaper:
-    def __init__(self, cmap: dict[int, str]):
-        self.cmap = cmap
+    def __init__(self, font: TTFont):
+        self.cmap = font.getBestCmap()
+        self.hmtx = font["hmtx"]
+        self.upm = float(font["head"].unitsPerEm)
         self.used: set[str] = set()
 
-    def check(self, visual: str, where: str) -> None:
+    def measure_px(self, visual: str, font_size: float) -> float:
+        total = 0.0
+        for ch in visual:
+            gname = self.cmap.get(ord(ch))
+            if gname is not None:
+                total += self.hmtx[gname][0]
+        return total * (font_size / self.upm)
+
+    def check(self, visual: str, where: str, max_bytes: int = MAX_BYTES) -> None:
         b = visual.encode("utf-8")
-        if len(b) > MAX_BYTES:
+        if len(b) > max_bytes:
             raise SystemExit(
-                f"[budget] {where}: shaped line is {len(b)} B > {MAX_BYTES} B: {visual!r}"
+                f"[budget] {where}: shaped line is {len(b)} B > {max_bytes} B: {visual!r}"
             )
         for ch in visual:
             if ch in SENTINEL_CODEPOINTS:
@@ -92,7 +107,15 @@ class Shaper:
                 )
             self.used.add(ch)
 
-    def wrap(self, text: str, where: str, max_lines: int | None = None) -> list[str]:
+    def wrap(
+        self,
+        text: str,
+        where: str,
+        max_lines: int | None = None,
+        max_bytes: int = MAX_BYTES,
+        max_px: float | None = None,
+        font_size: float = 48.0,
+    ) -> list[str]:
         logical = sanitize(text)
         if not logical:
             return []
@@ -102,20 +125,22 @@ class Shaper:
         for word in words:
             cand = current + [word]
             vis = shape_line(" ".join(cand))
-            if len(vis.encode("utf-8")) <= MAX_BYTES or not current:
-                if len(vis.encode("utf-8")) > MAX_BYTES:
+            fits_bytes = len(vis.encode("utf-8")) <= max_bytes
+            fits_px = True if max_px is None else (self.measure_px(vis, font_size) <= max_px)
+            if (fits_bytes and fits_px) or not current:
+                if not fits_bytes:
                     raise SystemExit(
-                        f"[budget] {where}: single word exceeds {MAX_BYTES} B: {word!r}"
+                        f"[budget] {where}: single word exceeds {max_bytes} B: {word!r}"
                     )
                 current = cand
             else:
                 vis_cur = shape_line(" ".join(current))
-                self.check(vis_cur, where)
+                self.check(vis_cur, where, max_bytes=max_bytes)
                 lines.append(vis_cur)
                 current = [word]
         if current:
             vis_cur = shape_line(" ".join(current))
-            self.check(vis_cur, where)
+            self.check(vis_cur, where, max_bytes=max_bytes)
             lines.append(vis_cur)
         if max_lines is not None and len(lines) > max_lines:
             raise SystemExit(
@@ -123,8 +148,8 @@ class Shaper:
             )
         return lines
 
-    def single(self, text: str, where: str, max_lines: int = 1) -> str:
-        lines = self.wrap(text, where, max_lines)
+    def single(self, text: str, where: str, max_lines: int = 1, max_bytes: int = MAX_BYTES) -> str:
+        lines = self.wrap(text, where, max_lines, max_bytes=max_bytes)
         return " ".join(lines) if lines else ""
 
 
@@ -179,6 +204,8 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         "UI_JOURNAL_TITLE": meta["journal_title"],
         "UI_JOURNAL_EMPTY": meta["journal_empty"],
         "UI_JOURNAL_CLOSE": meta["journal_close"],
+        "UI_JOURNAL_PREV": meta["journal_prev"],
+        "UI_JOURNAL_NEXT": meta["journal_next"],
         "UI_ABOUT_TITLE": meta["about_title"],
         "UI_ABOUT_CLOSE": meta["about_close"],
         "UI_MUTE_ON": meta["mute_on"],
@@ -294,21 +321,47 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("];")
     w("")
 
+    # Journal pagination labels (1..=8 pages)
+    w("pub fn journal_page_label(page: usize, total: usize) -> &'static str {")
+    w("    match (page, total) {")
+    for total in range(1, 9):
+        for page in range(1, total + 1):
+            lbl = shaper.single(f"صفحة {page} من {total}", f"journal page {page}/{total}")
+            w(f"        ({page}, {total}) => {rs(lbl)},")
+    w("        _ => \"\",")
+    w("    }")
+    w("}")
+    w("")
+
+    # Build journal key -> scene header map (اليوم XX : [المكان])
+    journal_scene_header: dict[str, str] = {}
+    for sc in scenes:
+        hdr = f"اليوم {sc['day']:02d} : {sc['location']}"
+        for ch in sc["choices"]:
+            jk = ch.get("journal")
+            if jk:
+                journal_scene_header[jk] = hdr
+
     # Journal entries: ids assigned 1..N in dict order
     journal_total = len(journals)
     journal_order = list(journals.keys())
     journal_ids = {k: i + 1 for i, k in enumerate(journal_order)}
-    for k in journal_order:
-        lines = shaper.wrap(journals[k], f"journal {k}", MAX_JOURNAL_LINES)
-        stats["max_journal_lines"] = max(stats["max_journal_lines"], len(lines))
-        if len(lines) > MAX_JOURNAL_LINES:
-            raise SystemExit(f"journal {k} too long")
     w(f"pub const JOURNAL_COUNT: usize = {journal_total};")
-    w("pub struct JournalDef { pub lines: &'static [&'static str] }")
+    w("pub struct JournalDef { pub header: &'static str, pub lines: &'static [&'static str] }")
     w(f"pub static JOURNALS: [JournalDef; {journal_total}] = [")
     for k in journal_order:
-        lines = shaper.wrap(journals[k], f"journal {k}", MAX_JOURNAL_LINES)
-        w(f"    JournalDef {{ lines: {rs_list(lines)} }}, // {k}")
+        raw_hdr = journal_scene_header.get(k, "خاطرة : وقفة مع النفس")
+        hdr_vis = shaper.single(raw_hdr, f"journal header {k}", 1, max_bytes=MAX_WORLD_BYTES)
+        lines = shaper.wrap(
+            journals[k],
+            f"journal {k}",
+            MAX_JOURNAL_LINES,
+            max_bytes=MAX_WORLD_BYTES,
+            max_px=JOURNAL_WRAP_PX,
+            font_size=JOURNAL_REF_SIZE,
+        )
+        stats["max_journal_lines"] = max(stats["max_journal_lines"], len(lines))
+        w(f"    JournalDef {{ header: {rs(hdr_vis)}, lines: {rs_list(lines)} }}, // {k}")
     w("];")
     w("")
 
@@ -356,7 +409,14 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         var = f"S{si + 1:02d}"
         w(f"pub static {var}_BEATS: &[BeatDef] = &[")
         for bi, beat in enumerate(sc["beats"]):
-            lines = shaper.wrap(beat["text"], f"{sc['id']} beat[{bi}]", MAX_DIALOGUE_LINES)
+            lines = shaper.wrap(
+                beat["text"],
+                f"{sc['id']} beat[{bi}]",
+                MAX_DIALOGUE_LINES,
+                max_bytes=MAX_WORLD_BYTES,
+                max_px=DIALOGUE_WRAP_PX,
+                font_size=DIALOGUE_REF_SIZE,
+            )
             stats["max_beat_lines"] = max(stats["max_beat_lines"], len(lines))
             w(
                 f"    BeatDef {{ speaker: {rs(beat['speaker'])}, portrait: {rs(beat['portrait'])}, "
@@ -411,9 +471,13 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("    SCENES.iter().position(|s| s.id == id)")
     w("}")
     w("")
+    w("pub fn journal_entry(id: u8) -> Option<&'static JournalDef> {")
+    w("    if id == 0 || (id as usize) > JOURNALS.len() { return None; }")
+    w("    Some(&JOURNALS[(id - 1) as usize])")
+    w("}")
+    w("")
     w("pub fn journal_lines(id: u8) -> &'static [&'static str] {")
-    w("    if id == 0 || (id as usize) > JOURNALS.len() { return &[]; }")
-    w("    JOURNALS[(id - 1) as usize].lines")
+    w("    journal_entry(id).map(|j| j.lines).unwrap_or(&[])")
     w("}")
     w("")
     w("pub fn scene_variant_matches(variant: &str, ruler: u8, tariq: u8) -> bool {")
@@ -429,6 +493,30 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("        \"tariq_spy\" => tariq == 2,")
     w("        \"tariq_principled\" => tariq == 3,")
     w("        \"tariq_other\" => tariq == 0 || tariq == 4,")
+    w("        _ => false,")
+    w("    }")
+    w("}")
+    w("")
+    w("pub fn scene_variant_matches_state(variant: &str, state: &crate::state::GameState) -> bool {")
+    w("    if scene_variant_matches(variant, state.ruler, state.tariq) {")
+    w("        return true;")
+    w("    }")
+    w("    let last_choice = state.history.last().map(|&h| (h & 0x0f) as u8);")
+    w("    match variant {")
+    w("        \"prev_0\" => last_choice == Some(0),")
+    w("        \"prev_1\" => last_choice == Some(1),")
+    w("        \"prev_2\" => last_choice == Some(2),")
+    w("        \"prev_3\" => last_choice == Some(3),")
+    w("        \"flag_took_deal\" => state.flag(FLAG_TOOK_CAIRO_DEAL),")
+    w("        \"flag_no_deal\" => !state.flag(FLAG_TOOK_CAIRO_DEAL),")
+    w("        \"flag_opened_amina\" => state.flag(FLAG_OPENED_AMINA),")
+    w("        \"flag_closed_amina\" => !state.flag(FLAG_OPENED_AMINA),")
+    w("        \"flag_salem_arrested\" => state.flag(FLAG_SALEM_ARRESTED),")
+    w("        \"flag_salem_free\" => !state.flag(FLAG_SALEM_ARRESTED),")
+    w("        \"flag_saved_fire\" => state.flag(FLAG_SAVED_PEOPLE_FIRE),")
+    w("        \"flag_files_fire\" => !state.flag(FLAG_SAVED_PEOPLE_FIRE),")
+    w("        \"trust_kamal_high\" => state.trust.kamal >= state.trust.mansour && state.trust.kamal > 0,")
+    w("        \"trust_mansour_high\" => state.trust.mansour > state.trust.kamal && state.trust.mansour > 0,")
     w("        _ => false,")
     w("    }")
     w("}")
@@ -464,6 +552,7 @@ def build_baked(story: dict, shaper: Shaper) -> dict:
     ui_keys = [
         "title", "subtitle", "tagline", "footer", "start", "continue", "about",
         "journal_btn", "journal_title", "journal_empty", "journal_close",
+        "journal_prev", "journal_next",
         "about_title", "about_close", "mute_on", "mute_off", "hint_tap",
         "hint_choose", "ending_kicker", "ending_tariq_label", "restart",
         "to_title", "ending_choose", "title_hint",
@@ -504,7 +593,14 @@ def build_baked(story: dict, shaper: Shaper) -> dict:
             beats.append({
                 "speaker": beat["speaker"], "portrait": beat["portrait"], "expr": beat["expr"],
                 "variant": beat["variant"],
-                "lines": shaper.wrap(beat["text"], f"baked {sc['id']} beat {bi}", MAX_DIALOGUE_LINES),
+                "lines": shaper.wrap(
+                    beat["text"],
+                    f"baked {sc['id']} beat {bi}",
+                    MAX_DIALOGUE_LINES,
+                    max_bytes=MAX_WORLD_BYTES,
+                    max_px=DIALOGUE_WRAP_PX,
+                    font_size=DIALOGUE_REF_SIZE,
+                ),
             })
         choices = []
         for ci, ch in enumerate(sc["choices"]):
@@ -569,7 +665,7 @@ def main() -> int:
     story = json.loads(DATA.read_text(encoding="utf-8"))
     font = TTFont(str(FONT_PATH))
     cmap = font.getBestCmap()
-    shaper = Shaper(cmap)
+    shaper = Shaper(font)
     rust_src, stats = emit(story, shaper)
     rust_src = rustfmt_source(rust_src)
     baked = build_baked(story, shaper)
