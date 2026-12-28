@@ -1,0 +1,32 @@
+{
+  "out_dir": "screenshots/tmp",
+  "shots": [
+    {
+      "name": "verify_prologue_narration",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 95,
+      "seed": 42,
+      "input": "tests/replays/ending_06.json"
+    },
+    {
+      "name": "verify_prologue_yusuf",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 184,
+      "seed": 42,
+      "input": "tests/replays/ending_06.json"
+    },
+    {
+      "name": "verify_scene7_mansour",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 2890,
+      "seed": 42,
+      "input": "tests/replays/ending_06.json"
+    }
+  ]
+}

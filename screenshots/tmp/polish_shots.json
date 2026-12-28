@@ -1,0 +1,23 @@
+{
+  "out_dir": "screenshots/tmp",
+  "shots": [
+    {
+      "name": "polish_scene2_choices",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 1257,
+      "seed": 42,
+      "input": "screenshots/tmp/polish_replay.json"
+    },
+    {
+      "name": "polish_journal_3entries",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 1664,
+      "seed": 42,
+      "input": "screenshots/tmp/polish_replay.json"
+    }
+  ]
+}
