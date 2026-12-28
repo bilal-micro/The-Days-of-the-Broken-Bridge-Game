@@ -999,16 +999,33 @@ pub static S01_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "any",
         lines: &[
-            "،ﺐﺴﺤﻓ ﺮﺴﺠﻟﺍ ﻊﻄﻘﻳ ﻢﻟ ﻞﻴﺴﻟﺍ ﻥﺃ ﺮﻄﻤﻟﺍ ﺖﺤﺗ ﻙﺭﺩﺃ",
-            "ﺖﺌﺟ ﻱﺬﻟﺍ ﺔﻤﻳﺮﺠﻟﺍ ﺡﺮﺴﻣ ﻞﺧﺍﺩ ﺏﺎﺒﻟﺍ ﻲﻠﻋ ﻖﻠﻏﺃ ﻞﺑ",
-            "ﻊﺟﺍﺮﻤﻟﺍ ﻦﻣ ﺓﻮﻄﺧ ﻝﻭﺃ ﻥﻭﺮﻈﺘﻨﻳ ﺎﺴﻔﻧ ﻥﻮﺘﺳ .ﻪﺸﺘﻓﻷ",
-            ".ﺓﺮﻫﺎﻘﻟﺍ ﻦﻣ ﻡﺩﺎﻘﻟﺍ",
+            "ﺕﻮﺻ ﻊﻄﻘﻨﻳﻭ ،ﻢﻠﻈﻤﻟﺍ ﻒﻴﺻﺮﻟﺍ ﻕﻮﻓ ﺮﻄﻤﻟﺍ ﺪﺘﺸﻳ",
+            "،ﻥﺰﺨﻤﻟﺍ ﺏﺎﺑ ﺪﻨﻋ ﻲﻧﺮﻈﺘﻨﻳ ﻝﺎﻤﻛ .ﺎﻣﺎﻤﺗ ﻑﺍﺮﻐﻠﺘﻟﺍ",
+            "ﻪﺳﻮﻧﺎﻓ ﻊﻓﺮﻳ ﻢﻟﺎﺳﻭ ،ﻪﺒﺘﻜﻣ ﺡﺎﺒﺼﻣ ﻰﻟﺇ ﺮﻴﺸﻳ ﺭﻮﺼﻨﻣﻭ",
+            ".ﺔﻴﻨﻴﻄﻟﺍ ﻦﻛﺎﺴﻤﻟﺍ ﻮﺤﻧ",
         ],
     },
 ];
 pub static S01_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﻥﻭﺰﺨﻤﻟﺍ ﺢﺘﻓﺃﻭ ﻝﺎﻤﻛ ﺭﻮﺘﻛﺪﻟﺍ ﻊﻣ ﻒﻗﺃ",
+        label: "ﻝﺎﻤﻌﻟﺍ ﻦﻛﺎﺴﻣ ﺪﻘﻔﺘﻟ ﻢﻟﺎﺳ ﻊﻣ ﻝﺰﻧﺃ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: 0,
+            insight: 1,
+            boundaries: 0,
+            human: 2,
+            kamal: 0,
+            mansour: 0,
+            ruler: 0,
+            tariq: 0,
+            set_flags: 0,
+            clear_flags: 0,
+        },
+        journal: 11,
+    },
+    ChoiceDef {
+        label: "ﺔﻠﻴﻠﻟﺍ ﻥﺰﺨﻤﻟﺍ ﺩﺮﺠﻟ ﻝﺎﻤﻛ ﻖﻓﺍﺭﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 0,
@@ -1025,7 +1042,7 @@ pub static S01_CHOICES: &[ChoiceDef] = &[
         journal: 9,
     },
     ChoiceDef {
-        label: "ﺐﺘﻜﻤﻟﺍ ﻞﺧﺩﺃﻭ ﺭﻮﺼﻨﻣ ﻱﺎﺷ ﺬﺧﺁ",
+        label: "ﺢﺋﺍﻮﻠﻟﺍ ﺔﻌﺟﺍﺮﻤﻟ ﺭﻮﺼﻨﻣ ﺐﺘﻜﻣ ﻞﺧﺩﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 0,
@@ -1041,23 +1058,6 @@ pub static S01_CHOICES: &[ChoiceDef] = &[
         },
         journal: 10,
     },
-    ChoiceDef {
-        label: "ﻝﺎﻤﻌﻟﺍ ﺪﻘﻔﺘﻟ ﻢﻟﺎﺳ ﻊﻣ ﻝﺰﻧﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: 0,
-            insight: 1,
-            boundaries: 0,
-            human: 2,
-            kamal: 0,
-            mansour: 0,
-            ruler: 0,
-            tariq: 0,
-            set_flags: 0,
-            clear_flags: 0,
-        },
-        journal: 11,
-    },
 ];
 
 pub static S02_BEATS: &[BeatDef] = &[
@@ -1065,7 +1065,7 @@ pub static S02_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_0",
+        variant: "prev_1",
         lines: &[
             "ﻲﻓﻮﻗﻭ ﻯﺪﺻﻭ ﺡﺎﺒﺼﻟﺍ ﻲﻓ ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ ﺏﺎﺑ ﺢﺘﻓﺃ",
             "ﻢﻟ ؛ﻝﺎﻤﻌﻟﺍ ﻦﻴﺑ ﺩﺩﺮﺘﻳ ﻝﺍﺯ ﺎﻣ ﻝﺎﻤﻛ ﺭﻮﺘﻛﺪﻟﺍ ﻊﻣ ﺲﻣﺃ",
@@ -1077,7 +1077,7 @@ pub static S02_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_1",
+        variant: "prev_2",
         lines: &[
             "ﻱﺎﺸﻟﺍ ﺓﺮﻬﺳ ﺪﻌﺑ ﺡﺎﺒﺼﻟﺍ ﻲﻓ ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ ﻞﺧﺩﺃ",
             "ﺓﺩﺭﺎﺑ ﺓﺮﻈﻨﺑ ﺮﻤﻤﻟﺍ ﻲﻓ ﻝﺎﻤﻛ ﻲﺑ ﺮﻣ ؛ﺭﻮﺼﻨﻣ ﻊﻣ ﺔﺌﻓﺍﺪﻟﺍ",
@@ -1088,7 +1088,7 @@ pub static S02_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_2",
+        variant: "prev_0",
         lines: &[
             "ﻊﻣ ﺲﻣﺃ ﺖﻟﺰﻧ ﺬﻨﻣ ﻲﺋﺍﺬﺤﺑ ﻖﻠﻌﻳ ﻦﻛﺎﺴﻤﻟﺍ ﻦﻴﻃ ﻝﺍﺯ ﺎﻣ",
             "ﻰﻠﻋ ﻝﺎﻤﻌﻟﺍ ﺮﺳﺃ ﻡﺎﻨﺗ ﻒﻴﻛ ﻲﻨﻴﻌﺑ ﺖﻳﺃﺭ ؛ﻢﻟﺎﺳ ﻰﻄﺳﻷﺍ",
@@ -1125,32 +1125,15 @@ pub static S02_BEATS: &[BeatDef] = &[
         variant: "any",
         lines: &[
             "ﻲﺘﻟﺍ ﺎﻬﺴﻔﻧ ﺔﻴﻤﻫﻮﻟﺍ ﺮﻴﺗﺍﻮﻔﻟﺍ ﺔﻜﺒﺷ ﻲﻫ 408 ﺔﻨﺤﺸﻟﺍ",
-            "ﻪﺑ ﺖﻤﻠﺣ ﻱﺬﻟﺍ ﻞﻴﻟﺪﻟﺍ ﻡﻮﻴﻟﺍ ﻱﺪﻳ ﻦﻴﺑ .ﺎﻬﺒﺒﺴﺑ ﺖﻴﻔﻧ",
-            "ﻡﺃ ﻝﺪﻌﻠﻟ ﺎﻨﻫ ﺎﻧﺃ ﻞﻫ :ﻞﻴﻘﺛ ﻝﺍﺆﺳ ﻲﻣﺎﻣﺃﻭ ،ﺕﺍﻮﻨﺳ ﺙﻼﺛ",
-            "؟ﺭﺄﺜﻠﻟ",
+            "ﻢﺘﺳﺭ ﺱﺭﺎﺣ ﺕﺍﻮﻄﺧ .ﺕﺍﻮﻨﺳ ﺙﻼﺛ ﻞﺒﻗ ﺎﻬﺒﺒﺴﺑ ﺖﻴﻔﻧ",
+            "،ﻞﻔﻗ ﻼﺑ ﺐﺘﻜﻤﻟﺍ ﺏﺎﺑﻭ ،ﻲﺟﺭﺎﺨﻟﺍ ﺮﻤﻤﻟﺍ ﻲﻓ ﺏﺮﺘﻘﺗ",
+            ".ﻲﻣﺎﻣﺃ ﺓﺩﻭﺮﻔﻣ ﺖﻟﺍﺯ ﺎﻣ ﻕﺍﺭﻭﻷﺍﻭ",
         ],
     },
 ];
 pub static S02_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﻲﺼﺨﺷ ﺡﻼﺴﻛ ﻲﺘﺒﻴﻘﺣ ﻲﻓ ﺮﻴﺗﺍﻮﻔﻟﺍ ﻲﻔﺧﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: -2,
-            insight: 0,
-            boundaries: 0,
-            human: 0,
-            kamal: 0,
-            mansour: 0,
-            ruler: 0,
-            tariq: 0,
-            set_flags: 0,
-            clear_flags: 0,
-        },
-        journal: 12,
-    },
-    ChoiceDef {
-        label: "ﻝﺎﻤﻛ ﺭﻮﺘﻛﺪﻟﺍ ﻰﻠﻋ ﺮﻴﺗﺍﻮﻔﻟﺍ ﺽﺮﻋﺃ",
+        label: "ﺎﻴﻧﺎﺛ ﺍﺪﻫﺎﺷ ﻥﻮﻜﻴﻟ ﺎﻬﻴﻠﻋ ﻝﺎﻤﻛ ﻊﻠﻃﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: -1,
@@ -1167,7 +1150,7 @@ pub static S02_CHOICES: &[ChoiceDef] = &[
         journal: 13,
     },
     ChoiceDef {
-        label: "ﻒﻠﻤﻟﺍ ﻖﻠﻏﺃﻭ ﺎﻴﻤﺳﺭ ﺰﺠﻌﻟﺍ ﺪﻴﻗﺃ",
+        label: "ﺔﻧﺍﺰﺨﻠﻟ ﺎﻫﺪﻴﻋﺃﻭ ﺎﻴﻤﺳﺭ ﺰﺠﻌﻟﺍ ﺖﺒﺛﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 2,
@@ -1183,6 +1166,23 @@ pub static S02_CHOICES: &[ChoiceDef] = &[
         },
         journal: 14,
     },
+    ChoiceDef {
+        label: "ﺎﻬﻋﺎﻴﺿ ﺔﻴﺸﺧ ﻲﺘﺒﻴﻘﺤﺑ ﺮﻴﺗﺍﻮﻔﻟﺍ ﻆﻔﺣﺃ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: -2,
+            insight: 0,
+            boundaries: 0,
+            human: 0,
+            kamal: 0,
+            mansour: 0,
+            ruler: 0,
+            tariq: 0,
+            set_flags: 0,
+            clear_flags: 0,
+        },
+        journal: 12,
+    },
 ];
 
 pub static S03_BEATS: &[BeatDef] = &[
@@ -1190,18 +1190,18 @@ pub static S03_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_0",
+        variant: "prev_2",
         lines: &[
             "ﺓﺄﺒﺨﻣ ﻱﺮﻜﺑ ﻊﻴﻗﻮﺘﺑ ﺔﻣﻮﺘﺨﻤﻟﺍ 408 ﺮﻴﺗﺍﻮﻓ ﺖﻟﺍﺯ ﺎﻣ",
-            "ﺮﻤﻤﻟﺍ ﻲﻓ ﺖﻴﺸﻣ ﺎﻤﻠﻛ ؛ﺔﻳﺪﻠﺠﻟﺍ ﻲﺘﺒﻴﻘﺣ ﻉﺎﻗ ﻲﻓ",
-            ".ﻲﻔﻄﻌﻣ ﺖﺤﺗ ﻪﻴﻔﺧﺃ ﺡﻼﺳ ﺎﻬﻧﺄﻛ ﺎﻬﻠﻘﺜﺑ ﺕﺮﻌﺷ",
+            "ﺮﻤﻤﻟﺍ ﻲﻓ ﺖﻛﺮﺤﺗ ﺎﻤﻠﻛ ؛ﺔﻳﺪﻠﺠﻟﺍ ﻲﺘﺒﻴﻘﺣ ﻉﺎﻗ ﻲﻓ",
+            ".ﺲﻤﺗ ﻢﻟ ﻕﺍﺭﻭﻷﺍ ﻥﺃ ﺪﻛﺄﺗﻷ ﺔﺒﻴﻘﺤﻟﺍ ﻞﻔﻗ ﺖﺴﺴﺤﺗ",
         ],
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_1",
+        variant: "prev_0",
         lines: &[
             "،ﺲﻣﺃ ﻝﺎﻤﻛ ﺭﻮﺘﻛﺪﻟﺍ ﻰﻠﻋ 408 ﺮﻴﺗﺍﻮﻓ ﺖﺿﺮﻋ ﺬﻨﻣ",
             "ﺓﺭﺬﺣ ﻢﺘﺳﺭ ﺕﺍﺮﻈﻧ ﺕﺭﺎﺻ ؛ﺀﺎﻨﻔﻟﺍ ﻲﻓ ﻲﻠﻐﻳ ﺲﻤﻬﻟﺍﻭ",
@@ -1213,7 +1213,7 @@ pub static S03_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_2",
+        variant: "prev_1",
         lines: &[
             "ﻒﻋﺎﺿ ،ﺲﻣﺃ ﺎﻴﻤﺳﺭ 408 ﺔﻨﺤﺸﻟﺍ ﺰﺠﻋ ﺕﺪﻴﻗ ﻥﺃ ﺪﻌﺑ",
             "ﻪﻨﻜﻟ ،ﻲﺗﻮﺻ ﻊﻓﺭﺃ ﻢﻟ .ﻥﺰﺨﻤﻟﺍ ﻰﻠﻋ ﺔﺳﺍﺮﺤﻟﺍ ﻢﺘﺳﺭ",
@@ -1251,15 +1251,32 @@ pub static S03_BEATS: &[BeatDef] = &[
         variant: "any",
         lines: &[
             "ﺮﺻﺎﺤﻣ ﻥﺎﻜﻣ ﻲﻓ ﺏﺍﻮﺑﻷﺍ ﻒﻠﺧ ﺭﻭﺪﻳ ﺎﻣ ﻞﻬﺠﻳ ﻦﻣ",
-            "ﻦﻜﻟ ،ﻚﺴﻔﻨﺑ ﺃﺮﻗﺍﻭ ﺲﻠﺟﺍ .ﻒﺳﻮﻳ ﺎﻳ ﻢﺋﺎﻧ ﻮﻫﻭ ﻪﺑ ﺭﺪﻐﻳ",
-            "ﻪﺗﻭﺪﻗ ﻙﺍﺮﻳ ﻰﺘﻔﻟﺍ ؛ﻕﺭﺎﻃ ﻰﻟﺇ ﺮﻈﻧﺍ ﻙﺪﻳ ﺪﻤﺗ ﻥﺃ ﻞﺒﻗ",
-            ".ﻚﻨﻣ ﻢﻠﻌﺘﻳﻭ",
+            "ﻥﺎﺣﻮﺘﻔﻣ ﻥﺎﻓﻭﺮﻈﻤﻟﺍ .ﻒﺳﻮﻳ ﺎﻳ ﻢﺋﺎﻧ ﻮﻫﻭ ﻪﺑ ﺭﺪﻐﻳ",
+            "ﻕﺭﺎﻃﻭ ،ﺪﻗﻮﻤﻟﺍ ﻕﻮﻓ ﺎﻨﺧﺎﺳ ﻝﺍﺯ ﺎﻣ ﻊﻤﺸﻟﺍﻭ ،ﻚﻣﺎﻣﺃ",
+            ".ﺡﺎﺒﺼﻤﻟﺍ ﻼﻣﺎﺣ ﺖﻤﺼﺑ ﻒﻘﻳ",
         ],
     },
 ];
 pub static S03_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﺭﻮﺼﻨﻣ ﻊﻣ ﻦﻴﺑﺎﻄﺨﻟﺍ ﺃﺮﻗﺃ",
+        label: "ﺎﻤﻬﺗﺀﺍﺮﻗ ﻥﻭﺩ ﻦﻴﻓﻭﺮﻈﻤﻟﺍ ﻢﺘﺧ ﺪﻴﻋﺃ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: 0,
+            insight: 0,
+            boundaries: 3,
+            human: 0,
+            kamal: 0,
+            mansour: -1,
+            ruler: 0,
+            tariq: 3,
+            set_flags: 0,
+            clear_flags: 0,
+        },
+        journal: 17,
+    },
+    ChoiceDef {
+        label: "ﺔﻄﺤﻤﻟﺎﺑ ﻱﺮﺠﻳ ﺎﻣ ﻑﺮﻋﻷ ﻦﻴﺑﺎﻄﺨﻟﺍ ﺃﺮﻗﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 0,
@@ -1276,7 +1293,7 @@ pub static S03_CHOICES: &[ChoiceDef] = &[
         journal: 15,
     },
     ChoiceDef {
-        label: "ﻲﻧﺎﺜﻟﺍ ﺪﻴﻋﺃﻭ ﻂﻘﻓ ﻥﺰﺨﻤﻟﺍ ﺏﺎﻄﺧ ﺃﺮﻗﺃ",
+        label: "ﺮﺧﻵﺍ ﻖﻠﻏﺃﻭ ﺮﺟﺎﺘﻟﺍ ﺏﺎﻄﺧ ﻦﻣ ﻖﻘﺤﺗﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 0,
@@ -1292,23 +1309,6 @@ pub static S03_CHOICES: &[ChoiceDef] = &[
         },
         journal: 16,
     },
-    ChoiceDef {
-        label: "ﻊﻤﺸﻟﺎﺑ ﻦﻴﻓﻭﺮﻈﻤﻟﺍ ﻢﺘﺧ ﺪﻴﻋﺃﻭ ﺾﻓﺭﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: 0,
-            insight: 0,
-            boundaries: 3,
-            human: 0,
-            kamal: 0,
-            mansour: -1,
-            ruler: 0,
-            tariq: 3,
-            set_flags: 0,
-            clear_flags: 0,
-        },
-        journal: 17,
-    },
 ];
 
 pub static S04_BEATS: &[BeatDef] = &[
@@ -1316,23 +1316,12 @@ pub static S04_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_0",
-        lines: &[
-            "ﻊﻣ ﺲﻣﺃ ﻪﺗﺃﺮﻗ ﻱﺬﻟﺍ ﻕﺭﻮﻟﺍ ﺔﺸﺨﺸﺧ ﻲﻧﺫﺃ ﻲﻓ ﺖﻟﺍﺯ ﺎﻣ",
-            "ﺢﺘﻓﺃ ﻲﻨﺒﻗﺍﺮﻳ ﻮﻫﻭ ﻕﺭﺎﻃ ﺓﺮﻈﻧ ﻲﺗﺮﻛﺍﺫ ﻲﻓﻭ ،ﺭﻮﺼﻨﻣ",
-            "ﺮﻌﺷﺃ ﻲﻨﻨﻜﻟ ،ﺮﺟﺎﺘﻟﺍ ﻢﺳﺍ ﺖﻓﺮﻋ .ﻲﻟ ﺎﺴﻴﻟ ﻦﻴﻓﻭﺮﻈﻣ",
-            ".ﺱﺎﻘﻳ ﻻ ﺎﺌﻴﺷ ﺕﺪﻘﻓ ﻲﻨﻧﺄﺑ",
-        ],
-    },
-    BeatDef {
-        speaker: "",
-        portrait: "",
-        expr: 0,
         variant: "prev_1",
         lines: &[
-            "ﺪﻛﺆﻳ ﻥﺰﺨﻤﻟﺍ ﺏﺎﻄﺧ ﻲﻓ ﺲﻣﺃ ﻪﺗﺃﺮﻗ ﻱﺬﻟﺍ ﺮﺟﺎﺘﻟﺍ ﻢﺳﺍ",
-            "ﻢﻟ ﻚﻟﺫ ﻊﻣﻭ ؛ﻼﻴﻟ ﺏﺮﻬﻳ 408 ﺔﻨﺤﺸﻟﺍ ﻖﻴﻗﺩ ﻥﺃ",
-            ".ﻕﺭﺎﻃ ﻡﺎﻣﺃ ﺎﻳﺩﺎﻣﺭ ﺎﺑﺎﺑ ﺖﺤﺘﻓ ﻲﻨﻧﺃ ﺔﺼﻏ ﻲﻨﻗﺭﺎﻔﺗ",
+            "ﻊﻣ ﺲﻣﺃ ﻪﺗﺃﺮﻗ ﻱﺬﻟﺍ ﻕﺭﻮﻟﺍ ﺔﺸﺨﺸﺧ ﻲﻧﺫﺃ ﻲﻓ ﺖﻟﺍﺯ ﺎﻣ",
+            "ﻲﻨﺒﻗﺍﺮﻳ ﻮﻫﻭ ﺔﺘﻣﺎﺼﻟﺍ ﻕﺭﺎﻃ ﺓﺮﻈﻧ ﻲﻨﻫﺫ ﻲﻓﻭ ،ﺭﻮﺼﻨﻣ",
+            "ﺍﺪﺑ ﺮﻤﻤﻟﺍ ﻦﻜﻟ ،ﺮﺟﺎﺘﻟﺍ ﻢﺳﺍ ﺖﻓﺮﻋ .ﻦﻴﻓﻭﺮﻈﻤﻟﺍ ﺢﺘﻓﺃ",
+            ".ﺡﺎﺒﺼﻟﺍ ﺍﺬﻫ ﻖﻴﺿﺃ",
         ],
     },
     BeatDef {
@@ -1340,6 +1329,17 @@ pub static S04_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "prev_2",
+        lines: &[
+            "ﺪﻛﺆﻳ ﻥﺰﺨﻤﻟﺍ ﺏﺎﻄﺧ ﻲﻓ ﺲﻣﺃ ﻪﺗﺃﺮﻗ ﻱﺬﻟﺍ ﺮﺟﺎﺘﻟﺍ ﻢﺳﺍ",
+            "ﻕﺭﺎﻃ ﻞﻇ ﺎﻤﻨﻴﺑ ،ﻼﻴﻟ ﺏﺮﻬﻳ 408 ﺔﻨﺤﺸﻟﺍ ﻖﻴﻗﺩ ﻥﺃ",
+            ".ﺓﺪﻀﻨﻤﻟﺍ ﻰﻟﺇ ﺮﺧﻵﺍ ﻑﻭﺮﻈﻤﻟﺍ ﺪﻴﻋﺃ ﺎﻧﺃﻭ ﻱﺪﻳ ﺐﻗﺍﺮﻳ",
+        ],
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "prev_0",
         lines: &[
             "ﻕﻼﻏﺇ ﻪﺑ ﺕﺪﻋﺃ ﻱﺬﻟﺍ ﺮﻤﺣﻷﺍ ﻊﻤﺸﻟﺍ ﺮﺛﺃ ﻝﺍﺯ ﺎﻣ",
             "ﻡﻮﻴﻟﺍ ﺡﺎﺒﺻ ﻕﺭﺎﻃ ﻲﻟ ﻝﺎﻗ .ﻲﻌﺑﺎﺻﺄﺑ ﺎﻘﻟﺎﻋ ﻦﻴﻓﻭﺮﻈﻤﻟﺍ",
@@ -1397,24 +1397,7 @@ pub static S04_BEATS: &[BeatDef] = &[
 ];
 pub static S04_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﻝﺎﻤﻛ ﻊﻣ ﺎﻨﻠﻋ ﻞﻔﻘﻟﺍ ﺮﺴﻛﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: -1,
-            insight: 0,
-            boundaries: 0,
-            human: 1,
-            kamal: 3,
-            mansour: 0,
-            ruler: 0,
-            tariq: 0,
-            set_flags: 0,
-            clear_flags: 0,
-        },
-        journal: 18,
-    },
-    ChoiceDef {
-        label: "ﺔﺘﻣﺎﺼﻟﺍ ﺭﻮﺼﻨﻣ ﺔﻘﻔﺻ ﻰﻠﻋ ﻖﻓﺍﻭﺃ",
+        label: "ﺎﻌﻳﺮﺳ ﺀﺍﻭﺪﻟﺍ ﻞﺼﻴﻟ ﺭﻮﺼﻨﻣ ﺔﻳﻮﺴﺗ ﻞﺒﻗﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 0,
@@ -1431,7 +1414,7 @@ pub static S04_CHOICES: &[ChoiceDef] = &[
         journal: 19,
     },
     ChoiceDef {
-        label: "ﻲﻤﺳﺭ ﺮﻀﺤﻤﺑ ﻢﺘﺳﺭ ﻪﺟﺍﻭﺃ",
+        label: "ﻢﺘﺳﺭ ﺐﺘﻜﻣ ﻰﻟﺇ ﺎﻴﻤﺳﺭ ﺍﺮﻀﺤﻣ ﻞﻤﺣﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 2,
@@ -1447,6 +1430,23 @@ pub static S04_CHOICES: &[ChoiceDef] = &[
         },
         journal: 20,
     },
+    ChoiceDef {
+        label: "ﻥﻵﺍ ﻞﻔﻄﻟﺍ ﺫﺎﻘﻧﻹ ﻝﺎﻤﻛ ﻊﻣ ﻥﺰﺨﻤﻟﺍ ﺢﺘﻓﺃ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: -1,
+            insight: 0,
+            boundaries: 0,
+            human: 1,
+            kamal: 3,
+            mansour: 0,
+            ruler: 0,
+            tariq: 0,
+            set_flags: 0,
+            clear_flags: 0,
+        },
+        journal: 18,
+    },
 ];
 
 pub static S05_BEATS: &[BeatDef] = &[
@@ -1454,7 +1454,7 @@ pub static S05_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_0",
+        variant: "prev_2",
         lines: &[
             "ﺔﻨﺤﺸﻟﺍ ﺀﺍﻭﺩ ﺎﻨﺟﺮﺧﺃﻭ ﺲﻣﺃ ﻥﺰﺨﻤﻟﺍ ﻞﻔﻗ ﺎﻧﺮﺴﻛ ﺬﻨﻣ",
             "ﻲﻤﺳﺎﺑ ﻥﻮﺴﻤﻬﻳ ﻝﺎﻤﻌﻟﺍ ؛ﺃﺪﻬﺗ ﻻ ﺔﻄﺤﻤﻟﺍﻭ ،ﻞﻔﻄﻠﻟ 408",
@@ -1466,18 +1466,18 @@ pub static S05_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_1",
+        variant: "prev_0",
         lines: &[
-            "ﻦﻣ ﺭﻮﺼﻨﻣ ﺎﻬﺟﺮﺧﺃ ﻲﺘﻟﺍ ﺔﻨﻘﺤﻟﺍ ﺪﻌﺑ ﺲﻣﺃ ﻞﻔﻄﻟﺍ ﻡﺎﻧ",
-            "ﺩﺮﺠﻟﺍ ﻞﻴﺟﺄﺘﺑ ﻪﻟ ﺎﻬﺘﻌﻗﻭ ﻲﺘﻟﺍ ﺔﻗﺭﻮﻟﺍ ﻦﻜﻟ ،408 ﻥﺰﺨﻣ",
-            ".ﺩﺍﺪﺴﻟﺍ ﺮﻈﺘﻨﻳ ﻞﻴﻘﺛ ﻦﻳﺩ ﺎﻬﻧﺄﻛ ﻱﺭﺪﺻ ﻕﺮﺤﺗ",
+            "ﻦﻣ ﺭﻮﺼﻨﻣ ﺎﻫﺮﻀﺣﺃ ﻲﺘﻟﺍ ﺔﻨﻘﺤﻟﺍ ﺪﻌﺑ ﺲﻣﺃ ﻞﻔﻄﻟﺍ ﻡﺎﻧ",
+            "ﺎﻣ ﺎﻬﺘﻌﻗﻭ ﻲﺘﻟﺍ ﺩﺮﺠﻟﺍ ﻞﻴﺟﺄﺗ ﺔﻗﺭﻭ ﻦﻜﻟ ،408 ﻥﺰﺨﻣ",
+            ".ﻡﺩﺎﻘﻟﺍ ﻉﻮﺒﺳﻷﺍ ﺭﺎﻈﺘﻧﺎﺑ ﻲﺟﺭﺩ ﻲﻓ ﺖﻟﺍﺯ",
         ],
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_2",
+        variant: "prev_1",
         lines: &[
             "ﺎﻴﻤﺳﺭ ﺍﺮﻀﺤﻣ ﻪﻣﺎﻣﺃ ﺖﻌﺿﻭ ﻦﻴﺣ ﺲﻣﺃ ﻢﺘﺳﺭ ﻚﺒﺗﺭﺍ",
             "ﺎﺠﻧ .ﺎﻤﻏﺮﻣ ﺝﺍﺮﻓﻹﺍ ﻊﻗﻭﻭ ،408 ﺀﺍﻭﺩ ﺩﻮﺟﻭ ﺖﺒﺜﻳ",
@@ -1515,16 +1515,33 @@ pub static S05_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "any",
         lines: &[
-            "،ﺎﺣﺎﺒﺻ ﺍﺪﻏ ﺮﺴﺠﻟﺍ ﺢﻠﺻﺃ ﻮﻟ :ﻒﺳﻮﻳ ﺎﻳ ﺔﺣﺍﺮﺼﺑ ﻲﻨﺒﺟﺃ",
-            "ﻖﻴﻀﻟﺍ ﻝﻭﺰﻴﺳ ﻞﻫ ،ﻱﺮﻜﺑ ﺖﻣﺰﻫﻭ ﺓﺮﻫﺎﻘﻟﺍ ﻰﻟﺇ ﺕﺪﻋﻭ",
-            "ﻢﺼﺧ ﻝﻭﺃ ﻡﺎﻣﺃ ﺎﻔﻗﺍﻭ ﻚﺴﻔﻧ ﺪﺠﺘﺳ ﻡﺃ ،ﻙﺭﺪﺻ ﻦﻣ",
-            "؟ﺪﻳﺪﺟ",
+            "ﻕﺮﻄﻳﻭ ﺎﻨﻨﻴﺑ ﺔﺣﻮﺘﻔﻤﻟﺍ ﺔﻋﺎﺴﻟﺍ ﻦﺴﺣ ﺦﻴﺸﻟﺍ ﻊﻀﻳ",
+            "ﺪﻌﺑ ﺮﺴﺠﻟﺍ ﻥﻮﺤﻠﺼﻴﺳ ﻥﻮﺳﺪﻨﻬﻤﻟﺍ» .ﻖﻓﺮﺑ ﺐﺘﻜﻤﻟﺍ",
+            "ﻰﻠﻋ ﻚﻣﺪﻗ ﻊﻀﺗ ﻦﻴﺣ .ﺭﺎﻄﻘﻟﺍ ﺩﻮﻌﻳﻭ ،ﻒﺳﻮﻳ ﺎﻳ ﻡﺎﻳﺃ",
+            "«؟ﺔﻠﺣﺮﻟﺍ ﻩﺬﻫ ﻦﻣ ﺎﻘﺣ ﻩﺮﻈﺘﻨﺗ ﻱﺬﻟﺍ ﺎﻣ ،ﻒﻴﺻﺮﻟﺍ",
         ],
     },
 ];
 pub static S05_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﻲﻘﺣ ﺩﺮﺘﺳﺃ ﻰﺘﺣ ﺃﺪﻫﺃ ﻦﻟﻭ ﺖﻤﻠﻇ :ﻪﻟ ﻝﻮﻗﺃ",
+        label: "ﻞﻀﻓﺃ ﻝﺎﺣ ﻲﻓ ﺔﻄﺤﻤﻟﺍ ﻙﺮﺗﺃ ﻥﺃ ﺪﻳﺭﺃ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: 0,
+            insight: 1,
+            boundaries: 0,
+            human: 1,
+            kamal: 0,
+            mansour: 0,
+            ruler: 0,
+            tariq: 0,
+            set_flags: 0,
+            clear_flags: 0,
+        },
+        journal: 23,
+    },
+    ChoiceDef {
+        label: "ﺓﺮﻫﺎﻘﻟﺍ ﻲﻓ ﻲﻘﺣﻭ ﻲﻤﺳﺍ ﺩﺍﺩﺮﺘﺳﺍ ﺪﻳﺭﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: -1,
@@ -1541,7 +1558,7 @@ pub static S05_CHOICES: &[ChoiceDef] = &[
         journal: 21,
     },
     ChoiceDef {
-        label: "ﻲﺴﻔﻧ ﻦﻣ ﺏﺮﻫﺃ ﻲﻨﻧﺃ ﻰﺸﺧﺃ ﻲﻨﻧﺄﺑ ﻑﺮﺘﻋﺃ",
+        label: "ﻯﺮﺧﺃ ﻰﻟﺇ ﺔﻄﺤﻣ ﻦﻣ ﺏﺮﻫﺃ ﻲﻨﻧﺃ ﻰﺸﺧﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 0,
@@ -1557,23 +1574,6 @@ pub static S05_CHOICES: &[ChoiceDef] = &[
         },
         journal: 22,
     },
-    ChoiceDef {
-        label: "ﻢﻬﻌﻣ ﻒﻗﺃ ﻥﺃ ﻥﻮﻘﺤﺘﺴﻳ ﺔﻄﺤﻤﻟﺍ ﻞﻫﺃ :ﻝﻮﻗﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: 0,
-            insight: 1,
-            boundaries: 0,
-            human: 1,
-            kamal: 0,
-            mansour: 0,
-            ruler: 0,
-            tariq: 0,
-            set_flags: 0,
-            clear_flags: 0,
-        },
-        journal: 23,
-    },
 ];
 
 pub static S06_BEATS: &[BeatDef] = &[
@@ -1581,7 +1581,7 @@ pub static S06_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_0",
+        variant: "prev_1",
         lines: &[
             ":ﻲﺳﺃﺭ ﻲﻓ ﺩﺩﺮﺘﻳ ﺲﻣﺃ ﻦﺴﺣ ﺦﻴﺸﻠﻟ ﺩﺎﺤﻟﺍ ﻱﺩﺭ ﻝﺍﺯ ﺎﻣ",
             "ﻲﻓ ﻲﺘﻧﺎﻜﻣﻭ ﻲﻘﺣ ﺩﻮﻌﻳ ﻰﺘﺣ ﺡﺎﺗﺭﺃ ﻦﻟ ﻲﻨﻧﺇ ﻪﻟ ﺖﻠﻗ",
@@ -1592,7 +1592,7 @@ pub static S06_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_1",
+        variant: "prev_2",
         lines: &[
             "؛ﻱﺭﺪﺻ ﻲﻓ ﺎﺌﻴﺷ ﺕﺃﺪﻫ ﺲﻣﺃ ﻦﺴﺣ ﺦﻴﺸﻟﺍ ﺕﺎﻤﻠﻛ",
             "ﻦﻣ ﺏﺮﻫﺃ ﻲﻨﻧﺃ ﻰﺸﺧﺃ ﻲﻨﻧﺃ ﻰﻟﻭﻷﺍ ﺓﺮﻤﻠﻟ ﻪﻟ ﺖﻓﺮﺘﻋﺍ",
@@ -1603,7 +1603,7 @@ pub static S06_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_2",
+        variant: "prev_0",
         lines: &[
             "ﻞﻫﺃ ﻊﻣ ﻑﻮﻗﻮﻟﺍ ﺔﻤﻳﺰﻋﻭ ﺲﻣﺃ ﻩﺎﻴﻤﻟﺍ ﺝﺮﺑ ﻦﻣ ﺖﻟﺰﻧ",
             "ﺐﺣ ﻦﻣ ﻦﺴﺣ ﺦﻴﺸﻟﺍ ﺮﻳﺬﺤﺗﻭ ،ﻲﺒﻠﻗ ﻸﻤﺗ ﺔﻄﺤﻤﻟﺍ",
@@ -1640,16 +1640,33 @@ pub static S06_BEATS: &[BeatDef] = &[
         expr: 2,
         variant: "any",
         lines: &[
-            "ﻪﺘﻤﻠﺳ ﻥﺇ .ﻱﺪﻳ ﻲﻓ ﺮﺘﻓﺪﻟﺍ ﻦﻴﺑﻭ ﺭﺎﻬﻨﻤﻟﺍ ﺝﺮﻓ ﻦﻴﺑ ﻒﻗﺃ",
-            "ﺖﻈﻔﺣ ﻥﺇﻭ ،ﺐﻬﺘﻠﻣ ﺏﺎﻄﺨﻟ ﺓﺩﺎﻣ ﻰﻟﺇ ﻝﺎﻤﻛ ﻪﻟﻮﺤﻴﺳ",
-            "ﻥﺇﻭ ،ﺭﻮﺼﻨﻣ ﻞﻌﻔﻳ ﺎﻤﻛ ﻂﻐﺿ ﺔﻗﺭﻭ ﺭﺎﺻ ﻪﻓﺍﺮﺘﻋﺍ",
-            "؟ﻥﺍﺰﻴﻤﻟﺍ ﻆﻔﺣﺃ ﻒﻴﻜﻓ ﻪﻴﻠﻋ ﺕﺮﺘﺳ",
+            "،ﻪﻴﻔﻜﺑ ﻪﻬﺟﻭ ﻲﻄﻐﻳ ﺔﺸﻌﺗﺮﻤﻟﺍ ﺽﺭﻷﺍ ﻰﻠﻋ ﺝﺮﻓ ﺲﻠﺠﻳ",
+            "ﻊﻔﺗﺮﻳ ﺪﻴﻌﺑ ﻦﻣ .ﻪﻴﻣﺪﻗ ﺪﻨﻋ ﺡﻮﺘﻔﻣ ﺮﻴﻐﺼﻟﺍ ﻝﺍﻮﺠﻟﺍﻭ",
+            "ﻲﻣﺎﻣﺃ ﻰﻘﺒﺗ ﻻﻭ ،ﺀﺎﻨﻔﻟﺍ ﻲﻓ ﻞﻴﻠﻟﺍ ﺔﻳﺭﻭﺩ ﺕﺍﻮﻄﺧ ﺕﻮﺻ",
+            ".ﺪﺣﺃ ﻩﺍﺮﻳ ﻥﺃ ﻞﺒﻗ ﺕﺎﻈﺤﻟ ﻯﻮﺳ",
         ],
     },
 ];
 pub static S06_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﻝﺎﻤﻛ ﺽﺮﺣﺃﻭ ﻖﻴﻘﺤﺘﻠﻟ ﻪﻤﻠﺳﺃ",
+        label: "ﺎﻘﺣﻻ ﻖﻴﻗﺪﻟﺍ ﺩﺮﻴﻟ ﻪﻨﻣ ﺍﺭﺍﺮﻗﺇ ﺬﺧﺁ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: 0,
+            insight: 0,
+            boundaries: -1,
+            human: -1,
+            kamal: 0,
+            mansour: 2,
+            ruler: 0,
+            tariq: 0,
+            set_flags: 0,
+            clear_flags: 0,
+        },
+        journal: 26,
+    },
+    ChoiceDef {
+        label: "ﻝﺎﻤﻛ ﻎﻠﺑﺃﻭ ﻖﻴﻘﺤﺘﻠﻟ ﺔﻌﻗﺍﻮﻟﺍ ﻞﻴﺣﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 0,
@@ -1666,7 +1683,7 @@ pub static S06_CHOICES: &[ChoiceDef] = &[
         journal: 24,
     },
     ChoiceDef {
-        label: "ﻲﺘﻧﻭﺆﻣ ﻪﻤﺳﺎﻗﺃﻭ ﻪﻴﻠﻋ ﺮﺘﺳﺃ",
+        label: "ﻲﺘﻧﻭﺆﻣ ﺝﺮﻓ ﻢﺳﺎﻗﺃﻭ ﻝﺍﻮﺠﻟﺍ ﺪﻴﻋﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 1,
@@ -1682,23 +1699,6 @@ pub static S06_CHOICES: &[ChoiceDef] = &[
         },
         journal: 25,
     },
-    ChoiceDef {
-        label: "ﻲﺟﺭﺩ ﻲﻓ ﻊﻗﻮﻤﻟﺍ ﺝﺮﻓ ﻑﺍﺮﺘﻋﺎﺑ ﻆﻔﺘﺣﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: 0,
-            insight: 0,
-            boundaries: -1,
-            human: -1,
-            kamal: 0,
-            mansour: 2,
-            ruler: 0,
-            tariq: 0,
-            set_flags: 0,
-            clear_flags: 0,
-        },
-        journal: 26,
-    },
 ];
 
 pub static S07_BEATS: &[BeatDef] = &[
@@ -1706,7 +1706,7 @@ pub static S07_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_0",
+        variant: "prev_1",
         lines: &[
             "ﻝﺎﻤﻛ ﺐﻄﺧ ،ﺲﻣﺃ ﻲﻨﻠﻌﻟﺍ ﻖﻴﻘﺤﺘﻠﻟ ﺝﺮﻓ ﺖﻤﻠﺳ ﻥﺃ ﺪﻌﺑ",
             "ﺝﺮﻓ ﻪﺟﻭ ﻲﻨﻗﺭﺎﻔﻳ ﻢﻟﻭ ،ﺔﻟﺍﺪﻌﻟﺍﻭ ﻡﺰﺤﻟﺍ ﻦﻋ ﺀﺎﻨﻔﻟﺍ ﻲﻓ",
@@ -1718,7 +1718,7 @@ pub static S07_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_1",
+        variant: "prev_2",
         lines: &[
             "ﺕﺮﻴﻐﺗ ،ﺲﻣﺃ ﻲﺘﻧﻭﺆﻣ ﻪﺘﻤﺳﺎﻗﻭ ﺝﺮﻓ ﻰﻠﻋ ﺕﺮﺘﺳ ﺬﻨﻣ",
             "ﻦﻋ ﺮﻣﻷﺍ ﻒﺨﻳ ﻢﻟ .ﺕﺍﺮﻤﻤﻟﺍ ﻲﻓ ﻲﻟﺇ ﻝﺎﻤﻌﻟﺍ ﺓﺮﻈﻧ",
@@ -1730,12 +1730,11 @@ pub static S07_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_2",
+        variant: "prev_0",
         lines: &[
-            "ﺬﻨﻣ ﻲﺟﺭﺩ ﻲﻓ ﺖﻟﺍﺯ ﺎﻣ ﺔﻌﻗﻮﻤﻟﺍ ﺝﺮﻓ ﻑﺍﺮﺘﻋﺍ ﺔﻗﺭﻭ",
-            "ﺀﺎﺴﻤﻟﺍ ﺍﺬﻫ .ﺝﺭﺪﻟﺍ ﺖﻘﻠﻏﺃ ﺎﻤﻠﻛ ﺎﻬﻠﻘﺜﺑ ﺮﻌﺷﺃ ؛ﺲﻣﺃ",
-            "ﺕﺮﺻ ﻲﻨﻧﺄﻛ ﻪﺘﻓﺮﻏ ﺏﺎﺑ ﻲﻟ ﺢﺘﻔﻳ ﻮﻫﻭ ﺭﻮﺼﻨﻣ ﻢﺴﺘﺒﻳ",
-            ".ﻪﺘﻘﻳﺮﻄﺑ ﺐﻌﻟﺃ",
+            "؛ﺲﻣﺃ ﺬﻨﻣ ﻲﺟﺭﺩ ﻲﻓ ﺖﻟﺍﺯ ﺎﻣ ﺔﻌﻗﻮﻤﻟﺍ ﺝﺮﻓ ﺭﺍﺮﻗﺇ ﺔﻗﺭﻭ",
+            "ﺭﻭﺩﻭ ﻱﺎﺷ ﺏﻮﻛ ﻰﻟﺇ ﺭﻮﺼﻨﻣ ﻲﻧﻮﻋﺪﻳ ﺀﺎﺴﻤﻟﺍ ﺍﺬﻫﻭ",
+            ".ﺔﺋﺩﺎﻫ ﺔﻣﺎﺴﺘﺑﺎﺑ ﻪﺘﻓﺮﻏ ﻲﻓ ﺞﻧﺮﻄﺷ",
         ],
     },
     BeatDef {
@@ -1780,32 +1779,16 @@ pub static S07_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "any",
         lines: &[
-            "ﻢﻠﻋﺃ .ﺀﻭﺪﻬﺑ ﺔﻌﻗﺮﻟﺍ ﻰﻠﻋ ﺀﺎﻀﻴﺑ ﺔﻌﻄﻗ ﺭﻮﺼﻨﻣ ﻙﺮﺤﻳ",
-            "ﻭﺃ ،ﺔﻄﺤﻤﻟﺍ ﻞﻫﺃ ﺕﺎﻔﻠﻣ ﺔﻴﻘﺑ ﻪﻨﻣ ﺐﻠﻃﺃ ﻥﺃ ﻲﻧﺪﻳﺮﻳ ﻪﻧﺃ",
-            ".ﻝﺎﻤﻛ ﻦﻴﺑﻭ ﻪﻨﻴﺑ ﺏﺮﺤﻟﺍ ﻞﻌﺷﺃﻭ ﺐﻀﻏﺃ ﻥﺃ",
+            "ﺝﺭﺩ ﻙﺮﺘﻳﻭ ﺔﻌﻗﺮﻟﺍ ﻰﻠﻋ ﺀﺎﻀﻴﺑ ﺔﻌﻄﻗ ﺭﻮﺼﻨﻣ ﻙﺮﺤﻳ",
+            "ﻑﺍﻮﺣ ﻊﻤﻠﺗ ﺚﻴﺣ ،ﻪﺒﻧﺎﺠﺑ ﺎﺑﺭﺍﻮﻣ ﺔﻳﺪﻳﺪﺤﻟﺍ ﺔﻧﺍﺰﺨﻟﺍ",
+            "ﻥﺃ ﻞﺒﻗ ﻱﺩﺭ ﺮﻈﺘﻨﻳ .ﺔﻄﺤﻤﻟﺍ ﻞﻫﺃ ﺀﺎﻤﺳﺄﺑ ﺔﻤﻗﺮﻣ ﺕﺎﻔﻠﻣ",
+            ".ﻲﻧﺎﺜﻟﺍ ﺏﻮﻜﻟﺍ ﺐﺼﻳ",
         ],
     },
 ];
 pub static S07_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﺱﺎﻨﻟﺍ ﺕﺎﻔﻠﻣ ﺔﻴﻘﺑ ﺐﻠﻃﺃﻭ ﻪﻗﺪﺻﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: 0,
-            insight: 0,
-            boundaries: -3,
-            human: 0,
-            kamal: -2,
-            mansour: 3,
-            ruler: 0,
-            tariq: 0,
-            set_flags: 0,
-            clear_flags: 0,
-        },
-        journal: 27,
-    },
-    ChoiceDef {
-        label: "ﺮﺧﺁ ﻒﻠﻣ ﻱﺃ ﺢﺘﻓ ﺾﻓﺭﺃﻭ ﻪﻴﻟﺇ ﻊﻤﺘﺳﺃ",
+        label: "ﺕﺎﻔﻠﻤﻟﺍ ﺏﺎﺑ ﻖﻠﻏﺃﻭ ﺖﻌﻤﺳ ﺎﻤﺑ ﻲﻔﺘﻛﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 0,
@@ -1822,7 +1805,7 @@ pub static S07_CHOICES: &[ChoiceDef] = &[
         journal: 28,
     },
     ChoiceDef {
-        label: "ﻝﺎﻤﻛ ﻰﻟﺇ ﻪﻣﻼﻛ ﻞﻘﻧﺃﻭ ﺐﻀﻏﺃ",
+        label: "ﻪﻨﻋ ﺭﻮﺼﻨﻣ ﻪﻟﺎﻗ ﺎﻤﺑ ﻝﺎﻤﻛ ﻪﺟﺍﻭﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 0,
@@ -1838,6 +1821,23 @@ pub static S07_CHOICES: &[ChoiceDef] = &[
         },
         journal: 29,
     },
+    ChoiceDef {
+        label: "ﺔﻄﺤﻤﻟﺍ ﺕﺎﻔﻠﻣ ﺔﻴﻘﺑ ﻰﻠﻋ ﻉﻼﻃﻻﺍ ﺐﻠﻃﺃ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: 0,
+            insight: 0,
+            boundaries: -3,
+            human: 0,
+            kamal: -2,
+            mansour: 3,
+            ruler: 0,
+            tariq: 0,
+            set_flags: 0,
+            clear_flags: 0,
+        },
+        journal: 27,
+    },
 ];
 
 pub static S08_BEATS: &[BeatDef] = &[
@@ -1845,12 +1845,22 @@ pub static S08_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_0",
+        variant: "prev_2",
         lines: &[
             "ﺎﻫﺎﻳﺇ ﻲﻧﺎﻄﻋﺃ ﻲﺘﻟﺍ ﺕﺎﻔﻠﻤﻟﺍ ﺃﺮﻗﺃ ﺔﻴﺿﺎﻤﻟﺍ ﺔﻠﻴﻠﻟﺍ ﺖﻴﻀﻣﺃ",
-            "ﻲﻣﺎﻣﺃ ﺮﻤﻳ ﻪﺟﻭ ﻞﻛ ﻒﻌﺿ ﺔﻄﻘﻧ ﻑﺮﻋﺃ ﺕﺮﺻ ؛ﺭﻮﺼﻨﻣ",
-            "ﻦﻴﺑﻭ ﻲﻨﻴﺑ ﺐﻳﺮﻏ ﺩﺮﺒﺑ ﺮﻌﺷﺃ ﻚﻟﺫ ﻊﻣﻭ ،ﺀﺎﻨﻔﻟﺍ ﻲﻓ",
-            ".ﺱﺎﻨﻟﺍ",
+            "ﻲﻓ ﻲﻣﺎﻣﺃ ﺮﻤﻳ ﻪﺟﻭ ﻞﻛ ﻲﺿﺎﻣ ﻑﺮﻋﺃ ﺕﺮﺻ ؛ﺭﻮﺼﻨﻣ",
+            ".ﺀﺎﻨﻔﻟﺍ",
+        ],
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "prev_0",
+        lines: &[
+            "ﻯﺮﺧﺃ ﺔﻗﺭﻭ ﻱﺃ ﺢﺘﻓ ﺖﻀﻓﺭﻭ ﺲﻣﺃ ﻝﺎﻤﻛ ﻒﻠﻣ ﺖﻘﻠﻏﺃ",
+            "ﺕﺎﻤﻬﻤﻬﻟﺍﻭ ﻡﻮﻴﻟﺍ ﺡﺎﺒﺻ ﺀﺎﻨﻔﻟﺍ ﻰﻟﺇ ﺝﺮﺧﺃ .ﺭﻮﺼﻨﻣ ﺪﻨﻋ",
+            ".ﻩﺎﻴﻤﻟﺍ ﺮﺌﺑ ﻝﻮﺣ ﻮﻠﻌﺗ",
         ],
     },
     BeatDef {
@@ -1858,17 +1868,6 @@ pub static S08_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "prev_1",
-        lines: &[
-            "ﺪﻨﻋ ﺮﺧﺁ ﺍﺮﺳ ﺢﺘﻓﺃ ﻥﺃ ﺖﻀﻓﺭﻭ ﺲﻣﺃ ﻝﺎﻤﻛ ﻒﻠﻣ ﺖﻘﻠﻏﺃ",
-            "ﻯﺮﺗ ﻲﻨﻴﻋﻭ ﻡﻮﻴﻟﺍ ﺡﺎﺒﺻ ﺀﺎﻨﻔﻟﺍ ﻰﻟﺇ ﺝﺮﺧﺃ .ﺭﻮﺼﻨﻣ",
-            ".ﺺﺼﻠﺘﻟﺍ ﻲﻓ ﺔﺒﻏﺭ ﻼﺑﻭ ،ﻡﺎﻫﻭﺃ ﻼﺑ ﻦﻴﻠﺟﺮﻟﺍ",
-        ],
-    },
-    BeatDef {
-        speaker: "",
-        portrait: "",
-        expr: 0,
-        variant: "prev_2",
         lines: &[
             "ﺖﻠﻌﺘﺷﺍ ﻰﺘﺣ ﺲﻣﺃ ﻝﺎﻤﻛ ﻰﻟﺇ ﺭﻮﺼﻨﻣ ﻡﻼﻛ ﺖﻠﻘﻧ ﻥﺇ ﺎﻣ",
             "ﻥﺄﻛ ﻥﻮﺤﺸﻣ ﻡﻮﻴﻟﺍ ﺀﺎﻨﻔﻟﺍ ؛ﺎﻤﻬﻨﻴﺑ ﺔﺘﻣﺎﺼﻟﺍ ﺏﺮﺤﻟﺍ",
@@ -1913,7 +1912,24 @@ pub static S08_BEATS: &[BeatDef] = &[
 ];
 pub static S08_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﺔﻨﺠﻠﻟﺍ ﺪﻳﺅﺃﻭ ﻝﺎﻤﻛ ﺐﻧﺎﺠﺑ ﺪﻌﺻﺃ",
+        label: "ﺮﺗﺎﻓﺪﻟﺍ ﺔﻌﺟﺍﺮﻣﻭ ﺀﺎﻨﻔﻟﺍ ﺔﺋﺪﻬﺘﻟ ﻮﻋﺩﺃ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: 0,
+            insight: -1,
+            boundaries: 0,
+            human: 0,
+            kamal: 0,
+            mansour: 2,
+            ruler: 0,
+            tariq: 0,
+            set_flags: 0,
+            clear_flags: 0,
+        },
+        journal: 32,
+    },
+    ChoiceDef {
+        label: "ﺓﺭﺍﺩﻹﺍ ﺔﻨﺠﻟ ﺪﻳﺅﺃﻭ ﻝﺎﻤﻛ ﺐﻧﺎﺠﺑ ﺪﻌﺻﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 0,
@@ -1930,7 +1946,7 @@ pub static S08_CHOICES: &[ChoiceDef] = &[
         journal: 30,
     },
     ChoiceDef {
-        label: "ﺎﻓﺎﻔﺷ ﺔﻧﺎﻣﺃ ﺲﻠﺠﻣ ﺡﺮﺘﻗﺃ",
+        label: "ﻝﺎﻤﻌﻟﺍﻭ ﻢﻟﺎﺳ ﻊﻣ ﺎﻛﺮﺘﺸﻣ ﺎﺴﻠﺠﻣ ﺡﺮﺘﻗﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 2,
@@ -1946,23 +1962,6 @@ pub static S08_CHOICES: &[ChoiceDef] = &[
         },
         journal: 31,
     },
-    ChoiceDef {
-        label: "ﺉﺩﺎﻬﻟﺍ ﺐﻴﺗﺮﺘﻟﺍ ﻰﻟﺇ ﻮﻋﺩﺃﻭ ﺐﺤﺴﻧﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: 0,
-            insight: -1,
-            boundaries: 0,
-            human: 0,
-            kamal: 0,
-            mansour: 2,
-            ruler: 0,
-            tariq: 0,
-            set_flags: 0,
-            clear_flags: 0,
-        },
-        journal: 32,
-    },
 ];
 
 pub static S09_BEATS: &[BeatDef] = &[
@@ -1970,7 +1969,7 @@ pub static S09_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_0",
+        variant: "prev_1",
         lines: &[
             "ﻲﻓ ﻥﺮﻳ ﺲﻣﺃ ﺔﺣﺎﺴﻟﺍ ﻲﻓ ﻕﺭﺎﻃﻭ ﻝﺎﻤﻌﻟﺍ ﻑﺎﺘﻫ ﻝﺍﺯ ﺎﻣ",
             "ﻥﺃ ﻢﺘﺳﺭ ﻙﺭﺩﺃ ؛ﻝﺎﻤﻛ ﺐﻧﺎﺟ ﻰﻟﺇ ﺖﻔﻗﻭ ﺬﻨﻣ ﻲﻧﺫﺃ",
@@ -1982,7 +1981,7 @@ pub static S09_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_1",
+        variant: "prev_2",
         lines: &[
             "،ﻱﺩﺮﻓ ﺪﺋﺎﻗ ﻼﺑ ﺔﻧﺎﻣﺃ ﺲﻠﺠﻣ ﺲﻣﺃ ﺖﺣﺮﺘﻗﺍ ﻦﻴﺣ",
             "ﻰﻠﻋ ﻢﺘﺳﺭ ﻲﻨﺒﻠﻄﻳ ﺔﻠﻴﻠﻟﺍﻭ ؛ﻢﻟﺎﺳ ﻢﺴﺘﺑﺍﻭ ﻝﺎﻤﻛ ﺾﻌﺘﻣﺍ",
@@ -1993,7 +1992,7 @@ pub static S09_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_2",
+        variant: "prev_0",
         lines: &[
             "ﻰﻟﺇ ﺕﻮﻋﺩﻭ ﺲﻣﺃ ﺔﺣﺎﺴﻟﺍ ﻦﻣ ﺖﺒﺤﺴﻧﺍ ﻥﺃ ﺪﻌﺑ",
             "ﻲﻟ ﺚﻌﺒﻓ ؛ﺩﺩﺮﺗﺃ ﻲﻨﻧﺃ ﻢﺘﺳﺭ ﺐﺴﺣ ،ﺉﺩﺎﻬﻟﺍ ﺐﻴﺗﺮﺘﻟﺍ",
@@ -2007,9 +2006,8 @@ pub static S09_BEATS: &[BeatDef] = &[
         variant: "any",
         lines: &[
             "ﻼﺑ ﻩﺪﺣﻭ ﺎﺴﻟﺎﺟ ﻢﺘﺳﺭ ﺪﺟﺄﻓ ﻊﺳﺍﻮﻟﺍ ﺐﺘﻜﻤﻟﺍ ﻞﺧﺩﺃ",
-            "ﻢﺘﺨﺑ ﺓﺭﻮﻬﻤﻣ ﺔﻴﻤﺳﺭ ﺔﻗﺭﻭ ﻪﻣﺎﻣﺃ .ﺔﺳﺮﻄﻐﻟﺍ ﻉﺎﻨﻗ",
-            "ﺀﺍﺮﺷ ﺩﺎﺘﻋﺍ ﻞﺟﺭ ﺩﻭﺮﺒﺑ ﻥﺎﻌﻤﻠﺗ ﻩﺎﻨﻴﻋﻭ ،ﻑﺍﺮﻐﻠﺘﻠﻟ ﺰﻫﺎﺟ",
-            ".ﻢﻣﺬﻟﺍ",
+            "ﺰﻫﺎﺟ ﻢﺘﺨﺑ ﺓﺭﻮﻬﻤﻣ ﺔﻴﻤﺳﺭ ﺔﻗﺭﻭ ﻪﻣﺎﻣﺃ ﻊﻀﻳ .ﺱﺍﺮﺣ",
+            ".ﺡﻮﺘﻔﻣ ﺮﺒﺣ ﻢﻠﻗ ﺎﻫﺭﺍﻮﺠﺑﻭ ،ﻑﺍﺮﻐﻠﺘﻠﻟ",
         ],
     },
     BeatDef {
@@ -2032,14 +2030,14 @@ pub static S09_BEATS: &[BeatDef] = &[
         lines: &[
             "ﻥﺇ ﺎﻣﻭ ،ﺰﺠﻌﻟﺍ ﺮﻀﺤﻣ ﻖﻠﻏﺃﻭ 408 ﺔﻨﺤﺸﻟﺍ ﺮﻳﺮﻘﺗ ﻦﻓﺩﺍ",
             "ﻰﻟﺇ ﻙﺪﻴﻌﻳﻭ ﻚﺋﺮﺒﻴﻟ ﻱﺮﻜﺒﻟ ﺐﺘﻛﺄﺳ ﻑﺍﺮﻐﻠﺘﻟﺍ ﺩﻮﻌﻳ",
-            "ﻦﻴﺘﺳ ﻞﺟﺃ ﻦﻣ ﻚﻠﺒﻘﺘﺴﻣ ﻕﺮﺤﺗ ﺍﺫﺎﻤﻟ .ﺔﻴﻗﺮﺘﺑ ﺓﺮﻫﺎﻘﻟﺍ",
-            "؟ﻉﻮﺒﺳﺃ ﺪﻌﺑ ﻚﻤﺳﺍ ﻥﻮﺴﻨﻴﺳ ﺎﺼﺨﺷ",
+            "،ﺎﻨﻫ ﺖﻋﺎﺿ ﻙﺮﻤﻋ ﻦﻣ ﺕﺍﻮﻨﺳ ﺙﻼﺛ .ﺔﻴﻗﺮﺘﺑ ﺓﺮﻫﺎﻘﻟﺍ",
+            ".ﺔﻠﻴﻠﻟﺍ ﺎﻫﺩﺍﺩﺮﺘﺳﺍ ﻚﻧﺎﻜﻣﺈﺑﻭ",
         ],
     },
 ];
 pub static S09_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﺍﺮﺳ ﺔﻘﻔﺼﻟﺍ ﻞﺒﻗﺃ",
+        label: "ﺓﺮﻫﺎﻘﻟﺎﺑ ﻲﻠﻤﻋ ﺪﻴﻌﺘﺳﺃﻭ ﺔﺋﺮﺒﺘﻟﺍ ﻞﺒﻗﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: -4,
@@ -2056,24 +2054,7 @@ pub static S09_CHOICES: &[ChoiceDef] = &[
         journal: 33,
     },
     ChoiceDef {
-        label: "ﺩﺎﺴﻔﻟﺍ ﺕﺎﻔﻠﻤﺑ ﻩﺩﺪﻫﺃﻭ ﺾﻓﺭﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: -2,
-            insight: 0,
-            boundaries: -1,
-            human: 0,
-            kamal: 0,
-            mansour: 0,
-            ruler: 0,
-            tariq: 0,
-            set_flags: 0,
-            clear_flags: 0,
-        },
-        journal: 34,
-    },
-    ChoiceDef {
-        label: "ﻒﻴﻈﻨﻟﺍ ﻲﻘﺤﺑ ﻚﺴﻤﺗﺃﻭ ﺔﻗﺭﻮﻟﺍ ﻙﺮﺗﺃ",
+        label: "408 ﺔﻨﺤﺸﻟﺍ ﺮﻳﺮﻘﺗ ﻞﻤﻛﺃﻭ ﺔﻗﺭﻮﻟﺍ ﻙﺮﺗﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 4,
@@ -2089,6 +2070,23 @@ pub static S09_CHOICES: &[ChoiceDef] = &[
         },
         journal: 35,
     },
+    ChoiceDef {
+        label: "408 ﺔﻨﺤﺸﻟﺍ ﺕﺎﻔﻠﻤﺑ ﻪﻟ ﺡﻮﻟﺃﻭ ﺾﻓﺭﺃ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: -2,
+            insight: 0,
+            boundaries: -1,
+            human: 0,
+            kamal: 0,
+            mansour: 0,
+            ruler: 0,
+            tariq: 0,
+            set_flags: 0,
+            clear_flags: 0,
+        },
+        journal: 34,
+    },
 ];
 
 pub static S10_BEATS: &[BeatDef] = &[
@@ -2098,9 +2096,9 @@ pub static S10_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "flag_took_deal",
         lines: &[
-            "ﺎﻣ ﺲﻣﺃ ﻢﺘﺳﺭ ﻊﻣ ﺍﺮﺳ ﺎﻬﻴﻠﻋ ﺖﻌﻗﻭ ﻲﺘﻟﺍ ﻲﺘﺋﺮﺒﺗ ﺔﻗﺭﻭ",
-            "ﺎﻬﻧﺄﻛ ﺕﺮﻌﺷ ﺢﻳﺮﻟﺍ ﺖﺒﻫ ﺎﻤﻠﻛ ؛ﻲﻠﺧﺍﺪﻟﺍ ﻲﺒﻴﺟ ﻲﻓ ﺖﻟﺍﺯ",
-            ".ﺱﺎﻨﻟﺍ ﻦﻋ ﺎﻬﺘﻴﻔﺧﺃ ﻲﺘﻟﺍ ﺔﻘﻔﺼﻟﺍ ﻒﺸﻜﺗ",
+            "ﺖﻟﺍﺯ ﺎﻣ ﺲﻣﺃ ﻢﺘﺳﺭ ﻊﻣ ﺎﻬﻴﻠﻋ ﺖﻌﻗﻭ ﻲﺘﻟﺍ ﺔﺋﺮﺒﺘﻟﺍ ﺔﻗﺭﻭ",
+            "ﻊﻤﺠﺘﻳ ﺎﻤﻨﻴﺑ ﻱﺪﻴﺑ ﺎﻬﺴﺴﺤﺗﺃ ؛ﻲﻠﺧﺍﺪﻟﺍ ﻲﺒﻴﺟ ﻲﻓ",
+            ".ﻲﺴﻴﺋﺮﻟﺍ ﻰﻨﺒﻤﻟﺍ ﻝﻮﺣ ﻝﺎﻤﻌﻟﺍ",
         ],
     },
     BeatDef {
@@ -2109,9 +2107,9 @@ pub static S10_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "flag_no_deal",
         lines: &[
-            "ﺔﻨﺤﺸﻟﺍ ﻒﻠﻣﻭ ﺱﺃﺮﻟﺍ ﻉﻮﻓﺮﻣ ﺲﻣﺃ ﻢﺘﺳﺭ ﺐﺘﻜﻣ ﺖﻛﺮﺗ",
-            "ﺐﻠﻗ ﻰﻟﺇ ﺔﻘﻴﻘﺤﻟﺍ ﺡﺎﻳﺮﻟﺍ ﻊﻓﺪﺗ ﻡﻮﻴﻟﺍﻭ ؛ﻦﻓﺪﻳ ﻢﻟ 408",
-            ".ﺪﺣﺍﻭ ﺏﺎﺑ ﺮﺴﻛ ﻰﻟﺇ ﺝﺎﺘﺤﻧ ﻥﺃ ﻥﻭﺩ ﺔﺣﺎﺴﻟﺍ",
+            "ﺔﻨﺤﺸﻟﺍ ﺮﻳﺮﻘﺗ ﻖﻠﻏﺃ ﻥﺃ ﻥﻭﺩ ﺲﻣﺃ ﻢﺘﺳﺭ ﺐﺘﻜﻣ ﺖﻛﺮﺗ",
+            "ﻒﻠﺧ ﺄﺒﺨﻣ ﻥﺎﻛ ﺎﻣ ﺔﻔﺻﺎﻌﻟﺍ ﻒﺸﻜﺗ ﻡﻮﻴﻟﺍﻭ ؛408",
+            ".ﺭﺍﺪﺠﻟﺍ",
         ],
     },
     BeatDef {
@@ -2141,41 +2139,7 @@ pub static S10_BEATS: &[BeatDef] = &[
 ];
 pub static S10_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﻝﺎﻤﻛ ﻊﻣ ﺫﺎﻘﻧﻹﺍ ﺔﻨﺠﻠﻟ ﺓﺭﺍﺩﻹﺍ ﻢﻠﺳﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: 0,
-            insight: 0,
-            boundaries: 0,
-            human: 0,
-            kamal: 2,
-            mansour: 0,
-            ruler: 1,
-            tariq: 0,
-            set_flags: 0,
-            clear_flags: 0,
-        },
-        journal: 36,
-    },
-    ChoiceDef {
-        label: "ﺭﻮﺼﻨﻣ ﻊﻣ ﺕﺎﻔﻠﻤﻟﺎﺑ ﻢﺘﺳﺭ ﻲﺼﻗﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: 0,
-            insight: 0,
-            boundaries: 0,
-            human: 0,
-            kamal: 0,
-            mansour: 2,
-            ruler: 2,
-            tariq: 0,
-            set_flags: 0,
-            clear_flags: 0,
-        },
-        journal: 37,
-    },
-    ChoiceDef {
-        label: "ﺔﻨﻣﺁﻭ ﻢﻟﺎﺳ ﻊﻣ ﺔﻧﺎﻣﺃ ﺲﻠﺠﻣ ﻞﻜﺷﺃ",
+        label: "ﺔﻨﻣﺁﻭ ﻢﻟﺎﺳ ﻢﻀﻳ ﺓﺭﺍﺩﺇ ﺲﻠﺠﻣ ﻞﻜﺷﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 1,
@@ -2192,7 +2156,41 @@ pub static S10_CHOICES: &[ChoiceDef] = &[
         journal: 38,
     },
     ChoiceDef {
-        label: "ﻙﺮﺤﺘﻟﺍ ﺾﻬﺟﺃﻭ ﻢﺘﺳﺭ ﻲﻤﺣﺃ",
+        label: "ﺭﻮﺼﻨﻣ ﻑﺍﺮﺷﻹ ﺕﺎﻔﻠﻤﻟﺍﻭ ﺩﺮﺠﻟﺍ ﻢﻠﺳﺃ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: 0,
+            insight: 0,
+            boundaries: 0,
+            human: 0,
+            kamal: 0,
+            mansour: 2,
+            ruler: 2,
+            tariq: 0,
+            set_flags: 0,
+            clear_flags: 0,
+        },
+        journal: 37,
+    },
+    ChoiceDef {
+        label: "ﻝﺎﻤﻛ ﺔﻨﺠﻠﻟ ﻥﺰﺨﻤﻟﺍ ﺓﺭﺍﺩﺇ ﻢﻠﺳﺃ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: 0,
+            insight: 0,
+            boundaries: 0,
+            human: 0,
+            kamal: 2,
+            mansour: 0,
+            ruler: 1,
+            tariq: 0,
+            set_flags: 0,
+            clear_flags: 0,
+        },
+        journal: 36,
+    },
+    ChoiceDef {
+        label: "ﺔﻨﺠﻠﻟﺍ ﻝﻮﺻﻭ ﻰﺘﺣ ﻪﻌﻗﻮﻣ ﻲﻓ ﻢﺘﺳﺭ ﻲﻘﺑﺃ",
         requires_took_deal: true,
         effects: Effects {
             justice: -2,
@@ -2242,9 +2240,9 @@ pub static S11_BEATS: &[BeatDef] = &[
         variant: "ruler_kamal",
         lines: &[
             "ﺔﻨﺠﻠﻟﺍ ﺀﺎﻀﻋﺃ :ﺓﺪﻳﺪﺠﻟﺍ 408 ﺺﺼﺣ ﺔﺤﺋﻻ ﻩﺬﻫ",
-            "ﻱﺃﻭ ،ﺔﻔﻋﺎﻀﻣ ﻢﻬﺘﺼﺤﻓ ﺔﺑﺮﺠﺘﻟﺍ ﺔﻳﺎﻤﺣ ﻰﻠﻋ ﻥﻭﺮﻬﺴﻳ",
-            "ﻚﺘﻔﺼﺑ ﻲﻌﻣ ﻊﻗﻭ .ﻪﻨﻳﻮﻤﺗ ﻦﻣ ﻢﺼﺨﻳ ﺽﺮﺘﻌﻳ ﻞﻣﺎﻋ",
-            ".ﺔﻤﻴﻠﺳ ﻕﺍﺭﻭﻷﺍ ﻥﻮﻜﺘﻟ ﻊﺟﺍﺮﻤﻟﺍ",
+            "ﻦﻣﻭ ،ﺔﻔﻋﺎﻀﻣ ﻢﻬﺘﺼﺤﻓ ﻥﺰﺨﻤﻟﺍ ﺔﺳﺍﺮﺣ ﻰﻠﻋ ﻥﻭﺮﻬﺴﻳ",
+            "ﺮﻘﺘﺴﺘﻟ ﻲﻌﻣ ﻊﻗﻭ .ﻪﻨﻳﻮﻤﺗ ﻦﻣ ﻢﺼﺨﻳ ﻰﺿﻮﻔﻟﺍ ﺮﻴﺜﻳ",
+            ".ﺭﺎﻄﻘﻟﺍ ﻞﺼﻳ ﻰﺘﺣ ﺔﻄﺤﻤﻟﺍ",
         ],
     },
     BeatDef {
@@ -2264,9 +2262,9 @@ pub static S11_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "ruler_mansour",
         lines: &[
-            ".ﺐﻄﺧ ﻻﻭ ﻡﺩ ﺓﺮﻄﻗ ﻻ ؟ﻒﺳﻮﻳ ﺎﻳ ﺀﻭﺪﻬﻟﺍ ﺍﺬﻫ ﺖﻳﺃﺭﺃ",
-            "408 ﻖﻴﻗﺩ ﻥﻭﺫﺃﻭ ،ﺝﺭﺪﻟﺍ ﻲﻓ ﻪﻔﻠﻣ ﻥﺃ ﻢﻠﻌﻳ ﺪﺣﺍﻭ ﻞﻛ",
-            ".ﻂﻘﻓ ﻦﻴﻌﻴﻄﻤﻟﺍ ﻰﻠﻋ ﺔﻗﺪﺑ ﻉﺯﻮﺗ",
+            "ﻰﻠﻋ ﺭﺎﺠﺷ ﻻﻭ ﻰﺿﻮﻓ ﻻ ؟ﻒﺳﻮﻳ ﺎﻳ ﺀﻭﺪﻬﻟﺍ ﺍﺬﻫ ﺖﻳﺃﺭﺃ",
+            "ﻦﻴﻄﺒﻀﻨﻤﻟﺍ ﻰﻠﻋ ﻡﺎﻈﺘﻧﺎﺑ ﻉﺯﻮﺗ 408 ﻥﻭﺫﺃ .ﻖﻴﻗﺪﻟﺍ",
+            ".ﺭﺎﻄﻘﻟﺍ ﻞﺼﻳ ﻰﺘﺣ ﺓﺮﻘﺘﺴﻣ ﺔﻄﺤﻤﻟﺍﻭ ،ﻂﻘﻓ",
         ],
     },
     BeatDef {
@@ -2310,32 +2308,15 @@ pub static S11_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "any",
         lines: &[
-            "ﺓﺭﺍﺩﻹﺍ ﺓﺮﻳﺎﺴﻣ ﻦﻤﺛ ؛ﻲﻌﺑﺎﺻﺃ ﻦﻴﺑ ﻢﻠﻘﻟﺍ ﻲﻓ ﻕﺪﺣﺃ",
-            "ﻲﻓ ﺽﺍﺮﺘﻋﻻﺍ ﻦﻤﺛ ﺎﻣ ﻦﻜﻟ ،ﺢﻳﺮﻣﻭ ﺢﺿﺍﻭ ﺓﺪﻳﺪﺠﻟﺍ",
-            "؟ﺓﺮﺻﺎﺤﻣ ﺖﻟﺍﺯ ﺎﻣ ﺔﻄﺤﻣ",
+            "،ﺎﻬﻗﻮﻓ ﻉﻮﺿﻮﻣ ﻢﻠﻘﻟﺍﻭ ،ﻲﻣﺎﻣﺃ ﺓﺩﻭﺮﻔﻣ ﺔﺤﺋﻼﻟﺍ",
+            "ﻲﻓ ﻊﻴﻤﺠﻟﺍ .ﻡﺎﻳﺃ ﺔﻌﺑﺭﺃ ﻲﻔﻜﻳ ﺩﺎﻜﻟﺎﺑ ﺪﻟﻮﻤﻟﺍ ﻲﻓ ﺩﻮﻗﻮﻟﺍﻭ",
+            ".ﺭﺍﺮﻘﻟﺍ ﺝﻭﺮﺧ ﻥﻭﺮﻈﺘﻨﻳ ﻲﺟﺭﺎﺨﻟﺍ ﺮﻤﻤﻟﺍ",
         ],
     },
 ];
 pub static S11_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﺓﺪﻳﺪﺠﻟﺍ ﺓﺭﺍﺩﻹﺍ ﺮﻳﺎﺳﺃﻭ ﻊﻗﻭﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: 0,
-            insight: -2,
-            boundaries: 0,
-            human: -3,
-            kamal: 0,
-            mansour: 0,
-            ruler: 0,
-            tariq: 0,
-            set_flags: 0,
-            clear_flags: 0,
-        },
-        journal: 40,
-    },
-    ChoiceDef {
-        label: "ﺓﺩﺎﻴﻘﻠﻟ ﺕﺍﺯﺎﻴﺘﻣﺍ ﻱﺃ ﺾﻓﺭﺃ",
+        label: "ﺓﺍﻭﺎﺴﻤﻟﺎﺑ ﺐﻟﺎﻃﺃﻭ ﺺﺼﺤﻟﺍ ﺔﻔﻋﺎﻀﻣ ﺾﻓﺭﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 2,
@@ -2352,7 +2333,7 @@ pub static S11_CHOICES: &[ChoiceDef] = &[
         journal: 41,
     },
     ChoiceDef {
-        label: "ﺮﺗﺎﻓﺪﻟﺍ ﻦﻴﺑ ﻝﺰﻌﻧﺃﻭ ﺐﺤﺴﻧﺃ",
+        label: "ﻞﺧﺪﺗ ﻥﻭﺩ ﺩﺮﺠﻟﺍ ﻲﻓ ﻲﻠﻤﻋ ﻰﻠﻋ ﺮﺼﺘﻗﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 0,
@@ -2368,6 +2349,23 @@ pub static S11_CHOICES: &[ChoiceDef] = &[
         },
         journal: 42,
     },
+    ChoiceDef {
+        label: "ﻥﻵﺍ ﺔﻄﺤﻤﻟﺍ ﺭﺍﺮﻘﺘﺳﻻ ﺔﺤﺋﻼﻟﺍ ﻊﻗﻭﺃ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: 0,
+            insight: -2,
+            boundaries: 0,
+            human: -3,
+            kamal: 0,
+            mansour: 0,
+            ruler: 0,
+            tariq: 0,
+            set_flags: 0,
+            clear_flags: 0,
+        },
+        journal: 40,
+    },
 ];
 
 pub static S12_BEATS: &[BeatDef] = &[
@@ -2375,18 +2373,18 @@ pub static S12_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_0",
+        variant: "prev_2",
         lines: &[
-            "ﺔﺤﺋﻻ ﻰﻠﻋ ﺲﻣﺃ ﻲﻌﻴﻗﻮﺗ ﻞﻘﺛﻭ ﺪﻳﺮﺒﻟﺍ ﺮﻤﻣ ﻰﻟﺇ ﺝﺮﺧﺃ",
-            "ﺎﻬﻧﺄﻛ ﻭﺪﺒﺗ ﺎﻫﻮﻄﺧﺃ ﺓﻮﻄﺧ ﻞﻛ ؛ﻲﻨﻘﺣﻼﻳ ﺕﺍﺯﺎﻴﺘﻣﻻﺍ",
-            ".ﺔﻤﻳﺪﻘﻟﺍ ﻢﺘﺳﺭ ﺕﺍﻮﻄﺧ ﻪﺒﺸﺗ",
+            "ﺺﺼﺤﻟﺍ ﺔﺤﺋﻻ ﺖﻌﻗﻭ ﻥﺃ ﺪﻌﺑ ﺪﻳﺮﺒﻟﺍ ﺮﻤﻣ ﻰﻟﺇ ﺝﺮﺧﺃ",
+            "ﺎﺌﺟﺎﻔﻣ ﺎﺠﻴﺠﺿ ﻦﻜﻟ ،ﺔﺣﺎﺴﻟﺍ ﻰﻠﻋ ﻢﻴﺨﻳ ﺀﻭﺪﻬﻟﺍ ؛ﺲﻣﺃ",
+            ".ﺯﺮﻔﻟﺍ ﺐﺘﻜﻣ ﻦﻣ ﻊﻔﺗﺮﻳ",
         ],
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_1",
+        variant: "prev_0",
         lines: &[
             "ﻲﻓ ﻩﻮﺟﻮﻟﺍﻭ ،ﺲﻣﺃ ﺓﺩﺎﻴﻘﻟﺍ ﺕﺍﺯﺎﻴﺘﻣﺍ ﺖﻀﻓﺭ ﺬﻨﻣ",
             "ﺎﺜﺣﺎﺑ ﺪﻳﺮﺒﻟﺍ ﺮﻤﻣ ﺮﺒﻋﺃ ؛ﻱﻮﺤﻧ ﺔﻤﻬﺠﺘﻣ ﺓﺭﺍﺩﻹﺍ ﺐﺘﻜﻣ",
@@ -2397,11 +2395,11 @@ pub static S12_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_2",
+        variant: "prev_1",
         lines: &[
-            "ﻙﺮﺗ ﺲﻣﺃ ﻲﺘﻤﺻ ؛ﺮﺗﺎﻓﺪﻟﺍ ﻦﻴﺑ ﻲﺘﻟﺰﻋ ﻦﻣ ﺍﺮﻴﺧﺃ ﺝﺮﺧﺃ",
-            "ﺖﻤﺼﻟﺍ ﻚﻟﺫ ﺓﺮﻤﺛ ﻯﺭﺃ ﻡﻮﻴﻟﺍﻭ ،ﻱﺮﻴﻐﻟ ﺔﺣﻮﺘﻔﻣ ﺔﺣﺎﺴﻟﺍ",
-            ".ﺪﻳﺮﺒﻟﺍ ﺮﻤﻣ ﻲﻓ ﻲﻨﻴﻋ ﻡﺄﺑ",
+            "ﺲﻣﺃ ﺖﻓﺮﺼﻧﺍ ﻥﺃ ﺪﻌﺑ ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ ﻦﻣ ﺍﺮﻴﺧﺃ ﺝﺮﺧﺃ",
+            "ﺏﺎﺑ ﺪﻨﻋ ﺔﺌﺟﺎﻔﻣ ﺔﺒﻠﺟ ﻊﻤﺳﺄﻓ ،ﺎﻫﺪﺣﻭ ﺮﺗﺎﻓﺪﻟﺍ ﻰﻟﺇ",
+            ".ﺯﺮﻔﻟﺍ ﺐﺘﻜﻣ",
         ],
     },
     BeatDef {
@@ -2498,32 +2496,15 @@ pub static S12_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "any",
         lines: &[
-            ".ﻯﺭﺃ ﺎﻣ ﻲﻨﺒﺠﻌﻳ ﻻﻭ ،ﻕﺭﺎﻃ ﻪﺟﻭ ﻲﻓ ﺔﻠﻣﺎﻛ ﻲﺴﻔﻧ ﻯﺭﺃ",
-            "ﻲﻣﺎﻣﺃ ﻲﺸﻤﻳ ﺭﺎﺻ ﺮﺴﺠﻟﺍ ﺔﻠﻴﻟ ﺬﻨﻣ ﻪﺗﺬﺨﺗﺍ ﺭﺍﺮﻗ ﻞﻛ",
-            ".ﻦﻴﻣﺪﻗ ﻰﻠﻋ",
+            "ﺎﺘﻟﺍﺯ ﺎﻣ ﻩﺍﺪﻳﻭ ،ﻂﺒﻬﻳﻭ ﻮﻠﻌﻳ ﺭﺪﺼﺑ ﻲﻣﺎﻣﺃ ﻕﺭﺎﻃ ﻒﻘﻳ",
+            "ﻥﺃ ﺮﻈﺘﻨﻳ ﻲﻬﺟﻮﺑ ﻥﺎﺘﻘﻠﻌﻣ ﻩﺎﻨﻴﻋﻭ ،ﻕﺭﻮﻟﺎﺑ ﻦﻴﺘﻜﺴﻤﻣ",
+            ".ﺄﻄﺧﺃ ﻡﺃ ﺏﺎﺻﺃ ﺪﻗ ﻥﺎﻛ ﻥﺇ ﻪﻟ ﻝﻮﻗﺃ",
         ],
     },
 ];
 pub static S12_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﻕﺭﺎﻄﻟ ﺭﺬﺘﻋﺃﻭ ﻻﻭﺃ ﺎﻧﺃ ﻲﺌﻄﺧ ﻪﺟﺍﻭﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: 2,
-            insight: 3,
-            boundaries: 0,
-            human: 0,
-            kamal: 0,
-            mansour: 0,
-            ruler: 0,
-            tariq: 3,
-            set_flags: 0,
-            clear_flags: 0,
-        },
-        journal: 43,
-    },
-    ChoiceDef {
-        label: "ﺹﺮﺣﺃ ﻥﻮﻜﻳ ﻥﺃ ﻪﻨﻣ ﺐﻠﻃﺃﻭ ﻪﻟ ﺭﺮﺑﺃ",
+        label: "ﻪﻓﺮﺼﺗ ﻲﻓ ﺭﺬﺤﻟﺍﻭ ﻱﻭﺮﺘﻟﺍ ﻪﻨﻣ ﺐﻠﻃﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 0,
@@ -2540,7 +2521,7 @@ pub static S12_CHOICES: &[ChoiceDef] = &[
         journal: 44,
     },
     ChoiceDef {
-        label: "ﻲﺴﻔﻧ ﺉﺮﺑﻷ ﻩﺩﺮﻃﺃﻭ ﻪﺒﻗﺎﻋﺃ",
+        label: "ﺔﻨﺘﻔﻠﻟ ﺎﻌﻨﻣ ﺐﺘﻜﻤﻟﺎﺑ ﻞﻤﻌﻟﺍ ﻦﻋ ﻪﻔﻗﻭﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: -2,
@@ -2556,6 +2537,23 @@ pub static S12_CHOICES: &[ChoiceDef] = &[
         },
         journal: 45,
     },
+    ChoiceDef {
+        label: "ﻪﻟ ﺭﺬﺘﻋﺃﻭ ﺙﺪﺣ ﺎﻣ ﺔﻴﻟﻭﺆﺴﻣ ﻞﻤﺤﺗﺃ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: 2,
+            insight: 3,
+            boundaries: 0,
+            human: 0,
+            kamal: 0,
+            mansour: 0,
+            ruler: 0,
+            tariq: 3,
+            set_flags: 0,
+            clear_flags: 0,
+        },
+        journal: 43,
+    },
 ];
 
 pub static S13_BEATS: &[BeatDef] = &[
@@ -2563,11 +2561,22 @@ pub static S13_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
+        variant: "prev_2",
+        lines: &[
+            "ﺎﻨﺜﻳﺪﺣ ﺬﻨﻣ ﺉﺩﺎﻫ ﺖﻤﺼﺑ ﻕﺍﺭﻭﻷﺍ ﺐﺗﺮﻳ ﻕﺭﺎﻃ ﻝﺍﺯ ﺎﻣ",
+            "ﻑﻮﻟﺄﻣ ﺮﻴﻏ ﺎﻓﻭﺮﻈﻣ ﺪﺟﺃ ﺀﺎﺴﻤﻟﺍ ﻝﻮﻠﺣ ﻊﻣﻭ ؛ﺲﻣﺃ",
+            ".ﻲﺒﺘﻜﻣ ﻕﻮﻓ ﺎﻋﻮﺿﻮﻣ",
+        ],
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
         variant: "prev_0",
         lines: &[
-            "ﻦﻋ ﻪﻟ ﺕﺭﺬﺘﻋﺍ ﻦﻴﺣ ﻲﻜﺒﻳ ﻮﻫﻭ ﻕﺭﺎﻃ ﺪﻬﺸﻣ ﻝﺍﺯ ﺎﻣ",
-            "ﺔﻠﻴﻠﻟﺍ ﻦﻜﻟ ؛ﻱﺭﺪﺻ ﻞﻘﺛ ﻦﻣ ﺎﺌﻴﺷ ﻒﻔﺨﻳ ﺲﻣﺃ ﻲﺌﻄﺧ",
-            ".ﺓﻮﺴﻗ ﺪﺷﺃ ﺎﻧﺎﺤﺘﻣﺍ ﻲﻣﺎﻣﺃ ﺔﻄﺤﻤﻟﺍ ﻊﻀﺗ",
+            "ﻲﻓ ﺹﺮﺣﺃ ﻥﻮﻜﻳ ﻥﺃ ﺲﻣﺃ ﻕﺭﺎﻃ ﻦﻣ ﺖﺒﻠﻃ ﺬﻨﻣ",
+            "ﺪﺟﺃ ﺔﻠﻴﻠﻟﺍﻭ ؛ﻲﻬﺟﻭ ﻲﻓ ﺮﻈﻨﻟﺍ ﺐﻨﺠﺘﻳ ﺭﺎﺻ ،ﻪﻓﺮﺼﺗ",
+            ".ﻲﺒﺘﻜﻣ ﻰﻠﻋ ﻊﻤﺸﻟﺍ ﺭﻮﺴﻜﻣ ﺎﻓﻭﺮﻈﻣ",
         ],
     },
     BeatDef {
@@ -2576,20 +2585,9 @@ pub static S13_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "prev_1",
         lines: &[
-            "،ﺹﺮﺣﺃ ﻥﻮﻜﻳ ﻥﺃ ﻪﻨﻣ ﺖﺒﻠﻃﻭ ﺲﻣﺃ ﻕﺭﺎﻄﻟ ﺕﺭﺮﺑ ﻦﻴﺣ",
-            "ﻪﺴﻔﻧ ﺏﺎﺒﻟﺍ ﺩﻮﻌﻳ ﺔﻠﻴﻠﻟﺍﻭ ؛ﺊﻔﻄﻨﺗ ﻪﻴﻨﻴﻋ ﺓﺀﺍﺮﺑ ﺖﻳﺃﺭ",
-            ".ﺮﻄﺧﺃ ﺮﺳ ﻰﻠﻋ ﺢﺘﻔﻨﻴﻟ",
-        ],
-    },
-    BeatDef {
-        speaker: "",
-        portrait: "",
-        expr: 0,
-        variant: "prev_2",
-        lines: &[
-            "ﻪﺘﺒﻗﺎﻋ ﻥﺃ ﺪﻌﺑ ﺎﺘﻣﺎﺻ ﺲﻣﺃ ﺐﺘﻜﻤﻟﺍ ﻦﻣ ﻕﺭﺎﻃ ﺝﺮﺧ",
-            "ﺮﻈﻧﺃ ﺎﻧﺃﻭ ﻲﻠﻋ ﻞﻘﺜﻳ ﻝﺍﺰﻳ ﻻ ﻪﺘﻤﺻﻭ ؛ﻲﺗﺭﻮﺻ ﻲﻤﺣﻷ",
-            ".ﺔﻠﻴﻠﻟﺍ ﻲﺒﺘﻜﻣ ﻰﻠﻋ ﻉﻮﺿﻮﻤﻟﺍ ﻑﻭﺮﻈﻤﻟﺍ ﻰﻟﺇ",
+            "؛ﻪﻓﺎﻘﻳﺇ ﺭﺍﺮﻗ ﺪﻌﺑ ﺎﺘﻣﺎﺻ ﺲﻣﺃ ﺐﺘﻜﻤﻟﺍ ﻦﻣ ﻕﺭﺎﻃ ﺝﺮﺧ",
+            "ﻪﻛﺮﺗ ﺭﻮﺴﻜﻣ ﻊﻤﺸﺑ ﺎﻓﻭﺮﻈﻣ ﻲﺒﺘﻜﻣ ﻰﻠﻋ ﺪﺟﺃ ﺔﻠﻴﻠﻟﺍﻭ",
+            ".ﻰﻔﺘﺧﺍﻭ ﻢﻫﺪﺣﺃ",
         ],
     },
     BeatDef {
@@ -2632,9 +2630,9 @@ pub static S13_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "ruler_other",
         lines: &[
-            "؛ﺔﻔﻴﻔﺧ ﺔﻣﺎﺴﺘﺑﺎﺑ ﺏﺎﻄﺨﻟﺍ ﺓﺭﺍﺩﻹﺍ ﻝﺎﺟﺭ ﺪﺣﺃ ﻲﻟﺇ ﺭﺮﻤﻳ",
-            "ﺪﻟﺍﻭ ﺮﺳ ﻡﺪﺨﺘﺳﺄﺳ ﺖﻨﻛ ﻥﺇ ﻑﺮﻌﻳ ﻥﺃ ﺪﻳﺮﻳ ﻊﻴﻤﺠﻟﺍ",
-            ".ﺓﺩﺎﻴﻌﻟﺍ ﺔﻛﻮﺷ ﺮﺴﻛﻷ ﺔﻨﻣﺁ",
+            "ﻲﺒﺘﻜﻣ ﻑﺮﻃ ﻰﻠﻋ ﺏﺎﻄﺨﻟﺍ ﺓﺭﺍﺩﻹﺍ ﻲﻟﻭﺆﺴﻣ ﺪﺣﺃ ﻊﻀﻳ",
+            "ﻥﺃﻭ ،ﺓﺩﺎﻴﻌﻟﺍ ﻲﻓ ﻊﻳﺯﻮﺘﻟﺍ ﻡﺎﻈﻧ ﻞﻄﻌﺗ ﺔﻨﻣﺁ ﻥﺄﺑ ﺲﻤﻬﻳﻭ",
+            ".ﺀﻭﺪﻬﻟﺍ ﺓﺩﺎﻋﻹ ﻑﺎﻛ ﻑﻭﺮﻈﻤﻟﺍ ﺍﺬﻫ ﻦﻣ ﺍﺪﺣﺍﻭ ﺍﺮﻄﺳ",
         ],
     },
     BeatDef {
@@ -2643,15 +2641,32 @@ pub static S13_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "any",
         lines: &[
-            "ﻥﺃ ﻢﻠﻌﺗ ﻻﻭ ،ﻰﺿﺮﻤﻟﺍ ﻰﻋﺮﺗ ﺎﻬﺗﺩﺎﻴﻋ ﻲﻓ ﻥﻵﺍ ﺮﻬﺴﺗ ﺔﻨﻣﺁ",
-            "ﻩﺬﻫ ﻰﻠﻋ ﻲﻌﺑﺎﺻﺃ ﻦﻴﺑ ﻉﻮﺿﻮﻣ ﻞﺣﺍﺮﻟﺍ ﺎﻬﻴﺑﺃ ﻑﺮﺷ",
-            ".ﺓﺪﻀﻨﻤﻟﺍ",
+            "ﺏﺎﻄﺨﻟﺍﻭ ،ﺀﺎﻨﻔﻟﺍ ﺮﺒﻋ ﺀﺎﻀﻣ ﻝﺍﺯ ﺎﻣ ﺓﺩﺎﻴﻌﻟﺍ ﺀﻮﺿ",
+            "ﺏﻭﺪﻨﻣ ﺮﻈﺘﻨﻳ ﺎﻤﻨﻴﺑ ،ﻲﺒﺘﻜﻣ ﻕﻮﻓ ﺔﻓﺎﺤﻟﺍ ﺡﻮﺘﻔﻣ",
+            ".ﺮﻀﺤﻤﻟﺍ ﻖﻠﻐﻳ ﻥﺃ ﻞﺒﻗ ﻱﺩﺭ ﺮﻤﻤﻟﺍ ﻲﻓ ﺓﺭﺍﺩﻹﺍ",
         ],
     },
 ];
 pub static S13_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﺔﻨﻣﺁ ﻰﻠﻋ ﻪﺑ ﻂﻐﺿﺃﻭ ﺏﺎﻄﺨﻟﺍ ﺃﺮﻗﺃ",
+        label: "ﺪﺣﺃ ﺪﻴﺑ ﻊﻘﻳ ﻻ ﻲﻛ ﺍﺭﻮﻓ ﺏﺎﻄﺨﻟﺍ ﻒﻠﺗﺃ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: 0,
+            insight: -1,
+            boundaries: 1,
+            human: 0,
+            kamal: 0,
+            mansour: 0,
+            ruler: 0,
+            tariq: 0,
+            set_flags: 0,
+            clear_flags: 0,
+        },
+        journal: 48,
+    },
+    ChoiceDef {
+        label: "ﺔﻨﻣﺁ ﺔﺋﺪﻬﺘﻟ ﻪﺑ ﺡﻮﻟﺃﻭ ﺏﺎﻄﺨﻟﺍ ﺃﺮﻗﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 0,
@@ -2668,7 +2683,7 @@ pub static S13_CHOICES: &[ChoiceDef] = &[
         journal: 46,
     },
     ChoiceDef {
-        label: "ﺔﻨﻣﺁ ﻰﻟﺇ ﺎﻘﻠﻐﻣ ﺏﺎﻄﺨﻟﺍ ﻢﻠﺳﺃ",
+        label: "ﺎﻴﺼﺨﺷ ﺔﻨﻣﺁ ﻰﻟﺇ ﺎﻘﻠﻐﻣ ﺏﺎﻄﺨﻟﺍ ﺪﻴﻋﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 0,
@@ -2684,23 +2699,6 @@ pub static S13_CHOICES: &[ChoiceDef] = &[
         },
         journal: 47,
     },
-    ChoiceDef {
-        label: "ﺖﻤﺻ ﻲﻓ ﺏﺎﻄﺨﻟﺍ ﻕﺮﺣﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: 0,
-            insight: -1,
-            boundaries: 1,
-            human: 0,
-            kamal: 0,
-            mansour: 0,
-            ruler: 0,
-            tariq: 0,
-            set_flags: 0,
-            clear_flags: 0,
-        },
-        journal: 48,
-    },
 ];
 
 pub static S14_BEATS: &[BeatDef] = &[
@@ -2710,9 +2708,9 @@ pub static S14_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "flag_opened_amina",
         lines: &[
-            "ﺏﺎﺑ ﺖﻘﻠﻏﺃ ،ﺲﻣﺃ ﺔﻨﻣﺁ ﺪﻟﺍﻭ ﺏﺎﻄﺧ ﻡﺪﺨﺘﺳﺍ ﺬﻨﻣ",
-            "ﺔﻄﺤﻤﻟﺍ ﻰﻠﻋ ﺖﻤﻴﺧﻭ ،ﺭﻮﺴﻜﻣ ﺖﻤﺻ ﻲﻓ ﺎﻬﺗﺩﺎﻴﻋ",
-            ".ﻢﺘﺳﺭ ﻡﺎﻳﺃ ﺃﻮﺳﺃ ﻲﻓ ﻰﺘﺣ ﺎﻬﻓﺮﻌﺗ ﻢﻟ ﺔﺸﺣﻭ",
+            "ﺎﻬﺗﺩﺎﻴﻋ ﺏﺎﺑ ﺖﻘﻠﻏﺃ ،ﺲﻣﺃ ﺔﻨﻣﺁ ﺪﻟﺍﻭ ﺏﺎﻄﺧ ﺮﻴﺛﺃ ﺬﻨﻣ",
+            "ﻲﻓ ﺉﺭﺎﻃ ﻉﺎﻤﺘﺟﺍ ﺪﻘﻌﻳ ﺔﻠﻴﻠﻟﺍﻭ ؛ﺀﺎﻨﻔﻟﺍ ﻰﻟﺇ ﺝﺮﺨﺗ ﻢﻟﻭ",
+            ".ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ",
         ],
     },
     BeatDef {
@@ -2721,9 +2719,9 @@ pub static S14_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "flag_closed_amina",
         lines: &[
-            "ﺡﺎﺒﺼﻟﺍ ﻲﻓ ﺖﻔﻗﻭ ،ﺲﻣﺃ ﺔﻨﻣﺁ ﺪﻟﺍﻭ ﺮﺳ ﺖﻈﻔﺣ ﻥﺃ ﺪﻌﺑ",
-            "ﺓﺪﻳﺪﺠﻟﺍ ﺓﺭﺍﺩﻹﺍ ﻦﻜﻟ ؛ﺖﺑﺎﺛ ﻪﺟﻮﺑ ﻝﺎﻤﻌﻟﺍ ﺭﺍﻮﺟ ﻰﻟﺇ",
-            ".ﺎﻬﻬﺟﻭ ﻲﻓ ﻒﻘﻳ ﺕﻮﺻ ﺮﺒﻛﺃ ﺮﺴﻜﺗ ﻥﺃ ﺔﻠﻴﻠﻟﺍ ﺕﺭﺮﻗ",
+            "ﺮﺗﻮﺘﻟﺍ ﻦﻜﻟ ،ﻡﻮﻴﻟﺍ ﺡﺎﺒﺻ ﺐﺘﻜﻤﻟﺍ ﻕﺍﺭﻭﺃ ﺐﻴﺗﺮﺗ ﺕﺪﻋﺃ",
+            "ﺎﻌﻴﻤﺟ ﻝﺎﻤﻌﻟﺍ ﻲﻋﺪﺘﺳﺍ ﻦﻴﺣ ﻪﺗﻭﺭﺫ ﻎﻠﺑ ﺔﻄﺤﻤﻟﺍ ﻲﻓ",
+            ".ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ ﻰﻟﺇ",
         ],
     },
     BeatDef {
@@ -2746,8 +2744,7 @@ pub static S14_BEATS: &[BeatDef] = &[
         lines: &[
             "،ﺖﻳﺰﻟﺍﻭ ﻢﺤﻔﻟﺍ ﺔﺤﺋﺍﺮﺑ ﺔﻘﺒﻌﻤﻟﺍ ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ ﻲﻓ",
             "ﻰﻠﻋ ﺎﻨﻠﻋ ﺽﺮﺘﻋﺍ ﻢﻟﺎﺳ ﻰﻄﺳﻷﺍ .ﻦﻴﺘﻣﺎﺻ ﻝﺎﻤﻌﻟﺍ ﻒﻘﻳ",
-            "ﺕﻼﺋﺎﻌﻟﺍ ﻕﺍﺭﻭﺃ ﺶﻴﺘﻔﺗﻭ ﻢﻬﺗﻮﻴﺑ ﻰﻠﻋ ﺲﺴﺠﺘﻟﺍ",
-            ".408 ﺕﺎﻗﺎﻄﺑ ﺓﺭﺩﺎﺼﻣﻭ",
+            ".408 ﺕﺎﻗﺎﻄﺑ ﺐﺤﺳﻭ ﻢﻬﺗﻮﻴﺑ ﺶﻴﺘﻔﺗ",
         ],
     },
     BeatDef {
@@ -2758,8 +2755,8 @@ pub static S14_BEATS: &[BeatDef] = &[
         lines: &[
             "،ﺖﻳﺰﻟﺍﻭ ﻢﺤﻔﻟﺍ ﺔﺤﺋﺍﺮﺑ ﺔﻘﺒﻌﻤﻟﺍ ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ ﻲﻓ",
             "ﻰﻠﻋ ﺎﻨﻠﻋ ﺽﺮﺘﻋﺍ ﻢﻟﺎﺳ ﻰﻄﺳﻷﺍ .ﻦﻴﺘﻣﺎﺻ ﻝﺎﻤﻌﻟﺍ ﻒﻘﻳ",
-            "ﻢﻠﻇ ﻰﻠﻋ ﺖﻜﺴﻳ ﻥﺃ ﺾﻓﺭﻭ 408 ﺺﺼﺤﺑ ﺐﻋﻼﺘﻟﺍ",
-            ".ﻪﺋﻼﻣﺯ",
+            "ﻑﻮﺸﻛ ﻰﻠﻋ ﻊﻴﻗﻮﺘﻟﺍ ﺾﻓﺭﻭ 408 ﺺﺼﺤﺑ ﺐﻋﻼﺘﻟﺍ",
+            ".ﺓﺪﻳﺪﺠﻟﺍ ﻥﺰﺨﻤﻟﺍ",
         ],
     },
     BeatDef {
@@ -2787,7 +2784,24 @@ pub static S14_BEATS: &[BeatDef] = &[
 ];
 pub static S14_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﻊﻴﻤﺠﻟﺍ ﻡﺎﻣﺃ ﻢﻟﺎﺳ ﺐﻧﺎﺠﺑ ﻒﻗﺃ",
+        label: "ﺔﻄﺤﻤﻟﺍ ﻡﺎﻈﻧ ﻰﻠﻋ ﺎﻇﺎﻔﺣ ﺮﻀﺤﻤﻟﺍ ﻊﻗﻭﺃ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: 0,
+            insight: 0,
+            boundaries: 0,
+            human: -4,
+            kamal: 0,
+            mansour: 0,
+            ruler: 0,
+            tariq: 0,
+            set_flags: 4,
+            clear_flags: 0,
+        },
+        journal: 51,
+    },
+    ChoiceDef {
+        label: "ﻢﻟﺎﺳ ﺐﻧﺎﺟ ﻰﻟﺇ ﻒﻗﺃﻭ ﺮﻀﺤﻤﻟﺍ ﺾﻓﺭﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 0,
@@ -2804,7 +2818,7 @@ pub static S14_CHOICES: &[ChoiceDef] = &[
         journal: 49,
     },
     ChoiceDef {
-        label: "ﻪﻟﺰﻨﻣ ﻲﻓ ﺎﺘﻗﺆﻣ ﻩﺩﺎﻌﺑﺇ ﺡﺮﺘﻗﺃ",
+        label: "ﺔﺋﺪﻬﺘﻠﻟ ﺎﺘﻗﺆﻣ ﻪﺘﻴﺒﻟ ﻩﺩﺎﻌﺑﺇ ﺡﺮﺘﻗﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: -1,
@@ -2820,23 +2834,6 @@ pub static S14_CHOICES: &[ChoiceDef] = &[
         },
         journal: 50,
     },
-    ChoiceDef {
-        label: "ﺮﻀﺤﻤﻟﺍ ﻊﻗﻭﺃﻭ ﺖﻤﺼﻟﺍ ﻡﺰﺘﻟﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: 0,
-            insight: 0,
-            boundaries: 0,
-            human: -4,
-            kamal: 0,
-            mansour: 0,
-            ruler: 0,
-            tariq: 0,
-            set_flags: 4,
-            clear_flags: 0,
-        },
-        journal: 51,
-    },
 ];
 
 pub static S15_BEATS: &[BeatDef] = &[
@@ -2846,9 +2843,9 @@ pub static S15_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "flag_salem_free",
         lines: &[
-            "ﻲﻓ ﻊﻤﻘﻟﺍ ﺔﺒﻴﻫ ﺮﺴﻛ ﺲﻣﺃ ﻢﻟﺎﺳ ﻰﻄﺳﻷﺍ ﻊﻣ ﻲﻓﻮﻗﻭ",
-            "ﺕﺮﺻ ﻲﻨﻧﺃ ﻙﺭﺩﺃ ﻲﻨﻨﻜﻟ ،ﻝﺎﻤﻌﻟﺍ ﺕﺎﻳﻮﻨﻌﻣ ﻊﻓﺭﻭ ﺔﺷﺭﻮﻟﺍ",
-            ".ﺕﺎﻔﻠﻤﻟﺍﻭ ﺢﻴﺗﺎﻔﻤﻟﺍ ﻥﻮﻜﻠﻤﻳ ﻦﻣ ﻪﺟﻭ ﻲﻓ ﺎﻣﺎﻤﺗ ﺍﺪﻴﺣﻭ",
+            "ﻝﺎﻤﻛ ﻦﻜﻟ ،ﻢﻟﺎﺳ ﺲﺒﺣ ﺭﺍﺮﻗ ﺲﻣﺃ ﻲﺿﺍﺮﺘﻋﺍ ﻒﻗﻭﺃ",
+            "ﺕﺭﺎﺻ ﺕﺍﺮﻤﻤﻟﺍﻭ ،ﺡﺎﺒﺼﻟﺍ ﺬﻨﻣ ﻲﻧﺎﻤﻠﻜﻳ ﻢﻟ ﺭﻮﺼﻨﻣﻭ",
+            ".ﺍﺮﺗﻮﺗﻭ ﺓﺩﻭﺮﺑ ﺮﺜﻛﺃ",
         ],
     },
     BeatDef {
@@ -2857,9 +2854,9 @@ pub static S15_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "flag_salem_arrested",
         lines: &[
-            "ﻢﻟ ،ﺲﻣﺃ ﻢﻟﺎﺳ ﻰﻄﺳﻷﺍ ﻰﻠﻋ ﻥﺰﺨﻤﻟﺍ ﺏﺎﺑ ﻖﻠﻏﺃ ﺬﻨﻣ",
-            "ﻰﻠﻋ ﻞﻴﻘﺛ ﺖﻤﺻ ﻢﻴﺧ ؛ﻲﻨﻴﻋ ﻲﻓ ﺪﺣﺍﻭ ﻞﻣﺎﻋ ﺮﻈﻨﻳ",
-            ".ﻢﻬﻨﺠﺳ ﻲﻓ ﺎﻜﻳﺮﺷ ﺖﺤﺒﺻﺃ ﻲﻨﻧﺄﻛ ﺔﺷﺭﻮﻟﺍ",
+            "ﻞﻣﺎﻋ ﻊﻓﺮﻳ ﻢﻟ ،ﺲﻣﺃ ﻢﻟﺎﺳ ﻰﻠﻋ ﻥﺰﺨﻤﻟﺍ ﺏﺎﺑ ﻖﻠﻏﺃ ﺬﻨﻣ",
+            "ﻲﺒﺘﻜﻣ ﻰﻟﺇ ﺮﻤﻤﻟﺍ ﺭﺎﺻﻭ ،ﺔﺷﺭﻮﻟﺍ ﻲﻓ ﻱﻮﺤﻧ ﻪﻴﻨﻴﻋ ﺪﺣﺍﻭ",
+            ".ﺎﻣﺎﻤﺗ ﺎﻴﻟﺎﺧ",
         ],
     },
     BeatDef {
@@ -2880,9 +2877,10 @@ pub static S15_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "any",
         lines: &[
-            ":ﻒﺳﻮﻳ ﺎﻳ ﺏﺭﺎﻘﻟﺍ ﻲﻓ ﻚﻣﺪﻗ ﻊﻀﺗ ﻥﺃ ﻞﺒﻗ ﻚﺴﻔﻧ ﻝﺄﺳﺍ",
-            "ﻪﻨﺠﺳ ﻥﺍﻮﻨﻋ ﺮﻴﻐﻳ ﻡﺃ ،ﻪﺴﻔﻧ ﺮﻴﻐﻳ ﺏﺮﻬﻳ ﻦﻣ ﻞﻫ",
-            "؟ﺐﺴﺤﻓ",
+            "ﻮﺤﻧ ﺮﻴﺸﻳﻭ ﺐﻳﺮﻘﻟﺍ ﺭﻮﺴﻟﺍ ﺪﻨﻋ ﻦﺴﺣ ﺦﻴﺸﻟﺍ ﻒﻘﻳ",
+            "ﺪﻌﺑ ﻞﺼﻳ ﺭﺎﻄﻘﻟﺍ» :ﺎﻨﻔﻠﺧ ﺔﺘﻓﺎﺨﻟﺍ ﺔﻄﺤﻤﻟﺍ ﺀﺍﻮﺿﺃ",
+            "ﺩﺎﻴﺼﻟﺍ .ﺔﻠﻴﻠﻟﺍ ﺩﺭﺎﺑ ﺔﻋﺮﺘﻟﺍ ﻲﻓ ﺀﺎﻤﻟﺍﻭ ،ﻒﺳﻮﻳ ﺎﻳ ﻦﻴﻣﻮﻳ",
+            "«.ﻼﻳﻮﻃ ﺮﻈﺘﻨﻳ ﻦﻟ",
         ],
     },
     BeatDef {
@@ -2891,33 +2889,16 @@ pub static S15_BEATS: &[BeatDef] = &[
         expr: 2,
         variant: "any",
         lines: &[
-            "ﺔﻄﺤﻤﻟﺍ ﺀﺍﻮﺿﺃ ﻰﻟﺇﻭ ﺔﻃﻮﺑﺮﻤﻟﺍ ﻲﺘﺒﻴﻘﺣ ﻰﻟﺇ ﺮﻈﻧﺃ",
-            "ﻲﻓ ،ﻕﺭﺎﻃ ﻲﻓ ،ﺔﻨﻣﺁ ﻲﻓ ،ﺓﺮﻫﺎﻘﻟﺍ ﻲﻓ ﺮﻜﻓﺃ :ﺓﺪﻴﻌﺒﻟﺍ",
-            "ﻥﺃ ﺪﻳﺭﺃ ﻱﺬﻟﺍ ﻞﺟﺮﻟﺍ ﻲﻓﻭ ،ﻩﺎﻧﺬﻘﻧﺃ ﻱﺬﻟﺍ ﻰﻤﺤﻟﺍ ﻞﻔﻃ",
-            ".ﺩﻮﻋﺃ ﻦﻴﺣ ﻪﻧﻮﻛﺃ",
+            "ﻕﻮﻓ ﺪﺘﺸﻳ ﺏﺎﺒﻀﻟﺍ ﻥﺃ ﻩﺪﻴﺑ ﺮﻴﺸﻳﻭ ﻞﺒﺤﻟﺍ ﻂﺑﺮﻳ ﺩﺎﻴﺼﻟﺍ",
+            "ﺐﺘﻜﻤﻟﺍ ﻲﻓﻭ ،ﻲﻣﺪﻗ ﺪﻨﻋ ﺓﺰﻫﺎﺟ ﻲﺘﺒﻴﻘﺣ .ﺔﻋﺮﺘﻟﺍ",
+            "ﻦﻣ ﺏﺮﺘﻘﺗ ﺱﺮﺤﻟﺍ ﺕﺍﻮﺻﺃﻭ ،ﺪﻌﺑ ﻖﻠﻐﺗ ﻢﻟ ﺕﺎﻔﻠﻣ",
+            ".ﺭﻮﺴﻟﺍ",
         ],
     },
 ];
 pub static S15_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﺭﻮﻣﻷﺍ ﺕﺀﺎﺳ ﺍﺫﺇ ﺍﺮﺳ ﺏﺮﻬﻠﻟ ﺪﻌﺘﺳﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: 0,
-            insight: -4,
-            boundaries: 0,
-            human: -2,
-            kamal: 0,
-            mansour: 0,
-            ruler: 0,
-            tariq: 0,
-            set_flags: 16,
-            clear_flags: 0,
-        },
-        journal: 52,
-    },
-    ChoiceDef {
-        label: "ﺔﻄﺤﻤﻟﺍ ﻰﻟﺇ ﺩﻮﻋﺃﻭ ﺔﺒﻴﻘﺤﻟﺍ ﻖﻠﻏﺃ",
+        label: "ﺔﻄﺤﻤﻟﺍ ﻰﻟﺇ ﺩﻮﻋﺃﻭ ﻲﺘﺒﻴﻘﺣ ﻞﻤﺣﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 1,
@@ -2933,6 +2914,23 @@ pub static S15_CHOICES: &[ChoiceDef] = &[
         },
         journal: 53,
     },
+    ChoiceDef {
+        label: "ﺔﻠﻴﻠﻟﺍ ﺓﺭﺩﺎﻐﻤﻟﺍ ﻰﻠﻋ ﺩﺎﻴﺼﻟﺍ ﻊﻣ ﻖﻔﺗﺃ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: 0,
+            insight: -4,
+            boundaries: 0,
+            human: -2,
+            kamal: 0,
+            mansour: 0,
+            ruler: 0,
+            tariq: 0,
+            set_flags: 16,
+            clear_flags: 0,
+        },
+        journal: 52,
+    },
 ];
 
 pub static S16_BEATS: &[BeatDef] = &[
@@ -2940,22 +2938,20 @@ pub static S16_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_0",
+        variant: "prev_1",
         lines: &[
-            "ﻲﻓ ﺮﻜﻓﺃ ﺎﻧﺃﻭ ﻞﺠﻋ ﻰﻠﻋ ﻲﻗﺍﺭﻭﺃ ﻊﻤﺟﺃ ﺖﻨﻛ ﺎﻤﻨﻴﺑ",
-            "ﺔﻄﺤﻤﻟﺍ ﻥﻮﻜﺳ ﻖﻳﺮﺤﻟﺍ ﺕﺎﺧﺮﺻ ﻖﺸﺗ ،ﻲﻠﻴﻠﻟﺍ ﺏﺭﺎﻘﻟﺍ",
-            ".ﺏﺮﻬﻟﺍ ﻦﻋ ﺓﺮﻜﻓ ﻞﻛ ﺩﺪﺒﺗﻭ",
+            "ﺓﺭﺩﺎﻐﻤﻠﻟ ﺍﺩﺍﺪﻌﺘﺳﺍ ﻞﺠﻋ ﻰﻠﻋ ﻲﻗﺍﺭﻭﺃ ﻊﻤﺟﺃ ﺖﻨﻛ ﺎﻤﻨﻴﺑ",
+            ".ﺔﻄﺤﻤﻟﺍ ﻥﻮﻜﺳ ﻖﻳﺮﺤﻟﺍ ﺕﺎﺧﺮﺻ ﻖﺸﺗ ،ﺩﺎﻴﺼﻟﺍ ﻊﻣ",
         ],
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_1",
+        variant: "prev_0",
         lines: &[
-            "ﺔﻬﺟﺍﻮﻤﻟ ﺀﺎﻘﺒﻟﺍ ﺕﺭﺮﻗﻭ ﺔﻄﺤﻤﻟﺍ ﻰﻟﺇ ﺕﺪﻋ ﻥﺇ ﺎﻣ",
-            "ﺐﻠﻗ ﻲﻓ ﺓﺄﺠﻓ ﺐﻬﻠﻟﺍ ﺔﻨﺴﻟﺃ ﺖﻠﻌﺘﺷﺍ ﻰﺘﺣ ،ﺏﺎﺴﺤﻟﺍ",
-            ".ﻲﺴﻴﺋﺮﻟﺍ ﻰﻨﺒﻤﻟﺍ",
+            "ﺖﻠﻌﺘﺷﺍ ﻰﺘﺣ ﺔﻄﺤﻤﻟﺍ ﻲﻓ ﻲﺘﻓﺮﻏ ﻰﻟﺇ ﺕﺪﻋ ﻥﺇ ﺎﻣ",
+            ".ﻲﺴﻴﺋﺮﻟﺍ ﻰﻨﺒﻤﻟﺍ ﺐﻠﻗ ﻲﻓ ﺓﺄﺠﻓ ﺐﻬﻠﻟﺍ ﺔﻨﺴﻟﺃ",
         ],
     },
     BeatDef {
@@ -2996,24 +2992,7 @@ pub static S16_BEATS: &[BeatDef] = &[
 ];
 pub static S16_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﺕﺎﻔﻠﻤﻟﺍ ﻙﺮﺗﺃﻭ ﺮﺴﻳﻷﺍ ﺡﺎﻨﺠﻠﻟ ﻊﻓﺪﻧﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: 3,
-            insight: 0,
-            boundaries: 0,
-            human: 4,
-            kamal: 0,
-            mansour: 0,
-            ruler: 0,
-            tariq: 0,
-            set_flags: 8,
-            clear_flags: 0,
-        },
-        journal: 54,
-    },
-    ChoiceDef {
-        label: "ﻻﻭﺃ ﺕﺎﻔﻠﻤﻟﺍ ﻕﻭﺪﻨﺻ ﻒﻄﺧﺃ",
+        label: "408 ﺕﺎﻔﻠﻣ ﺫﺎﻘﻧﻹ ﻦﻤﻳﻷﺍ ﺡﺎﻨﺠﻠﻟ ﻊﻓﺪﻧﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: -4,
@@ -3028,6 +3007,23 @@ pub static S16_CHOICES: &[ChoiceDef] = &[
             clear_flags: 8,
         },
         journal: 55,
+    },
+    ChoiceDef {
+        label: "ﺾﻳﺮﻤﻟﺍﻭ ﻕﺭﺎﻃ ﺫﺎﻘﻧﻹ ﺓﺩﺎﻴﻌﻠﻟ ﻊﻓﺪﻧﺃ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: 3,
+            insight: 0,
+            boundaries: 0,
+            human: 4,
+            kamal: 0,
+            mansour: 0,
+            ruler: 0,
+            tariq: 0,
+            set_flags: 8,
+            clear_flags: 0,
+        },
+        journal: 54,
     },
 ];
 
@@ -3061,9 +3057,8 @@ pub static S17_BEATS: &[BeatDef] = &[
         variant: "any",
         lines: &[
             "ﻝﻭﻷ ﺔﻳﻮﻜﻣ ﺔﻔﻴﻈﻧ ﺔﻟﺪﺑ ﻲﻓ ﻝﺎﻤﻛ ﺭﻮﺘﻛﺪﻟﺍ ﻲﻟﺇ ﺝﺮﺨﻳ",
-            "ﺽﺭﺃ ﻲﻄﻐﻳ ﻝﺍﺯ ﺎﻣ ﺩﺎﻣﺮﻟﺍﻭ ،ﺎﻣﻮﻳ ﻦﻳﺮﺸﻋ ﺬﻨﻣ ﺓﺮﻣ",
-            "ﻪﺑﺎﻄﺧ ﺪﻋﺃ ﻱﺬﻟﺍ ﻞﺟﺮﻟﺍ ﺔﻣﺎﺴﺘﺑﺍ ﻢﺴﺘﺒﻳ .ﺔﺣﺎﺴﻟﺍ",
-            ".ﺎﻔﻠﺳ ﻒﺤﺼﻠﻟ",
+            "ﺔﻨﺠﻠﻟ ﻩﺪﻋﺃ ﺐﺗﺮﻣ ﻒﻠﻤﺑ ﻚﺴﻤﻳﻭ ،ﺎﻣﻮﻳ ﻦﻳﺮﺸﻋ ﺬﻨﻣ ﺓﺮﻣ",
+            ".ﺔﺣﺎﺴﻟﺍ ﺽﺭﺃ ﻲﻄﻐﻳ ﺩﺎﻣﺮﻟﺍ ﻝﺍﺯ ﺎﻣ ﺎﻤﻨﻴﺑ ﺶﻴﺘﻔﺘﻟﺍ",
         ],
     },
     BeatDef {
@@ -3107,32 +3102,15 @@ pub static S17_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "any",
         lines: &[
-            "ﻱﺬﻟﺍ ﻞﺟﺮﻟﺍ ﻦﻋ ﻉﺎﻨﻗ ﺮﺧﺁ ﺎﻬﻴﻓ ﻂﻘﺴﻳ ﺔﻳﺭﺎﻋ ﺔﻈﺤﻟ",
-            "ﻪﺘﻟﺪﺑ ﺢﻓﺎﺻﺃ ﻥﺃ ﺎﻣﺇ ؛ﺮﻄﻤﻟﺍ ﺖﺤﺗ ﺱﺎﻨﻟﺍ ﻢﺳﺎﺑ ﻒﺘﻫ",
-            ".ﺥﺍﺮﺻ ﻥﻭﺩ ﺔﻘﻴﻘﺤﻟﺎﺑ ﻪﻬﺟﺍﻭﺃ ﻭﺃ ،ﺔﻔﻴﻈﻨﻟﺍ",
+            "ﻝﺎﻤﻋ ﺕﻮﺻﻭ ،ﻱﻮﺤﻧ ﺔﻛﺮﺘﺸﻤﻟﺍ ﺓﺮﻛﺬﻤﻟﺎﺑ ﻩﺪﻳ ﻝﺎﻤﻛ ﺪﻤﻳ",
+            "ﻞﺼﻴﺳ ﺭﺎﻄﻘﻟﺍ .ﻢﻣﺮﻤﻟﺍ ﺮﺴﺠﻟﺍ ﺔﻬﺟ ﻦﻣ ﻊﻔﺗﺮﻳ ﺔﻧﺎﻴﺼﻟﺍ",
+            ".ﺕﺍﺩﺎﻬﺸﻟﺍ ﻖﻴﺴﻨﺘﻟ ﺔﻴﻧﺎﺛ ﺔﺻﺮﻓ ﻰﻘﺒﺗ ﻦﻟﻭ ،ﺮﺠﻔﻟﺍ ﺪﻨﻋ",
         ],
     },
 ];
 pub static S17_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﻲﻟﻮﻄﺒﻟﺍ ﺮﻳﺮﻘﺘﻟﺍ ﻰﻠﻋ ﻖﻓﺍﻭﺃﻭ ﻪﺤﻓﺎﺻﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: -3,
-            insight: 0,
-            boundaries: 0,
-            human: -4,
-            kamal: 4,
-            mansour: 0,
-            ruler: 0,
-            tariq: 0,
-            set_flags: 0,
-            clear_flags: 0,
-        },
-        journal: 56,
-    },
-    ChoiceDef {
-        label: "ﺥﺍﺮﺻ ﻥﻭﺩ ﺔﻘﻴﻘﺤﻟﺎﺑ ﻪﻬﺟﺍﻭﺃ",
+        label: "ﺔﻨﺠﻠﻟ ﻲﺘﻳﺍﻭﺮﺑ ﻚﺴﻤﺗﺃﻭ ﻪﺗﺮﻛﺬﻣ ﺾﻓﺭﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 0,
@@ -3148,6 +3126,23 @@ pub static S17_CHOICES: &[ChoiceDef] = &[
         },
         journal: 57,
     },
+    ChoiceDef {
+        label: "ﺔﻨﺠﻠﻟ ﻙﺮﺘﺸﻤﻟﺍ ﺮﻳﺮﻘﺘﻟﺍ ﻰﻠﻋ ﻖﻓﺍﻭﺃ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: -3,
+            insight: 0,
+            boundaries: 0,
+            human: -4,
+            kamal: 4,
+            mansour: 0,
+            ruler: 0,
+            tariq: 0,
+            set_flags: 0,
+            clear_flags: 0,
+        },
+        journal: 56,
+    },
 ];
 
 pub static S18_BEATS: &[BeatDef] = &[
@@ -3155,22 +3150,21 @@ pub static S18_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_0",
+        variant: "prev_1",
         lines: &[
-            "ﻞﺧﺩﺃ ﺎﻧﺃﻭ ﻲﻔﻛ ﻰﻠﻋ ﻞﻘﺜﻳ ﻝﺎﻤﻛ ﺔﺤﻓﺎﺼﻣ ﺀﻑﺩ ﻝﺍﺯ ﺎﻣ",
-            "ﺔﺼﻘﻟﺍ ﻰﻠﻋ ﻡﻭﺎﺳﺃ ﺕﺃﺪﺑ ﻲﻨﻧﺃ ﻙﺭﺩﺃ ؛ﻑﺍﺮﻐﻠﺘﻟﺍ ﺔﻓﺮﻏ",
-            ".ﺭﺎﻄﻘﻟﺍ ﻞﺼﻳ ﻥﺃ ﻞﺒﻗ",
+            "ﻲﻓ ﻝﺎﻤﻛ ﻊﻣ ﻙﺮﺘﺸﻤﻟﺍ ﺮﻳﺮﻘﺘﻟﺍ ﻰﻠﻋ ﺖﻘﻓﺍﻭ ﻥﺃ ﺪﻌﺑ",
+            "ﺔﻴﻘﺑ ﻊﻤﺟﻷ ﻑﺍﺮﻐﻠﺘﻟﺍ ﺔﻓﺮﻏ ﻰﻟﺇ ﺖﻬﺠﺗﺍ ،ﺔﺣﺎﺴﻟﺍ",
+            ".ﺭﺎﻄﻘﻟﺍ ﻝﻮﺻﻭ ﻞﺒﻗ ﻲﻗﺍﺭﻭﺃ",
         ],
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_1",
+        variant: "prev_0",
         lines: &[
-            "ﻕﺮﻓ ﻻ ﻥﺄﺑ ﻪﺘﻬﺟﺍﻭ ﻥﺃ ﺪﻌﺑ ﺔﺣﺎﺴﻟﺍ ﻲﻓ ﻝﺎﻤﻛ ﺖﻛﺮﺗ",
-            "ﻖﻠﻏﻷ ﻑﺍﺮﻐﻠﺘﻟﺍ ﺔﻓﺮﻏ ﻰﻟﺇ ﺖﻬﺠﺗﺍ ﻢﺛ ؛ﻢﺘﺳﺭ ﻦﻴﺑﻭ ﻪﻨﻴﺑ",
-            ".ﺔﻄﺤﻤﻟﺍ ﻲﻓ ﺏﺎﺴﺣ ﺮﺧﺁ",
+            "ﻪﺗﺮﻛﺬﻣ ﺖﻀﻓﺭ ﻥﺃ ﺪﻌﺑ ﺔﺣﺎﺴﻟﺍ ﻲﻓ ﻝﺎﻤﻛ ﺖﻛﺮﺗ",
+            ".ﻑﺍﺮﻐﻠﺘﻟﺍ ﺔﻓﺮﻏ ﻰﻟﺇ ﺖﻬﺠﺗﺍ ﻢﺛ ،ﺔﻛﺮﺘﺸﻤﻟﺍ",
         ],
     },
     BeatDef {
@@ -3215,14 +3209,14 @@ pub static S18_BEATS: &[BeatDef] = &[
         lines: &[
             "ﺔﻨﺤﺸﻟﺍ ﺔﺼﻴﻟﻮﺑ ﻦﻣ ﺔﻠﻣﺎﻛ ﺔﻴﻃﺎﻴﺘﺣﺍ ﺔﺨﺴﻧ ﻱﺪﻨﻋ",
             "ﻝﺎﻤﻛ ﻞﻘﻧ ﻒﻠﻣ ﺎﻬﻌﻣﻭ ،ﻲﻧﺪﻌﺴﻟﺍ ﻱﺮﻜﺑ ﻊﻴﻗﻮﺘﺑ 408",
-            "ﺎﻬﺑ ﺮﺘﺷﺍﻭ ،ﺭﺎﻄﻘﻟﺍ ﻰﻟﺇ ﺎﻬﺑ ﺪﻌﺻﺍﻭ ﺎﻫﺬﺧ .ﻲﺒﻳﺩﺄﺘﻟﺍ",
-            ".ﻚﻠﺒﻘﺘﺴﻣﻭ ﻚﺴﻔﻧ",
+            "ﺎﻬﺑ ﺪﻌﺘﺳﺍﻭ ،ﺭﺎﻄﻘﻟﺍ ﻰﻟﺇ ﺎﻬﺑ ﺪﻌﺻﺍﻭ ﺎﻫﺬﺧ .ﻲﺒﻳﺩﺄﺘﻟﺍ",
+            ".ﻚﻠﺒﻘﺘﺴﻣﻭ ﻚﻤﺳﺍ",
         ],
     },
 ];
 pub static S18_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﺓﺭﺍﺮﻤﺑ ﻢﺴﺘﺑﺃﻭ ﺔﺨﺴﻨﻟﺍ ﺬﺧﺁ",
+        label: "ﻲﻘﺣ ﻥﺎﻤﻀﻟ ﺔﻴﻃﺎﻴﺘﺣﻻﺍ ﺔﺨﺴﻨﻟﺍ ﺬﺧﺁ",
         requires_took_deal: false,
         effects: Effects {
             justice: -2,
@@ -3265,8 +3259,8 @@ pub static S19_BEATS: &[BeatDef] = &[
         variant: "prev_0",
         lines: &[
             "ﻲﻓ ﺮﻘﺘﺴﺗ 408 ﺔﻨﺤﺸﻟﺍ ﻒﻠﻤﻟ ﺔﻴﻃﺎﻴﺘﺣﻻﺍ ﺔﺨﺴﻨﻟﺍ",
-            "ﺏﺮﺿﺃ ﻥﺃ ﻲﻨﻨﻜﻤﻳ ﻞﻴﻘﺛ ﺡﻼﺳ ؛ﻲﻠﺧﺍﺪﻟﺍ ﻲﻔﻄﻌﻣ ﺐﻴﺟ",
-            ".ﺓﺪﺣﺍﻭ ﺔﻘﻴﻗﺩ ﻲﻓ ﺭﻮﺼﻨﻣﻭ ﻝﺎﻤﻛﻭ ﻱﺮﻜﺑ ﻪﺑ",
+            "ﻢﺴﺤﻟﺍ ﺔﻗﺭﻭ ﺎﻬﻧﺄﻛ ﺔﻠﻴﻘﺛ ،ﻲﻠﺧﺍﺪﻟﺍ ﻲﻔﻄﻌﻣ ﺐﻴﺟ",
+            ".ﺔﻨﺠﻠﻟﺍ ﻝﻮﺻﻭ ﻞﺒﻗ ﺓﺮﻴﺧﻷﺍ",
         ],
     },
     BeatDef {
@@ -3276,8 +3270,7 @@ pub static S19_BEATS: &[BeatDef] = &[
         variant: "prev_1",
         lines: &[
             "ﺞﻧﺮﻄﺸﻟﺍ ﺔﻌﻗﺭ ﻕﻮﻓ ﺔﻴﻃﺎﻴﺘﺣﻻﺍ ﺭﻮﺼﻨﻣ ﺔﺨﺴﻧ ﺖﻛﺮﺗ",
-            "ﻻ ﺕﺍﻮﻨﺳ ﺙﻼﺛ ﺬﻨﻣ ﺓﺮﻣ ﻝﻭﻷ ؛ﻦﻴﺘﻏﺭﺎﻓ ﻦﻳﺪﻴﺑ ﺖﻴﺸﻣﻭ",
-            ".ﺎﻬﺑ ﻲﻤﺘﺣﺃ ﻭﺃ ﺍﺪﺣﺃ ﺎﻬﺑ ﺰﺘﺑﺃ ﺔﻗﺭﻭ ﻲﺒﻴﺟ ﻲﻓ ﻞﻤﺣﺃ",
+            ".ﻒﻴﺻﺮﻟﺍ ﻮﺤﻧ ﻦﻴﺘﻏﺭﺎﻓ ﻦﻳﺪﻴﺑ ﺖﻴﺸﻣﻭ",
         ],
     },
     BeatDef {
@@ -3307,7 +3300,24 @@ pub static S19_BEATS: &[BeatDef] = &[
 ];
 pub static S19_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﻦﻴﻟﻭﺆﺴﻤﻟﺍ ﻲﻤﺤﺗ ﺔﻠﻣﺎﺠﻣ ﺓﺩﺎﻬﺷ ﻡﺪﻗﺃ",
+        label: "ﻲﺘﻟﺎﻘﺘﺳﺍ ﻊﺿﺃﻭ ﺔﻠﻣﺎﻛ ﻊﺋﺎﻗﻮﻟﺍ ﺽﺮﻋﺃ",
+        requires_took_deal: false,
+        effects: Effects {
+            justice: 3,
+            insight: 2,
+            boundaries: 1,
+            human: 3,
+            kamal: 0,
+            mansour: 0,
+            ruler: 0,
+            tariq: 0,
+            set_flags: 32,
+            clear_flags: 0,
+        },
+        journal: 62,
+    },
+    ChoiceDef {
+        label: "ﺀﻭﺪﻬﺑ ﻒﻠﻤﻟﺍ ﻖﻠﻐﺗ ﺔﺒﻀﺘﻘﻣ ﺓﺩﺎﻬﺷ ﻡﺪﻗﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: -2,
@@ -3324,7 +3334,7 @@ pub static S19_CHOICES: &[ChoiceDef] = &[
         journal: 60,
     },
     ChoiceDef {
-        label: "ﻊﻴﻤﺠﻟﺍ ﺮﻴﻣﺪﺘﻟ ﺎﻴﻣﺎﻘﺘﻧﺍ ﺎﻣﻮﺠﻫ ﻦﺷﺃ",
+        label: "ﺔﻳﺭﻮﻓ ﺔﺒﺳﺎﺤﻤﺑ ﺐﻟﺎﻃﺃﻭ ﻊﻴﻤﺠﻟﺍ ﻦﻳﺩﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: -3,
@@ -3340,23 +3350,6 @@ pub static S19_CHOICES: &[ChoiceDef] = &[
         },
         journal: 61,
     },
-    ChoiceDef {
-        label: "ﺔﻨﺠﻠﻟﺍ ﻡﺎﻣﺃ ﻼﻣﺎﻛ ﻖﺤﻟﺍ ﻝﻮﻗﺃ",
-        requires_took_deal: false,
-        effects: Effects {
-            justice: 3,
-            insight: 2,
-            boundaries: 1,
-            human: 3,
-            kamal: 0,
-            mansour: 0,
-            ruler: 0,
-            tariq: 0,
-            set_flags: 32,
-            clear_flags: 0,
-        },
-        journal: 62,
-    },
 ];
 
 pub static S20_BEATS: &[BeatDef] = &[
@@ -3364,22 +3357,11 @@ pub static S20_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_0",
-        lines: &[
-            "ﻒﻠﻣ ﺍﻭﻮﻃﻭ ﺔﻠﻣﺎﺠﻤﻟﺍ ﻲﺗﺩﺎﻬﺸﻟ ﺔﻨﺠﻠﻟﺍ ﻝﺎﺟﺭ ﻢﺴﺘﺑﺍ",
-            "ﻲﻨﻴﻋ ﻊﻓﺭﺃ ﻥﺃ ﻊﻄﺘﺳﺃ ﻢﻟ ﺎﻤﻨﻴﺑ ؛ﺀﻭﺪﻬﺑ 408 ﺔﻨﺤﺸﻟﺍ",
-            ".ﻒﻴﺻﺮﻟﺍ ﻰﻠﻋ ﻦﻴﻔﻗﺍﻮﻟﺍ ﺔﻄﺤﻤﻟﺍ ﻞﻫﺃ ﻩﻮﺟﻭ ﻲﻓ",
-        ],
-    },
-    BeatDef {
-        speaker: "",
-        portrait: "",
-        expr: 0,
         variant: "prev_1",
         lines: &[
-            "ﻲﻨﻨﻜﻟ ،ﻊﻴﻤﺠﻟﺍ ﻰﻠﻋ ﻒﻴﻨﻌﻟﺍ ﻲﻣﻮﺠﻬﺑ ﺔﻋﺎﻘﻟﺍ ﺕﺯﺰﻫ",
-            "ﻝﻮﺤﺗ ﻦﻴﺣ ﻢﻬﺴﻔﻧﺃ ﻝﺎﻤﻌﻟﺍ ﻥﻮﻴﻋ ﻲﻓ ﻑﻮﺨﻟﺍ ﺖﻳﺃﺭ",
-            ".ﺭﺄﺛ ﻦﻴﻜﺳ ﻰﻟﺇ ﻲﻧﺎﺴﻟ ﻰﻠﻋ ﻝﺪﻌﻟﺍ",
+            "ﻲﺗﺩﺎﻬﺷ ﺪﻌﺑ 408 ﺔﻨﺤﺸﻟﺍ ﻒﻠﻣ ﺔﻨﺠﻠﻟﺍ ﻝﺎﺟﺭ ﻯﻮﻃ",
+            "ﻦﻣ ﺭﺎﻄﻘﻟﺍ ﻥﻮﺒﻗﺍﺮﻳ ﺔﻄﺤﻤﻟﺍ ﻞﻫﺃ ﻞﻇ ﺎﻤﻨﻴﺑ ،ﺔﺒﻀﺘﻘﻤﻟﺍ",
+            ".ﺖﻤﺼﺑ ﻒﻴﺻﺮﻟﺍ ﺮﺧﺁ",
         ],
     },
     BeatDef {
@@ -3388,10 +3370,20 @@ pub static S20_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "prev_2",
         lines: &[
-            "ﻥﺎﺧ ﻦﻣ ﻞﻛ ﻲﻓﻭ 408 ﺔﻨﺤﺸﻟﺍ ﻲﻓ ﻼﻣﺎﻛ ﻖﺤﻟﺍ ﺖﻠﻗ",
-            "ﺕﺮﺴﺧ .ﺔﻟﻭﺎﻄﻟﺍ ﻰﻠﻋ ﻲﺘﻟﺎﻘﺘﺳﺍ ﺖﻌﺿﻭﻭ ،ﺔﻧﺎﻣﻷﺍ",
-            "ﺙﻼﺛ ﺬﻨﻣ ﻰﻟﻭﻷﺍ ﺓﺮﻤﻠﻟ ﺖﺴﻔﻨﺗ ﻲﻨﻨﻜﻟ ،ﺔﻠﻬﺴﻟﺍ ﺔﻴﻗﺮﺘﻟﺍ",
-            ".ﺪﻴﻗ ﻼﺑ ﺕﺍﻮﻨﺳ",
+            "ﻩﻮﺟﻭ ﻦﻜﻟ ،ﻊﻴﻤﺠﻠﻟ ﺓﺩﺎﺤﻟﺍ ﻲﺘﻧﺍﺩﺈﺑ ﺔﻋﺎﻘﻟﺍ ﺖﻜﺑﺭﺃ",
+            "ﻂﺳﻭ ﺮﻛﺬﺗ ﻢﻫﺀﺎﻤﺳﺃ ﻥﻮﻌﻤﺴﻳ ﻢﻫﻭ ﺖﺸﻤﻜﻧﺍ ﻝﺎﻤﻌﻟﺍ",
+            ".ﺔﻔﺻﺎﻌﻟﺍ",
+        ],
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "prev_0",
+        lines: &[
+            "ﺖﻌﺿﻭﻭ 408 ﺔﻨﺤﺸﻟﺍ ﻒﻠﻣ ﻲﻓ ﺔﻠﻣﺎﻛ ﻊﺋﺎﻗﻮﻟﺍ ﺖﺿﺮﻋ",
+            "ﺖﺟﺮﺧﻭ ﻲﺘﺒﻴﻘﺣ ﺖﻠﻤﺣ ﻢﺛ ،ﺔﻟﻭﺎﻄﻟﺍ ﻰﻠﻋ ﻲﺘﻟﺎﻘﺘﺳﺍ",
+            ".ﻒﻴﺻﺮﻟﺍ ﻰﻟﺇ",
         ],
     },
     BeatDef {
@@ -3402,8 +3394,7 @@ pub static S20_BEATS: &[BeatDef] = &[
         lines: &[
             "ﺭﺎﻄﻘﻟﺍﻭ ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﻒﻴﺻﺭ ﻰﻠﻋ ﻞﻳﻮﻃ ﺖﻤﺻ ﻢﻴﺨﻳ",
             "ﺔﻄﺤﻤﻟﺍ ﺮﺘﻓﺩﻭ ،ﻲﻔﺘﻛ ﻰﻠﻋ ﻲﺘﺒﻴﻘﺣ .ﻙﺮﺤﺘﻠﻟ ﺪﻌﺘﺴﻳ",
-            "ﺎﻬﻠﻛ ﻩﺮﺗﺎﻓﺩ ﻲﺒﻠﻗ ﺢﺘﻔﻳ ﺔﻈﺤﻠﻟﺍ ﻩﺬﻫ ﻲﻓﻭ ؛ﻱﺪﻳ ﻦﻴﺑ",
-            ".ﺎﻣﻮﻳ ﻦﻳﺮﺸﻋﻭ ﺪﺣﺍﻭ ﺪﻌﺑ ﺕﺮﺻ ﻦﻣ ﻯﺮﻴﻟ",
+            ".ﻱﺩﺍﻮﻟﺍ ﻕﻮﻓ ﻊﻔﺗﺮﺗ ﺓﺭﺩﺎﻐﻤﻟﺍ ﺓﺭﺎﻔﺻﻭ ،ﻱﺪﻳ ﻦﻴﺑ",
         ],
     },
     BeatDef {
