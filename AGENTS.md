@@ -12,12 +12,12 @@ MindPalace: deterministic 60 Hz, strict JSON scenes.
 ## Commands
 
 - `mp capabilities --json` / `mp help search "<phrase>" --json`
-- `mp new <dir> --name <N> [--template empty|2d-arcade|rust|luau]`
+- Pipeline: `python3 tools/shape_story.py && python3 tools/build_scene.py && python3 tools/process_assets.py --bake && python3 tools/make_replays.py`
 - `mp validate|map|check <dir> --json`
 - `mp sim <dir> --ticks 600 --seed 42 [--expect <hash>] --json`
 - `mp scene set|patch <file> ... --expect-rev <r> --dry-run --json` / `undo`
 - `mp doctor <dir> --api-diff --json`
-- `mp snap --scene scenes/main.scene.json --json --out frame.png`
+- `mp snap --scene main.scene.json --json --out frame.png`
 - `mp build android --release --apk --aab --json`
 
 Tasks: `.agents/skills/mindpalace/SKILL.md`.
