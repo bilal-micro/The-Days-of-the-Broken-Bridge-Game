@@ -109,6 +109,7 @@ pub fn choose(state: &mut GameState, choice_pos: usize) -> Flow {
     }
     state.scene = (scene_idx + 1) as u8;
     state.beat = 0;
+    state.max_beat_reached = 0;
     Flow::NextScene
 }
 

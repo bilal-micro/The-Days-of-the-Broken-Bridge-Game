@@ -16,12 +16,14 @@ const SCREENS: [(&str, Screen); 5] = [
     ("ending_screen", Screen::Ending),
 ];
 
-const TRACKED: [&str; 15] = [
+const TRACKED: [&str; 17] = [
     "start_btn",
     "continue_btn",
     "about_btn",
     "journal_btn",
     "mute_btn",
+    "beat_prev_btn",
+    "beat_next_btn",
     "choice_1",
     "choice_2",
     "choice_3",
@@ -33,6 +35,10 @@ const TRACKED: [&str; 15] = [
     "ending_restart_btn",
     "ending_title_btn",
 ];
+
+const UI_BEAT_PREV: &str = "ﻖﺑﺎﺴﻟﺍ"; // السابق
+const UI_BEAT_NEXT: &str = "ﻲﻟﺎﺘﻟﺍ"; // التالي
+const UI_BEAT_CHOICES: &str = "ﺕﺍﺭﺎﻴﺘﺧﻻﺍ"; // الاختيارات
 
 const CHOICE_NAMES: [&str; 4] = ["choice_1", "choice_2", "choice_3", "choice_4"];
 
@@ -157,7 +163,24 @@ fn sync_game(app: &mut GameApp, rt: &Runtime) {
         },
     );
 
+    let total_beats = rt.beats.len().max(1);
+    let beat_idx = (rt.state.beat as usize).min(total_beats - 1);
+    let last_beat = total_beats - 1;
     let show = rt.choices_visible();
+    let choices_unlocked = rt.state.max_beat_reached >= last_beat;
+
+    let counter = format!("{total_beats} ﻦﻣ {}", beat_idx + 1);
+    app.ui_set_label("beat_counter_label", &counter);
+    app.ui_set_label("beat_prev_btn", UI_BEAT_PREV);
+    app.ui_set_disabled("beat_prev_btn", beat_idx == 0);
+    let next_label = if !show && beat_idx < last_beat && choices_unlocked {
+        UI_BEAT_CHOICES
+    } else {
+        UI_BEAT_NEXT
+    };
+    app.ui_set_label("beat_next_btn", next_label);
+    app.ui_set_disabled("beat_next_btn", show);
+
     app.ui_set_visible("choices_hint_wrap", show);
     app.ui_set_visible("choices_hint", show);
     if show {
@@ -187,6 +210,7 @@ fn sync_game(app: &mut GameApp, rt: &Runtime) {
             }
             None => {
                 app.ui_set_visible(name, false);
+                app.ui_set_disabled(name, true);
             }
         }
     }

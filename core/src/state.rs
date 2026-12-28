@@ -75,6 +75,8 @@ pub struct Trust {
 pub struct GameState {
     pub scene: u8,
     pub beat: u8,
+    #[serde(skip)]
+    pub max_beat_reached: usize,
     pub meters: Meters,
     pub trust: Trust,
     pub ruler: u8,
@@ -98,6 +100,7 @@ impl GameState {
         Self {
             scene: 0,
             beat: 0,
+            max_beat_reached: 0,
             meters: Meters::default(),
             trust: Trust::default(),
             ruler: 0,

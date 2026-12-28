@@ -22,6 +22,8 @@ enum Action {
     JournalPrev,
     JournalNext,
     Mute,
+    BeatPrev,
+    BeatNext,
     Choice(usize),
     Restart,
     ToTitle,
@@ -89,6 +91,15 @@ impl Runtime {
             && (self.state.beat as usize) + 1 >= self.beats.len()
     }
 
+    #[cfg(test)]
+    pub fn reveal_done(&self) -> bool {
+        self.reveal_done
+    }
+
+    fn mark_beat_reached(&mut self) {
+        self.state.max_beat_reached = self.state.max_beat_reached.max(self.state.beat as usize);
+    }
+
     fn meta(&self) -> MetaState {
         MetaState {
             unlocked_endings: self.state.unlocked_endings,
@@ -120,11 +131,44 @@ impl Runtime {
         let total = total_chars(beat);
         self.reveal_ticks = 0;
         self.reveal_done = instant || total == 0;
+        if self.reveal_done {
+            self.mark_beat_reached();
+        }
         self.dialogue_dirty = true;
         self.ui_dirty = true;
     }
 
-    fn start_new_game(&mut self, app: &mut GameApp) {
+    pub fn beat_prev(&mut self, app: &mut GameApp) {
+        if self.screen != Screen::Game || self.state.beat == 0 {
+            return;
+        }
+        self.state.beat -= 1;
+        self.enter_beat(app, true);
+        self.audio.cue(app, Cue::Advance, self.state.muted);
+    }
+
+    pub fn beat_next(&mut self, app: &mut GameApp) {
+        if self.screen != Screen::Game {
+            return;
+        }
+        if !self.reveal_done {
+            self.reveal_done = true;
+            self.mark_beat_reached();
+            self.dialogue_dirty = true;
+            self.ui_dirty = true;
+            self.audio.cue(app, Cue::Advance, self.state.muted);
+        } else if (self.state.beat as usize) + 1 < self.beats.len() {
+            self.state.beat += 1;
+            let already_seen = (self.state.beat as usize) <= self.state.max_beat_reached;
+            self.enter_beat(app, already_seen);
+            self.audio.cue(app, Cue::Advance, self.state.muted);
+            if self.has_save {
+                storage::persist_save(app, &self.state);
+            }
+        }
+    }
+
+    pub fn start_new_game(&mut self, app: &mut GameApp) {
         self.state.reset_run();
         self.screen = Screen::Game;
         self.state.scene = 0;
@@ -173,7 +217,7 @@ impl Runtime {
         self.ui_dirty = true;
     }
 
-    fn choose_visible(&mut self, app: &mut GameApp, pos: usize) {
+    pub fn choose_visible(&mut self, app: &mut GameApp, pos: usize) {
         if !self.choices_visible() {
             return;
         }
@@ -290,6 +334,8 @@ impl Runtime {
                 self.audio.cue(app, Cue::Tap, self.state.muted);
                 self.ui_dirty = true;
             }
+            Action::BeatPrev => self.beat_prev(app),
+            Action::BeatNext => self.beat_next(app),
             Action::Choice(index) => {
                 if self.screen == Screen::Game {
                     self.choose_visible(app, index);
@@ -319,6 +365,8 @@ impl Runtime {
             "journal_prev_btn" => Some(Action::JournalPrev),
             "journal_next_btn" => Some(Action::JournalNext),
             "mute_btn" => Some(Action::Mute),
+            "beat_prev_btn" => Some(Action::BeatPrev),
+            "beat_next_btn" => Some(Action::BeatNext),
             "choice_1" => Some(Action::Choice(0)),
             "choice_2" => Some(Action::Choice(1)),
             "choice_3" => Some(Action::Choice(2)),
@@ -374,26 +422,14 @@ impl Runtime {
     }
 
     fn update_game(&mut self, app: &mut GameApp, tapped: bool) {
+        if tapped {
+            self.beat_next(app);
+        }
         let scene = story_engine::current_scene(&self.state);
         let Some(beat) = self.beats.beat(scene, self.state.beat as usize) else {
             return;
         };
         let total = total_chars(beat);
-        if tapped {
-            if !self.reveal_done {
-                self.reveal_done = true;
-                self.dialogue_dirty = true;
-                self.ui_dirty = true;
-                self.audio.cue(app, Cue::Advance, self.state.muted);
-            } else if (self.state.beat as usize) + 1 < self.beats.len() {
-                self.state.beat += 1;
-                self.enter_beat(app, false);
-                self.audio.cue(app, Cue::Advance, self.state.muted);
-                if self.has_save {
-                    storage::persist_save(app, &self.state);
-                }
-            }
-        }
         if !self.reveal_done {
             self.reveal_ticks = self.reveal_ticks.saturating_add(1);
             if self.reveal_ticks.is_multiple_of(3) {
@@ -401,6 +437,7 @@ impl Runtime {
             }
             if (self.reveal_ticks as usize) * REVEAL_SPEED >= total {
                 self.reveal_done = true;
+                self.mark_beat_reached();
                 self.ui_dirty = true;
             }
             self.dialogue_dirty = true;
@@ -416,13 +453,7 @@ impl Runtime {
             } else {
                 Some((self.reveal_ticks as usize) * REVEAL_SPEED)
             };
-            let last = (self.state.beat as usize) + 1 >= self.beats.len();
-            let hint = if self.reveal_done && !last {
-                story::UI_HINT_TAP
-            } else {
-                ""
-            };
-            world::apply_dialogue(app, speaker, beat.lines, budget, hint);
+            world::apply_dialogue(app, speaker, beat.lines, budget, "");
             self.dialogue_dirty = false;
         }
     }
@@ -444,7 +475,8 @@ impl Runtime {
         let mut tapped = false;
         if !clicked && self.screen == Screen::Game {
             for touch in app.touch_events() {
-                if matches!(touch.phase, TouchPhase::Up) {
+                let in_chrome = touch.y <= 164.0 || (1476.0..=1560.0).contains(&touch.y);
+                if matches!(touch.phase, TouchPhase::Up) && !in_chrome {
                     tapped = true;
                 }
             }
