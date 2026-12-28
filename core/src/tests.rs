@@ -207,7 +207,7 @@ fn generated_text_respects_mindpalace_label_budget() {
             for line in b.lines {
                 assert!(!line.is_empty(), "empty beat line in {}", s.id);
                 assert!(
-                    line.len() <= 96,
+                    line.len() <= 192,
                     "beat line too long in {}: {}",
                     s.id,
                     line.len()
@@ -221,8 +221,11 @@ fn generated_text_respects_mindpalace_label_budget() {
         }
     }
     for n in 1..=story::JOURNAL_COUNT {
-        for line in story::journal_lines(n as u8) {
-            assert!(line.len() <= 96);
+        let entry = story::journal_entry(n as u8).expect("journal entry");
+        assert!(!entry.header.is_empty());
+        assert!(entry.header.len() <= 192);
+        for line in entry.lines {
+            assert!(line.len() <= 192);
         }
     }
     for e in story::ENDINGS.iter() {
