@@ -19,6 +19,8 @@ enum Action {
     AboutClose,
     JournalOpen,
     JournalClose,
+    JournalPrev,
+    JournalNext,
     Mute,
     Choice(usize),
     Restart,
@@ -31,6 +33,7 @@ pub struct Runtime {
     pub beats: BeatFilter,
     pub has_save: bool,
     pub ending: u8,
+    pub journal_page: usize,
     pub ui_dirty: bool,
     widget_ids: Vec<(&'static str, u16)>,
     reveal_ticks: u16,
@@ -55,13 +58,14 @@ impl Runtime {
         let map = UiMap::build(app);
         storage::request_initial(app);
         let state = GameState::new_run(0, false);
-        let beats = BeatFilter::new(&story::SCENES[0], 0, 0);
+        let beats = BeatFilter::for_state(&story::SCENES[0], &state);
         Self {
             screen: Screen::Title,
             state,
             beats,
             has_save: false,
             ending: 0,
+            journal_page: 0,
             ui_dirty: true,
             widget_ids: map.pairs,
             reveal_ticks: 0,
@@ -100,7 +104,7 @@ impl Runtime {
 
     fn rebuild_beats(&mut self) {
         let scene = story_engine::current_scene(&self.state);
-        self.beats = BeatFilter::new(scene, self.state.ruler, self.state.tariq);
+        self.beats = BeatFilter::for_state(scene, &self.state);
         if self.state.beat as usize >= self.beats.len() {
             self.state.beat = self.beats.len().saturating_sub(1) as u8;
         }
@@ -238,7 +242,9 @@ impl Runtime {
                 if self.screen == Screen::Game {
                     self.foreground = Screen::Game;
                     self.screen = Screen::Journal;
-                    app.ui_set_scroll_offset("journal_scroll", 0.0);
+                    self.journal_page = 0;
+                    world::set_dialogue_visible(app, false);
+                    world::set_journal_visible(app, true);
                     self.audio.cue(app, Cue::Page, self.state.muted);
                     self.ui_dirty = true;
                 }
@@ -246,8 +252,33 @@ impl Runtime {
             Action::JournalClose => {
                 if self.screen == Screen::Journal {
                     self.screen = self.foreground;
+                    world::set_journal_visible(app, false);
+                    world::set_dialogue_visible(app, true);
+                    self.dialogue_dirty = true;
                     self.audio.cue(app, Cue::Advance, self.state.muted);
                     self.ui_dirty = true;
+                }
+            }
+            Action::JournalPrev => {
+                if self.screen == Screen::Journal && self.journal_page > 0 {
+                    self.journal_page -= 1;
+                    self.audio.cue(app, Cue::Page, self.state.muted);
+                    self.ui_dirty = true;
+                }
+            }
+            Action::JournalNext => {
+                if self.screen == Screen::Journal {
+                    let total = self
+                        .state
+                        .journal
+                        .len()
+                        .div_ceil(world::JOURNAL_PER_PAGE)
+                        .max(1);
+                    if self.journal_page + 1 < total {
+                        self.journal_page += 1;
+                        self.audio.cue(app, Cue::Page, self.state.muted);
+                        self.ui_dirty = true;
+                    }
                 }
             }
             Action::Mute => {
@@ -285,6 +316,8 @@ impl Runtime {
             "about_close_btn" => Some(Action::AboutClose),
             "journal_btn" => Some(Action::JournalOpen),
             "journal_close_btn" => Some(Action::JournalClose),
+            "journal_prev_btn" => Some(Action::JournalPrev),
+            "journal_next_btn" => Some(Action::JournalNext),
             "mute_btn" => Some(Action::Mute),
             "choice_1" => Some(Action::Choice(0)),
             "choice_2" => Some(Action::Choice(1)),

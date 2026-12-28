@@ -12,6 +12,7 @@ pub struct BeatFilter {
 }
 
 impl BeatFilter {
+    #[cfg(test)]
     pub fn new(scene: &story::SceneDef, ruler: u8, tariq: u8) -> Self {
         let mut indices = [0u8; MAX_FILTER_BEATS];
         let mut len = 0usize;
@@ -20,6 +21,21 @@ impl BeatFilter {
                 break;
             }
             if story::scene_variant_matches(beat.variant, ruler, tariq) {
+                indices[len] = i as u8;
+                len += 1;
+            }
+        }
+        Self { indices, len }
+    }
+
+    pub fn for_state(scene: &story::SceneDef, state: &GameState) -> Self {
+        let mut indices = [0u8; MAX_FILTER_BEATS];
+        let mut len = 0usize;
+        for (i, beat) in scene.beats.iter().enumerate() {
+            if len >= MAX_FILTER_BEATS {
+                break;
+            }
+            if story::scene_variant_matches_state(beat.variant, state) {
                 indices[len] = i as u8;
                 len += 1;
             }

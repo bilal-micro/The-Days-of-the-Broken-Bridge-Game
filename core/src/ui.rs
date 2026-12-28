@@ -6,6 +6,7 @@ use crate::generated::story_shaped as story;
 use crate::runtime::Runtime;
 use crate::state::Screen;
 use crate::story_engine;
+use crate::world;
 
 const SCREENS: [(&str, Screen); 5] = [
     ("title_screen", Screen::Title),
@@ -15,7 +16,7 @@ const SCREENS: [(&str, Screen); 5] = [
     ("ending_screen", Screen::Ending),
 ];
 
-const TRACKED: [&str; 13] = [
+const TRACKED: [&str; 15] = [
     "start_btn",
     "continue_btn",
     "about_btn",
@@ -25,6 +26,8 @@ const TRACKED: [&str; 13] = [
     "choice_2",
     "choice_3",
     "choice_4",
+    "journal_prev_btn",
+    "journal_next_btn",
     "journal_close_btn",
     "about_close_btn",
     "ending_restart_btn",
@@ -32,13 +35,6 @@ const TRACKED: [&str; 13] = [
 ];
 
 const CHOICE_NAMES: [&str; 4] = ["choice_1", "choice_2", "choice_3", "choice_4"];
-
-const JOURNAL_SLOTS: [&str; 32] = [
-    "jr_1", "jr_2", "jr_3", "jr_4", "jr_5", "jr_6", "jr_7", "jr_8", "jr_9", "jr_10", "jr_11",
-    "jr_12", "jr_13", "jr_14", "jr_15", "jr_16", "jr_17", "jr_18", "jr_19", "jr_20", "jr_21",
-    "jr_22", "jr_23", "jr_24", "jr_25", "jr_26", "jr_27", "jr_28", "jr_29", "jr_30", "jr_31",
-    "jr_32",
-];
 
 const ENDING_SLOTS: [&str; 12] = [
     "ending_1",
@@ -197,21 +193,20 @@ fn sync_game(app: &mut GameApp, rt: &Runtime) {
 }
 
 fn sync_journal(app: &mut GameApp, rt: &Runtime) {
-    let mut slots: Vec<&'static str> = Vec::with_capacity(32);
-    let entries: Vec<u8> = rt.state.journal.iter().rev().take(8).copied().collect();
-    if entries.is_empty() {
-        slots.push(story::UI_JOURNAL_EMPTY);
-    } else {
-        for (idx, id) in entries.iter().enumerate() {
-            slots.extend_from_slice(story::journal_lines(*id));
-            if idx + 1 < entries.len() {
-                slots.push("");
-            }
-        }
-    }
-    for (i, name) in JOURNAL_SLOTS.iter().enumerate() {
-        app.ui_set_label(name, slots.get(i).copied().unwrap_or(""));
-    }
+    let total_pages = rt
+        .state
+        .journal
+        .len()
+        .div_ceil(world::JOURNAL_PER_PAGE)
+        .max(1);
+    let page = rt.journal_page.min(total_pages - 1);
+    world::apply_journal_page(app, &rt.state.journal, page, story::UI_JOURNAL_EMPTY);
+    app.ui_set_label(
+        "journal_page_label",
+        story::journal_page_label(page + 1, total_pages),
+    );
+    app.ui_set_disabled("journal_prev_btn", page == 0);
+    app.ui_set_disabled("journal_next_btn", page + 1 >= total_pages);
 }
 
 fn sync_ending(app: &mut GameApp, rt: &Runtime) {

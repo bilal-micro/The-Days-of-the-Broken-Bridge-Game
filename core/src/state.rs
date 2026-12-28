@@ -7,7 +7,7 @@ pub const METER_MIN: i8 = -10;
 pub const METER_MAX: i8 = 10;
 pub const TRUST_MIN: i8 = -5;
 pub const TRUST_MAX: i8 = 10;
-pub const MAX_JOURNAL: usize = 16;
+pub const MAX_JOURNAL: usize = 32;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Screen {
