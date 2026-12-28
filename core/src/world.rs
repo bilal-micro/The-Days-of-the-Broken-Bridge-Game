@@ -12,11 +12,11 @@ pub const ENTITY_LINES: [u64; 6] = [31, 32, 33, 34, 35, 36];
 pub const ENTITY_HINT: u64 = 37;
 pub const ENTITY_FADE: u64 = 40;
 
-const COL_IVORY: [f32; 4] = [0.9176, 0.8863, 0.8275, 1.0];
-const COL_GOLD: [f32; 4] = [0.7686, 0.6039, 0.2706, 1.0];
-const COL_SEPIA: [f32; 4] = [0.6510, 0.6078, 0.5412, 0.95];
+const COL_INK: [f32; 4] = [0.1843, 0.1137, 0.0667, 1.0];
+const COL_SPEAKER: [f32; 4] = [0.5451, 0.2039, 0.1451, 1.0];
+const COL_MUTED: [f32; 4] = [0.4196, 0.2902, 0.1804, 0.95];
 const COL_EMPTY: [f32; 4] = [0.0, 0.0, 0.0, 0.0];
-const COL_PLACEHOLDER: [f32; 4] = [0.9176, 0.8863, 0.8275, 0.0];
+const COL_PLACEHOLDER: [f32; 4] = [0.1843, 0.1137, 0.0667, 0.0];
 
 pub fn set_bg(app: &mut GameApp, frame: &str) {
     if let Ok(mut sprite) = app
@@ -37,16 +37,16 @@ pub fn show_portrait(app: &mut GameApp, portrait: &str, expr: u8) {
             sprite.color = [1.0, 1.0, 1.0, 0.0];
             return;
         }
-        let (suffix, tint) = match expr {
-            1 => ("intense", [1.0, 0.88, 0.80, 1.0]),
-            2 => ("troubled", [0.78, 0.84, 0.95, 1.0]),
-            _ => ("neutral", [1.0, 1.0, 1.0, 1.0]),
+        let suffix = match expr {
+            1 => "intense",
+            2 => "troubled",
+            _ => "neutral",
         };
         sprite.frame.clear();
         sprite.frame.push_str(portrait);
         sprite.frame.push('_');
         sprite.frame.push_str(suffix);
-        sprite.color = tint;
+        sprite.color = [1.0, 1.0, 1.0, 1.0];
     }
 }
 
@@ -55,9 +55,9 @@ fn set_shape_alpha(app: &mut GameApp, id: u64, visible: bool) {
         // Card base fill alpha 0.95, border 1.0, accent 0.95.
         match id {
             ENTITY_CARD => {
-                shape.fill[3] = if visible { 0.95 } else { 0.0 };
+                shape.fill[3] = if visible { 0.96 } else { 0.0 };
                 shape.border[3] = if visible { 1.0 } else { 0.0 };
-                shape.shadow_strength = if visible { 0.45 } else { 0.0 };
+                shape.shadow_strength = if visible { 0.35 } else { 0.0 };
             }
             ENTITY_ACCENT => {
                 shape.fill[3] = if visible { 0.95 } else { 0.0 };
@@ -120,7 +120,7 @@ pub fn apply_dialogue(
         if speaker.is_empty() {
             COL_EMPTY
         } else {
-            COL_GOLD
+            COL_SPEAKER
         },
     );
     let mut remaining = budget;
@@ -146,13 +146,13 @@ pub fn apply_dialogue(
         if shown.is_empty() {
             set_text(app, *entity_id, ".", COL_PLACEHOLDER);
         } else {
-            set_text(app, *entity_id, shown, COL_IVORY);
+            set_text(app, *entity_id, shown, COL_INK);
         }
     }
     if hint.is_empty() {
         set_text(app, ENTITY_HINT, ".", COL_EMPTY);
     } else {
-        set_text(app, ENTITY_HINT, hint, COL_SEPIA);
+        set_text(app, ENTITY_HINT, hint, COL_MUTED);
     }
 }
 

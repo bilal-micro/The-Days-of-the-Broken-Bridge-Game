@@ -203,8 +203,9 @@ impl GameState {
         5
     }
 
+    #[cfg(test)]
     pub fn ending_unlocked(&self, number: u8) -> bool {
-        number >= 1 && number <= 6 && (self.unlocked_endings & (1 << (number - 1))) != 0
+        (1..=6).contains(&number) && (self.unlocked_endings & (1 << (number - 1))) != 0
     }
 
     pub fn unlocked_count(&self) -> u8 {

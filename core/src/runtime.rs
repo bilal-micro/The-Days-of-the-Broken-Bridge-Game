@@ -129,7 +129,7 @@ impl Runtime {
         let scene = story_engine::current_scene(&self.state);
         world::set_bg(app, scene.bg);
         self.enter_beat(app, false);
-        self.audio = Ambience::for_scene(0);
+        self.audio.for_scene(0);
         self.audio.cue(app, Cue::Page, self.state.muted);
         self.has_save = true;
         storage::persist_save(app, &self.state);
@@ -154,7 +154,7 @@ impl Runtime {
         let scene = story_engine::current_scene(&self.state);
         world::set_bg(app, scene.bg);
         self.enter_beat(app, true);
-        self.audio = Ambience::for_scene(self.state.scene as usize);
+        self.audio.for_scene(self.state.scene as usize);
         self.begin_fade(26);
         self.ui_dirty = true;
     }
@@ -164,7 +164,7 @@ impl Runtime {
         world::set_bg(app, "bg_station_rain");
         world::show_portrait(app, "", 0);
         world::set_dialogue_visible(app, false);
-        self.audio = Ambience::for_title();
+        self.audio.for_ending();
         self.begin_fade(24);
         self.ui_dirty = true;
     }
@@ -180,7 +180,7 @@ impl Runtime {
                 let scene = story_engine::current_scene(&self.state);
                 world::set_bg(app, scene.bg);
                 self.enter_beat(app, false);
-                self.audio = Ambience::for_scene(self.state.scene as usize);
+                self.audio.for_scene(self.state.scene as usize);
                 self.audio.cue(app, Cue::Page, self.state.muted);
                 self.begin_fade(30);
                 if self.has_save {
@@ -198,7 +198,7 @@ impl Runtime {
                 self.has_save = false;
                 storage::clear_save(app);
                 storage::persist_meta(app, &self.meta());
-                self.audio = Ambience::for_ending(number);
+                self.audio.for_ending();
                 self.audio.cue(app, Cue::Page, self.state.muted);
                 self.begin_fade(36);
                 self.ui_dirty = true;
@@ -300,11 +300,11 @@ impl Runtime {
         let mut ids = [0u16; 8];
         let mut count = 0usize;
         for ev in app.ui_events() {
-            if let WidgetEvent::Click { widget } = *ev {
-                if count < ids.len() {
-                    ids[count] = widget;
-                    count += 1;
-                }
+            if let WidgetEvent::Click { widget } = *ev
+                && count < ids.len()
+            {
+                ids[count] = widget;
+                count += 1;
             }
         }
         let mut clicked = false;
@@ -363,6 +363,9 @@ impl Runtime {
         }
         if !self.reveal_done {
             self.reveal_ticks = self.reveal_ticks.saturating_add(1);
+            if self.reveal_ticks.is_multiple_of(3) {
+                self.audio.cue(app, Cue::TypeBlip, self.state.muted);
+            }
             if (self.reveal_ticks as usize) * REVEAL_SPEED >= total {
                 self.reveal_done = true;
                 self.ui_dirty = true;

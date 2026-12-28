@@ -66,10 +66,12 @@ pub fn clear_save(app: &mut GameApp) {
     });
 }
 
+#[cfg(test)]
 pub fn encode_save(state: &GameState) -> Result<Vec<u8>, SaveError> {
     VersionedSave::new(SAVE_VERSION, state).to_bytes()
 }
 
+#[cfg(test)]
 pub fn decode_save(bytes: &[u8]) -> Result<GameState, SaveError> {
     VersionedSave::<GameState>::from_bytes_expecting(bytes, SAVE_VERSION)
 }

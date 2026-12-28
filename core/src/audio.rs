@@ -1,21 +1,19 @@
-//! Procedural ambient soundscapes and UI cues via MindPalace's zero-alloc synth.
+//! Soft procedural background music (3 crossfaded moods) and a single subtle
+//! Stardew-style dialogue typing blip via MindPalace's zero-alloc synth.
+//!
+//! No character voices, TTS, or recorded voice clips are used or loaded.
 use mp_runtime::prelude::*;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum AmbienceKind {
-    Rain,
-    Indoor,
-    Telegraph,
-    Clock,
-    Wind,
-    Fire,
-    Drone,
-    Steam,
-    Arrival,
+pub enum MusicMood {
+    Calm,
+    Tension,
+    Climax,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Cue {
+    TypeBlip,
     Advance,
     Choose,
     Page,
@@ -23,30 +21,34 @@ pub enum Cue {
 }
 
 pub struct Ambience {
-    kind: AmbienceKind,
+    current: MusicMood,
+    target: MusicMood,
+    crossfade: f32, // 0.0 = current, 1.0 = target
     tick: u32,
-    intro_pending: bool,
+    phrase_step: usize,
 }
 
 pub fn set_muted(app: &mut GameApp, muted: bool) {
     if let Some(audio) = app.audio_mut() {
-        let _ = audio.set_master_gain(if muted { 0.0 } else { 0.9 });
+        let _ = audio.set_master_gain(if muted { 0.0 } else { 0.65 });
     }
 }
 
-fn emit(
+fn emit_music(
     app: &mut GameApp,
     waveform: Waveform,
     f0: f32,
-    f1: f32,
     duration: f32,
     gain: f32,
     adsr: Adsr,
 ) {
-    let Some(audio) = app.audio_mut() else { return };
-    let note = SynthNote::new(waveform, f0, duration, gain)
-        .with_slide(f1)
-        .with_adsr(adsr);
+    if gain <= 0.0005 {
+        return;
+    }
+    let Some(audio) = app.audio_mut() else {
+        return;
+    };
+    let note = SynthNote::new(waveform, f0, duration, gain).with_adsr(adsr);
     let _ = audio.play_note(note, AudioBus::Music);
 }
 
@@ -59,76 +61,91 @@ fn cue_emit(
     gain: f32,
     adsr: Adsr,
 ) {
-    let Some(audio) = app.audio_mut() else { return };
+    let Some(audio) = app.audio_mut() else {
+        return;
+    };
     let note = SynthNote::new(waveform, f0, duration, gain)
         .with_slide(f1)
         .with_adsr(adsr);
     let _ = audio.play_note(note, AudioBus::Sfx);
 }
 
-const SOFT: Adsr = Adsr {
-    attack_s: 0.02,
-    decay_s: 0.12,
-    sustain: 0.35,
-    release_s: 0.35,
+const PAD_ENV: Adsr = Adsr {
+    attack_s: 0.45,
+    decay_s: 0.35,
+    sustain: 0.42,
+    release_s: 1.4,
 };
-const CLICK: Adsr = Adsr {
-    attack_s: 0.004,
-    decay_s: 0.03,
-    sustain: 0.15,
-    release_s: 0.06,
+const PLUCK_ENV: Adsr = Adsr {
+    attack_s: 0.035,
+    decay_s: 0.28,
+    sustain: 0.14,
+    release_s: 0.85,
 };
-const STAMP: Adsr = Adsr {
-    attack_s: 0.002,
-    decay_s: 0.05,
+const BLIP_ENV: Adsr = Adsr {
+    attack_s: 0.006,
+    decay_s: 0.022,
     sustain: 0.05,
-    release_s: 0.12,
+    release_s: 0.03,
 };
+const CLICK_ENV: Adsr = Adsr {
+    attack_s: 0.006,
+    decay_s: 0.03,
+    sustain: 0.1,
+    release_s: 0.07,
+};
+const STAMP_ENV: Adsr = Adsr {
+    attack_s: 0.004,
+    decay_s: 0.05,
+    sustain: 0.06,
+    release_s: 0.14,
+};
+
+// Slow, contemplative, non-vocal acoustic phrasing (0.0 = rest / breathing room).
+// D minor / Hijaz-touched nostalgic intervals suited for 1960s rural Egypt.
+const CALM_MELODY: [f32; 8] = [293.66, 0.0, 349.23, 0.0, 329.63, 293.66, 0.0, 261.63];
+const CALM_BASS: [f32; 4] = [146.83, 0.0, 110.00, 0.0];
+
+const TENSION_MELODY: [f32; 8] = [220.00, 0.0, 233.08, 0.0, 207.65, 0.0, 196.00, 0.0];
+const TENSION_BASS: [f32; 4] = [110.00, 0.0, 103.83, 0.0];
+
+const CLIMAX_MELODY: [f32; 8] = [293.66, 0.0, 311.13, 293.66, 0.0, 233.08, 220.00, 0.0];
+const CLIMAX_BASS: [f32; 4] = [146.83, 110.00, 116.54, 0.0];
+
+fn mood_for_scene(scene_idx: usize) -> MusicMood {
+    match scene_idx {
+        0..=5 | 18.. => MusicMood::Calm,
+        15 | 17 => MusicMood::Climax,
+        _ => MusicMood::Tension,
+    }
+}
 
 impl Ambience {
     pub fn for_title() -> Self {
         Self {
-            kind: AmbienceKind::Drone,
+            current: MusicMood::Calm,
+            target: MusicMood::Calm,
+            crossfade: 1.0,
             tick: 0,
-            intro_pending: true,
+            phrase_step: 0,
         }
     }
 
-    pub fn for_scene(scene_idx: usize) -> Self {
-        let kind = match scene_idx {
-            0 => AmbienceKind::Rain,
-            1 => AmbienceKind::Indoor,
-            2 => AmbienceKind::Telegraph,
-            3 => AmbienceKind::Clock,
-            4 => AmbienceKind::Clock,
-            5 => AmbienceKind::Wind,
-            6 => AmbienceKind::Telegraph,
-            7 => AmbienceKind::Wind,
-            8 => AmbienceKind::Clock,
-            9 => AmbienceKind::Wind,
-            10 => AmbienceKind::Clock,
-            11 => AmbienceKind::Telegraph,
-            12 => AmbienceKind::Clock,
-            13 => AmbienceKind::Wind,
-            14 => AmbienceKind::Steam,
-            15 => AmbienceKind::Fire,
-            16 => AmbienceKind::Wind,
-            17 => AmbienceKind::Fire,
-            18 => AmbienceKind::Arrival,
-            _ => AmbienceKind::Drone,
-        };
-        Self {
-            kind,
-            tick: 0,
-            intro_pending: scene_idx == 0 || scene_idx == 18,
-        }
+    pub fn for_scene(&mut self, scene_idx: usize) {
+        self.transition_to(mood_for_scene(scene_idx));
     }
 
-    pub fn for_ending(_ending: u8) -> Self {
-        Self {
-            kind: AmbienceKind::Drone,
-            tick: 0,
-            intro_pending: true,
+    pub fn for_ending(&mut self) {
+        self.transition_to(MusicMood::Calm);
+    }
+
+    pub fn transition_to(&mut self, next: MusicMood) {
+        if next != self.target {
+            if self.crossfade >= 0.5 {
+                self.current = self.target;
+            }
+            self.target = next;
+            self.crossfade = 0.0;
         }
     }
 
@@ -137,13 +154,86 @@ impl Ambience {
             return;
         }
         match cue {
-            Cue::Advance => cue_emit(app, Waveform::Triangle, 520.0, 430.0, 0.045, 0.025, CLICK),
-            Cue::Choose => {
-                cue_emit(app, Waveform::Triangle, 140.0, 90.0, 0.12, 0.10, STAMP);
-                cue_emit(app, Waveform::Noise, 600.0, 300.0, 0.09, 0.035, CLICK);
-            }
-            Cue::Page => cue_emit(app, Waveform::Noise, 900.0, 420.0, 0.14, 0.03, CLICK),
-            Cue::Tap => cue_emit(app, Waveform::Sine, 660.0, 620.0, 0.03, 0.02, CLICK),
+            // Single ultra-subtle Stardew-style dialogue blip (same for every speaker).
+            Cue::TypeBlip => cue_emit(app, Waveform::Sine, 410.0, 385.0, 0.032, 0.012, BLIP_ENV),
+            Cue::Advance => cue_emit(
+                app,
+                Waveform::Triangle,
+                460.0,
+                390.0,
+                0.04,
+                0.018,
+                CLICK_ENV,
+            ),
+            Cue::Choose => cue_emit(
+                app,
+                Waveform::Triangle,
+                165.0,
+                110.0,
+                0.11,
+                0.045,
+                STAMP_ENV,
+            ),
+            Cue::Page => cue_emit(
+                app,
+                Waveform::Triangle,
+                330.0,
+                290.0,
+                0.07,
+                0.016,
+                CLICK_ENV,
+            ),
+            Cue::Tap => cue_emit(app, Waveform::Sine, 520.0, 490.0, 0.028, 0.014, CLICK_ENV),
+        }
+    }
+
+    fn play_mood_step(&self, app: &mut GameApp, mood: MusicMood, weight: f32) {
+        if weight <= 0.02 {
+            return;
+        }
+        let step = self.phrase_step;
+        let (mel, bass, mel_gain, bass_gain, dur) = match mood {
+            MusicMood::Calm => (
+                CALM_MELODY[step % CALM_MELODY.len()],
+                CALM_BASS[(step / 2) % CALM_BASS.len()],
+                0.022,
+                0.018,
+                1.65,
+            ),
+            MusicMood::Tension => (
+                TENSION_MELODY[step % TENSION_MELODY.len()],
+                TENSION_BASS[(step / 2) % TENSION_BASS.len()],
+                0.018,
+                0.020,
+                1.9,
+            ),
+            MusicMood::Climax => (
+                CLIMAX_MELODY[step % CLIMAX_MELODY.len()],
+                CLIMAX_BASS[(step / 2) % CLIMAX_BASS.len()],
+                0.024,
+                0.022,
+                1.45,
+            ),
+        };
+        if step.is_multiple_of(2) && bass > 0.0 {
+            emit_music(
+                app,
+                Waveform::Sine,
+                bass,
+                dur * 1.9,
+                bass_gain * weight,
+                PAD_ENV,
+            );
+        }
+        if mel > 0.0 {
+            emit_music(
+                app,
+                Waveform::Triangle,
+                mel,
+                dur,
+                mel_gain * weight,
+                PLUCK_ENV,
+            );
         }
     }
 
@@ -152,83 +242,24 @@ impl Ambience {
             return;
         }
         self.tick = self.tick.wrapping_add(1);
-        let t = self.tick;
-        if self.intro_pending {
-            self.intro_pending = false;
-            match self.kind {
-                AmbienceKind::Rain | AmbienceKind::Arrival => {
-                    emit(app, Waveform::Sine, 480.0, 300.0, 1.9, 0.075, SOFT);
-                }
-                AmbienceKind::Drone => {
-                    emit(app, Waveform::Sine, 98.0, 98.0, 4.0, 0.035, SOFT);
-                }
-                AmbienceKind::Fire => {
-                    emit(app, Waveform::Noise, 240.0, 120.0, 1.4, 0.04, SOFT);
-                }
-                _ => {}
+
+        // Smooth ~2.0s crossfade at 60 Hz when switching between moods.
+        if self.crossfade < 1.0 {
+            self.crossfade = (self.crossfade + (1.0 / 120.0)).min(1.0);
+            if self.crossfade >= 1.0 {
+                self.current = self.target;
             }
         }
-        match self.kind {
-            AmbienceKind::Rain => {
-                if t % 48 == 0 {
-                    emit(app, Waveform::Noise, 420.0, 260.0, 0.5, 0.012, SOFT);
-                }
-                if t % 180 == 30 {
-                    emit(app, Waveform::Sine, 210.0, 190.0, 2.4, 0.018, SOFT);
-                }
+
+        // Slow contemplative beat (every ~1.5s = 90 ticks) with built-in rests.
+        if self.tick == 1 || self.tick.is_multiple_of(90) {
+            if self.current == self.target {
+                self.play_mood_step(app, self.target, 1.0);
+            } else {
+                self.play_mood_step(app, self.current, 1.0 - self.crossfade);
+                self.play_mood_step(app, self.target, self.crossfade);
             }
-            AmbienceKind::Indoor | AmbienceKind::Clock => {
-                if t % 90 == 0 {
-                    emit(app, Waveform::Triangle, 880.0, 820.0, 0.035, 0.028, CLICK);
-                }
-            }
-            AmbienceKind::Telegraph => {
-                if t % 90 == 0 {
-                    emit(app, Waveform::Triangle, 860.0, 820.0, 0.035, 0.022, CLICK);
-                }
-                if t % 240 == 40 {
-                    emit(app, Waveform::Square, 920.0, 920.0, 0.045, 0.022, CLICK);
-                    emit(app, Waveform::Square, 1240.0, 1240.0, 0.035, 0.018, CLICK);
-                    emit(app, Waveform::Square, 920.0, 920.0, 0.055, 0.02, CLICK);
-                }
-            }
-            AmbienceKind::Wind => {
-                if t % 130 == 10 {
-                    emit(app, Waveform::Noise, 190.0, 140.0, 1.8, 0.024, SOFT);
-                }
-            }
-            AmbienceKind::Fire => {
-                if t % 18 == 0 {
-                    emit(app, Waveform::Noise, 340.0, 180.0, 0.12, 0.035, CLICK);
-                }
-                if t % 75 == 20 {
-                    emit(app, Waveform::Sine, 104.0, 96.0, 0.9, 0.022, SOFT);
-                }
-            }
-            AmbienceKind::Drone => {
-                if t % 210 == 0 {
-                    emit(app, Waveform::Sine, 98.0, 98.0, 4.0, 0.032, SOFT);
-                }
-                if t % 420 == 120 {
-                    emit(app, Waveform::Sine, 146.8, 146.8, 3.2, 0.018, SOFT);
-                }
-            }
-            AmbienceKind::Steam => {
-                if t % 150 == 20 {
-                    emit(app, Waveform::Noise, 180.0, 130.0, 1.4, 0.02, SOFT);
-                }
-                if t % 200 == 60 {
-                    emit(app, Waveform::Sine, 320.0, 270.0, 0.8, 0.025, SOFT);
-                }
-            }
-            AmbienceKind::Arrival => {
-                if t % 600 == 60 {
-                    emit(app, Waveform::Sine, 480.0, 310.0, 1.8, 0.07, SOFT);
-                }
-                if t % 140 == 10 {
-                    emit(app, Waveform::Noise, 180.0, 140.0, 1.5, 0.02, SOFT);
-                }
-            }
+            self.phrase_step = self.phrase_step.wrapping_add(1);
         }
     }
 }
