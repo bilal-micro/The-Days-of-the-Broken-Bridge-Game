@@ -1,0 +1,23 @@
+{
+  "out_dir": "screenshots/tmp",
+  "shots": [
+    {
+      "name": "verify_beat_nav_beat1",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 40,
+      "seed": 42,
+      "input": "tests/replays/ending_06.json"
+    },
+    {
+      "name": "verify_beat_nav_beat3",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 260,
+      "seed": 42,
+      "input": "tests/replays/ending_06.json"
+    }
+  ]
+}
