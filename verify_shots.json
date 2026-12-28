@@ -1,0 +1,48 @@
+{
+ "out_dir": "screenshots/endings",
+ "scene": "scenes/main.scene.json",
+ "shots": [
+  {
+   "name": "ending_06",
+   "tick": 4985,
+   "width": 1080,
+   "height": 2400,
+   "input": "tests/replays/ending_06.json"
+  },
+  {
+   "name": "ending_01",
+   "tick": 5026,
+   "width": 1080,
+   "height": 2400,
+   "input": "tests/replays/ending_01.json"
+  },
+  {
+   "name": "ending_02",
+   "tick": 5092,
+   "width": 1080,
+   "height": 2400,
+   "input": "tests/replays/ending_02.json"
+  },
+  {
+   "name": "ending_03",
+   "tick": 4985,
+   "width": 1080,
+   "height": 2400,
+   "input": "tests/replays/ending_03.json"
+  },
+  {
+   "name": "ending_04",
+   "tick": 4980,
+   "width": 1080,
+   "height": 2400,
+   "input": "tests/replays/ending_04.json"
+  },
+  {
+   "name": "ending_05",
+   "tick": 5026,
+   "width": 1080,
+   "height": 2400,
+   "input": "tests/replays/ending_05.json"
+  }
+ ]
+}

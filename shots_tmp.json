@@ -1,0 +1,34 @@
+{
+ "out_dir": "screenshots/tmp",
+ "scene": "scenes/main.scene.json",
+ "shots": [
+  {
+   "name": "about",
+   "tick": 40,
+   "width": 1080,
+   "height": 2400,
+   "input": "tests/replays/ui_about.json"
+  },
+  {
+   "name": "journal_open",
+   "tick": 3274,
+   "width": 1080,
+   "height": 2400,
+   "input": "tests/replays/ui_journal.json"
+  },
+  {
+   "name": "journal_closed",
+   "tick": 3354,
+   "width": 1080,
+   "height": 2400,
+   "input": "tests/replays/ui_journal.json"
+  },
+  {
+   "name": "muted_game",
+   "tick": 3394,
+   "width": 1080,
+   "height": 2400,
+   "input": "tests/replays/ui_journal.json"
+  }
+ ]
+}
