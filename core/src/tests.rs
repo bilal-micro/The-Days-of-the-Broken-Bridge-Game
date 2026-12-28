@@ -363,3 +363,85 @@ fn scene_world_and_ui_budgets_hold() {
     assert!(texts <= 128, "text nodes {texts}");
     assert!(widgets <= 256, "widgets {widgets}");
 }
+
+#[test]
+fn in_scene_beat_navigation_reviews_instantly_and_guards_choices() {
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.start_new_game(&mut app);
+    rt.tick(&mut app);
+
+    let total = rt.beats.len();
+    assert!(total >= 3, "scene 1 should have multiple beats");
+    assert_eq!(rt.state.beat, 0);
+    assert_eq!(rt.state.max_beat_reached, 0);
+    assert!(!rt.reveal_done(), "new beat starts revealing");
+    assert!(!rt.choices_visible());
+
+    // Previous at beat 0 is a safe no-op.
+    rt.beat_prev(&mut app);
+    assert_eq!(rt.state.beat, 0);
+
+    // Next while revealing completes the current beat immediately.
+    rt.beat_next(&mut app);
+    assert_eq!(rt.state.beat, 0);
+    assert!(rt.reveal_done());
+    assert_eq!(rt.state.max_beat_reached, 0);
+
+    // Advance all the way to the final beat and finish revealing it.
+    for expected in 1..total {
+        rt.beat_next(&mut app);
+        assert_eq!(rt.state.beat as usize, expected);
+        assert!(
+            !rt.reveal_done(),
+            "unseen beat {expected} should typewriter-reveal"
+        );
+        rt.beat_next(&mut app);
+        assert!(rt.reveal_done());
+        assert_eq!(rt.state.max_beat_reached, expected);
+    }
+    assert!(
+        rt.choices_visible(),
+        "choices visible on final revealed beat"
+    );
+
+    let meters_before = rt.state.meters;
+    let flags_before = rt.state.flags;
+
+    // Step backward from the final beat: instant reveal and choices hidden.
+    rt.beat_prev(&mut app);
+    assert_eq!(rt.state.beat as usize, total - 2);
+    assert!(
+        rt.reveal_done(),
+        "previous beat must appear instantly revealed"
+    );
+    assert!(
+        !rt.choices_visible(),
+        "choices must be hidden while reviewing earlier beat"
+    );
+
+    // Attempt to choose while reviewing earlier beat must be ignored.
+    rt.choose_visible(&mut app, 0);
+    assert_eq!(rt.state.scene, 0);
+    assert_eq!(rt.state.meters, meters_before);
+    assert_eq!(rt.state.flags, flags_before);
+
+    // Step forward back to the final beat: already seen -> instant reveal + choices restored.
+    rt.beat_next(&mut app);
+    assert_eq!(rt.state.beat as usize, total - 1);
+    assert!(
+        rt.reveal_done(),
+        "previously seen final beat must reveal instantly"
+    );
+    assert!(
+        rt.choices_visible(),
+        "choices restored upon returning to final beat"
+    );
+
+    // Choosing now advances cleanly to scene 2 and resets beat/max_beat_reached.
+    rt.choose_visible(&mut app, 0);
+    assert_eq!(rt.state.scene, 1);
+    assert_eq!(rt.state.beat, 0);
+    assert_eq!(rt.state.max_beat_reached, 0);
+    assert_eq!(rt.state.history.len(), 1);
+}
