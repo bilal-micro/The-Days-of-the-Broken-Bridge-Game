@@ -1,0 +1,96 @@
+[
+  {
+    "id": "scene_16",
+    "title": "حريق غرفة الأرشيف والمخزن",
+    "day": 19,
+    "act": 4,
+    "bg": "bg_fire_archive",
+    "location": "الأرشيف والعيادة، ليل اليوم التاسع عشر",
+    "beats": [
+      { "speaker": "", "portrait": "", "expr": "intense", "variant": "any", "text": "ألسنة نار حمراء تلتهم سقف غرفة الأرشيف المتصلة بعيادة الطوارئ. دخان كثيف وصراخ، وماس كهربائي أو فوضى متعمدة لإخفاء الأدلة قبل وصول لجنة القاهرة." },
+      { "speaker": "", "portrait": "", "expr": "intense", "variant": "any", "text": "أمامك دقيقتان فقط قبل انهيار السقف الخشبي." },
+      { "speaker": "", "portrait": "", "expr": "troubled", "variant": "any", "text": "في الجناح الأيمن: صندوق ملفات الفساد الذي فيه دليل إدانة رستم وبكري، وبراءتك الكاملة، وملفات إدانة كمال ومنصور." },
+      { "speaker": "", "portrait": "", "expr": "troubled", "variant": "any", "text": "وفي الجناح الأيسر: مريض مسن والواد طارق محاصران بالدخان داخل الممر الضيق." },
+      { "speaker": "yusuf", "portrait": "yusuf", "expr": "intense", "variant": "any", "text": "ثلاث سنوات من عمري في صندوق واحد. وصوت طارق يقطع الدخان: يا أستاذ يوسف!" }
+    ],
+    "choices": [
+      { "label": "تندفع للجناح الأيسر وتترك الملفات", "requires": "", "effects": { "justice": 3, "insight": 0, "boundaries": 0, "human": 4, "kamal": 0, "mansour": 0, "ruler": "", "tariq": "", "set": ["saved_people_in_fire"], "clear": [] }, "journal": "j_s16_1" },
+      { "label": "تخطف صندوق الملفات أولاً", "requires": "", "effects": { "justice": -4, "insight": 0, "boundaries": 0, "human": -4, "kamal": 0, "mansour": 0, "ruler": "", "tariq": "", "set": [], "clear": ["saved_people_in_fire"] }, "journal": "j_s16_2" }
+    ]
+  },
+  {
+    "id": "scene_17",
+    "title": "المواجهة العارية مع الدكتور كمال",
+    "day": 20,
+    "act": 4,
+    "bg": "bg_courtyard",
+    "location": "ساحة المحطة المهدمة، فجر اليوم العشرين",
+    "beats": [
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "رماد يتطاير في هواء الفجر الأزرق البارد. كمال يرتدي بدلة نظيفة لأول مرة منذ عشرين يوماً، استعداداً لاستقبال وفد القاهرة والصحفيين." },
+      { "speaker": "kamal", "portrait": "kamal", "expr": "intense", "variant": "ruler_kamal", "text": "اسمع يا يوسف، اللي حصل هنا تجربة لازم تتكتب باسمنا كقصة نجاح. بلاش نفتح دفاتر الخلافات الصغيرة ولا قصة سالم ولا الحريق قدام وفد الوزارة." },
+      { "speaker": "kamal", "portrait": "kamal", "expr": "intense", "variant": "ruler_kamal", "text": "إنت هترجع معايا القاهرة كنائب لي في الإدارة الجديدة. الناس البسيطة دي هتنسى بعد أسبوع، المهم الفكرة تعيش ومكاننا إحنا يتثبّت!" },
+      { "speaker": "kamal", "portrait": "kamal", "expr": "troubled", "variant": "not_ruler_kamal", "text": "حتى لو ما مشيناش في نفس الطريق يا يوسف، اللي بنيناه هنا مش هيتنسى. فيه ناس هتقول إننا فشلنا، وفيه ناس هتفتكر إننا حاولنا." },
+      { "speaker": "kamal", "portrait": "kamal", "expr": "troubled", "variant": "not_ruler_kamal", "text": "الوفد جاي بكرة. إما نكتب القصة مع بعض، وإما كل واحد يكتبها لوحده." },
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "لحظة يتحول فيها الرجل إلى صورته الحقيقية، أو يعود إلى صورته الأولى." }
+    ],
+    "choices": [
+      { "label": "تصافحه وتوافق على التقرير البطولي", "requires": "", "effects": { "justice": -3, "insight": 0, "boundaries": 0, "human": -4, "kamal": 4, "mansour": 0, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "j_s17_1" },
+      { "label": "تواجهه بالحقيقة دون صراخ", "requires": "", "effects": { "justice": 0, "insight": 2, "boundaries": 0, "human": 3, "kamal": -4, "mansour": 0, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "j_s17_2" }
+    ]
+  },
+  {
+    "id": "scene_18",
+    "title": "المواجهة العارية مع الأستاذ منصور",
+    "day": 20,
+    "act": 4,
+    "bg": "bg_mail_room",
+    "location": "غرفة التلغراف المحترقة جزئياً، مساء اليوم العشرين",
+    "beats": [
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "ركام أوراق محروقة. يجلس منصور وحيداً أمام رقعة شطرنج ناقصة القطع، ولأول مرة يبدو متعباً وعجوزاً بشدة." },
+      { "speaker": "mansour", "portrait": "mansour", "expr": "troubled", "variant": "ruler_mansour", "text": "فاكر نفسك انتصرت لما رفضت لعبتي؟ أنا كنت بقرأ جوابات الناس عشان أحس إن ليا قيمة في الصحرا المنسية دي." },
+      { "speaker": "mansour", "portrait": "mansour", "expr": "troubled", "variant": "ruler_mansour", "text": "ولما الدنيا ولعت، اكتشفت إن كل الأسرار اللي جمعتها ما قدرتش تطفّي شرارة واحدة." },
+      { "speaker": "mansour", "portrait": "mansour", "expr": "troubled", "variant": "not_ruler_mansour", "text": "يمكن عندك حق يا يوسف. الأوراق اللي جمعتها عمرها ما حمت حد. بس تعال نشوف آخر لعبة." },
+      { "speaker": "mansour", "portrait": "mansour", "expr": "neutral", "variant": "any", "text": "عندي نسخة احتياطية من ملف بكري السعدني وملف كمال. خدها واطلع بيها على القطر، واشتري نفسك." }
+    ],
+    "choices": [
+      { "label": "تأخذ النسخة وتبتسم بمرارة", "requires": "", "effects": { "justice": -2, "insight": 0, "boundaries": -4, "human": 0, "kamal": 0, "mansour": 4, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "j_s18_1" },
+      { "label": "تترك النسخة على رقعة الشطرنج", "requires": "", "effects": { "justice": 0, "insight": 3, "boundaries": 3, "human": 0, "kamal": 0, "mansour": -2, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "j_s18_2" }
+    ]
+  },
+  {
+    "id": "scene_19",
+    "title": "صفارة القطار ولجنة التحقيق",
+    "day": 21,
+    "act": 4,
+    "bg": "bg_station_rain",
+    "location": "رصيف المحطة، الثامنة صباح اليوم الحادي والعشرين",
+    "beats": [
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "صفارة قطار بعيدة تشق صمت الوادي لأول مرة منذ 21 يوماً! العمال والأسر يقفون على الرصيف." },
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "ينزل رئيس لجنة التفتيش من القاهرة، وإلى جواره، يا للمفارقة، ممثل عن مكتب بكري السعدني." },
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "يطلب رئيس اللجنة شهادتك الختامية عن كل ما جرى: الفساد القديم، والتجاوزات الجديدة، ومن يتحمل المسؤولية." },
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "كمال يبتسم بثقة، منصور يحدق في الأرض، وسالم وآمنة وطارق ينظرون إليك. الكل يحبس أنفاسه." }
+    ],
+    "choices": [
+      { "label": "تقدم شهادة مجاملة تحمي المسؤولين", "requires": "", "effects": { "justice": -2, "insight": -1, "boundaries": 0, "human": -3, "kamal": 0, "mansour": 0, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "j_s19_1" },
+      { "label": "تشّن هجوماً انتقامياً لتدمير الجميع", "requires": "", "effects": { "justice": -3, "insight": 0, "boundaries": 0, "human": -2, "kamal": 0, "mansour": 0, "ruler": "", "tariq": "", "set": ["vengeful_testimony"], "clear": [] }, "journal": "j_s19_2" },
+      { "label": "تقول الحق كاملاً أمام اللجنة", "requires": "", "effects": { "justice": 3, "insight": 2, "boundaries": 1, "human": 3, "kamal": 0, "mansour": 0, "ruler": "", "tariq": "", "set": ["honest_testimony"], "clear": [] }, "journal": "j_s19_3" }
+    ]
+  },
+  {
+    "id": "scene_20",
+    "title": "الرحيل أو البقاء",
+    "day": 21,
+    "act": 4,
+    "bg": "bg_canal_night",
+    "location": "الرصيف، لحظة الوداع",
+    "ending_trigger": true,
+    "beats": [
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "صمت طويل يخيم على الرصيف. القطار ينتظر، والحقيبة على ظهرك، ودفتر المحطة بين يديك." },
+      { "speaker": "", "portrait": "yusuf", "expr": "neutral", "variant": "any", "text": "في هذه اللحظة، يفتح قلبك دفاتره القديمة كلها، لا لترى ما فعلته بالناس فقط، بل لترى من صرت عليه." },
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "تُغلق الستارة على مشهد سينمائي صامت، ثم يُقرأ تقرير الميزان." }
+    ],
+    "choices": [
+      { "label": "اقرأ تقرير الميزان", "requires": "", "effects": { "justice": 0, "insight": 0, "boundaries": 0, "human": 0, "kamal": 0, "mansour": 0, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "" }
+    ]
+  }
+]

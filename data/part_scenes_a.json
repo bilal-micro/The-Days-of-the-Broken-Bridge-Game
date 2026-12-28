@@ -1,0 +1,103 @@
+[
+  {
+    "id": "scene_01",
+    "title": "ليلة سقوط الجسر",
+    "day": 1,
+    "act": 1,
+    "bg": "bg_station_rain",
+    "location": "رصيف المحطة، الحادية عشرة والنصف مساءً",
+    "beats": [
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "مطر خريفي ثقيل يضرب سقف الرصيف الصاج. مصباح غاز يتأرجح مع الريح، ودوي هائل يأتي من منحنى الوادي، تتبعه صفارة إنذار طويلة تنقطع فجأة." },
+      { "speaker": "salem", "portrait": "salem", "expr": "troubled", "variant": "any", "text": "الجسر وقع يا أستاذ يوسف! السيل جرف الدعامات، والتلغراف مقطوع إلا شوية إشارات من المحطة اللي ورا الوادي." },
+      { "speaker": "rustum", "portrait": "rustum", "expr": "neutral", "variant": "any", "text": "اهدوا بس. الحكومة هتبعت مهندسين لما الجو يهدى، وكله يرجع مكانه. إحنا قاعدين هنا من زمان." },
+      { "speaker": "kamal", "portrait": "kamal", "expr": "intense", "variant": "any", "text": "أهلاً بك في المنفى يا أستاذ يوسف. ثلاث أسابيع محبوسين، والمخزن ما فيهوش دواء يكفي عشرة أيام. الناس محتاجة حد عينه صاحية، مش مراجع يختم دفاتر." },
+      { "speaker": "mansour", "portrait": "mansour", "expr": "neutral", "variant": "any", "text": "ما تخافش من نبرة الدكتور، هو بيحب الخطب تحت المطر. ادخل المكتب ونشّف هدومك؛ اللي يرفع صوته في أول ليلة بيخسر نفسه في تاني ليلة." },
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "عشرون وجهاً شاحباً ينتظرون موقفك الأول. أمامك ليلة أولى لا تحتمل الحياد." }
+    ],
+    "choices": [
+      { "label": "تقف مع كمال وتفتح المخزون", "requires": "", "effects": { "justice": 0, "insight": 0, "boundaries": 0, "human": 1, "kamal": 2, "mansour": 0, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "j_s1_1" },
+      { "label": "تأخذ شاي منصور وتدخل المكتب", "requires": "", "effects": { "justice": 0, "insight": 0, "boundaries": 1, "human": 0, "kamal": 0, "mansour": 2, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "j_s1_2" },
+      { "label": "تنزل مع سالم لتفقد العمال", "requires": "", "effects": { "justice": 0, "insight": 1, "boundaries": 0, "human": 2, "kamal": 0, "mansour": 0, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "j_s1_3" }
+    ]
+  },
+  {
+    "id": "scene_02",
+    "title": "ملف القاهرة المدفون",
+    "day": 2,
+    "act": 1,
+    "bg": "bg_audit_office",
+    "location": "مكتب الجرد، صباح اليوم الثاني",
+    "beats": [
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "غبار يتراقص في شعاع شمس يدخل من شباك خشبي. ملفات صفراء متراكمة منذ سنة 1958، ورائحة ورق قديم وقهوة باردة." },
+      { "speaker": "yusuf", "portrait": "yusuf", "expr": "neutral", "variant": "any", "text": "أنا هنا لمهمة جرد روتينية. هفحص الفواتير، أقفل الدفاتر، وأرجع القاهرة. ولا حد هنا يعرف اسمي أصلاً." },
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "بين فواتير التوريد تقع عينك على توقيع تعرفه كما تعرف اسمك: بكري السعدني، الرجل الذي لفّق لك تهمة الإهمال قبل ثلاث سنوات." },
+      { "speaker": "yusuf", "portrait": "yusuf", "expr": "intense", "variant": "any", "text": "فواتير شحنات وهمية استلمها رستم بتوقيعه هو وبكري. الدليل اللي حلمت بيه ثلاث سنوات بقى بين إيديا." },
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "قلبك يدق بعنف. هذه فرصة للثأر، أو فرصة لتظل الرجل الذي جاء من القاهرة. والأوراق لا تقول لك ماذا تفعل." }
+    ],
+    "choices": [
+      { "label": "تخفي الفواتير سلاحاً شخصياً", "requires": "", "effects": { "justice": -2, "insight": 0, "boundaries": 0, "human": 0, "kamal": 0, "mansour": 0, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "j_s2_1" },
+      { "label": "تري الفواتير للدكتور كمال", "requires": "", "effects": { "justice": -1, "insight": 0, "boundaries": 0, "human": 0, "kamal": 2, "mansour": 0, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "j_s2_2" },
+      { "label": "تقيد العجز رسمياً وتغلق الحقيبة", "requires": "", "effects": { "justice": 2, "insight": 1, "boundaries": 0, "human": 0, "kamal": 0, "mansour": 0, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "j_s2_3" }
+    ]
+  },
+  {
+    "id": "scene_03",
+    "title": "غرفة البريد المغلقة",
+    "day": 3,
+    "act": 1,
+    "bg": "bg_mail_room",
+    "location": "غرفة الفرز، التاسعة مساءً",
+    "beats": [
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "سكون تام إلا من طقطقة المطر الخفيف. عشرات الخطابات مكدسة، توقفت عن السفر منذ أن سقط الجسر." },
+      { "speaker": "", "portrait": "mansour", "expr": "neutral", "variant": "any", "text": "أ. منصور يجلس أمام منضدة الفرز ومعه الشاب الصغير طارق. رطوبة الليل فتحت صمغ مظروفين." },
+      { "speaker": "mansour", "portrait": "mansour", "expr": "neutral", "variant": "any", "text": "يا يوسف، المطر فتح المظروف، مش إحنا. الأول فيه معلومة عن اللي بيسرق الدقيق من المخزن الليلة، والتاني يكشف مين معانا ومين علينا." },
+      { "speaker": "mansour", "portrait": "mansour", "expr": "neutral", "variant": "any", "text": "اللي يجهل اللي بيدور ورا الأبواب في مكان مقفول، بيتغدر بيه وهو نايم. اقعد واقرأ يا أستاذ." },
+      { "speaker": "", "portrait": "tariq", "expr": "neutral", "variant": "any", "text": "طارق يمسك مصباح الكيروسين وينظر إليك بترقب. تلميذ ينتظر أن يرى ماذا يفعل قدوته." }
+    ],
+    "choices": [
+      { "label": "تقرأ الخطابين مع منصور", "requires": "", "effects": { "justice": 0, "insight": 0, "boundaries": -3, "human": 0, "kamal": 0, "mansour": 2, "ruler": "", "tariq": "spy", "set": [], "clear": [] }, "journal": "j_s3_1" },
+      { "label": "تقرأ خطاب المخزن فقط", "requires": "", "effects": { "justice": 0, "insight": 0, "boundaries": -1, "human": 0, "kamal": 0, "mansour": 1, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "j_s3_2" },
+      { "label": "ترفض وتلصق المظروفين بالشمع", "requires": "", "effects": { "justice": 0, "insight": 0, "boundaries": 3, "human": 0, "kamal": 0, "mansour": -1, "ruler": "", "tariq": "principled", "set": [], "clear": [] }, "journal": "j_s3_3" }
+    ]
+  },
+  {
+    "id": "scene_04",
+    "title": "عيادة بلا دواء",
+    "day": 4,
+    "act": 1,
+    "bg": "bg_clinic",
+    "location": "عيادة المحطة، ظهر اليوم الرابع",
+    "beats": [
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "رائحة مطهر طبي وخشب مبلول. طفل صغير يرتجف من الحمى بين يدي أمه، وآمنة تضع له كمادات باردة بقلق شديد." },
+      { "speaker": "amina", "portrait": "amina", "expr": "troubled", "variant": "any", "text": "الحقن المخفضة للحرارة خلصت يا أستاذ يوسف. الصندوق الجديد مقفول بالشمع في مخزن المأمور." },
+      { "speaker": "kamal", "portrait": "kamal", "expr": "intense", "variant": "any", "text": "الطفل بيموت والمأمور بيحتمي بورقة! هات العمال نكسر القفل دلوقتي، ونخلي الكل يشوف إن هيبة الفاسد انتهت للأبد." },
+      { "speaker": "mansour", "portrait": "mansour", "expr": "neutral", "variant": "any", "text": "لو كسرتوا القفل، رستم هيطلب البوليس الحربي أول ما الخط يرجع. سيبني أدخل له؛ هجيب الصندوق في عشر دقايق من غير شوشرة، بس هنسكت عن جرد النهاردة." },
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "الطفل يتلوى. أمامك طريقان سريعان، وطريق ثالث لا يعرفه أحد بعد." }
+    ],
+    "choices": [
+      { "label": "تكسر القفل علناً مع كمال", "requires": "", "effects": { "justice": -1, "insight": 0, "boundaries": 0, "human": 1, "kamal": 3, "mansour": 0, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "j_s4_1" },
+      { "label": "توافق على صفقة منصور الصامتة", "requires": "", "effects": { "justice": 0, "insight": 0, "boundaries": -2, "human": 0, "kamal": 0, "mansour": 2, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "j_s4_2" },
+      { "label": "تضع رستم أمام محضر رسمي", "requires": "", "effects": { "justice": 2, "insight": 0, "boundaries": 0, "human": 2, "kamal": 0, "mansour": 0, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "j_s4_3" }
+    ]
+  },
+  {
+    "id": "scene_05",
+    "title": "ساعة برج المياه",
+    "day": 5,
+    "act": 1,
+    "bg": "bg_water_tower",
+    "location": "غرفة الشيخ حسن، قبيل المغرب",
+    "beats": [
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "شمس الغروب تلوّن خزان المياه الصدئ بلون نحاسي. دقات عشرات الساعات القديمة تملأ الغرفة الضيقة الهادئة." },
+      { "speaker": "hassan", "portrait": "hassan", "expr": "neutral", "variant": "any", "text": "ساعتك ما وقفتش من المطر يا ابني. الترس اللي جوه كان مصدي من قبل ما تركب القطر." },
+      { "speaker": "hassan", "portrait": "hassan", "expr": "neutral", "variant": "any", "text": "قول لي بصراحة: لو الجسر اتصلح بكرة الصبح، ورجعت القاهرة وغلبته، الخنقة اللي في صدرك هتفك؟" },
+      { "speaker": "yusuf", "portrait": "yusuf", "expr": "troubled", "variant": "any", "text": "..." },
+      { "speaker": "", "portrait": "", "expr": "neutral", "variant": "any", "text": "الشيخ حسن لا ينظر في وجهك، بل في التروس. تلمس يدك جيب المعطف، ولا تعرف ماذا تقول." }
+    ],
+    "choices": [
+      { "label": "أظلمت وسيعود حقي بمكانتي", "requires": "", "effects": { "justice": -1, "insight": -2, "boundaries": 0, "human": 0, "kamal": 0, "mansour": 0, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "j_s5_1" },
+      { "label": "أخاف أنني أهرب من مكان لمكان", "requires": "", "effects": { "justice": 0, "insight": 2, "boundaries": 0, "human": 0, "kamal": 0, "mansour": 0, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "j_s5_2" },
+      { "label": "الناس هنا يستاهلون أن أقف معهم", "requires": "", "effects": { "justice": 0, "insight": 1, "boundaries": 0, "human": 1, "kamal": 0, "mansour": 0, "ruler": "", "tariq": "", "set": [], "clear": [] }, "journal": "j_s5_3" }
+    ]
+  }
+]

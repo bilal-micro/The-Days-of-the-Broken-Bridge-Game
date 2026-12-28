@@ -1,0 +1,616 @@
+#!/usr/bin/env python3
+"""Deterministic offline Arabic shaping + BiDi + line-wrap pipeline.
+
+Reads data/story_source.json (logical Arabic), shapes every line to Unicode
+Presentation Forms-B, visually reorders it with python-bidi, enforces the
+MindPalace MAX_UI_LABEL_BYTES=96 limit, verifies full glyph coverage against
+the static Noto Naskh Arabic font, and emits:
+
+  - core/src/generated/story_shaped.rs (static Rust tables, zero runtime shaping)
+  - tools/chars_used.txt (unique scalars for `mp bake font --chars-file`)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import arabic_reshaper
+from bidi.algorithm import get_display
+from fontTools.ttLib import TTFont
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data" / "story_source.json"
+FONT_PATH = Path("/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf")
+MAX_BYTES = 92  # headroom under MindPalace MAX_UI_LABEL_BYTES = 96
+MAX_DIALOGUE_LINES = 8
+MAX_JOURNAL_LINES = 3
+MAX_ENDING_LINES = 16
+MAX_ABOUT_LINES = 14
+MAX_CHOICE_LINES = 1
+SENTINEL_CODEPOINTS = ["\u200c", "\u200d", "\u200e", "\u200f", "\u202a", "\u202b", "\u202c", "\u202d", "\u202e", "\n", "\r", "\t"]
+
+PUNCT_MAP = {
+    "\u2014": "\u060c",  # em dash -> Arabic comma
+    "\u2013": "\u060c",  # en dash -> Arabic comma
+    "-": "\u060c",
+    "\u2026": ".",
+    "(": "\u00ab",
+    ")": "\u00bb",
+    "/": "\u060c",
+    ";": "\u061b",
+    "?": "\u061f",
+}
+
+
+def sanitize(text: str) -> str:
+    text = text.strip()
+    for bad in SENTINEL_CODEPOINTS:
+        text = text.replace(bad, " ")
+    text = text.replace("\u2026", "").replace("\u2014", " ").replace("\u2013", " ").replace("-", " ")
+    out = []
+    for ch in text:
+        if ch in PUNCT_MAP:
+            mapped = PUNCT_MAP[ch]
+            out.append(mapped)
+        else:
+            out.append(ch)
+    text = "".join(out)
+    text = " ".join(text.split())
+    # collapse doubled commas/spaces introduced by dash replacements
+    text = text.replace("\u060c \u060c", "\u060c").replace(" \u060c", "\u060c").replace("\u060c\u060c", "\u060c")
+    return text.strip()
+
+
+def shape_line(logical_line: str) -> str:
+    reshaped = arabic_reshaper.reshape(logical_line)
+    visual = get_display(reshaped)
+    return visual.strip()
+
+
+class Shaper:
+    def __init__(self, cmap: dict[int, str]):
+        self.cmap = cmap
+        self.used: set[str] = set()
+
+    def check(self, visual: str, where: str) -> None:
+        b = visual.encode("utf-8")
+        if len(b) > MAX_BYTES:
+            raise SystemExit(
+                f"[budget] {where}: shaped line is {len(b)} B > {MAX_BYTES} B: {visual!r}"
+            )
+        for ch in visual:
+            if ch in SENTINEL_CODEPOINTS:
+                raise SystemExit(f"[shape] {where}: forbidden control char {ch!r}")
+            if ord(ch) not in self.cmap:
+                raise SystemExit(
+                    f"[glyph] {where}: U+{ord(ch):04X} {ch!r} missing from {FONT_PATH.name}"
+                )
+            self.used.add(ch)
+
+    def wrap(self, text: str, where: str, max_lines: int | None = None) -> list[str]:
+        logical = sanitize(text)
+        if not logical:
+            return []
+        words = logical.split(" ")
+        lines: list[str] = []
+        current: list[str] = []
+        for word in words:
+            cand = current + [word]
+            vis = shape_line(" ".join(cand))
+            if len(vis.encode("utf-8")) <= MAX_BYTES or not current:
+                if len(vis.encode("utf-8")) > MAX_BYTES:
+                    raise SystemExit(
+                        f"[budget] {where}: single word exceeds {MAX_BYTES} B: {word!r}"
+                    )
+                current = cand
+            else:
+                vis_cur = shape_line(" ".join(current))
+                self.check(vis_cur, where)
+                lines.append(vis_cur)
+                current = [word]
+        if current:
+            vis_cur = shape_line(" ".join(current))
+            self.check(vis_cur, where)
+            lines.append(vis_cur)
+        if max_lines is not None and len(lines) > max_lines:
+            raise SystemExit(
+                f"[lines] {where}: {len(lines)} lines > max {max_lines}: {text!r}"
+            )
+        return lines
+
+    def single(self, text: str, where: str, max_lines: int = 1) -> str:
+        lines = self.wrap(text, where, max_lines)
+        return " ".join(lines) if lines else ""
+
+
+def rs(s: str) -> str:
+    return json.dumps(s, ensure_ascii=False)
+
+
+def rs_list(lines: list[str]) -> str:
+    if not lines:
+        return "&[]"
+    return "&[" + ", ".join(rs(x) for x in lines) + "]"
+
+
+def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
+    meta = story["meta"]
+    scenes = story["scenes"]
+    endings = story["endings"]
+    journals = story["journal"]
+    thresholds = story["thresholds"]
+    axes = story["axes"]
+    characters = story["characters"]
+    out: list[str] = []
+    stats = {
+        "scenes": len(scenes),
+        "journal_entries": len(journals),
+        "max_beat_lines": 0,
+        "max_choice_bytes": 0,
+        "max_journal_lines": 0,
+        "max_ending_lines": 0,
+        "max_about_lines": 0,
+    }
+    w = out.append
+    w("// @generated by tools/shape_story.py from data/story_source.json.")
+    w("// Do not edit by hand. All strings are pre-shaped Arabic Presentation Forms-B,")
+    w("// BiDi-reordered for left-to-right rendering, and <= 92 UTF-8 bytes per line.")
+    w("#![allow(dead_code)]")
+    w("")
+    w(f"pub const TOTAL_SCENES: usize = {len(scenes)};")
+    w(f"pub const MAX_BEAT_LINES: usize = {MAX_DIALOGUE_LINES};")
+    w("")
+
+    # UI chrome strings
+    ui_single = {
+        "UI_TITLE": meta["title"],
+        "UI_SUBTITLE": meta["subtitle"],
+        "UI_TAGLINE": meta["tagline"],
+        "UI_FOOTER": meta["footer"],
+        "UI_START": meta["start"],
+        "UI_CONTINUE": meta["continue"],
+        "UI_ABOUT": meta["about"],
+        "UI_JOURNAL_BTN": meta["journal_btn"],
+        "UI_JOURNAL_TITLE": meta["journal_title"],
+        "UI_JOURNAL_EMPTY": meta["journal_empty"],
+        "UI_JOURNAL_CLOSE": meta["journal_close"],
+        "UI_ABOUT_TITLE": meta["about_title"],
+        "UI_ABOUT_CLOSE": meta["about_close"],
+        "UI_MUTE_ON": meta["mute_on"],
+        "UI_MUTE_OFF": meta["mute_off"],
+        "UI_HINT_TAP": meta["hint_tap"],
+        "UI_HINT_CHOOSE": meta["hint_choose"],
+        "UI_ENDING_KICKER": meta["ending_kicker"],
+        "UI_ENDING_TARIQ_LABEL": meta["ending_tariq_label"],
+        "UI_RESTART": meta["restart"],
+        "UI_TO_TITLE": meta["to_title"],
+        "UI_ENDING_CHOOSE": meta["ending_choose"],
+        "UI_TITLE_HINT": meta["title_hint"],
+    }
+    for name, text in ui_single.items():
+        vis = shaper.single(text, name, max_lines=1)
+        w(f"pub const {name}: &str = {rs(vis)};")
+
+    # Order of 6 numbered endings: ending_01..ending_06 (index = number - 1)
+    by_num = {e["number"]: e for e in endings}
+    for n in range(1, 7):
+        assert n in by_num, f"missing ending_{n:02d}"
+    for n in range(1, 7):
+        e = by_num[n]
+        w(f"pub const ENDING_{n:02d}_ID: &str = {rs(e['id'])};")
+        w(f"pub const ENDING_{n:02d}_TITLE: &str = {rs(shaper.single(e['title'], f'ending{n} title'))};")
+        w(f"pub const ENDING_{n:02d}_BG: &str = {rs(e['bg'])};")
+        body_lines: list[str] = []
+        for bi, para in enumerate(e["body"]):
+            body_lines += shaper.wrap(para, f"ending_{n:02d} body[{bi}]", MAX_ENDING_LINES)
+        stats["max_ending_lines"] = max(stats["max_ending_lines"], len(body_lines))
+        w(f"pub static ENDING_{n:02d}_BODY: &[&str] = {rs_list(body_lines)};")
+        tar = shaper.wrap(e["tariq"], f"ending_{n:02d} tariq", 2)
+        w(f"pub static ENDING_{n:02d}_TARIQ: &[&str] = {rs_list(tar)};")
+    w("")
+    w("pub struct EndingDef {")
+    w("    pub id: &'static str,")
+    w("    pub title: &'static str,")
+    w("    pub bg: &'static str,")
+    w("    pub body: &'static [&'static str],")
+    w("    pub tariq: &'static [&'static str],")
+    w("}")
+    w("pub static ENDINGS: [EndingDef; 6] = [")
+    for n in range(1, 7):
+        w(
+            f"    EndingDef {{ id: ENDING_{n:02d}_ID, title: ENDING_{n:02d}_TITLE, bg: ENDING_{n:02d}_BG, "
+            f"body: ENDING_{n:02d}_BODY, tariq: ENDING_{n:02d}_TARIQ }},"
+        )
+    w("];")
+    w("")
+
+    # About lines flattened
+    about_lines: list[str] = []
+    for i, para in enumerate(story["about_lines"]):
+        about_lines += shaper.wrap(para, f"about[{i}]", MAX_ABOUT_LINES)
+    stats["max_about_lines"] = len(about_lines)
+    w(f"pub static ABOUT_LINES: &[&str] = {rs_list(about_lines)};")
+    w("")
+
+    # Axes
+    for i, ax in enumerate(axes):
+        w(f"pub const AXIS_{i}_LABEL: &str = {rs(shaper.single(ax['label'], f'axis{i} label'))};")
+        w(f"pub const AXIS_{i}_NEG: &str = {rs(shaper.single(ax['neg'], f'axis{i} neg'))};")
+        w(f"pub const AXIS_{i}_POS: &str = {rs(shaper.single(ax['pos'], f'axis{i} pos'))};")
+    w("pub static AXIS_LABELS: [&str; 4] = [AXIS_0_LABEL, AXIS_1_LABEL, AXIS_2_LABEL, AXIS_3_LABEL];")
+    w("")
+    w("pub static AXIS_NEG: [&str; 4] = [AXIS_0_NEG, AXIS_1_NEG, AXIS_2_NEG, AXIS_3_NEG];")
+    w("pub static AXIS_POS: [&str; 4] = [AXIS_0_POS, AXIS_1_POS, AXIS_2_POS, AXIS_3_POS];")
+    w("")
+
+    # Character names
+    for key in ["yusuf", "kamal", "mansour", "rustum", "salem", "hassan", "amina", "tariq"]:
+        vis = shaper.single(characters[key]["name"], f"char {key}")
+        w(f"pub const CHAR_{key.upper()}: &str = {rs(vis)};")
+    w("pub fn character_name(id: &str) -> &'static str {")
+    w("    match id {")
+    for key in ["yusuf", "kamal", "mansour", "rustum", "salem", "hassan", "amina", "tariq"]:
+        w(f"        \"{key}\" => CHAR_{key.upper()},")
+    w("        _ => \"\",")
+    w("    }")
+    w("}")
+    w("")
+
+    # Day labels 1..=21
+    for d in range(1, 22):
+        vis = shaper.single(f"اليوم {d:02d} من 21", f"day {d}")
+        w(f"pub const DAY_{d:02d}: &str = {rs(vis)};")
+    w("pub static DAY_LABELS: [&str; 21] = [")
+    for d in range(1, 22):
+        w(f"    DAY_{d:02d},")
+    w("];")
+    w("")
+
+    # Act labels
+    act_names = [
+        "الفصل الأول: الجسر المقطوع",
+        "الفصل الثاني: الشرارة والتحالف",
+        "الفصل الثالث: سقوط الأقنعة",
+        "الفصل الرابع: جرد الحساب",
+    ]
+    for i, name in enumerate(act_names):
+        vis = shaper.single(name, f"act {i}")
+        w(f"pub const ACT_NAME_{i}: &str = {rs(vis)};")
+    w("pub static ACT_NAMES: [&str; 4] = [ACT_NAME_0, ACT_NAME_1, ACT_NAME_2, ACT_NAME_3];")
+    w("")
+
+    # Endings progress labels 0..6
+    for n in range(0, 7):
+        vis = shaper.single(f"النهايات المكتشفة: {n} من 6", f"progress {n}")
+        w(f"pub const ENDINGS_PROGRESS_{n}: &str = {rs(vis)};")
+    w("pub static ENDINGS_PROGRESS: [&str; 7] = [")
+    for n in range(0, 7):
+        w(f"    ENDINGS_PROGRESS_{n},")
+    w("];")
+    w("")
+
+    # Journal entries: ids assigned 1..N in dict order
+    journal_total = len(journals)
+    journal_order = list(journals.keys())
+    journal_ids = {k: i + 1 for i, k in enumerate(journal_order)}
+    for k in journal_order:
+        lines = shaper.wrap(journals[k], f"journal {k}", MAX_JOURNAL_LINES)
+        stats["max_journal_lines"] = max(stats["max_journal_lines"], len(lines))
+        if len(lines) > MAX_JOURNAL_LINES:
+            raise SystemExit(f"journal {k} too long")
+    w(f"pub const JOURNAL_COUNT: usize = {journal_total};")
+    w("pub struct JournalDef { pub lines: &'static [&'static str] }")
+    w(f"pub static JOURNALS: [JournalDef; {journal_total}] = [")
+    for k in journal_order:
+        lines = shaper.wrap(journals[k], f"journal {k}", MAX_JOURNAL_LINES)
+        w(f"    JournalDef {{ lines: {rs_list(lines)} }}, // {k}")
+    w("];")
+    w("")
+
+    # Thresholds
+    axis_idx = {"justice": 0, "insight": 1, "boundaries": 2, "human": 3}
+    w("pub struct ThresholdDef { pub axis: u8, pub low: bool, pub value: i8, pub bit: u8, pub journal: u8 }")
+    w(f"pub static THRESHOLDS: [ThresholdDef; {len(thresholds)}] = [")
+    for t in thresholds:
+        w(
+            f"    ThresholdDef {{ axis: {axis_idx[t['axis']]}, low: {'true' if t['side'] == 'low' else 'false'}, "
+            f"value: {t['value']}, bit: {t['bit']}, journal: {journal_ids[t['journal']]} }},"
+        )
+    w("];")
+    w("")
+
+    # Effects / choices / beats / scenes
+    w("pub struct Effects {")
+    w("    pub justice: i8, pub insight: i8, pub boundaries: i8, pub human: i8,")
+    w("    pub kamal: i8, pub mansour: i8,")
+    w("    pub ruler: u8, pub tariq: u8, pub set_flags: u16, pub clear_flags: u16,")
+    w("}")
+    w("pub struct ChoiceDef { pub label: &'static str, pub requires_took_deal: bool, pub effects: Effects, pub journal: u8 }")
+    w("pub struct BeatDef { pub speaker: &'static str, pub portrait: &'static str, pub expr: u8, pub variant: &'static str, pub lines: &'static [&'static str] }")
+    w("pub struct SceneDef {")
+    w("    pub id: &'static str, pub title: &'static str, pub day: u8, pub act: u8,")
+    w("    pub bg: &'static str, pub location: &'static str, pub ending_trigger: bool,")
+    w("    pub beats: &'static [BeatDef], pub choices: &'static [ChoiceDef],")
+    w("}")
+    w("")
+    flag_bits = {
+        "opened_amina_letter": 1 << 0,
+        "took_cairo_deal": 1 << 1,
+        "salem_arrested": 1 << 2,
+        "saved_people_in_fire": 1 << 3,
+        "escape_night": 1 << 4,
+        "honest_testimony": 1 << 5,
+        "vengeful_testimony": 1 << 6,
+    }
+    ruler_ids = {"": 0, "kamal_committee": 1, "mansour_shadow": 2, "balanced_council": 3, "rustum_retained": 4}
+    tariq_ids = {"": 0, "zealot": 1, "spy": 2, "principled": 3, "broken": 4}
+    expr_ids = {"neutral": 0, "intense": 1, "troubled": 2}
+
+    # Static beat/choice arrays per scene
+    for si, sc in enumerate(scenes):
+        var = f"S{si + 1:02d}"
+        w(f"pub static {var}_BEATS: &[BeatDef] = &[")
+        for bi, beat in enumerate(sc["beats"]):
+            lines = shaper.wrap(beat["text"], f"{sc['id']} beat[{bi}]", MAX_DIALOGUE_LINES)
+            stats["max_beat_lines"] = max(stats["max_beat_lines"], len(lines))
+            w(
+                f"    BeatDef {{ speaker: {rs(beat['speaker'])}, portrait: {rs(beat['portrait'])}, "
+                f"expr: {expr_ids[beat['expr']]}, variant: {rs(beat['variant'])}, lines: {rs_list(lines)} }},"
+            )
+        w("];")
+        w(f"pub static {var}_CHOICES: &[ChoiceDef] = &[")
+        for ci, ch in enumerate(sc["choices"]):
+            label = shaper.single(ch["label"], f"{sc['id']} choice[{ci}]", MAX_CHOICE_LINES)
+            stats["max_choice_bytes"] = max(stats["max_choice_bytes"], len(label.encode("utf-8")))
+            fx = ch["effects"]
+            set_bits = 0
+            clear_bits = 0
+            for name in fx.get("set", []):
+                set_bits |= flag_bits[name]
+            for name in fx.get("clear", []):
+                clear_bits |= flag_bits[name]
+            jid = journal_ids[ch["journal"]] if ch.get("journal") else 0
+            req = ch.get("requires", "")
+            if req not in ("", "took_cairo_deal"):
+                raise SystemExit(f"unknown requires {req!r}")
+            w(
+                "    ChoiceDef { "
+                f"label: {rs(label)}, requires_took_deal: {'true' if req == 'took_cairo_deal' else 'false'}, "
+                "effects: Effects { "
+                f"justice: {fx['justice']}, insight: {fx['insight']}, boundaries: {fx['boundaries']}, human: {fx['human']}, "
+                f"kamal: {fx['kamal']}, mansour: {fx['mansour']}, "
+                f"ruler: {ruler_ids[fx['ruler']]}, tariq: {tariq_ids[fx['tariq']]}, "
+                f"set_flags: {set_bits}, clear_flags: {clear_bits} }}, "
+                f"journal: {jid} }},"
+            )
+        w("];")
+        w("")
+
+    w("pub static SCENES: [SceneDef; 20] = [")
+    for si, sc in enumerate(scenes):
+        var = f"S{si + 1:02d}"
+        location = shaper.single(sc["location"], f"{sc['id']} location", 1)
+        title = shaper.single(sc["title"], f"{sc['id']} title", 1)
+        w(
+            "    SceneDef { "
+            f"id: {rs(sc['id'])}, title: {rs(title)}, day: {sc['day']}, act: {sc['act']}, "
+            f"bg: {rs(sc['bg'])}, location: {rs(location)}, "
+            f"ending_trigger: {'true' if sc.get('ending_trigger') else 'false'}, "
+            f"beats: {var}_BEATS, choices: {var}_CHOICES }},"
+        )
+    w("];")
+    w("")
+
+    # helpers
+    w("pub fn scene_index(id: &str) -> Option<usize> {")
+    w("    SCENES.iter().position(|s| s.id == id)")
+    w("}")
+    w("")
+    w("pub fn journal_lines(id: u8) -> &'static [&'static str] {")
+    w("    if id == 0 || (id as usize) > JOURNALS.len() { return &[]; }")
+    w("    JOURNALS[(id - 1) as usize].lines")
+    w("}")
+    w("")
+    w("pub fn scene_variant_matches(variant: &str, ruler: u8, tariq: u8) -> bool {")
+    w("    match variant {")
+    w("        \"any\" => true,")
+    w("        \"ruler_kamal\" => ruler == 1,")
+    w("        \"ruler_mansour\" => ruler == 2,")
+    w("        \"ruler_council\" => ruler == 3 || ruler == 4,")
+    w("        \"ruler_other\" => ruler != 1 && ruler != 2,")
+    w("        \"not_ruler_kamal\" => ruler != 1,")
+    w("        \"not_ruler_mansour\" => ruler != 2,")
+    w("        \"tariq_zealot\" => tariq == 1,")
+    w("        \"tariq_spy\" => tariq == 2,")
+    w("        \"tariq_principled\" => tariq == 3,")
+    w("        \"tariq_other\" => tariq == 0 || tariq == 4,")
+    w("        _ => false,")
+    w("    }")
+    w("}")
+    w("")
+    w("pub const FLAG_OPENED_AMINA: u16 = 1 << 0;")
+    w("pub const FLAG_TOOK_CAIRO_DEAL: u16 = 1 << 1;")
+    w("pub const FLAG_SALEM_ARRESTED: u16 = 1 << 2;")
+    w("pub const FLAG_SAVED_PEOPLE_FIRE: u16 = 1 << 3;")
+    w("pub const FLAG_ESCAPE_NIGHT: u16 = 1 << 4;")
+    w("pub const FLAG_HONEST_TESTIMONY: u16 = 1 << 5;")
+    w("pub const FLAG_VENGEFUL_TESTIMONY: u16 = 1 << 6;")
+    w("")
+    w("pub fn threshold_journal(state: &crate::state::GameState, mask: u8) -> Option<(u8, u8)> {")
+    w("    for t in THRESHOLDS.iter() {")
+    w("        if mask & t.bit != 0 { continue; }")
+    w("        let v = match t.axis {")
+    w("            0 => state.meters.justice_vs_ego,")
+    w("            1 => state.meters.insight_vs_illusion,")
+    w("            2 => state.meters.boundaries_vs_intrusion,")
+    w("            _ => state.meters.human_vs_ideology,")
+    w("        };")
+    w("        let crossed = if t.low { v <= t.value } else { v >= t.value };")
+    w("        if crossed { return Some((t.bit, t.journal)); }")
+    w("    }")
+    w("    None")
+    w("}")
+
+    return "\n".join(out) + "\n", stats
+
+
+def build_baked(story: dict, shaper: Shaper) -> dict:
+    meta = story["meta"]
+    ui_keys = [
+        "title", "subtitle", "tagline", "footer", "start", "continue", "about",
+        "journal_btn", "journal_title", "journal_empty", "journal_close",
+        "about_title", "about_close", "mute_on", "mute_off", "hint_tap",
+        "hint_choose", "ending_kicker", "ending_tariq_label", "restart",
+        "to_title", "ending_choose", "title_hint",
+    ]
+    out: dict = {"ui": {}, "about_lines": [], "axes": [], "endings": {}, "scenes": []}
+    for k in ui_keys:
+        out["ui"][k] = shaper.single(meta[k], "baked " + k, 1)
+    for para in story["about_lines"]:
+        out["about_lines"] += shaper.wrap(para, "baked about", MAX_ABOUT_LINES)
+    for ax in story["axes"]:
+        out["axes"].append({
+            "label": shaper.single(ax["label"], "baked axis label"),
+            "neg": shaper.single(ax["neg"], "baked axis neg"),
+            "pos": shaper.single(ax["pos"], "baked axis pos"),
+        })
+    by_num = {e["number"]: e for e in story["endings"]}
+    for n in range(1, 7):
+        e = by_num[n]
+        body = []
+        for para in e["body"]:
+            body += shaper.wrap(para, f"baked ending {n}", MAX_ENDING_LINES)
+        out["endings"][str(n)] = {
+            "id": e["id"], "title": shaper.single(e["title"], "baked ending title"),
+            "bg": e["bg"], "body": body,
+            "tariq": shaper.wrap(e["tariq"], f"baked ending {n} tariq", 2),
+        }
+    out["day_labels"] = [shaper.single(f"اليوم {d:02d} من 21", "baked day") for d in range(1, 22)]
+    out["act_names"] = [shaper.single(x, "baked act") for x in [
+        "الفصل الأول: الجسر المقطوع",
+        "الفصل الثاني: الشرارة والتحالف",
+        "الفصل الثالث: سقوط الأقنعة",
+        "الفصل الرابع: جرد الحساب",
+    ]]
+    out["progress"] = [shaper.single(f"النهايات المكتشفة: {n} من 6", "baked progress") for n in range(0, 7)]
+    for si, sc in enumerate(story["scenes"]):
+        beats = []
+        for bi, beat in enumerate(sc["beats"]):
+            beats.append({
+                "speaker": beat["speaker"], "portrait": beat["portrait"], "expr": beat["expr"],
+                "variant": beat["variant"],
+                "lines": shaper.wrap(beat["text"], f"baked {sc['id']} beat {bi}", MAX_DIALOGUE_LINES),
+            })
+        choices = []
+        for ci, ch in enumerate(sc["choices"]):
+            choices.append({
+                "label": shaper.single(ch["label"], f"baked {sc['id']} choice {ci}", MAX_CHOICE_LINES),
+                "requires": ch.get("requires", ""),
+            })
+        out["scenes"].append({
+            "id": sc["id"], "title": shaper.single(sc["title"], "baked scene title"),
+            "day": sc["day"], "act": sc["act"], "bg": sc["bg"],
+            "location": shaper.single(sc["location"], "baked scene loc", 1),
+            "ending_trigger": bool(sc.get("ending_trigger")),
+            "beats": beats, "choices": choices,
+        })
+    return out
+
+
+def build_subset_font(used_chars: str) -> Path:
+    """Subset Noto Naskh Arabic to the exact used scalars (removes unused
+    Pashto/Sindhi glyphs whose self-overlapping contours trip the CR-01 gate)."""
+    from fontTools import subset
+    from fontTools.ttLib import TTFont as _TTFont
+
+    out = ROOT / "assets" / "fonts" / "arabic_main.ttf"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    src = str(FONT_PATH)
+    cmap = _TTFont(src).getBestCmap()
+    unicodes = sorted({ord(c) for c in used_chars if ord(c) in cmap})
+    opts = subset.Options()
+    opts.layout_features = []
+    opts.notdef_outline = True
+    opts.recalc_bounds = True
+    opts.drop_tables += ["DSIG"]
+    font = subset.load_font(src, opts)
+    subsetter = subset.Subsetter(options=opts)
+    subsetter.populate(unicodes=unicodes)
+    subsetter.subset(font)
+    subset.save_font(font, str(out), opts)
+    return out
+
+
+def rustfmt_source(src: str) -> str:
+    exe = shutil.which("rustfmt") or str(Path.home() / ".cargo" / "bin" / "rustfmt")
+    if not Path(exe).exists():
+        return src
+    try:
+        out = subprocess.run(
+            [exe, "--edition", "2024", "--emit", "stdout"],
+            input=src.encode("utf-8"), capture_output=True, check=True,
+        )
+        return out.stdout.decode("utf-8")
+    except Exception:
+        return src
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--verify-only", action="store_true")
+    ap.add_argument("--stats", action="store_true")
+    args = ap.parse_args()
+
+    story = json.loads(DATA.read_text(encoding="utf-8"))
+    font = TTFont(str(FONT_PATH))
+    cmap = font.getBestCmap()
+    shaper = Shaper(cmap)
+    rust_src, stats = emit(story, shaper)
+    rust_src = rustfmt_source(rust_src)
+    baked = build_baked(story, shaper)
+
+    out_rs = ROOT / "core" / "src" / "generated" / "story_shaped.rs"
+    chars_file = ROOT / "tools" / "chars_used.txt"
+    chars = "".join(sorted(shaper.used))
+    if args.verify_only:
+        if not out_rs.exists() or out_rs.read_text(encoding="utf-8") != rust_src:
+            raise SystemExit("FAIL: generated story_shaped.rs is stale; rerun tools/shape_story.py")
+        if not chars_file.exists() or chars_file.read_text(encoding="utf-8") != chars + "\n":
+            raise SystemExit("FAIL: tools/chars_used.txt is stale; rerun tools/shape_story.py")
+        broken = [c for c in chars if ord(c) not in cmap]
+        if broken:
+            raise SystemExit(f"FAIL: glyphs missing from font: {broken!r}")
+        if not (ROOT / "data" / "baked.json").exists():
+            raise SystemExit("FAIL: data/baked.json is missing; rerun tools/shape_story.py")
+        if not (ROOT / "assets" / "fonts" / "arabic_main.ttf").exists():
+            raise SystemExit("FAIL: assets/fonts/arabic_main.ttf is missing; rerun tools/shape_story.py")
+        print(
+            f"VERIFY OK: {stats['scenes']} scenes, {stats['journal_entries']} journal entries, "
+            f"max beat lines {stats['max_beat_lines']}, max choice bytes {stats['max_choice_bytes']}, "
+            f"max journal lines {stats['max_journal_lines']}, max ending lines {stats['max_ending_lines']}, "
+            f"max about lines {stats['max_about_lines']}, unique chars {len(chars)}"
+        )
+        return 0
+
+    out_rs.parent.mkdir(parents=True, exist_ok=True)
+    out_rs.write_text(rust_src, encoding="utf-8")
+    chars_file.parent.mkdir(parents=True, exist_ok=True)
+    chars_file.write_text(chars + "\n", encoding="utf-8")
+    (ROOT / "data" / "baked.json").write_text(
+        json.dumps(baked, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+    build_subset_font(chars)
+    if args.stats:
+        print(json.dumps(stats, ensure_ascii=False, indent=2))
+    else:
+        print("shape OK", json.dumps(stats, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
