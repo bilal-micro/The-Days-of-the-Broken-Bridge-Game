@@ -162,6 +162,7 @@ fn sync_game(app: &mut GameApp, rt: &Runtime) {
     );
 
     let show = rt.choices_visible();
+    app.ui_set_visible("choices_hint_wrap", show);
     app.ui_set_visible("choices_hint", show);
     if show {
         app.ui_set_label(
