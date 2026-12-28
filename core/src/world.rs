@@ -7,16 +7,17 @@ pub const ENTITY_BG: u64 = 10;
 pub const ENTITY_PORTRAIT: u64 = 11;
 pub const ENTITY_CARD: u64 = 13;
 pub const ENTITY_ACCENT: u64 = 14;
+pub const ENTITY_CARD_INNER: u64 = 15;
 pub const ENTITY_SPEAKER: u64 = 30;
 pub const ENTITY_LINES: [u64; 6] = [31, 32, 33, 34, 35, 36];
 pub const ENTITY_HINT: u64 = 37;
 pub const ENTITY_FADE: u64 = 40;
 
-const COL_INK: [f32; 4] = [0.1843, 0.1137, 0.0667, 1.0];
-const COL_SPEAKER: [f32; 4] = [0.5451, 0.2039, 0.1451, 1.0];
-const COL_MUTED: [f32; 4] = [0.4196, 0.2902, 0.1804, 0.95];
+const COL_INK: [f32; 4] = [0.1333, 0.0863, 0.0549, 1.0]; // #22160E deep espresso ink
+const COL_SPEAKER: [f32; 4] = [0.5490, 0.1529, 0.1176, 1.0]; // #8C271E deep brick red
+const COL_MUTED: [f32; 4] = [0.3608, 0.2275, 0.1294, 0.95]; // #5C3A21 aged walnut
 const COL_EMPTY: [f32; 4] = [0.0, 0.0, 0.0, 0.0];
-const COL_PLACEHOLDER: [f32; 4] = [0.1843, 0.1137, 0.0667, 0.0];
+const COL_PLACEHOLDER: [f32; 4] = [0.1333, 0.0863, 0.0549, 0.0];
 
 pub fn set_bg(app: &mut GameApp, frame: &str) {
     if let Ok(mut sprite) = app
@@ -59,6 +60,9 @@ fn set_shape_alpha(app: &mut GameApp, id: u64, visible: bool) {
                 shape.border[3] = if visible { 1.0 } else { 0.0 };
                 shape.shadow_strength = if visible { 0.35 } else { 0.0 };
             }
+            ENTITY_CARD_INNER => {
+                shape.border[3] = if visible { 0.85 } else { 0.0 };
+            }
             ENTITY_ACCENT => {
                 shape.fill[3] = if visible { 0.95 } else { 0.0 };
             }
@@ -69,6 +73,7 @@ fn set_shape_alpha(app: &mut GameApp, id: u64, visible: bool) {
 
 pub fn set_dialogue_visible(app: &mut GameApp, visible: bool) {
     set_shape_alpha(app, ENTITY_CARD, visible);
+    set_shape_alpha(app, ENTITY_CARD_INNER, visible);
     set_shape_alpha(app, ENTITY_ACCENT, visible);
     if !visible {
         set_text(app, ENTITY_SPEAKER, ".", COL_EMPTY);

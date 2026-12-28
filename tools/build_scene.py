@@ -11,23 +11,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BAKED = ROOT / "data" / "baked.json"
-OUT = ROOT / "scenes" / "main.scene.json"
+OUT_ROOT = ROOT / "main.scene.json"
+OUT_SCENES = ROOT / "scenes" / "main.scene.json"
 
 # Stardew Valley warm parchment & aged-wood palette (1960s rural Egypt)
-WOOD_DARK = [0.3569, 0.2196, 0.1255, 1.0]       # #5B3820 aged walnut frame
+WOOD_DARK = [0.3608, 0.2275, 0.1294, 1.0]       # #5C3A21 aged walnut frame
+WOOD_TRIM = [0.6510, 0.4863, 0.3216, 1.0]       # #A67C52 inner wood-gold double trim
 WOOD_BG = [0.1686, 0.1059, 0.0667, 1.0]         # #2B1B11 deep wood backing
-PARCHMENT = [0.9529, 0.9020, 0.7882, 1.0]       # #F3E6C9 warm cream parchment
-PARCHMENT_BTN = [0.9098, 0.8353, 0.6784, 1.0]   # #E8D5AD toasted parchment button
+PARCHMENT = [0.9490, 0.9059, 0.8078, 1.0]       # #F2E7CE warm light parchment
+PARCHMENT_BTN = [0.9176, 0.8549, 0.7216, 1.0]   # #EADAB8 warm toasted parchment button
 PARCHMENT_PRESS = [0.8196, 0.7137, 0.5294, 1.0] # #D1B687 pressed wood-tan
 PARCHMENT_DIS = [0.8353, 0.7882, 0.6980, 1.0]   # #D5C9B2 disabled parchment
-INK_BROWN = [0.1843, 0.1137, 0.0667, 1.0]       # #2F1D11 espresso ink (>12:1 on parchment)
-INK_DISABLED = [0.5451, 0.4510, 0.3490, 1.0]    # #8B7359 muted ink
-BRICK = [0.6196, 0.2314, 0.2000, 1.0]           # #9E3B33 brick-red accent
-SCRIM_WARM = [0.1412, 0.0863, 0.0510, 0.62]     # warm dusk scrim
-
-FONT = "../assets/fonts/arabic_main.msdf.json"
-BG_ATLAS = "../assets/atlases/backgrounds.atlas.json"
-PORTRAIT_ATLAS = "../assets/atlases/portraits.atlas.json"
+INK_BROWN = [0.1333, 0.0863, 0.0549, 1.0]       # #22160E deep espresso ink (>14:1 on parchment)
+INK_DISABLED = [0.4784, 0.3843, 0.2902, 1.0]    # #7A624A muted warm ink
+BRICK = [0.5490, 0.1529, 0.1176, 1.0]           # #8C271E deep brick-red speaker/accent
+SCRIM_WARM = [0.1176, 0.0824, 0.0627, 0.65]     # #1E1510 warm dusk scrim
 
 
 def txt(text, size, width, height, name=None):
@@ -98,10 +96,12 @@ def entity(eid, name, components):
     return {"id": eid, "name": name, "components": components}
 
 
-def build():
-    b = json.loads(BAKED.read_text(encoding="utf-8"))
+def build_scene(b: dict, asset_prefix: str) -> dict:
     ui = b["ui"]
     sc0 = b["scenes"][0]
+    font_path = f"{asset_prefix}assets/fonts/arabic_main.msdf.json"
+    bg_atlas = f"{asset_prefix}assets/atlases/backgrounds.atlas.json"
+    portrait_atlas = f"{asset_prefix}assets/atlases/portraits.atlas.json"
 
     # ---- Title screen ----
     title_card = stack([
@@ -133,31 +133,38 @@ def build():
 
     # ---- Gameplay screen ----
     top_row = stack([
-        txt(b["day_labels"][0], 30, 300, 60, name="day_label"),
-        txt(b["act_names"][0], 24, 314, 60, name="act_label"),
-        button("journal_btn", ui["journal_btn"], 172, 72),
-        button("mute_btn", ui["mute_on"], 116, 72),
-    ], direction="row", width=1016, height=76, gap=12)
+        txt(b["day_labels"][0], 34, 245, 64, name="day_label"),
+        txt(b["act_names"][0], 30, 445, 64, name="act_label"),
+        button("journal_btn", ui["journal_btn"], 176, 74),
+        button("mute_btn", ui["mute_on"], 122, 74),
+    ], direction="row", width=1024, height=74, gap=12)
     top_bar = stack([
         top_row,
-        txt(sc0["location"], 25, 1016, 42, name="location_label"),
-    ], width=1080, height=156, padding=[32, 22, 32, 10], gap=6,
-        fill=[PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.94],
-        border=WOOD_DARK, border_width=4, name="top_bar")
+        txt(sc0["location"], 30, 1024, 48, name="location_label"),
+    ], width=1080, height=164, padding=[28, 20, 28, 14], gap=8,
+        fill=[PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.97],
+        border=WOOD_DARK, border_width=5,
+        shadow_offset=[0, 4], shadow_feather=12, shadow_strength=0.30, name="top_bar")
+
+    choices_hint_wrap = stack([
+        txt(ui["hint_choose"], 32, 952, 46, name="choices_hint"),
+    ], width=1000, height=62, padding=[24, 8, 24, 8],
+        fill=[PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.95],
+        corner_radius=14, border=WOOD_DARK, border_width=3, name="choices_hint_wrap")
 
     choices_wrap = stack([
-        txt(ui["hint_choose"], 26, 1000, 44, name="choices_hint"),
-        button("choice_1", "", 1000, 118),
-        button("choice_2", "", 1000, 118),
-        button("choice_3", "", 1000, 118),
-        button("choice_4", "", 1000, 118),
-    ], width=1080, height=700, padding=[40, 18, 40, 0], gap=16, name="choices_wrap")
+        choices_hint_wrap,
+        button("choice_1", "", 1000, 130),
+        button("choice_2", "", 1000, 130),
+        button("choice_3", "", 1000, 130),
+        button("choice_4", "", 1000, 130),
+    ], width=1080, height=682, padding=[40, 14, 40, 14], gap=16, name="choices_wrap")
 
     game_screen = stack([
         top_bar,
-        stack([], height=1454, width=1080),
+        stack([], height=1436, width=1080),
         choices_wrap,
-        stack([], height=90, width=1080),
+        stack([], height=118, width=1080),
     ], width=1080, height=2400, padding=[0, 0, 0, 0], gap=0, name="game_screen")
 
     # ---- Journal screen ----
@@ -232,9 +239,9 @@ def build():
             "border": WOOD_DARK,
             "scrim": SCRIM_WARM,
             "corner_radius": 14,
-            "border_width": 4,
+            "border_width": 5,
             "spacing": 10,
-            "font_size": 33,
+            "font_size": 40,
             "font_scale": 1.0,
             "shadow_feather": 10,
         },
@@ -252,29 +259,29 @@ def build():
         entity(20, "font_probe", {
             "ScreenSpace": {},
             "Transform": {"x": 0.0, "y": 0.0},
-            "TextMsdf": {"font": FONT, "text": ".", "size": 24.0, "color": [0.0, 0.0, 0.0, 0.0],
+            "TextMsdf": {"font": font_path, "text": ".", "size": 24.0, "color": [0.0, 0.0, 0.0, 0.0],
                          "z_layer": 0.0, "align": "left"},
         }),
         entity(30, "speaker_txt", {
             "ScreenSpace": {},
-            "Transform": {"x": 1006.0, "y": 1146.0},
-            "TextMsdf": {"font": FONT, "text": ".", "size": 30.0,
+            "Transform": {"x": 1002.0, "y": 1114.0},
+            "TextMsdf": {"font": font_path, "text": ".", "size": 38.0,
                          "color": [BRICK[0], BRICK[1], BRICK[2], 0.0],
                          "z_layer": 9.0, "align": "right"},
         }),
         entity(37, "hint_txt", {
             "ScreenSpace": {},
-            "Transform": {"x": 540.0, "y": 1542.0},
-            "TextMsdf": {"font": FONT, "text": ".", "size": 23.0,
-                         "color": [INK_DISABLED[0], INK_DISABLED[1], INK_DISABLED[2], 0.0],
+            "Transform": {"x": 540.0, "y": 1534.0},
+            "TextMsdf": {"font": font_path, "text": ".", "size": 28.0,
+                         "color": [WOOD_DARK[0], WOOD_DARK[1], WOOD_DARK[2], 0.0],
                          "z_layer": 9.0, "align": "center"},
         }),
     ]
     for i in range(6):
         text_entities.append(entity(31 + i, f"line_{i + 1}", {
             "ScreenSpace": {},
-            "Transform": {"x": 1006.0, "y": 1210.0 + i * 60.0},
-            "TextMsdf": {"font": FONT, "text": ".", "size": 33.0,
+            "Transform": {"x": 1002.0, "y": 1182.0 + i * 68.0},
+            "TextMsdf": {"font": font_path, "text": ".", "size": 42.0,
                          "color": [INK_BROWN[0], INK_BROWN[1], INK_BROWN[2], 0.0],
                          "z_layer": 9.0, "align": "right"},
         }))
@@ -292,13 +299,13 @@ def build():
             entity(10, "bg", {
                 "ScreenSpace": {},
                 "Transform": {"x": 540.0, "y": 1200.0, "scale_x": 3.0, "scale_y": 3.0},
-                "SpriteRenderer": {"atlas": BG_ATLAS, "frame": "bg_station_rain",
+                "SpriteRenderer": {"atlas": bg_atlas, "frame": "bg_station_rain",
                                    "color": [1.0, 1.0, 1.0, 1.0], "z_layer": -10.0},
             }),
             entity(11, "portrait", {
                 "ScreenSpace": {},
-                "Transform": {"x": 540.0, "y": 760.0, "scale_x": 2.25, "scale_y": 2.25},
-                "SpriteRenderer": {"atlas": PORTRAIT_ATLAS, "frame": "yusuf_neutral",
+                "Transform": {"x": 540.0, "y": 735.0, "scale_x": 2.25, "scale_y": 2.25},
+                "SpriteRenderer": {"atlas": portrait_atlas, "frame": "yusuf_neutral",
                                    "color": [1.0, 1.0, 1.0, 0.0], "z_layer": 3.0},
             }),
             entity(12, "mood_scrim", {
@@ -311,19 +318,29 @@ def build():
             }),
             entity(13, "dialogue_card", {
                 "ScreenSpace": {},
-                "Transform": {"x": 540.0, "y": 1330.0},
-                "ShapeSdf": {"shape": "rounded_rect", "size": [1000.0, 480.0],
+                "Transform": {"x": 540.0, "y": 1310.0},
+                "ShapeSdf": {"shape": "rounded_rect", "size": [1000.0, 520.0],
                              "corner_radius": 20.0,
                              "fill": [PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.0],
                              "border": [WOOD_DARK[0], WOOD_DARK[1], WOOD_DARK[2], 0.0],
-                             "border_width": 6.0,
+                             "border_width": 8.0,
                              "shadow_feather": 20.0, "shadow_offset": [0.0, 8.0],
                              "shadow_strength": 0.0, "z_layer": 6.0},
             }),
+            entity(15, "dialogue_card_inner", {
+                "ScreenSpace": {},
+                "Transform": {"x": 540.0, "y": 1310.0},
+                "ShapeSdf": {"shape": "rounded_rect", "size": [976.0, 496.0],
+                             "corner_radius": 14.0,
+                             "fill": [0.0, 0.0, 0.0, 0.0],
+                             "border": [WOOD_TRIM[0], WOOD_TRIM[1], WOOD_TRIM[2], 0.0],
+                             "border_width": 2.5,
+                             "z_layer": 6.5},
+            }),
             entity(14, "card_accent", {
                 "ScreenSpace": {},
-                "Transform": {"x": 946.0, "y": 1108.0},
-                "ShapeSdf": {"shape": "rounded_rect", "size": [120.0, 5.0],
+                "Transform": {"x": 932.0, "y": 1076.0},
+                "ShapeSdf": {"shape": "rounded_rect", "size": [140.0, 5.0],
                              "corner_radius": 2.0,
                              "fill": [BRICK[0], BRICK[1], BRICK[2], 0.0],
                              "border": [0.0, 0.0, 0.0, 0.0], "border_width": 0.0,
@@ -343,9 +360,16 @@ def build():
         "transitions": [],
         "particle_emitters": [],
     }
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(scene, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"wrote {OUT} ({OUT.stat().st_size} B)")
+    return scene
+
+
+def build():
+    b = json.loads(BAKED.read_text(encoding="utf-8"))
+    for out_path, prefix in [(OUT_ROOT, ""), (OUT_SCENES, "../")]:
+        scene = build_scene(b, prefix)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(scene, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"wrote {out_path} ({out_path.stat().st_size} B)")
 
 
 if __name__ == "__main__":
