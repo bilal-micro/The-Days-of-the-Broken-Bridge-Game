@@ -1,0 +1,23 @@
+{
+  "out_dir": "screenshots/tmp",
+  "shots": [
+    {
+      "name": "verify_narration_choices",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 270,
+      "seed": 42,
+      "input": "tests/replays/advance_scene1.json"
+    },
+    {
+      "name": "verify_kamal_portrait",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 165,
+      "seed": 42,
+      "input": "tests/replays/advance_scene1.json"
+    }
+  ]
+}
