@@ -30,6 +30,9 @@ SCRIM_WARM = [0.1176, 0.0824, 0.0627, 0.65]     # #1E1510 warm dusk scrim
 # Shaped Arabic Presentation Forms-B labels (all glyphs present in arabic_main.msdf.json)
 BEAT_PREV_LABEL = "ﻖﺑﺎﺴﻟﺍ"   # السابق
 BEAT_NEXT_LABEL = "ﻲﻟﺎﺘﻟﺍ"   # التالي
+FONT_INC_LABEL = "ﺮﺒﻛﺃ ﻂﺧ"    # خط أكبر
+FONT_DEC_LABEL = "ﺮﻐﺻﺃ ﻂﺧ"    # خط أصغر
+FONT_SIZE_DEFAULT_LABEL = "100 :ﻂﺨﻟﺍ ﻢﺠﺣ"  # حجم الخط: 100
 
 
 def txt(text, size, width, height, name=None):
@@ -113,10 +116,19 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
         txt(ui["title"], 64, 900, 140),
         rule("title_rule", 220, 5),
         txt(ui["tagline"], 30, 900, 56),
-    ], width=968, padding=[34, 28, 34, 28], gap=14,
+    ], width=968, padding=[34, 28, 34, 28], gap=14)
+
+    font_size_wrap = stack([
+        txt(FONT_SIZE_DEFAULT_LABEL, 30, 392, 64, name="font_size_label"),
+    ], width=416, height=184, padding=[12, 60, 12, 60],
         fill=[PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.93],
-        corner_radius=18, border=WOOD_DARK, border_width=5,
-        shadow_offset=[0, 6], shadow_feather=16, shadow_strength=0.35)
+        corner_radius=14, border=WOOD_DARK, border_width=4, name="font_size_wrap")
+
+    font_row = stack([
+        button("font_inc_btn", FONT_INC_LABEL, 260, 184),
+        font_size_wrap,
+        button("font_dec_btn", FONT_DEC_LABEL, 260, 184),
+    ], direction="row", width=968, height=184, gap=16, name="font_row")
 
     footer_card = stack([
         txt(ui["footer"], 26, 900, 44),
@@ -127,11 +139,12 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
 
     title_screen = stack([
         title_card,
-        stack([], height=660, width=968),
-        button("start_btn", ui["start"], 968, 128),
-        button("continue_btn", ui["continue"], 968, 116, disabled=False),
-        button("about_btn", ui["about"], 968, 116),
-        stack([], height=320, width=968),
+        stack([], height=574, width=968),
+        button("start_btn", ui["start"], 968, 184),
+        button("continue_btn", ui["continue"], 968, 184, disabled=False),
+        button("about_btn", ui["about"], 968, 184),
+        font_row,
+        stack([], height=118, width=968),
         footer_card,
     ], width=1080, height=2400, padding=[56, 180, 56, 64], gap=18, name="title_screen")
 
@@ -261,7 +274,7 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
 
     ui_doc = {
         "theme": {
-            "bg": WOOD_BG,
+            "bg": PARCHMENT,
             "surface": PARCHMENT_BTN,
             "surface_pressed": PARCHMENT_PRESS,
             "surface_disabled": PARCHMENT_DIS,
@@ -407,6 +420,17 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
                              "corner_radius": 0.0, "fill": [0.10, 0.06, 0.03, 0.06],
                              "border": [0.0, 0.0, 0.0, 0.0], "border_width": 0.0,
                              "z_layer": 1.0},
+            }),
+            entity(16, "title_card_bg", {
+                "ScreenSpace": {},
+                "Transform": {"x": 540.0, "y": 355.5},
+                "ShapeSdf": {"shape": "rounded_rect", "size": [968.0, 351.0],
+                             "corner_radius": 18.0,
+                             "fill": [PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.93],
+                             "border": [WOOD_DARK[0], WOOD_DARK[1], WOOD_DARK[2], 1.0],
+                             "border_width": 5.0,
+                             "shadow_feather": 16.0, "shadow_offset": [0.0, 6.0],
+                             "shadow_strength": 0.35, "z_layer": 2.0},
             }),
             entity(13, "dialogue_card", {
                 "ScreenSpace": {},

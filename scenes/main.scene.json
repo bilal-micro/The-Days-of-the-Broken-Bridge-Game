@@ -110,6 +110,45 @@
    }
   },
   {
+   "id": 16,
+   "name": "title_card_bg",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 355.5
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      968.0,
+      351.0
+     ],
+     "corner_radius": 18.0,
+     "fill": [
+      0.949,
+      0.9059,
+      0.8078,
+      0.93
+     ],
+     "border": [
+      0.3608,
+      0.2275,
+      0.1294,
+      1.0
+     ],
+     "border_width": 5.0,
+     "shadow_feather": 16.0,
+     "shadow_offset": [
+      0.0,
+      6.0
+     ],
+     "shadow_strength": 0.35,
+     "z_layer": 2.0
+    }
+   }
+  },
+  {
    "id": 13,
    "name": "dialogue_card",
    "components": {
@@ -1055,9 +1094,9 @@
  "ui": {
   "theme": {
    "bg": [
-    0.1686,
-    0.1059,
-    0.0667,
+    0.949,
+    0.9059,
+    0.8078,
     1.0
    ],
    "surface": [
@@ -1174,27 +1213,7 @@
         28,
         34,
         28
-       ],
-       "fill": [
-        0.949,
-        0.9059,
-        0.8078,
-        0.93
-       ],
-       "corner_radius": 18,
-       "border": [
-        0.3608,
-        0.2275,
-        0.1294,
-        1.0
-       ],
-       "border_width": 5,
-       "shadow_offset": [
-        0,
-        6
-       ],
-       "shadow_feather": 16,
-       "shadow_strength": 0.35
+       ]
       },
       {
        "type": "stack",
@@ -1202,14 +1221,14 @@
        "gap": 0,
        "children": [],
        "width": 968,
-       "height": 660
+       "height": 574
       },
       {
        "type": "button",
        "name": "start_btn",
        "label": "ﺔﻠﺣﺮﻟﺍ ﺀﺪﺑ",
        "width": 968,
-       "height": 128,
+       "height": 184,
        "disabled": false
       },
       {
@@ -1217,7 +1236,7 @@
        "name": "continue_btn",
        "label": "ﺔﻠﺣﺮﻟﺍ ﻝﺎﻤﻜﺘﺳﺍ",
        "width": 968,
-       "height": 116,
+       "height": 184,
        "disabled": false
       },
       {
@@ -1225,8 +1244,72 @@
        "name": "about_btn",
        "label": "ﺔﺼﻘﻟﺍ ﻦﻋ",
        "width": 968,
-       "height": 116,
+       "height": 184,
        "disabled": false
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 16,
+       "children": [
+        {
+         "type": "button",
+         "name": "font_inc_btn",
+         "label": "ﺮﺒﻛﺃ ﻂﺧ",
+         "width": 260,
+         "height": 184,
+         "disabled": false
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [
+          {
+           "type": "text",
+           "text": "100 :ﻂﺨﻟﺍ ﻢﺠﺣ",
+           "size": 30,
+           "width": 392,
+           "height": 64,
+           "name": "font_size_label"
+          }
+         ],
+         "width": 416,
+         "height": 184,
+         "padding": [
+          12,
+          60,
+          12,
+          60
+         ],
+         "fill": [
+          0.949,
+          0.9059,
+          0.8078,
+          0.93
+         ],
+         "corner_radius": 14,
+         "border": [
+          0.3608,
+          0.2275,
+          0.1294,
+          1.0
+         ],
+         "border_width": 4,
+         "name": "font_size_wrap"
+        },
+        {
+         "type": "button",
+         "name": "font_dec_btn",
+         "label": "ﺮﻐﺻﺃ ﻂﺧ",
+         "width": 260,
+         "height": 184,
+         "disabled": false
+        }
+       ],
+       "width": 968,
+       "height": 184,
+       "name": "font_row"
       },
       {
        "type": "stack",
@@ -1234,7 +1317,7 @@
        "gap": 0,
        "children": [],
        "width": 968,
-       "height": 320
+       "height": 118
       },
       {
        "type": "stack",
