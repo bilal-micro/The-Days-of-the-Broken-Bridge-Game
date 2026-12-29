@@ -5,6 +5,70 @@ use crate::state::GameState;
 pub const MAX_FILTER_BEATS: usize = 16;
 pub const MAX_VISIBLE_CHOICES: usize = 4;
 
+#[derive(Clone, Copy)]
+pub struct ActiveScene {
+    pub title: &'static str,
+    pub day: u8,
+    pub act: u8,
+    pub bg: &'static str,
+    pub location: &'static str,
+    pub ending_trigger: bool,
+    pub beats: &'static [story::BeatDef],
+    pub choices: &'static [story::ChoiceDef],
+    pub is_alt: bool,
+}
+
+/// Conditional alternate event selector driven by prior player decisions.
+pub fn use_alt_branch(scene_idx: usize, state: &GameState) -> bool {
+    match scene_idx {
+        // Day 8 (Scene 07): Workshop Meeting if rejected Mansour & kept S03 letters sealed
+        6 => state.trust.mansour < 0 && !state.flag(story::FLAG_OPENED_LETTER_S03),
+        // Day 15 (Scene 13): Clinic Medicine Crisis if protected mail & balanced council
+        12 => state.meters.boundaries_vs_intrusion >= 2 && state.ruler == 3,
+        // Day 16 (Scene 14): Workers' Strike if balanced council
+        13 => state.ruler == 3,
+        // Day 19 (Scene 16): Prevented Sabotage if transparent & principled station
+        15 => {
+            state.ruler == 3
+                && !state.flag(story::FLAG_TOOK_CAIRO_DEAL)
+                && state.meters.justice_vs_ego >= 2
+                && state.meters.boundaries_vs_intrusion >= 2
+        }
+        _ => false,
+    }
+}
+
+pub fn current_scene(state: &GameState) -> ActiveScene {
+    let idx = (state.scene as usize).min(story::TOTAL_SCENES - 1);
+    let base = &story::SCENES[idx];
+    if use_alt_branch(idx, state)
+        && let Some(alt) = base.alt
+    {
+        return ActiveScene {
+            title: alt.title,
+            day: base.day,
+            act: base.act,
+            bg: alt.bg,
+            location: alt.location,
+            ending_trigger: base.ending_trigger,
+            beats: alt.beats,
+            choices: alt.choices,
+            is_alt: true,
+        };
+    }
+    ActiveScene {
+        title: base.title,
+        day: base.day,
+        act: base.act,
+        bg: base.bg,
+        location: base.location,
+        ending_trigger: base.ending_trigger,
+        beats: base.beats,
+        choices: base.choices,
+        is_alt: false,
+    }
+}
+
 #[derive(Clone, Copy, Debug)]
 pub struct BeatFilter {
     pub indices: [u8; MAX_FILTER_BEATS],
@@ -28,10 +92,10 @@ impl BeatFilter {
         Self { indices, len }
     }
 
-    pub fn for_state(scene: &story::SceneDef, state: &GameState) -> Self {
+    pub fn for_beats(beats: &[story::BeatDef], state: &GameState) -> Self {
         let mut indices = [0u8; MAX_FILTER_BEATS];
         let mut len = 0usize;
-        for (i, beat) in scene.beats.iter().enumerate() {
+        for (i, beat) in beats.iter().enumerate() {
             if len >= MAX_FILTER_BEATS {
                 break;
             }
@@ -43,11 +107,23 @@ impl BeatFilter {
         Self { indices, len }
     }
 
+    #[cfg(test)]
     pub fn beat<'a>(&self, scene: &'a story::SceneDef, pos: usize) -> Option<&'a story::BeatDef> {
         if pos >= self.len {
             return None;
         }
         scene.beats.get(self.indices[pos] as usize)
+    }
+
+    pub fn beat_from<'a>(
+        &self,
+        beats: &'a [story::BeatDef],
+        pos: usize,
+    ) -> Option<&'a story::BeatDef> {
+        if pos >= self.len {
+            return None;
+        }
+        beats.get(self.indices[pos] as usize)
     }
 
     pub fn len(&self) -> usize {
@@ -57,12 +133,12 @@ impl BeatFilter {
 
 /// Map visible choice slot -> original authored choice index.
 pub fn visible_choices(
-    scene: &story::SceneDef,
+    choices: &[story::ChoiceDef],
     state: &GameState,
 ) -> [Option<usize>; MAX_VISIBLE_CHOICES] {
     let mut out = [None; MAX_VISIBLE_CHOICES];
     let mut slot = 0usize;
-    for (i, choice) in scene.choices.iter().enumerate() {
+    for (i, choice) in choices.iter().enumerate() {
         if slot >= MAX_VISIBLE_CHOICES {
             break;
         }
@@ -76,8 +152,8 @@ pub fn visible_choices(
 }
 
 #[cfg(test)]
-pub fn visible_choice_count(scene: &story::SceneDef, state: &GameState) -> usize {
-    visible_choices(scene, state).iter().flatten().count()
+pub fn visible_choice_count(choices: &[story::ChoiceDef], state: &GameState) -> usize {
+    visible_choices(choices, state).iter().flatten().count()
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -90,10 +166,11 @@ pub enum Flow {
 /// Resolve a visible choice slot (0-based among currently shown choices).
 pub fn choose(state: &mut GameState, choice_pos: usize) -> Flow {
     let scene_idx = state.scene as usize;
-    let Some(scene) = story::SCENES.get(scene_idx) else {
+    if scene_idx >= story::TOTAL_SCENES {
         return Flow::Stay;
-    };
-    let visible = visible_choices(scene, state);
+    }
+    let scene = current_scene(state);
+    let visible = visible_choices(scene.choices, state);
     let Some(Some(orig)) = visible.get(choice_pos).copied() else {
         return Flow::Stay;
     };
@@ -102,20 +179,19 @@ pub fn choose(state: &mut GameState, choice_pos: usize) -> Flow {
     };
     state.record_choice(scene_idx as u8, orig as u8);
     state.apply_choice(choice);
+    if scene_idx == 15 && scene.is_alt {
+        state.flags |= story::FLAG_SAVED_PEOPLE_FIRE | story::FLAG_S16_PREVENTED;
+    }
     if scene.ending_trigger || scene_idx + 1 >= story::TOTAL_SCENES {
         let ending = state.resolve_ending();
         state.unlocked_endings |= 1 << (ending - 1);
         return Flow::Ending(ending);
     }
     state.scene = (scene_idx + 1) as u8;
+    state.sync_scene_meta();
     state.beat = 0;
     state.max_beat_reached = 0;
     Flow::NextScene
-}
-
-pub fn current_scene(state: &GameState) -> &'static story::SceneDef {
-    let idx = (state.scene as usize).min(story::TOTAL_SCENES - 1);
-    &story::SCENES[idx]
 }
 
 pub fn ending_def(number: u8) -> &'static story::EndingDef {

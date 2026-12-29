@@ -8,18 +8,20 @@ use crate::state::Screen;
 use crate::story_engine;
 use crate::world;
 
-const SCREENS: [(&str, Screen); 5] = [
+const SCREENS: [(&str, Screen); 6] = [
     ("title_screen", Screen::Title),
     ("game_screen", Screen::Game),
     ("journal_screen", Screen::Journal),
+    ("dossier_screen", Screen::Dossier),
     ("about_screen", Screen::About),
     ("ending_screen", Screen::Ending),
 ];
 
-const TRACKED: [&str; 17] = [
+const TRACKED: [&str; 21] = [
     "start_btn",
     "continue_btn",
     "about_btn",
+    "characters_btn",
     "journal_btn",
     "mute_btn",
     "beat_prev_btn",
@@ -31,6 +33,9 @@ const TRACKED: [&str; 17] = [
     "journal_prev_btn",
     "journal_next_btn",
     "journal_close_btn",
+    "dossier_prev_btn",
+    "dossier_next_btn",
+    "dossier_close_btn",
     "about_close_btn",
     "ending_restart_btn",
     "ending_title_btn",
@@ -141,6 +146,7 @@ pub fn sync(app: &mut GameApp, rt: &Runtime) {
         }
         Screen::Game => sync_game(app, rt),
         Screen::Journal => sync_journal(app, rt),
+        Screen::Dossier => sync_dossier(app, rt),
         Screen::About => {}
         Screen::Ending => sync_ending(app, rt),
     }
@@ -190,7 +196,7 @@ fn sync_game(app: &mut GameApp, rt: &Runtime) {
             },
         );
     }
-    let visible = story_engine::visible_choices(scene, &rt.state);
+    let visible = story_engine::visible_choices(scene.choices, &rt.state);
     for (i, name) in CHOICE_NAMES.iter().enumerate() {
         let label = if show {
             visible[i]
@@ -227,6 +233,20 @@ fn sync_journal(app: &mut GameApp, rt: &Runtime) {
     );
     app.ui_set_disabled("journal_prev_btn", page == 0);
     app.ui_set_disabled("journal_next_btn", page + 1 >= total_pages);
+}
+
+fn sync_dossier(app: &mut GameApp, rt: &Runtime) {
+    let total_pages = story::DOSSIER_COUNT
+        .div_ceil(world::DOSSIER_PER_PAGE)
+        .max(1);
+    let page = rt.dossier_page.min(total_pages - 1);
+    world::apply_dossier_page(app, &rt.state.character_updates, page);
+    app.ui_set_label(
+        "dossier_page_label",
+        story::journal_page_label(page + 1, total_pages),
+    );
+    app.ui_set_disabled("dossier_prev_btn", page == 0);
+    app.ui_set_disabled("dossier_next_btn", page + 1 >= total_pages);
 }
 
 fn sync_ending(app: &mut GameApp, rt: &Runtime) {

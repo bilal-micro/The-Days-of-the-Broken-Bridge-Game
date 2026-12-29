@@ -21,6 +21,7 @@ pub const ENTITY_JOURNAL_DIVS: [u64; 3] = [53, 54, 55];
 pub const ENTITY_JOURNAL_HDRS: [u64; 4] = [60, 61, 62, 63];
 pub const ENTITY_JOURNAL_BODIES: [u64; 12] = [64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75];
 pub const JOURNAL_PER_PAGE: usize = 4;
+pub const DOSSIER_PER_PAGE: usize = 4;
 
 const COL_INK: [f32; 4] = [0.1333, 0.0863, 0.0549, 1.0]; // #22160E deep espresso ink
 const COL_SPEAKER: [f32; 4] = [0.5490, 0.1529, 0.1176, 1.0]; // #8C271E deep brick red
@@ -305,6 +306,79 @@ pub fn apply_journal_page(app: &mut GameApp, journal: &[u8], page: usize, empty_
                 shape.fill[3] = 0.55;
             }
             y += 46.0;
+        }
+    }
+}
+
+/// Render up to 4 NPC dossier cards per page inside the shared parchment frame.
+pub fn apply_dossier_page(app: &mut GameApp, updates: &[u8; 7], page: usize) {
+    set_journal_visible(app, true);
+    for id in ENTITY_JOURNAL_DIVS {
+        if let Ok(mut shape) = app.world_mut().get::<&mut ShapeSdf>(StableId::new(id)) {
+            shape.fill[3] = 0.0;
+        }
+    }
+    for id in ENTITY_JOURNAL_HDRS {
+        set_text(app, id, ".", COL_EMPTY);
+    }
+    for id in ENTITY_JOURNAL_BODIES {
+        set_text(app, id, ".", COL_EMPTY);
+    }
+
+    let start = page * DOSSIER_PER_PAGE;
+    let end = (start + DOSSIER_PER_PAGE).min(story::DOSSIER_COUNT);
+    let mut y = 340.0f32;
+    let mut body_slot = 0usize;
+
+    for (card_idx, npc_idx) in (start..end).enumerate() {
+        let def = &story::CHARACTER_DOSSIER[npc_idx];
+        let hdr_id = ENTITY_JOURNAL_HDRS[card_idx];
+        if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(hdr_id)) {
+            tr.x = 984.0;
+            tr.y = y;
+        }
+        set_text(app, hdr_id, def.header, COL_SPEAKER);
+        y += 74.0;
+
+        for line in def.bio.iter().take(1) {
+            if body_slot >= ENTITY_JOURNAL_BODIES.len() {
+                break;
+            }
+            let bid = ENTITY_JOURNAL_BODIES[body_slot];
+            body_slot += 1;
+            if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(bid)) {
+                tr.x = 984.0;
+                tr.y = y;
+            }
+            set_text(app, bid, line, COL_INK);
+            y += 70.0;
+        }
+
+        let status_lines = story::character_status_lines(npc_idx, updates[npc_idx]);
+        for line in status_lines.iter().take(2) {
+            if body_slot >= ENTITY_JOURNAL_BODIES.len() {
+                break;
+            }
+            let bid = ENTITY_JOURNAL_BODIES[body_slot];
+            body_slot += 1;
+            if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(bid)) {
+                tr.x = 984.0;
+                tr.y = y;
+            }
+            set_text(app, bid, line, COL_MUTED);
+            y += 66.0;
+        }
+
+        if npc_idx + 1 < end && card_idx < ENTITY_JOURNAL_DIVS.len() {
+            let div_id = ENTITY_JOURNAL_DIVS[card_idx];
+            if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(div_id)) {
+                tr.x = 540.0;
+                tr.y = y + 36.0;
+            }
+            if let Ok(mut shape) = app.world_mut().get::<&mut ShapeSdf>(StableId::new(div_id)) {
+                shape.fill[3] = 0.55;
+            }
+            y += 126.0;
         }
     }
 }

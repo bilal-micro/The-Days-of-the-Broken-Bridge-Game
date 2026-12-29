@@ -14,11 +14,13 @@ pub enum Screen {
     Title,
     Game,
     Journal,
+    Dossier,
     About,
     Ending,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Meters {
     pub justice_vs_ego: i8,
     pub insight_vs_illusion: i8,
@@ -55,16 +57,10 @@ impl Meters {
             && self.boundaries_vs_intrusion >= v
             && self.human_vs_ideology >= v
     }
-
-    pub fn all_at_most(&self, v: i8) -> bool {
-        self.justice_vs_ego <= v
-            && self.insight_vs_illusion <= v
-            && self.boundaries_vs_intrusion <= v
-            && self.human_vs_ideology <= v
-    }
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Trust {
     pub kamal: i8,
     pub mansour: i8,
@@ -72,10 +68,12 @@ pub struct Trust {
 
 /// Complete run state, persisted as a versioned envelope.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GameState {
     pub scene: u8,
+    pub current_scene_id: String,
+    pub day: u8,
     pub beat: u8,
-    #[serde(skip)]
     pub max_beat_reached: usize,
     pub meters: Meters,
     pub trust: Trust,
@@ -83,6 +81,7 @@ pub struct GameState {
     pub tariq: u8,
     pub flags: u16,
     pub journal: Vec<u8>,
+    pub character_updates: [u8; 7],
     pub threshold_mask: u8,
     pub history: Vec<u16>,
     pub unlocked_endings: u8,
@@ -97,8 +96,10 @@ impl Default for GameState {
 
 impl GameState {
     pub fn new_run(unlocked_endings: u8, muted: bool) -> Self {
-        Self {
+        let mut s = Self {
             scene: 0,
+            current_scene_id: String::new(),
+            day: 1,
             beat: 0,
             max_beat_reached: 0,
             meters: Meters::default(),
@@ -107,11 +108,37 @@ impl GameState {
             tariq: 0,
             flags: 0,
             journal: Vec::new(),
+            character_updates: [0; 7],
             threshold_mask: 0,
             history: Vec::new(),
             unlocked_endings,
             muted,
+        };
+        s.sync_scene_meta();
+        s
+    }
+
+    pub fn sync_scene_meta(&mut self) {
+        let idx = (self.scene as usize).min(story::TOTAL_SCENES - 1);
+        self.scene = idx as u8;
+        let sc = &story::SCENES[idx];
+        self.current_scene_id = sc.id.to_owned();
+        self.day = sc.day;
+    }
+
+    pub fn reconcile_after_load(&mut self) -> bool {
+        if self.scene == 0
+            && !self.current_scene_id.is_empty()
+            && self.current_scene_id != story::SCENES[0].id
+            && let Some(idx) = story::scene_index(&self.current_scene_id)
+        {
+            self.scene = idx as u8;
         }
+        if (self.scene as usize) >= story::TOTAL_SCENES {
+            return false;
+        }
+        self.sync_scene_meta();
+        true
     }
 
     pub fn reset_run(&mut self) {
@@ -148,10 +175,15 @@ impl GameState {
         self.journal.push(id);
     }
 
-    /// Apply a choice atomically: effects, journal entry, threshold reflections.
+    /// Apply a choice atomically: effects, journal entry, character updates, threshold reflections.
     pub fn apply_choice(&mut self, choice: &story::ChoiceDef) {
         self.apply_effects(&choice.effects);
         self.push_journal(choice.journal);
+        for &(npc_idx, note_id) in choice.char_updates {
+            if let Some(slot) = self.character_updates.get_mut(npc_idx as usize) {
+                *slot = note_id;
+            }
+        }
         for _ in 0..story::THRESHOLDS.len() {
             let Some((bit, journal)) = story::threshold_journal(self, self.threshold_mask) else {
                 break;
@@ -169,41 +201,64 @@ impl GameState {
         }
     }
 
-    /// Ending resolution priority: 06 -> escape 04 -> secret 05 -> 01 -> 02 ->
-    /// 03 -> insight 04 -> all-negative 05 -> 05 fallback.
+    pub fn meters_sum(&self) -> i32 {
+        (self.meters.justice_vs_ego as i32)
+            + (self.meters.insight_vs_illusion as i32)
+            + (self.meters.boundaries_vs_intrusion as i32)
+            + (self.meters.human_vs_ideology as i32)
+    }
+
+    /// Dominant-profile ending scoring:
+    /// 1. Ending 6 (Rare True Ending)
+    /// 2. Ending 5 (Collapse / Compromise — no longer a blind catch-all)
+    /// 3. Highest-scoring archetype among Endings 1, 2, 3, 4.
     pub fn resolve_ending(&self) -> u8 {
         let m = &self.meters;
-        if m.all_at_least(4)
-            && self.flag(story::FLAG_SAVED_PEOPLE_FIRE)
-            && !self.flag(story::FLAG_OPENED_AMINA)
-        {
+        let sum = self.meters_sum();
+        let took_deal = self.flag(story::FLAG_TOOK_CAIRO_DEAL);
+        let saved_fire = self.flag(story::FLAG_SAVED_PEOPLE_FIRE);
+        let opened_amina = self.flag(story::FLAG_OPENED_AMINA);
+        let escape_night = self.flag(story::FLAG_ESCAPE_NIGHT);
+        let honest = self.flag(story::FLAG_HONEST_TESTIMONY);
+        let vengeful = self.flag(story::FLAG_VENGEFUL_TESTIMONY);
+        let protective = !honest && !vengeful;
+
+        if !took_deal && m.all_at_least(2) && sum >= 10 && saved_fire && !opened_amina && honest {
             return 6;
         }
-        if self.flag(story::FLAG_ESCAPE_NIGHT) {
-            return 4;
-        }
-        if self.flag(story::FLAG_TOOK_CAIRO_DEAL) {
-            return 5;
-        }
-        if self.trust.kamal >= 6 && m.human_vs_ideology <= -4 {
-            return 1;
-        }
-        if self.trust.mansour >= 6 && m.boundaries_vs_intrusion <= -4 {
-            return 2;
-        }
-        if m.justice_vs_ego <= -5
-            && (!self.flag(story::FLAG_SAVED_PEOPLE_FIRE)
-                || self.flag(story::FLAG_VENGEFUL_TESTIMONY))
+
+        let s1 = (self.trust.kamal as i32) * 2 - (m.human_vs_ideology as i32)
+            + if self.ruler == 1 { 4 } else { 0 }
+            + if protective { 3 } else { 0 };
+        let s2 = (self.trust.mansour as i32) * 2 - (m.boundaries_vs_intrusion as i32)
+            + if self.ruler == 2 { 4 } else { 0 }
+            + if opened_amina { 3 } else { 0 };
+        let s3 = -(m.justice_vs_ego as i32) * 2
+            + if vengeful { 4 } else { 0 }
+            + if !saved_fire { 4 } else { 0 };
+        let s4 = -(m.insight_vs_illusion as i32) * 2
+            + if escape_night { 8 } else { 0 }
+            + if self.ruler == 3 && sum < 10 { 2 } else { 0 };
+
+        let max_score = s1.max(s2).max(s3).max(s4);
+        if took_deal
+            || self.ruler == 4
+            || (sum <= -4 && max_score < 6)
+            || (protective && sum <= -4 && max_score < 8)
         {
-            return 3;
-        }
-        if m.insight_vs_illusion <= -4 {
-            return 4;
-        }
-        if m.all_at_most(-2) {
             return 5;
         }
-        5
+
+        let candidates = [(1u8, s1), (2u8, s2), (3u8, s3), (4u8, s4)];
+        let mut best_id = if escape_night { 4u8 } else { 1u8 };
+        let mut best_score = if escape_night { s4 } else { s1 };
+        for (id, score) in candidates {
+            if score > best_score {
+                best_id = id;
+                best_score = score;
+            }
+        }
+        best_id
     }
 
     #[cfg(test)]

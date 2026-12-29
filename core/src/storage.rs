@@ -10,6 +10,7 @@ pub const SAVE_VERSION: u32 = 1;
 pub const META_VERSION: u32 = 1;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
 pub struct MetaState {
     pub unlocked_endings: u8,
     pub muted: bool,
@@ -32,9 +33,18 @@ pub fn load_meta(app: &GameApp) -> MetaState {
 }
 
 pub fn load_save(app: &GameApp) -> Option<GameState> {
-    app.storage()
+    let mut state = app
+        .storage()
         .load_versioned::<GameState>(KEY_SAVE, SAVE_VERSION)
-        .ok()
+        .ok()?;
+    if !state.reconcile_after_load() {
+        return None;
+    }
+    Some(state)
+}
+
+pub fn flush(app: &mut GameApp) {
+    let _ = app.request_storage(StorageRequest::Flush);
 }
 
 pub fn persist_meta(app: &mut GameApp, meta: &MetaState) {
@@ -46,10 +56,13 @@ pub fn persist_meta(app: &mut GameApp, meta: &MetaState) {
         key: KEY_META.to_owned(),
         value: bytes,
     });
+    flush(app);
 }
 
 pub fn persist_save(app: &mut GameApp, state: &GameState) {
-    let Ok(bytes) = VersionedSave::new(SAVE_VERSION, state).to_bytes() else {
+    let mut normalized = state.clone();
+    normalized.sync_scene_meta();
+    let Ok(bytes) = VersionedSave::new(SAVE_VERSION, &normalized).to_bytes() else {
         return;
     };
     let _ = app.storage_mut().set(KEY_SAVE, &bytes);
@@ -57,6 +70,7 @@ pub fn persist_save(app: &mut GameApp, state: &GameState) {
         key: KEY_SAVE.to_owned(),
         value: bytes,
     });
+    flush(app);
 }
 
 pub fn clear_save(app: &mut GameApp) {
@@ -64,6 +78,7 @@ pub fn clear_save(app: &mut GameApp) {
     let _ = app.request_storage(StorageRequest::Delete {
         key: KEY_SAVE.to_owned(),
     });
+    flush(app);
 }
 
 #[cfg(test)]
@@ -73,5 +88,7 @@ pub fn encode_save(state: &GameState) -> Result<Vec<u8>, SaveError> {
 
 #[cfg(test)]
 pub fn decode_save(bytes: &[u8]) -> Result<GameState, SaveError> {
-    VersionedSave::<GameState>::from_bytes_expecting(bytes, SAVE_VERSION)
+    let mut state = VersionedSave::<GameState>::from_bytes_expecting(bytes, SAVE_VERSION)?;
+    state.reconcile_after_load();
+    Ok(state)
 }

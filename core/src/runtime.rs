@@ -21,6 +21,10 @@ enum Action {
     JournalClose,
     JournalPrev,
     JournalNext,
+    DossierOpen,
+    DossierClose,
+    DossierPrev,
+    DossierNext,
     Mute,
     BeatPrev,
     BeatNext,
@@ -36,6 +40,7 @@ pub struct Runtime {
     pub has_save: bool,
     pub ending: u8,
     pub journal_page: usize,
+    pub dossier_page: usize,
     pub ui_dirty: bool,
     widget_ids: Vec<(&'static str, u16)>,
     reveal_ticks: u16,
@@ -44,8 +49,9 @@ pub struct Runtime {
     fade_ticks: u16,
     fade_len: u16,
     fade_active: bool,
-    initialized: bool,
-    replies_seen: u32,
+    meta_loaded: bool,
+    save_loaded: bool,
+    run_started: bool,
     foreground: Screen,
     audio: Ambience,
     applied_mute: Option<bool>,
@@ -60,7 +66,7 @@ impl Runtime {
         let map = UiMap::build(app);
         storage::request_initial(app);
         let state = GameState::new_run(0, false);
-        let beats = BeatFilter::for_state(&story::SCENES[0], &state);
+        let beats = BeatFilter::for_beats(story::SCENES[0].beats, &state);
         Self {
             screen: Screen::Title,
             state,
@@ -68,6 +74,7 @@ impl Runtime {
             has_save: false,
             ending: 0,
             journal_page: 0,
+            dossier_page: 0,
             ui_dirty: true,
             widget_ids: map.pairs,
             reveal_ticks: 0,
@@ -76,8 +83,9 @@ impl Runtime {
             fade_ticks: 0,
             fade_len: 0,
             fade_active: false,
-            initialized: false,
-            replies_seen: 0,
+            meta_loaded: false,
+            save_loaded: false,
+            run_started: false,
             foreground: Screen::Game,
             audio: Ambience::for_title(),
             applied_mute: None,
@@ -96,8 +104,10 @@ impl Runtime {
         self.reveal_done
     }
 
-    fn mark_beat_reached(&mut self) {
+    fn mark_beat_reached(&mut self) -> bool {
+        let before = self.state.max_beat_reached;
         self.state.max_beat_reached = self.state.max_beat_reached.max(self.state.beat as usize);
+        self.state.max_beat_reached != before
     }
 
     fn meta(&self) -> MetaState {
@@ -105,6 +115,12 @@ impl Runtime {
             unlocked_endings: self.state.unlocked_endings,
             muted: self.state.muted,
         }
+    }
+
+    fn save_active_run(&mut self, app: &mut GameApp) {
+        self.state.sync_scene_meta();
+        self.has_save = true;
+        storage::persist_save(app, &self.state);
     }
 
     fn begin_fade(&mut self, ticks: u16) {
@@ -115,7 +131,7 @@ impl Runtime {
 
     fn rebuild_beats(&mut self) {
         let scene = story_engine::current_scene(&self.state);
-        self.beats = BeatFilter::for_state(scene, &self.state);
+        self.beats = BeatFilter::for_beats(scene.beats, &self.state);
         if self.state.beat as usize >= self.beats.len() {
             self.state.beat = self.beats.len().saturating_sub(1) as u8;
         }
@@ -123,7 +139,7 @@ impl Runtime {
 
     fn enter_beat(&mut self, app: &mut GameApp, instant: bool) {
         let scene = story_engine::current_scene(&self.state);
-        let Some(beat) = self.beats.beat(scene, self.state.beat as usize) else {
+        let Some(beat) = self.beats.beat_from(scene.beats, self.state.beat as usize) else {
             return;
         };
         world::set_dialogue_visible(app, true);
@@ -144,6 +160,7 @@ impl Runtime {
         }
         self.state.beat -= 1;
         self.enter_beat(app, true);
+        self.save_active_run(app);
         self.audio.cue(app, Cue::Advance, self.state.muted);
     }
 
@@ -154,6 +171,7 @@ impl Runtime {
         if !self.reveal_done {
             self.reveal_done = true;
             self.mark_beat_reached();
+            self.save_active_run(app);
             self.dialogue_dirty = true;
             self.ui_dirty = true;
             self.audio.cue(app, Cue::Advance, self.state.muted);
@@ -161,43 +179,48 @@ impl Runtime {
             self.state.beat += 1;
             let already_seen = (self.state.beat as usize) <= self.state.max_beat_reached;
             self.enter_beat(app, already_seen);
+            self.save_active_run(app);
             self.audio.cue(app, Cue::Advance, self.state.muted);
-            if self.has_save {
-                storage::persist_save(app, &self.state);
-            }
         }
     }
 
     pub fn start_new_game(&mut self, app: &mut GameApp) {
+        self.run_started = true;
         self.state.reset_run();
+        self.state.sync_scene_meta();
         self.screen = Screen::Game;
         self.state.scene = 0;
         self.state.beat = 0;
+        self.state.sync_scene_meta();
         self.rebuild_beats();
         let scene = story_engine::current_scene(&self.state);
+        world::set_journal_visible(app, false);
         world::set_bg(app, scene.bg);
         self.enter_beat(app, false);
         self.audio.for_scene(0);
         self.audio.cue(app, Cue::Page, self.state.muted);
-        self.has_save = true;
-        storage::persist_save(app, &self.state);
+        self.save_active_run(app);
         storage::persist_meta(app, &self.meta());
         self.begin_fade(34);
         self.ui_dirty = true;
     }
 
-    fn continue_game(&mut self, app: &mut GameApp) {
+    pub fn continue_game(&mut self, app: &mut GameApp) -> bool {
         let Some(saved) = storage::load_save(app) else {
             self.has_save = false;
             self.ui_dirty = true;
-            return;
+            return false;
         };
         let unlocked = self.state.unlocked_endings;
         let muted = self.state.muted;
         self.state = saved;
         self.state.unlocked_endings |= unlocked;
         self.state.muted = muted;
+        self.state.sync_scene_meta();
+        self.run_started = true;
+        self.has_save = true;
         self.screen = Screen::Game;
+        world::set_journal_visible(app, false);
         self.rebuild_beats();
         let scene = story_engine::current_scene(&self.state);
         world::set_bg(app, scene.bg);
@@ -205,10 +228,12 @@ impl Runtime {
         self.audio.for_scene(self.state.scene as usize);
         self.begin_fade(26);
         self.ui_dirty = true;
+        true
     }
 
     fn show_title(&mut self, app: &mut GameApp) {
         self.screen = Screen::Title;
+        world::set_journal_visible(app, false);
         world::set_bg(app, "bg_station_rain");
         world::show_portrait(app, "", 0);
         world::set_dialogue_visible(app, false);
@@ -231,9 +256,7 @@ impl Runtime {
                 self.audio.for_scene(self.state.scene as usize);
                 self.audio.cue(app, Cue::Page, self.state.muted);
                 self.begin_fade(30);
-                if self.has_save {
-                    storage::persist_save(app, &self.state);
-                }
+                self.save_active_run(app);
                 self.ui_dirty = true;
             }
             Flow::Ending(number) => {
@@ -252,6 +275,29 @@ impl Runtime {
                 self.ui_dirty = true;
             }
             Flow::Stay => {}
+        }
+    }
+
+    pub fn open_dossier(&mut self, app: &mut GameApp) {
+        if self.screen == Screen::Game {
+            self.foreground = Screen::Game;
+            self.screen = Screen::Dossier;
+            self.dossier_page = 0;
+            world::set_dialogue_visible(app, false);
+            world::set_journal_visible(app, true);
+            self.audio.cue(app, Cue::Page, self.state.muted);
+            self.ui_dirty = true;
+        }
+    }
+
+    pub fn close_dossier(&mut self, app: &mut GameApp) {
+        if self.screen == Screen::Dossier {
+            self.screen = self.foreground;
+            world::set_journal_visible(app, false);
+            world::set_dialogue_visible(app, true);
+            self.dialogue_dirty = true;
+            self.audio.cue(app, Cue::Advance, self.state.muted);
+            self.ui_dirty = true;
         }
     }
 
@@ -325,6 +371,27 @@ impl Runtime {
                     }
                 }
             }
+            Action::DossierOpen => self.open_dossier(app),
+            Action::DossierClose => self.close_dossier(app),
+            Action::DossierPrev => {
+                if self.screen == Screen::Dossier && self.dossier_page > 0 {
+                    self.dossier_page -= 1;
+                    self.audio.cue(app, Cue::Page, self.state.muted);
+                    self.ui_dirty = true;
+                }
+            }
+            Action::DossierNext => {
+                if self.screen == Screen::Dossier {
+                    let total = story::DOSSIER_COUNT
+                        .div_ceil(world::DOSSIER_PER_PAGE)
+                        .max(1);
+                    if self.dossier_page + 1 < total {
+                        self.dossier_page += 1;
+                        self.audio.cue(app, Cue::Page, self.state.muted);
+                        self.ui_dirty = true;
+                    }
+                }
+            }
             Action::Mute => {
                 self.state.muted = !self.state.muted;
                 storage::persist_meta(app, &self.meta());
@@ -360,6 +427,10 @@ impl Runtime {
             "continue_btn" => Some(Action::Continue),
             "about_btn" => Some(Action::AboutOpen),
             "about_close_btn" => Some(Action::AboutClose),
+            "characters_btn" => Some(Action::DossierOpen),
+            "dossier_close_btn" => Some(Action::DossierClose),
+            "dossier_prev_btn" => Some(Action::DossierPrev),
+            "dossier_next_btn" => Some(Action::DossierNext),
             "journal_btn" => Some(Action::JournalOpen),
             "journal_close_btn" => Some(Action::JournalClose),
             "journal_prev_btn" => Some(Action::JournalPrev),
@@ -406,17 +477,30 @@ impl Runtime {
     }
 
     fn absorb_storage(&mut self, app: &mut GameApp) {
-        let mut seen = 0u32;
+        let mut drained = 0u32;
         while app.take_storage_reply().is_some() {
-            seen += 1;
+            drained += 1;
         }
-        self.replies_seen = self.replies_seen.saturating_add(seen);
-        if !self.initialized && self.replies_seen >= 2 {
+        if drained > 0 {
             let meta = storage::load_meta(app);
             self.state.unlocked_endings |= meta.unlocked_endings;
-            self.state.muted = meta.muted;
-            self.has_save = storage::load_save(app).is_some();
-            self.initialized = true;
+            if !self.run_started && !self.meta_loaded {
+                self.state.muted = meta.muted;
+                self.meta_loaded = true;
+            }
+            if !self.run_started && !self.save_loaded {
+                let present = storage::load_save(app).is_some();
+                if present {
+                    self.has_save = true;
+                    self.save_loaded = true;
+                }
+            }
+            self.ui_dirty = true;
+        }
+        // Fallback if host pre-populated storage directly before any reply arrives.
+        if !self.save_loaded && !self.run_started && storage::load_save(app).is_some() {
+            self.has_save = true;
+            self.save_loaded = true;
             self.ui_dirty = true;
         }
     }
@@ -426,7 +510,7 @@ impl Runtime {
             self.beat_next(app);
         }
         let scene = story_engine::current_scene(&self.state);
-        let Some(beat) = self.beats.beat(scene, self.state.beat as usize) else {
+        let Some(beat) = self.beats.beat_from(scene.beats, self.state.beat as usize) else {
             return;
         };
         let total = total_chars(beat);
@@ -437,7 +521,9 @@ impl Runtime {
             }
             if (self.reveal_ticks as usize) * REVEAL_SPEED >= total {
                 self.reveal_done = true;
-                self.mark_beat_reached();
+                if self.mark_beat_reached() {
+                    self.save_active_run(app);
+                }
                 self.ui_dirty = true;
             }
             self.dialogue_dirty = true;
