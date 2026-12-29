@@ -212,37 +212,34 @@ pub fn ending_def(number: u8) -> &'static story::EndingDef {
 }
 
 pub const EPILOGUE_BEATS: usize = 3;
+pub const MAX_PARAGRAPHS: usize = 3;
 
 #[derive(Clone, Copy)]
 pub struct BeatView {
     pub speaker_label: &'static str,
     pub portrait: &'static str,
     pub expr: u8,
-    pub lines: [&'static str; story::MAX_BEAT_LINES],
-    pub line_count: usize,
+    pub paragraphs: [&'static str; MAX_PARAGRAPHS],
+    pub para_count: usize,
 }
 
 impl BeatView {
-    pub fn lines(&self) -> &[&'static str] {
-        &self.lines[..self.line_count]
+    pub fn paragraphs(&self) -> &[&'static str] {
+        &self.paragraphs[..self.para_count]
     }
 
     pub fn total_chars(&self) -> usize {
-        self.lines().iter().map(|line| line.chars().count()).sum()
+        self.paragraphs().iter().map(|p| p.chars().count()).sum()
     }
 }
 
 pub fn epilogue_beat(ending_num: u8, beat_idx: usize, state: &GameState) -> BeatView {
     let ending = ending_def(ending_num);
-    let mut lines = [""; story::MAX_BEAT_LINES];
-    let mut count = 0usize;
+    let mut paragraphs = [""; MAX_PARAGRAPHS];
     if let Some(b) = ending.epilogue_beats.get(beat_idx)
         && beat_idx < 2
     {
-        for &l in b.lines.iter().take(story::MAX_BEAT_LINES) {
-            lines[count] = l;
-            count += 1;
-        }
+        paragraphs[0] = b.text;
         let speaker_label = if b.speaker.is_empty() {
             ending.title
         } else {
@@ -252,31 +249,22 @@ pub fn epilogue_beat(ending_num: u8, beat_idx: usize, state: &GameState) -> Beat
             speaker_label,
             portrait: b.portrait,
             expr: b.expr,
-            lines,
-            line_count: count,
+            paragraphs,
+            para_count: 1,
         };
     }
     let tariq_idx = (state.tariq as usize).min(4);
     let salem_idx = usize::from(state.flag(story::FLAG_SALEM_ARRESTED));
     let amina_idx = usize::from(state.flag(story::FLAG_OPENED_AMINA));
-    for part in [
-        story::EPILOGUE_TARIQ[tariq_idx],
-        story::EPILOGUE_SALEM[salem_idx],
-        story::EPILOGUE_AMINA[amina_idx],
-    ] {
-        for &l in part {
-            if count < story::MAX_BEAT_LINES {
-                lines[count] = l;
-                count += 1;
-            }
-        }
-    }
+    paragraphs[0] = story::EPILOGUE_TARIQ[tariq_idx];
+    paragraphs[1] = story::EPILOGUE_SALEM[salem_idx];
+    paragraphs[2] = story::EPILOGUE_AMINA[amina_idx];
     BeatView {
         speaker_label: ending.title,
         portrait: "",
         expr: 0,
-        lines,
-        line_count: count,
+        paragraphs,
+        para_count: 3,
     }
 }
 
@@ -286,12 +274,8 @@ pub fn active_beat(state: &GameState, filter: &BeatFilter, beat_idx: usize) -> O
     }
     let scene = current_scene(state);
     let b = filter.beat_from(scene.beats, beat_idx)?;
-    let mut lines = [""; story::MAX_BEAT_LINES];
-    let mut count = 0usize;
-    for &l in b.lines.iter().take(story::MAX_BEAT_LINES) {
-        lines[count] = l;
-        count += 1;
-    }
+    let mut paragraphs = [""; MAX_PARAGRAPHS];
+    paragraphs[0] = b.text;
     let speaker_label = if b.speaker.is_empty() {
         scene.title
     } else {
@@ -301,7 +285,122 @@ pub fn active_beat(state: &GameState, filter: &BeatFilter, beat_idx: usize) -> O
         speaker_label,
         portrait: b.portrait,
         expr: b.expr,
-        lines,
-        line_count: count,
+        paragraphs,
+        para_count: 1,
     })
+}
+
+/// 0 = negative pole (<= -2), 1 = balanced (-1..=1), 2 = positive pole (>= 2).
+pub fn axis_outcome_kind(val: i8) -> u8 {
+    if val >= 2 {
+        2
+    } else if val <= -2 {
+        0
+    } else {
+        1
+    }
+}
+
+pub fn axis_state_label(axis: u8, val: i8) -> &'static str {
+    let idx = (axis as usize).min(3);
+    match axis_outcome_kind(val) {
+        2 => story::AXIS_STATE_POS[idx],
+        0 => story::AXIS_STATE_NEG[idx],
+        _ => story::AXIS_STATE_MID[idx],
+    }
+}
+
+fn scene_was_alt(state: &GameState, scene: u8) -> bool {
+    match scene {
+        6 => state.flag(story::FLAG_S07_WORKSHOP),
+        12 => state.flag(story::FLAG_S13_CLINIC),
+        13 => state.flag(story::FLAG_S14_STRIKE),
+        15 => state.flag(story::FLAG_S16_PREVENTED),
+        _ => false,
+    }
+}
+
+/// Build a concise logical-order shaped Arabic explanation naming up to 2 actual
+/// recorded decisions from `state.history` that drove this axis's outcome.
+pub fn axis_explanation(state: &GameState, axis: u8) -> String {
+    let mut matched: Vec<&'static story::AxisReasonDef> = Vec::new();
+    for &entry in state.history.iter().rev() {
+        let scene = (entry >> 4) as u8;
+        let choice = (entry & 0x0f) as u8;
+        let is_alt = scene_was_alt(state, scene);
+        if matched.iter().any(|r| r.scene == scene) {
+            continue;
+        }
+        if let Some(reason) = story::AXIS_REASONS.iter().find(|r| {
+            r.scene == scene && r.is_alt == is_alt && r.choice == choice && r.axis == axis
+        }) {
+            matched.push(reason);
+        }
+    }
+
+    if matched.is_empty() {
+        return story::UI_AXIS_REASON_FALLBACK.to_owned();
+    }
+
+    let val = state.meters.value(axis);
+    let mut chosen: Vec<&'static story::AxisReasonDef> = Vec::with_capacity(2);
+    match axis_outcome_kind(val) {
+        2 => {
+            let mut pos: Vec<_> = matched.iter().copied().filter(|r| r.delta > 0).collect();
+            pos.sort_by(|a, b| b.delta.cmp(&a.delta).then(b.scene.cmp(&a.scene)));
+            for r in pos.into_iter().take(2) {
+                chosen.push(r);
+            }
+        }
+        0 => {
+            let mut neg: Vec<_> = matched.iter().copied().filter(|r| r.delta < 0).collect();
+            neg.sort_by(|a, b| a.delta.cmp(&b.delta).then(b.scene.cmp(&a.scene)));
+            for r in neg.into_iter().take(2) {
+                chosen.push(r);
+            }
+        }
+        _ => {
+            let mut pos: Vec<_> = matched.iter().copied().filter(|r| r.delta > 0).collect();
+            let mut neg: Vec<_> = matched.iter().copied().filter(|r| r.delta < 0).collect();
+            pos.sort_by(|a, b| b.delta.cmp(&a.delta).then(b.scene.cmp(&a.scene)));
+            neg.sort_by(|a, b| a.delta.cmp(&b.delta).then(b.scene.cmp(&a.scene)));
+            if let Some(p) = pos.first() {
+                chosen.push(*p);
+            }
+            if let Some(n) = neg.first() {
+                chosen.push(*n);
+            }
+        }
+    }
+
+    if chosen.len() < 2 {
+        let mut rest: Vec<_> = matched
+            .iter()
+            .copied()
+            .filter(|r| !chosen.iter().any(|c| c.scene == r.scene))
+            .collect();
+        rest.sort_by(|a, b| {
+            b.delta
+                .abs()
+                .cmp(&a.delta.abs())
+                .then(b.scene.cmp(&a.scene))
+        });
+        for r in rest {
+            if chosen.len() >= 2 {
+                break;
+            }
+            chosen.push(r);
+        }
+    }
+
+    // Use isolated Presentation Form-B waw (U+FEED) so every glyph exists in the baked MSDF font.
+    match chosen.len() {
+        1 => format!("{} {}.", story::UI_AXIS_REASON_PREFIX, chosen[0].text),
+        _ => format!(
+            "{} {}، \u{FEED}{}.",
+            story::UI_AXIS_REASON_PREFIX,
+            chosen[0].text,
+            chosen[1].text
+        ),
+    }
 }

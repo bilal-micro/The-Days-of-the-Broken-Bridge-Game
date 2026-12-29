@@ -28,9 +28,12 @@ enum Action {
     Mute,
     FontDec,
     FontInc,
+    ExitToTitle,
     BeatPrev,
     BeatNext,
     Choice(usize),
+    EndingAnalysis,
+    EndingSummary,
     Restart,
     ToTitle,
 }
@@ -42,6 +45,7 @@ pub struct Runtime {
     pub has_save: bool,
     pub font_scale_pct: u8,
     pub ending: u8,
+    pub ending_page: u8,
     pub journal_page: usize,
     pub dossier_page: usize,
     pub ui_dirty: bool,
@@ -73,6 +77,7 @@ impl Runtime {
             has_save: false,
             font_scale_pct: storage::DEFAULT_FONT_SCALE,
             ending: 0,
+            ending_page: 0,
             journal_page: 0,
             dossier_page: 0,
             ui_dirty: true,
@@ -260,8 +265,18 @@ impl Runtime {
         true
     }
 
+    pub fn exit_to_title(&mut self, app: &mut GameApp) {
+        if self.screen != Screen::Game {
+            return;
+        }
+        self.save_active_run(app);
+        self.audio.cue(app, Cue::Advance, self.state.muted);
+        self.show_title(app);
+    }
+
     fn show_title(&mut self, app: &mut GameApp) {
         self.screen = Screen::Title;
+        self.ending_page = 0;
         world::set_journal_visible(app, false);
         world::set_bg(app, "bg_station_rain");
         world::show_portrait(app, "", 0);
@@ -289,9 +304,11 @@ impl Runtime {
     fn finish_epilogue(&mut self, app: &mut GameApp) {
         let number = self.state.epilogue_ending.max(self.ending).clamp(1, 6);
         self.ending = number;
+        self.ending_page = 0;
         self.state.epilogue_ending = 0;
         self.state.unlocked_endings |= 1 << (number - 1);
         self.screen = Screen::Ending;
+        world::set_journal_visible(app, false);
         world::set_bg(app, story_engine::ending_def(number).bg);
         world::show_portrait(app, "", 0);
         world::set_dialogue_visible(app, false);
@@ -437,9 +454,8 @@ impl Runtime {
             }
             Action::DossierNext => {
                 if self.screen == Screen::Dossier {
-                    let total = story::DOSSIER_COUNT
-                        .div_ceil(world::DOSSIER_PER_PAGE)
-                        .max(1);
+                    let per_page = world::dossier_per_page(self.font_scale_pct);
+                    let total = story::DOSSIER_COUNT.div_ceil(per_page).max(1);
                     if self.dossier_page + 1 < total {
                         self.dossier_page += 1;
                         self.audio.cue(app, Cue::Page, self.state.muted);
@@ -468,10 +484,17 @@ impl Runtime {
                 };
                 if next_idx != idx {
                     self.font_scale_pct = storage::FONT_SCALES[next_idx];
+                    self.dossier_page = 0;
+                    self.dialogue_dirty = true;
                     world::apply_font_scale(app, self.font_scale_pct);
                     storage::persist_meta(app, &self.meta());
                     self.audio.cue(app, Cue::Tap, self.state.muted);
                     self.ui_dirty = true;
+                }
+            }
+            Action::ExitToTitle => {
+                if self.screen == Screen::Game {
+                    self.exit_to_title(app);
                 }
             }
             Action::BeatPrev => self.beat_prev(app),
@@ -481,8 +504,24 @@ impl Runtime {
                     self.choose_visible(app, index);
                 }
             }
+            Action::EndingAnalysis => {
+                if self.screen == Screen::Ending && self.ending_page != 1 {
+                    self.ending_page = 1;
+                    self.audio.cue(app, Cue::Page, self.state.muted);
+                    self.ui_dirty = true;
+                }
+            }
+            Action::EndingSummary => {
+                if self.screen == Screen::Ending && self.ending_page != 0 {
+                    self.ending_page = 0;
+                    world::set_journal_visible(app, false);
+                    self.audio.cue(app, Cue::Advance, self.state.muted);
+                    self.ui_dirty = true;
+                }
+            }
             Action::Restart => {
                 if self.screen == Screen::Ending {
+                    self.ending_page = 0;
                     self.start_new_game(app);
                 }
             }
@@ -501,6 +540,7 @@ impl Runtime {
             "about_btn" => Some(Action::AboutOpen),
             "about_close_btn" => Some(Action::AboutClose),
             "characters_btn" => Some(Action::DossierOpen),
+            "exit_btn" => Some(Action::ExitToTitle),
             "dossier_close_btn" => Some(Action::DossierClose),
             "dossier_prev_btn" => Some(Action::DossierPrev),
             "dossier_next_btn" => Some(Action::DossierNext),
@@ -517,8 +557,10 @@ impl Runtime {
             "choice_2" => Some(Action::Choice(1)),
             "choice_3" => Some(Action::Choice(2)),
             "choice_4" => Some(Action::Choice(3)),
-            "ending_restart_btn" => Some(Action::Restart),
-            "ending_title_btn" => Some(Action::ToTitle),
+            "ending_analysis_btn" => Some(Action::EndingAnalysis),
+            "ending_summary_btn" => Some(Action::EndingSummary),
+            "ending_restart_btn" | "ending_p2_restart_btn" => Some(Action::Restart),
+            "ending_title_btn" | "ending_p2_title_btn" => Some(Action::ToTitle),
             _ => None,
         }
     }
@@ -612,7 +654,14 @@ impl Runtime {
             } else {
                 Some((self.reveal_ticks as usize) * REVEAL_SPEED)
             };
-            world::apply_dialogue(app, view.speaker_label, view.lines(), budget, "");
+            world::apply_dialogue(
+                app,
+                view.speaker_label,
+                view.paragraphs(),
+                self.font_scale_pct,
+                budget,
+                "",
+            );
             self.dialogue_dirty = false;
         }
     }

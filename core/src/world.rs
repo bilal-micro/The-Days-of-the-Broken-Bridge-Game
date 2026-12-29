@@ -4,6 +4,7 @@ use mp_runtime::prelude::*;
 use mp_schema::SpriteRenderer;
 
 use crate::generated::story_shaped as story;
+use crate::rtl;
 
 pub const ENTITY_BG: u64 = 10;
 pub const ENTITY_PORTRAIT: u64 = 11;
@@ -21,12 +22,37 @@ pub const ENTITY_JOURNAL_INNER: u64 = 52;
 pub const ENTITY_JOURNAL_DIVS: [u64; 3] = [53, 54, 55];
 pub const ENTITY_JOURNAL_HDRS: [u64; 4] = [60, 61, 62, 63];
 pub const ENTITY_JOURNAL_BODIES: [u64; 12] = [64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75];
+pub const ENTITY_AXIS_STATES: [u64; 4] = [76, 77, 78, 79];
+pub const ENTITY_AXIS_TRACKS: [u64; 4] = [80, 81, 82, 83];
+pub const ENTITY_AXIS_FILLS: [u64; 4] = [84, 85, 86, 87];
+pub const ENTITY_AXIS_TICKS: [u64; 4] = [88, 89, 90, 91];
 pub const JOURNAL_PER_PAGE: usize = 4;
-pub const DOSSIER_PER_PAGE: usize = 4;
+pub const DIALOGUE_TEXT_X: f32 = 992.0;
+pub const DIALOGUE_MAX_WIDTH: f32 = 896.0;
+pub const NOTEBOOK_TEXT_X: f32 = 980.0;
+pub const NOTEBOOK_MAX_WIDTH: f32 = 880.0;
+pub const JOURNAL_BODY_BASE_SIZE: f32 = 38.0;
+pub const DOSSIER_BODY_BASE_SIZE: f32 = 36.0;
+pub const NOTEBOOK_HDR_BASE_SIZE: f32 = 36.0;
+pub const AXIS_HDR_BASE_SIZE: f32 = 34.0;
+pub const AXIS_STATE_BASE_SIZE: f32 = 28.0;
+pub const AXIS_EXPLAIN_BASE_SIZE: f32 = 33.0;
+
+pub fn dossier_per_page(font_scale_pct: u8) -> usize {
+    if font_scale_pct >= 115 { 3 } else { 4 }
+}
+
+pub fn dialogue_line_size(has_portrait: bool, font_scale_pct: u8) -> f32 {
+    let s = (font_scale_pct.clamp(85, 130) as f32) / 100.0;
+    (if has_portrait { 46.0 } else { 48.0 }) * s
+}
 
 const COL_INK: [f32; 4] = [0.1333, 0.0863, 0.0549, 1.0]; // #22160E deep espresso ink
 const COL_SPEAKER: [f32; 4] = [0.5490, 0.1529, 0.1176, 1.0]; // #8C271E deep brick red
+const COL_POS: [f32; 4] = [0.1608, 0.3686, 0.2196, 1.0]; // #295E38 deep forest green
 const COL_MUTED: [f32; 4] = [0.3608, 0.2275, 0.1294, 0.95]; // #5C3A21 aged walnut
+const COL_TRACK_FILL: [f32; 4] = [0.8353, 0.7882, 0.6980, 0.95]; // #D5C9B2 disabled parchment
+const COL_WOOD_BORDER: [f32; 4] = [0.3608, 0.2275, 0.1294, 0.92];
 const COL_EMPTY: [f32; 4] = [0.0, 0.0, 0.0, 0.0];
 const COL_PLACEHOLDER: [f32; 4] = [0.1333, 0.0863, 0.0549, 0.0];
 
@@ -63,15 +89,14 @@ pub fn show_portrait(app: &mut GameApp, portrait: &str, expr: u8) {
     }
     // Expand narration typography across the full inner parchment width when no portrait is shown.
     let line_size = if has_portrait { 46.0 } else { 48.0 };
-    let line_x = 996.0;
     let line_step = if has_portrait { 60.0 } else { 62.0 };
-    let line_y0 = if has_portrait { 1174.0 } else { 1172.0 };
+    let line_y0 = if has_portrait { 1166.0 } else { 1164.0 };
     for (i, id) in ENTITY_LINES.iter().enumerate() {
         if let Ok(mut t) = app.world_mut().get::<&mut TextMsdf>(StableId::new(*id)) {
             t.size = line_size;
         }
         if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(*id)) {
-            tr.x = line_x;
+            tr.x = DIALOGUE_TEXT_X;
             tr.y = line_y0 + (i as f32) * line_step;
         }
     }
@@ -191,17 +216,57 @@ fn suffix_chars(s: &str, n: usize) -> &str {
         .unwrap_or("")
 }
 
-/// Write speaker, up to six dialogue lines and the tap/choice hint.
+/// Write speaker, runtime-wrapped RTL dialogue lines (up to 6) and optional hint.
 /// `budget: None` shows the full lines; `Some(n)` reveals the first `n`
 /// spoken characters (suffix of each visual-order line, preserving the
 /// right-aligned edge as the Arabic text grows right-to-left).
 pub fn apply_dialogue(
     app: &mut GameApp,
     speaker: &str,
-    lines: &[&str],
+    paragraphs: &[&str],
+    font_scale_pct: u8,
     budget: Option<usize>,
     hint: &str,
 ) {
+    let s = (font_scale_pct.clamp(85, 130) as f32) / 100.0;
+    let has_portrait = app
+        .world()
+        .get::<&SpriteRenderer>(StableId::new(ENTITY_PORTRAIT))
+        .map(|sp| sp.color[3] > 0.0)
+        .unwrap_or(false);
+    let line_size = dialogue_line_size(has_portrait, font_scale_pct);
+
+    let mut wrapped: Vec<String> = Vec::with_capacity(ENTITY_LINES.len());
+    for para in paragraphs {
+        wrapped.extend(rtl::wrap_rtl_for_width(para, DIALOGUE_MAX_WIDTH, line_size));
+    }
+    wrapped.truncate(ENTITY_LINES.len());
+
+    let n_lines = wrapped.len();
+    let speaker_y = if s > 1.05 { 1112.0 } else { 1108.0 };
+    let accent_y = speaker_y + 20.0 * s;
+    let (y0, step) = if n_lines >= 6 {
+        (accent_y + 42.0, 52.0)
+    } else if n_lines == 5 {
+        (accent_y + 48.0, 58.0)
+    } else {
+        (accent_y + 54.0, 66.0 * s.clamp(0.88, 1.05))
+    };
+
+    if let Ok(mut tr) = app
+        .world_mut()
+        .get::<&mut Transform>(StableId::new(ENTITY_SPEAKER))
+    {
+        tr.x = DIALOGUE_TEXT_X;
+        tr.y = speaker_y;
+    }
+    if let Ok(mut tr) = app
+        .world_mut()
+        .get::<&mut Transform>(StableId::new(ENTITY_ACCENT))
+    {
+        tr.x = DIALOGUE_TEXT_X - 70.0;
+        tr.y = accent_y;
+    }
     set_text(
         app,
         ENTITY_SPEAKER,
@@ -212,9 +277,23 @@ pub fn apply_dialogue(
             COL_SPEAKER
         },
     );
+
     let mut remaining = budget;
     for (i, entity_id) in ENTITY_LINES.iter().enumerate() {
-        let line = lines.get(i).copied().unwrap_or("");
+        if let Ok(mut t) = app
+            .world_mut()
+            .get::<&mut TextMsdf>(StableId::new(*entity_id))
+        {
+            t.size = line_size;
+        }
+        if let Ok(mut tr) = app
+            .world_mut()
+            .get::<&mut Transform>(StableId::new(*entity_id))
+        {
+            tr.x = DIALOGUE_TEXT_X;
+            tr.y = y0 + (i as f32) * step;
+        }
+        let line = wrapped.get(i).map(|s| s.as_str()).unwrap_or("");
         if line.is_empty() {
             set_text(app, *entity_id, ".", COL_PLACEHOLDER);
             continue;
@@ -254,6 +333,28 @@ pub fn fade_overlay(app: &mut GameApp, alpha: f32) {
     }
 }
 
+fn hide_axis_analysis(app: &mut GameApp) {
+    for id in ENTITY_AXIS_STATES {
+        set_text(app, id, ".", COL_EMPTY);
+    }
+    for id in ENTITY_AXIS_TRACKS {
+        if let Ok(mut shape) = app.world_mut().get::<&mut ShapeSdf>(StableId::new(id)) {
+            shape.fill[3] = 0.0;
+            shape.border[3] = 0.0;
+        }
+    }
+    for id in ENTITY_AXIS_FILLS {
+        if let Ok(mut shape) = app.world_mut().get::<&mut ShapeSdf>(StableId::new(id)) {
+            shape.fill[3] = 0.0;
+        }
+    }
+    for id in ENTITY_AXIS_TICKS {
+        if let Ok(mut shape) = app.world_mut().get::<&mut ShapeSdf>(StableId::new(id)) {
+            shape.fill[3] = 0.0;
+        }
+    }
+}
+
 pub fn set_journal_visible(app: &mut GameApp, visible: bool) {
     if let Ok(mut shape) = app
         .world_mut()
@@ -288,20 +389,37 @@ pub fn set_journal_visible(app: &mut GameApp, visible: bool) {
         for id in ENTITY_JOURNAL_BODIES {
             set_text(app, id, ".", COL_EMPTY);
         }
+        hide_axis_analysis(app);
     }
 }
 
-pub fn apply_journal_page(app: &mut GameApp, journal: &[u8], page: usize, empty_text: &str) {
+pub fn apply_journal_page(
+    app: &mut GameApp,
+    journal: &[u8],
+    page: usize,
+    font_scale_pct: u8,
+    empty_text: &str,
+) {
     set_journal_visible(app, true);
+    hide_axis_analysis(app);
+    let s = (font_scale_pct.clamp(85, 130) as f32) / 100.0;
+    let hdr_size = NOTEBOOK_HDR_BASE_SIZE * s;
+    let body_size = JOURNAL_BODY_BASE_SIZE * s;
     for id in ENTITY_JOURNAL_DIVS {
         if let Ok(mut shape) = app.world_mut().get::<&mut ShapeSdf>(StableId::new(id)) {
             shape.fill[3] = 0.0;
         }
     }
     for id in ENTITY_JOURNAL_HDRS {
+        if let Ok(mut t) = app.world_mut().get::<&mut TextMsdf>(StableId::new(id)) {
+            t.size = hdr_size;
+        }
         set_text(app, id, ".", COL_EMPTY);
     }
     for id in ENTITY_JOURNAL_BODIES {
+        if let Ok(mut t) = app.world_mut().get::<&mut TextMsdf>(StableId::new(id)) {
+            t.size = body_size;
+        }
         set_text(app, id, ".", COL_EMPTY);
     }
 
@@ -310,14 +428,14 @@ pub fn apply_journal_page(app: &mut GameApp, journal: &[u8], page: usize, empty_
             .world_mut()
             .get::<&mut Transform>(StableId::new(ENTITY_JOURNAL_BODIES[0]))
         {
-            tr.x = 984.0;
+            tr.x = NOTEBOOK_TEXT_X;
             tr.y = 330.0;
         }
         set_text(app, ENTITY_JOURNAL_BODIES[0], empty_text, COL_MUTED);
         return;
     }
 
-    // Most recent entries first, paginated 4 per page.
+    // Most recent entries first, paginated 4 per page with width-safe wrapping.
     let start = page * JOURNAL_PER_PAGE;
     let slice: Vec<u8> = journal
         .iter()
@@ -327,6 +445,11 @@ pub fn apply_journal_page(app: &mut GameApp, journal: &[u8], page: usize, empty_
         .copied()
         .collect();
 
+    let hdr_gap = 52.0 + 14.0 * s;
+    let body_gap = 46.0 + 16.0 * s;
+    let div_pad = 16.0;
+    let after_div = 52.0;
+
     let mut y = 296.0f32;
     let mut body_slot = 0usize;
     for (idx, id) in slice.iter().enumerate() {
@@ -335,85 +458,104 @@ pub fn apply_journal_page(app: &mut GameApp, journal: &[u8], page: usize, empty_
         };
         let hdr_id = ENTITY_JOURNAL_HDRS[idx];
         if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(hdr_id)) {
-            tr.x = 984.0;
+            tr.x = NOTEBOOK_TEXT_X;
             tr.y = y;
         }
         set_text(app, hdr_id, entry.header, COL_SPEAKER);
-        y += 54.0;
+        y += hdr_gap;
 
-        for line in entry.lines.iter().take(3) {
+        let lines = rtl::wrap_rtl_for_width(entry.text, NOTEBOOK_MAX_WIDTH, body_size);
+        for line in lines.iter().take(3) {
             if body_slot >= ENTITY_JOURNAL_BODIES.len() {
                 break;
             }
             let bid = ENTITY_JOURNAL_BODIES[body_slot];
             body_slot += 1;
             if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(bid)) {
-                tr.x = 984.0;
+                tr.x = NOTEBOOK_TEXT_X;
                 tr.y = y;
             }
             set_text(app, bid, line, COL_INK);
-            y += 56.0;
+            y += body_gap;
         }
 
         if idx + 1 < slice.len() && idx < ENTITY_JOURNAL_DIVS.len() {
             let div_id = ENTITY_JOURNAL_DIVS[idx];
             if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(div_id)) {
                 tr.x = 540.0;
-                tr.y = y + 10.0;
+                tr.y = y + div_pad;
             }
             if let Ok(mut shape) = app.world_mut().get::<&mut ShapeSdf>(StableId::new(div_id)) {
                 shape.fill[3] = 0.55;
             }
-            y += 46.0;
+            y += after_div;
         }
     }
 }
 
-/// Render up to 4 NPC dossier cards per page inside the shared parchment frame.
-pub fn apply_dossier_page(app: &mut GameApp, updates: &[u8; 7], page: usize) {
+/// Render NPC dossier cards inside the shared parchment frame:
+/// 4 cards/page at <= 100%, dynamically switching to 3 cards/page at >= 115%.
+pub fn apply_dossier_page(app: &mut GameApp, updates: &[u8; 7], page: usize, font_scale_pct: u8) {
     set_journal_visible(app, true);
+    hide_axis_analysis(app);
+    let per_page = dossier_per_page(font_scale_pct);
+    let s = (font_scale_pct.clamp(85, 130) as f32) / 100.0;
+    let hdr_size = NOTEBOOK_HDR_BASE_SIZE * s;
+    let body_size = DOSSIER_BODY_BASE_SIZE * s;
     for id in ENTITY_JOURNAL_DIVS {
         if let Ok(mut shape) = app.world_mut().get::<&mut ShapeSdf>(StableId::new(id)) {
             shape.fill[3] = 0.0;
         }
     }
     for id in ENTITY_JOURNAL_HDRS {
+        if let Ok(mut t) = app.world_mut().get::<&mut TextMsdf>(StableId::new(id)) {
+            t.size = hdr_size;
+        }
         set_text(app, id, ".", COL_EMPTY);
     }
     for id in ENTITY_JOURNAL_BODIES {
+        if let Ok(mut t) = app.world_mut().get::<&mut TextMsdf>(StableId::new(id)) {
+            t.size = body_size;
+        }
         set_text(app, id, ".", COL_EMPTY);
     }
 
-    let start = page * DOSSIER_PER_PAGE;
-    let end = (start + DOSSIER_PER_PAGE).min(story::DOSSIER_COUNT);
-    let mut y = 340.0f32;
+    let start = page * per_page;
+    let end = (start + per_page).min(story::DOSSIER_COUNT);
+    let (mut y, hdr_gap, body_gap, div_pad, after_div) = if per_page == 3 {
+        (320.0f32, 72.0f32, 66.0f32, 34.0f32, 96.0f32)
+    } else {
+        (320.0f32, 66.0f32, 60.0f32, 28.0f32, 84.0f32)
+    };
     let mut body_slot = 0usize;
 
     for (card_idx, npc_idx) in (start..end).enumerate() {
         let def = &story::CHARACTER_DOSSIER[npc_idx];
         let hdr_id = ENTITY_JOURNAL_HDRS[card_idx];
         if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(hdr_id)) {
-            tr.x = 984.0;
+            tr.x = NOTEBOOK_TEXT_X;
             tr.y = y;
         }
         set_text(app, hdr_id, def.header, COL_SPEAKER);
-        y += 74.0;
+        y += hdr_gap;
 
-        for line in def.bio.iter().take(1) {
+        let bio_lines = rtl::wrap_rtl_for_width(def.bio, NOTEBOOK_MAX_WIDTH, body_size);
+        for line in bio_lines.iter().take(2) {
             if body_slot >= ENTITY_JOURNAL_BODIES.len() {
                 break;
             }
             let bid = ENTITY_JOURNAL_BODIES[body_slot];
             body_slot += 1;
             if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(bid)) {
-                tr.x = 984.0;
+                tr.x = NOTEBOOK_TEXT_X;
                 tr.y = y;
             }
             set_text(app, bid, line, COL_INK);
-            y += 70.0;
+            y += body_gap;
         }
 
-        let status_lines = story::character_status_lines(npc_idx, updates[npc_idx]);
+        let status_text = story::character_status_text(npc_idx, updates[npc_idx]);
+        let status_lines = rtl::wrap_rtl_for_width(status_text, NOTEBOOK_MAX_WIDTH, body_size);
         for line in status_lines.iter().take(2) {
             if body_slot >= ENTITY_JOURNAL_BODIES.len() {
                 break;
@@ -421,23 +563,162 @@ pub fn apply_dossier_page(app: &mut GameApp, updates: &[u8; 7], page: usize) {
             let bid = ENTITY_JOURNAL_BODIES[body_slot];
             body_slot += 1;
             if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(bid)) {
-                tr.x = 984.0;
+                tr.x = NOTEBOOK_TEXT_X;
                 tr.y = y;
             }
             set_text(app, bid, line, COL_MUTED);
-            y += 66.0;
+            y += body_gap;
         }
 
         if npc_idx + 1 < end && card_idx < ENTITY_JOURNAL_DIVS.len() {
             let div_id = ENTITY_JOURNAL_DIVS[card_idx];
             if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(div_id)) {
                 tr.x = 540.0;
-                tr.y = y + 36.0;
+                tr.y = y + div_pad;
             }
             if let Ok(mut shape) = app.world_mut().get::<&mut ShapeSdf>(StableId::new(div_id)) {
                 shape.fill[3] = 0.55;
             }
-            y += 126.0;
+            y += after_div;
+        }
+    }
+}
+
+/// Render Ending Page 2 (`تحليل القياسات`) inside the shared parchment notebook frame:
+/// 4 stacked RTL blocks with axis header (right), short outcome badge (left),
+/// bipolar center-origin meter bar, and width-wrapped dynamic "why" explanation.
+pub fn apply_ending_analysis_page(
+    app: &mut GameApp,
+    state: &crate::state::GameState,
+    font_scale_pct: u8,
+) {
+    set_journal_visible(app, true);
+    let s = (font_scale_pct.clamp(85, 130) as f32) / 100.0;
+    let hdr_size = AXIS_HDR_BASE_SIZE * s;
+    let state_size = AXIS_STATE_BASE_SIZE * s;
+    let explain_size = AXIS_EXPLAIN_BASE_SIZE * s;
+    let line_step = if s > 1.0 { 64.0 } else { 56.0 };
+
+    for id in ENTITY_JOURNAL_BODIES {
+        if let Ok(mut t) = app.world_mut().get::<&mut TextMsdf>(StableId::new(id)) {
+            t.size = explain_size;
+        }
+        set_text(app, id, ".", COL_EMPTY);
+    }
+
+    for i in 0..4usize {
+        let block_y = 268.0 + (i as f32) * 422.0;
+        let val = state.meters.value(i as u8);
+        let outcome = crate::story_engine::axis_outcome_kind(val);
+        let state_color = match outcome {
+            2 => COL_POS,
+            0 => COL_SPEAKER,
+            _ => COL_MUTED,
+        };
+
+        // Top row: Axis name (right) + short outcome state badge (left)
+        let hdr_id = ENTITY_JOURNAL_HDRS[i];
+        if let Ok(mut t) = app.world_mut().get::<&mut TextMsdf>(StableId::new(hdr_id)) {
+            t.size = hdr_size;
+        }
+        if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(hdr_id)) {
+            tr.x = NOTEBOOK_TEXT_X;
+            tr.y = block_y + 42.0;
+        }
+        set_text(app, hdr_id, story::AXIS_LABELS[i], COL_SPEAKER);
+
+        let st_id = ENTITY_AXIS_STATES[i];
+        if let Ok(mut t) = app.world_mut().get::<&mut TextMsdf>(StableId::new(st_id)) {
+            t.size = state_size;
+        }
+        if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(st_id)) {
+            tr.x = 100.0;
+            tr.y = block_y + 42.0;
+        }
+        set_text(
+            app,
+            st_id,
+            crate::story_engine::axis_state_label(i as u8, val),
+            state_color,
+        );
+
+        // Middle row: Bipolar center-origin horizontal meter bar (right = positive, left = negative)
+        let bar_y = block_y + 122.0;
+        if let Ok(mut tr) = app
+            .world_mut()
+            .get::<&mut Transform>(StableId::new(ENTITY_AXIS_TRACKS[i]))
+        {
+            tr.x = 540.0;
+            tr.y = bar_y;
+        }
+        if let Ok(mut shape) = app
+            .world_mut()
+            .get::<&mut ShapeSdf>(StableId::new(ENTITY_AXIS_TRACKS[i]))
+        {
+            shape.fill = COL_TRACK_FILL;
+            shape.border = COL_WOOD_BORDER;
+        }
+
+        let (fill_x, fill_w, fill_col) = if val > 0 {
+            let w = (((val as f32) / 10.0) * 440.0).max(22.0);
+            (540.0 + w * 0.5, w, COL_POS)
+        } else if val < 0 {
+            let w = (((-val as f32) / 10.0) * 440.0).max(22.0);
+            (540.0 - w * 0.5, w, COL_SPEAKER)
+        } else {
+            (540.0, 22.0, COL_MUTED)
+        };
+        if let Ok(mut tr) = app
+            .world_mut()
+            .get::<&mut Transform>(StableId::new(ENTITY_AXIS_FILLS[i]))
+        {
+            tr.x = fill_x;
+            tr.y = bar_y;
+        }
+        if let Ok(mut shape) = app
+            .world_mut()
+            .get::<&mut ShapeSdf>(StableId::new(ENTITY_AXIS_FILLS[i]))
+        {
+            shape.size[0] = fill_w;
+            shape.fill = fill_col;
+        }
+
+        if let Ok(mut tr) = app
+            .world_mut()
+            .get::<&mut Transform>(StableId::new(ENTITY_AXIS_TICKS[i]))
+        {
+            tr.x = 540.0;
+            tr.y = bar_y;
+        }
+        if let Ok(mut shape) = app
+            .world_mut()
+            .get::<&mut ShapeSdf>(StableId::new(ENTITY_AXIS_TICKS[i]))
+        {
+            shape.fill = COL_WOOD_BORDER;
+        }
+
+        // Bottom row: Right-aligned, width-wrapped dynamic explanation (up to 3 slots per axis)
+        let explanation = crate::story_engine::axis_explanation(state, i as u8);
+        let lines = rtl::wrap_rtl_for_width(&explanation, NOTEBOOK_MAX_WIDTH, explain_size);
+        let y0 = block_y + 196.0;
+        for (li, line) in lines.iter().take(3).enumerate() {
+            let bid = ENTITY_JOURNAL_BODIES[i * 3 + li];
+            if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(bid)) {
+                tr.x = NOTEBOOK_TEXT_X;
+                tr.y = y0 + (li as f32) * line_step;
+            }
+            set_text(app, bid, line, COL_INK);
+        }
+
+        if i < 3 {
+            let div_id = ENTITY_JOURNAL_DIVS[i];
+            if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(div_id)) {
+                tr.x = 540.0;
+                tr.y = block_y + 362.0;
+            }
+            if let Ok(mut shape) = app.world_mut().get::<&mut ShapeSdf>(StableId::new(div_id)) {
+                shape.fill[3] = 0.85;
+            }
         }
     }
 }

@@ -33,6 +33,7 @@ BEAT_NEXT_LABEL = "ﻲﻟﺎﺘﻟﺍ"   # التالي
 FONT_INC_LABEL = "ﺮﺒﻛﺃ ﻂﺧ"    # خط أكبر
 FONT_DEC_LABEL = "ﺮﻐﺻﺃ ﻂﺧ"    # خط أصغر
 FONT_SIZE_DEFAULT_LABEL = "100 :ﻂﺨﻟﺍ ﻢﺠﺣ"  # حجم الخط: 100
+EXIT_LABEL = "ﺝﻭﺮﺧ"           # خروج
 
 
 def txt(text, size, width, height, name=None):
@@ -111,10 +112,15 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
     portrait_atlas = f"{asset_prefix}assets/atlases/portraits.atlas.json"
 
     # ---- Title screen ----
+    title_rule_row = stack([
+        stack([], width=340, height=5),
+        rule("title_rule", 220, 5),
+        stack([], width=340, height=5),
+    ], direction="row", width=900, height=5, gap=0)
     title_card = stack([
         txt(ui["subtitle"], 28, 900, 52),
         txt(ui["title"], 64, 900, 140),
-        rule("title_rule", 220, 5),
+        title_rule_row,
         txt(ui["tagline"], 30, 900, 56),
     ], width=968, padding=[34, 28, 34, 28], gap=14)
 
@@ -150,16 +156,20 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
 
     # ---- Gameplay screen ----
     top_row = stack([
-        txt(b["day_labels"][0], 28, 198, 64, name="day_label"),
-        txt(b["act_names"][0], 23, 336, 64, name="act_label"),
-        button("characters_btn", ui["characters_btn"], 190, 74),
-        button("journal_btn", ui["journal_btn"], 146, 74),
-        button("mute_btn", ui["mute_on"], 110, 74),
-    ], direction="row", width=1024, height=74, gap=11)
+        button("exit_btn", EXIT_LABEL, 244, 76),
+        button("characters_btn", ui["characters_btn"], 244, 76),
+        button("journal_btn", ui["journal_btn"], 244, 76),
+        button("mute_btn", ui["mute_on"], 244, 76),
+    ], direction="row", width=1024, height=76, gap=16)
+    meta_row = stack([
+        txt(sc0["location"], 24, 370, 48, name="location_label"),
+        txt(b["act_names"][0], 24, 400, 48, name="act_label"),
+        txt(b["day_labels"][0], 26, 230, 48, name="day_label"),
+    ], direction="row", width=1024, height=48, gap=12)
     top_bar = stack([
         top_row,
-        txt(sc0["location"], 30, 1024, 48, name="location_label"),
-    ], width=1080, height=164, padding=[28, 20, 28, 14], gap=8,
+        meta_row,
+    ], width=1080, height=164, padding=[28, 18, 28, 14], gap=8,
         fill=[PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.97],
         border=WOOD_DARK, border_width=5,
         shadow_offset=[0, 4], shadow_feather=12, shadow_strength=0.30, name="top_bar")
@@ -246,31 +256,61 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
                          fill=[PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.96],
                          border=WOOD_DARK, border_width=6, name="about_screen")
 
-    # ---- Ending screen ----
-    ending_children = [
-        txt(ui["ending_kicker"], 27, 988, 44),
-        txt("", 50, 988, 88, name="ending_title"),
+    # ---- Ending screen (Page 1: summary) ----
+    ending_rule_row = stack([
+        stack([], width=394, height=5),
         rule("ending_rule", 200, 5),
+        stack([], width=394, height=5),
+    ], direction="row", width=988, height=5, gap=0)
+    tariq_card = stack([
+        txt(ui["ending_tariq_label"], 28, 924, 46),
+        txt("", 31, 924, 54, name="ending_tariq_1"),
+        txt("", 31, 924, 54, name="ending_tariq_2"),
+    ], width=988, padding=[32, 24, 32, 24], gap=10,
+        fill=[PARCHMENT_BTN[0], PARCHMENT_BTN[1], PARCHMENT_BTN[2], 0.96],
+        corner_radius=14, border=WOOD_TRIM, border_width=3, name="ending_tariq_card")
+    ending_nav_row = stack([
+        button("ending_title_btn", ui["to_title"], 486, 98),
+        button("ending_restart_btn", ui["restart"], 486, 98),
+    ], direction="row", width=988, height=98, gap=16)
+
+    ending_children = [
+        txt(ui["ending_kicker"], 28, 988, 48),
+        txt("", 52, 988, 92, name="ending_title"),
+        ending_rule_row,
+        stack([], height=24, width=988),
     ]
     for i in range(1, 13):
-        ending_children.append(txt("", 30, 988, 54, name=f"ending_{i}"))
-    ending_children.append(txt(ui["ending_tariq_label"], 26, 988, 42))
-    ending_children.append(txt("", 28, 988, 50, name="ending_tariq_1"))
-    ending_children.append(txt("", 28, 988, 50, name="ending_tariq_2"))
-    for i in range(4):
-        row = stack([
-            txt(b["axes"][i]["label"], 27, 548, 64),
-            progress(f"axis_{i + 1}_bar"),
-        ], direction="row", width=988, height=78, gap=16)
-        ending_children.append(row)
-    ending_children.append(txt(b["progress"][0], 28, 988, 50, name="ending_progress"))
-    ending_children.append(stack([], height=30, width=988))
-    ending_children.append(button("ending_restart_btn", ui["restart"], 988, 104))
-    ending_children.append(button("ending_title_btn", ui["to_title"], 988, 96))
+        ending_children.append(txt("", 34, 988, 60, name=f"ending_{i}"))
+    ending_children.append(stack([], height=26, width=988))
+    ending_children.append(tariq_card)
+    ending_children.append(stack([], height=18, width=988))
+    ending_children.append(txt(b["progress"][0], 30, 988, 52, name="ending_progress"))
+    ending_children.append(stack([], height=44, width=988))
+    ending_children.append(button("ending_analysis_btn", ui["ending_analysis_btn"], 988, 112))
+    ending_children.append(ending_nav_row)
     ending_screen = stack(ending_children, width=1080, height=2400,
-                          padding=[46, 150, 46, 70], gap=14,
-                          fill=[PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.94],
+                          padding=[46, 130, 46, 70], gap=14,
+                          fill=[PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.96],
                           border=WOOD_DARK, border_width=6, name="ending_screen")
+
+    # ---- Ending analysis screen (Page 2: reuses world-space parchment frame) ----
+    ending_analysis_rule_row = stack([
+        stack([], width=392, height=5),
+        rule("ending_analysis_rule", 200, 5),
+        stack([], width=392, height=5),
+    ], direction="row", width=984, height=5, gap=0)
+    ending_analysis_nav_row = stack([
+        button("ending_p2_title_btn", ui["to_title"], 484, 88),
+        button("ending_p2_restart_btn", ui["restart"], 484, 88),
+    ], direction="row", width=984, height=88, gap=16)
+    ending_analysis_screen = stack([
+        txt(ui["ending_analysis_title"], 50, 984, 76),
+        ending_analysis_rule_row,
+        stack([], width=984, height=1816),
+        button("ending_summary_btn", ui["ending_summary_btn"], 984, 96),
+        ending_analysis_nav_row,
+    ], width=1080, height=2400, padding=[48, 88, 48, 64], gap=16, name="ending_analysis_screen")
 
     ui_doc = {
         "theme": {
@@ -297,6 +337,7 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
             dossier_screen,
             about_screen,
             ending_screen,
+            ending_analysis_screen,
         ], width=1080, height=2400, padding=[0, 0, 0, 0], gap=0),
     }
 
@@ -310,7 +351,7 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
         }),
         entity(30, "speaker_txt", {
             "ScreenSpace": {},
-            "Transform": {"x": 996.0, "y": 1106.0},
+            "Transform": {"x": 992.0, "y": 1108.0},
             "TextMsdf": {"font": font_path, "text": ".", "size": 38.0,
                          "color": [BRICK[0], BRICK[1], BRICK[2], 0.0],
                          "z_layer": 9.0, "align": "right"},
@@ -326,7 +367,7 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
     for i in range(6):
         text_entities.append(entity(31 + i, f"line_{i + 1}", {
             "ScreenSpace": {},
-            "Transform": {"x": 996.0, "y": 1172.0 + i * 62.0},
+            "Transform": {"x": 992.0, "y": 1166.0 + i * 62.0},
             "TextMsdf": {"font": font_path, "text": ".", "size": 48.0,
                          "color": [INK_BROWN[0], INK_BROWN[1], INK_BROWN[2], 0.0],
                          "z_layer": 9.0, "align": "right"},
@@ -377,7 +418,7 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
     for i in range(4):
         journal_entities.append(entity(60 + i, f"journal_hdr_{i + 1}", {
             "ScreenSpace": {},
-            "Transform": {"x": 984.0, "y": 296.0 + i * 380.0},
+            "Transform": {"x": 980.0, "y": 296.0 + i * 380.0},
             "TextMsdf": {"font": font_path, "text": ".", "size": 36.0,
                          "color": [BRICK[0], BRICK[1], BRICK[2], 0.0],
                          "z_layer": 18.0, "align": "right"},
@@ -385,10 +426,47 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
     for i in range(12):
         journal_entities.append(entity(64 + i, f"journal_body_{i + 1}", {
             "ScreenSpace": {},
-            "Transform": {"x": 984.0, "y": 350.0 + i * 56.0},
+            "Transform": {"x": 980.0, "y": 350.0 + i * 56.0},
             "TextMsdf": {"font": font_path, "text": ".", "size": 38.0,
                          "color": [INK_BROWN[0], INK_BROWN[1], INK_BROWN[2], 0.0],
                          "z_layer": 18.0, "align": "right"},
+        }))
+    # Ending Page 2 dynamic state badges + bipolar center-origin meter bars
+    for i in range(4):
+        by = 268.0 + i * 422.0
+        journal_entities.append(entity(76 + i, f"axis_state_{i + 1}", {
+            "ScreenSpace": {},
+            "Transform": {"x": 100.0, "y": by + 42.0},
+            "TextMsdf": {"font": font_path, "text": ".", "size": 28.0,
+                         "color": [WOOD_DARK[0], WOOD_DARK[1], WOOD_DARK[2], 0.0],
+                         "z_layer": 18.0, "align": "left"},
+        }))
+        journal_entities.append(entity(80 + i, f"axis_track_{i + 1}", {
+            "ScreenSpace": {},
+            "Transform": {"x": 540.0, "y": by + 122.0},
+            "ShapeSdf": {"shape": "rounded_rect", "size": [880.0, 22.0],
+                         "corner_radius": 11.0,
+                         "fill": [PARCHMENT_DIS[0], PARCHMENT_DIS[1], PARCHMENT_DIS[2], 0.0],
+                         "border": [WOOD_DARK[0], WOOD_DARK[1], WOOD_DARK[2], 0.0],
+                         "border_width": 2.5, "z_layer": 16.2},
+        }))
+        journal_entities.append(entity(84 + i, f"axis_fill_{i + 1}", {
+            "ScreenSpace": {},
+            "Transform": {"x": 540.0, "y": by + 122.0},
+            "ShapeSdf": {"shape": "rounded_rect", "size": [22.0, 22.0],
+                         "corner_radius": 11.0,
+                         "fill": [BRICK[0], BRICK[1], BRICK[2], 0.0],
+                         "border": [0.0, 0.0, 0.0, 0.0], "border_width": 0.0,
+                         "z_layer": 16.6},
+        }))
+        journal_entities.append(entity(88 + i, f"axis_tick_{i + 1}", {
+            "ScreenSpace": {},
+            "Transform": {"x": 540.0, "y": by + 122.0},
+            "ShapeSdf": {"shape": "rounded_rect", "size": [4.0, 38.0],
+                         "corner_radius": 2.0,
+                         "fill": [WOOD_DARK[0], WOOD_DARK[1], WOOD_DARK[2], 0.0],
+                         "border": [0.0, 0.0, 0.0, 0.0], "border_width": 0.0,
+                         "z_layer": 17.0},
         }))
 
     scene = {
@@ -455,7 +533,7 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
             }),
             entity(14, "card_accent", {
                 "ScreenSpace": {},
-                "Transform": {"x": 932.0, "y": 1076.0},
+                "Transform": {"x": 922.0, "y": 1128.0},
                 "ShapeSdf": {"shape": "rounded_rect", "size": [140.0, 5.0],
                              "corner_radius": 2.0,
                              "fill": [BRICK[0], BRICK[1], BRICK[2], 0.0],

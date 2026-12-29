@@ -47,6 +47,7 @@ impl Meters {
     }
 
     /// Map [-10, +10] to a 0..=1 fill fraction for the ending balance chart.
+    #[cfg(test)]
     pub fn normalized(&self, axis: u8) -> f32 {
         ((self.value(axis) as f32) + 10.0) / 20.0
     }

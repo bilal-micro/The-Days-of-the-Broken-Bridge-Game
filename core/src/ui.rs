@@ -8,21 +8,21 @@ use crate::state::Screen;
 use crate::story_engine;
 use crate::world;
 
-const SCREENS: [(&str, Screen); 6] = [
+const SCREENS: [(&str, Screen); 5] = [
     ("title_screen", Screen::Title),
     ("game_screen", Screen::Game),
     ("journal_screen", Screen::Journal),
     ("dossier_screen", Screen::Dossier),
     ("about_screen", Screen::About),
-    ("ending_screen", Screen::Ending),
 ];
 
-const TRACKED: [&str; 23] = [
+const TRACKED: [&str; 28] = [
     "start_btn",
     "continue_btn",
     "about_btn",
     "font_inc_btn",
     "font_dec_btn",
+    "exit_btn",
     "characters_btn",
     "journal_btn",
     "mute_btn",
@@ -39,8 +39,12 @@ const TRACKED: [&str; 23] = [
     "dossier_next_btn",
     "dossier_close_btn",
     "about_close_btn",
+    "ending_analysis_btn",
     "ending_restart_btn",
     "ending_title_btn",
+    "ending_summary_btn",
+    "ending_p2_restart_btn",
+    "ending_p2_title_btn",
 ];
 
 const UI_BEAT_NEXT: &str = "ﻲﻟﺎﺘﻟﺍ"; // التالي
@@ -62,8 +66,6 @@ const ENDING_SLOTS: [&str; 12] = [
     "ending_11",
     "ending_12",
 ];
-
-const AXIS_BARS: [&str; 4] = ["axis_1_bar", "axis_2_bar", "axis_3_bar", "axis_4_bar"];
 
 /// Maps stable widget ids (stateful pre-order) back to authored names.
 pub struct UiMap {
@@ -143,6 +145,9 @@ pub fn sync(app: &mut GameApp, rt: &Runtime) {
     for (name, screen) in SCREENS {
         app.ui_set_visible(name, screen == rt.screen);
     }
+    let in_ending = rt.screen == Screen::Ending;
+    app.ui_set_visible("ending_screen", in_ending && rt.ending_page == 0);
+    app.ui_set_visible("ending_analysis_screen", in_ending && rt.ending_page == 1);
     match rt.screen {
         Screen::Title => {
             app.ui_set_disabled("continue_btn", !rt.has_save);
@@ -255,7 +260,13 @@ fn sync_journal(app: &mut GameApp, rt: &Runtime) {
         .div_ceil(world::JOURNAL_PER_PAGE)
         .max(1);
     let page = rt.journal_page.min(total_pages - 1);
-    world::apply_journal_page(app, &rt.state.journal, page, story::UI_JOURNAL_EMPTY);
+    world::apply_journal_page(
+        app,
+        &rt.state.journal,
+        page,
+        rt.font_scale_pct,
+        story::UI_JOURNAL_EMPTY,
+    );
     app.ui_set_label(
         "journal_page_label",
         story::journal_page_label(page + 1, total_pages),
@@ -265,11 +276,10 @@ fn sync_journal(app: &mut GameApp, rt: &Runtime) {
 }
 
 fn sync_dossier(app: &mut GameApp, rt: &Runtime) {
-    let total_pages = story::DOSSIER_COUNT
-        .div_ceil(world::DOSSIER_PER_PAGE)
-        .max(1);
+    let per_page = world::dossier_per_page(rt.font_scale_pct);
+    let total_pages = story::DOSSIER_COUNT.div_ceil(per_page).max(1);
     let page = rt.dossier_page.min(total_pages - 1);
-    world::apply_dossier_page(app, &rt.state.character_updates, page);
+    world::apply_dossier_page(app, &rt.state.character_updates, page, rt.font_scale_pct);
     app.ui_set_label(
         "dossier_page_label",
         story::journal_page_label(page + 1, total_pages),
@@ -279,6 +289,11 @@ fn sync_dossier(app: &mut GameApp, rt: &Runtime) {
 }
 
 fn sync_ending(app: &mut GameApp, rt: &Runtime) {
+    if rt.ending_page == 1 {
+        world::apply_ending_analysis_page(app, &rt.state, rt.font_scale_pct);
+        return;
+    }
+    world::set_journal_visible(app, false);
     let ending = story_engine::ending_def(rt.ending);
     app.ui_set_label("ending_title", ending.title);
     for (i, name) in ENDING_SLOTS.iter().enumerate() {
@@ -293,7 +308,4 @@ fn sync_ending(app: &mut GameApp, rt: &Runtime) {
     }
     let unlocked = (rt.state.unlocked_count() as usize).min(6);
     app.ui_set_label("ending_progress", story::ENDINGS_PROGRESS[unlocked]);
-    for (axis, name) in AXIS_BARS.iter().enumerate() {
-        app.ui_set_slider(name, rt.state.meters.normalized(axis as u8));
-    }
 }
