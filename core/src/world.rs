@@ -34,6 +34,7 @@ pub const NOTEBOOK_MAX_WIDTH: f32 = 880.0;
 pub const JOURNAL_BODY_BASE_SIZE: f32 = 38.0;
 pub const DOSSIER_BODY_BASE_SIZE: f32 = 36.0;
 pub const ENDING_BODY_BASE_SIZE: f32 = 38.0;
+pub const GLOSSARY_BODY_BASE_SIZE: f32 = 34.0;
 pub const ABOUT_BODY_BASE_SIZE: f32 = 34.0;
 pub const NOTEBOOK_HDR_BASE_SIZE: f32 = 36.0;
 pub const AXIS_HDR_BASE_SIZE: f32 = 34.0;
@@ -867,6 +868,52 @@ pub fn apply_ending_summary_page(
         story::ENDINGS_PROGRESS[unlocked],
         COL_MUTED,
     );
+}
+
+/// Render Ending Page 3 (`دليل المفاهيم`) inside the shared double-bordered parchment frame:
+/// 4 stacked RTL blocks with brick-red concept headers, right-aligned wrapped definitions,
+/// and thin horizontal dividers matching `ملف الشخصيات` and `تحليل القياسات`.
+pub fn apply_ending_glossary_page(app: &mut GameApp, font_scale_pct: u8) {
+    let s = (font_scale_pct.clamp(85, 130) as f32) / 100.0;
+    let hdr_size = NOTEBOOK_HDR_BASE_SIZE * s;
+    let body_size = GLOSSARY_BODY_BASE_SIZE * s;
+    clear_notebook_slots(app, hdr_size, body_size);
+
+    let line_step = 48.0 + 18.0 * s;
+    let hdr_gap = 50.0 + 22.0 * s;
+    let div_offset = 292.0;
+
+    for (i, item) in story::CONCEPTS_GLOSSARY.iter().take(4).enumerate() {
+        let block_y = 320.0 + (i as f32) * 424.0;
+        let hdr_id = ENTITY_JOURNAL_HDRS[i];
+        if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(hdr_id)) {
+            tr.x = NOTEBOOK_TEXT_X;
+            tr.y = block_y;
+        }
+        set_text(app, hdr_id, item.title, COL_SPEAKER);
+
+        let lines = rtl::wrap_rtl_for_width(item.body, NOTEBOOK_MAX_WIDTH, body_size);
+        let y0 = block_y + hdr_gap;
+        for (li, line) in lines.iter().take(3).enumerate() {
+            let bid = ENTITY_JOURNAL_BODIES[i * 3 + li];
+            if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(bid)) {
+                tr.x = NOTEBOOK_TEXT_X;
+                tr.y = y0 + (li as f32) * line_step;
+            }
+            set_text(app, bid, line, COL_INK);
+        }
+
+        if i < 3 {
+            let div_id = ENTITY_JOURNAL_DIVS[i];
+            if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(div_id)) {
+                tr.x = 540.0;
+                tr.y = block_y + div_offset;
+            }
+            if let Ok(mut shape) = app.world_mut().get::<&mut ShapeSdf>(StableId::new(div_id)) {
+                shape.fill[3] = 0.85;
+            }
+        }
+    }
 }
 
 /// Render `عن القصة` inside the shared double-bordered parchment frame:

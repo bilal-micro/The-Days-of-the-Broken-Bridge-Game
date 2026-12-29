@@ -254,7 +254,7 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
         button("about_close_btn", ui["about_close"], 984, 104),
     ], width=1080, height=2400, padding=[48, 88, 48, 64], gap=16, name="about_screen")
 
-    # ---- Ending screen (Page 1: summary, reuses world-space parchment frame) ----
+    # ---- Ending screen (3 unified pages: summary / analysis / glossary) ----
     ending_rule_row = stack([
         stack([], width=392, height=5),
         rule("ending_rule", 200, 5),
@@ -265,6 +265,11 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
         txt("", 50, 984, 76, name="ending_title"),
         ending_rule_row,
     ], width=984, gap=8, name="ending_header")
+    ending_page_nav_row = stack([
+        button("ending_next_btn", ui["ending_next"], 300, 88, disabled=False),
+        txt("", 30, 352, 88, name="ending_page_label"),
+        button("ending_prev_btn", ui["ending_prev"], 300, 88, disabled=False),
+    ], direction="row", width=984, height=88, gap=16)
     ending_nav_row = stack([
         button("ending_title_btn", ui["to_title"], 484, 88),
         button("ending_restart_btn", ui["restart"], 484, 88),
@@ -272,27 +277,9 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
     ending_screen = stack([
         ending_header,
         stack([], width=984, height=1810),
-        button("ending_analysis_btn", ui["ending_analysis_btn"], 984, 96),
+        ending_page_nav_row,
         ending_nav_row,
     ], width=1080, height=2400, padding=[48, 52, 48, 64], gap=16, name="ending_screen")
-
-    # ---- Ending analysis screen (Page 2: reuses world-space parchment frame) ----
-    ending_analysis_rule_row = stack([
-        stack([], width=392, height=5),
-        rule("ending_analysis_rule", 200, 5),
-        stack([], width=392, height=5),
-    ], direction="row", width=984, height=5, gap=0)
-    ending_analysis_nav_row = stack([
-        button("ending_p2_title_btn", ui["to_title"], 484, 88),
-        button("ending_p2_restart_btn", ui["restart"], 484, 88),
-    ], direction="row", width=984, height=88, gap=16)
-    ending_analysis_screen = stack([
-        txt(ui["ending_analysis_title"], 50, 984, 76),
-        ending_analysis_rule_row,
-        stack([], width=984, height=1816),
-        button("ending_summary_btn", ui["ending_summary_btn"], 984, 96),
-        ending_analysis_nav_row,
-    ], width=1080, height=2400, padding=[48, 88, 48, 64], gap=16, name="ending_analysis_screen")
 
     ui_doc = {
         "theme": {
@@ -319,7 +306,6 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
             dossier_screen,
             about_screen,
             ending_screen,
-            ending_analysis_screen,
         ], width=1080, height=2400, padding=[0, 0, 0, 0], gap=0),
     }
 

@@ -195,6 +195,9 @@ pub const UI_EPILOGUE_HINT: &str = "ﺔﻳﺎﻜﺤﻟﺍ ﺔﻳﺎﻬﻧ";
 pub const UI_ENDING_ANALYSIS_TITLE: &str = "ﺕﺎﺳﺎﻴﻘﻟﺍ ﻞﻴﻠﺤﺗ";
 pub const UI_ENDING_ANALYSIS_BTN: &str = "ﺕﺎﺳﺎﻴﻘﻟﺍ ﻞﻴﻠﺤﺗ";
 pub const UI_ENDING_SUMMARY_BTN: &str = "ﺔﻳﺎﻬﻨﻟﺍ ﺺﺨﻠﻣ";
+pub const UI_ENDING_GLOSSARY_TITLE: &str = "ﻢﻴﻫﺎﻔﻤﻟﺍ ﻞﻴﻟﺩ";
+pub const UI_ENDING_PREV: &str = "ﺔﻘﺑﺎﺴﻟﺍ";
+pub const UI_ENDING_NEXT: &str = "ﺔﻴﻟﺎﺘﻟﺍ";
 pub const UI_EXIT_BTN: &str = "ﺝﻭﺮﺧ";
 pub const UI_AXIS_REASON_PREFIX: &str = "ﻷﻧﻚ";
 pub const UI_AXIS_REASON_FALLBACK: &str = "ﻟﻢ ﺗﻈﻬﺮ ﻣﻮﺍﻗﻒ ﺣﺎﺳﻤﺔ ﻛﺎﻓﻴﺔ ﻓﻲ ﻫﺬﺍ ﺍﻟﻤﺤﻮﺭ.";
@@ -583,37 +586,37 @@ pub static ABOUT_PARAS_LOGICAL: &[&str] = &[
     "ﺍﻟﻠﻌﺐ ﺑﺎﻟﻠﻤﺲ ﺃﻭ ﺍﻟﻔﺄﺭﺓ: ﺍﺿﻐﻂ ﻟﻤﺘﺎﺑﻌﺔ ﺍﻟﺤﻮﺍﺭ، ﻭﺍﺧﺘﺮ ﻣﻮﻗﻔﻚ ﺣﻴﻦ ﻳﺤﻴﻦ ﺍﻟﻮﻗﺖ.",
 ];
 
-pub const AXIS_0_LABEL: &str = "«ﻲﺟﺭﺎﺧ ﻡﺃ ﻲﻠﺧﺍﺩ» ﻝﺪﻌﻟﺍ ﺭﻮﻈﻨﻣ";
-pub const AXIS_0_LABEL_LOGICAL: &str = "ﻣﻨﻈﻮﺭ ﺍﻟﻌﺪﻝ «ﺩﺍﺧﻠﻲ ﺃﻡ ﺧﺎﺭﺟﻲ»";
-pub const AXIS_0_NEG: &str = "ﺔﺒﻠﻐﻟﺍﻭ ﺭﺄﺜﻠﻟ ﻲﺟﺭﺎﺧ ﻝﺪﻋ";
-pub const AXIS_0_MID: &str = "ﺔﺠﻴﺘﻨﻟﺍﻭ ﺃﺪﺒﻤﻟﺍ ﻦﻴﺑ ﺢﺟﺭﺄﺘﻣ";
-pub const AXIS_0_POS: &str = "ﻂﺒﻀﻨﻣ ﻲﻠﺧﺍﺩ ﻝﺪﻋ";
-pub const AXIS_0_STATE_NEG: &str = "ﻲﺟﺭﺎﺧ";
+pub const AXIS_0_LABEL: &str = "ﻲﻠﺧﺍﺪﻟﺍ ﻡﺃ ﻲﺟﺭﺎﺨﻟﺍ ﻝﺪﻌﻟﺍ";
+pub const AXIS_0_LABEL_LOGICAL: &str = "ﺍﻟﻌﺪﻝ ﺍﻟﺨﺎﺭﺟﻲ ﺃﻡ ﺍﻟﺪﺍﺧﻠﻲ";
+pub const AXIS_0_NEG: &str = "ﺎﻌﻣ ﺎﻴﺿﺎﻗﻭ ﺎﻤﺼﺧ ﺲﻔﻨﻟﺍ ﺐﻴﺼﻨﺗ";
+pub const AXIS_0_MID: &str = "ﻯﻮﻬﻟﺍﻭ ﺔﻴﻌﺟﺮﻤﻟﺍ ﻦﻴﺑ ﺢﺟﺭﺄﺘﻣ";
+pub const AXIS_0_POS: &str = "ﺔﻔﺼﻨﻣﻭ ﺔﻠﻘﺘﺴﻣ ﺔﻴﻌﺟﺮﻤﻟ ﻡﺎﻜﺘﺣﻻﺍ";
+pub const AXIS_0_STATE_NEG: &str = "ﻲﻠﺧﺍﺩ ﻝﺪﻋ";
 pub const AXIS_0_STATE_MID: &str = "ﺢﺟﺭﺄﺘﻣ";
-pub const AXIS_0_STATE_POS: &str = "ﻲﻠﺧﺍﺩ";
-pub const AXIS_1_LABEL: &str = "ﺏﻭﺮﻬﻟﺍ ﻡﺃ ﻊﻗﺍﻮﻟﺍ ﺔﻬﺟﺍﻮﻣ";
-pub const AXIS_1_LABEL_LOGICAL: &str = "ﻣﻮﺍﺟﻬﺔ ﺍﻟﻮﺍﻗﻊ ﺃﻡ ﺍﻟﻬﺮﻭﺏ";
-pub const AXIS_1_NEG: &str = "ﺮﻳﺪﺨﺗﻭ ﺏﻭﺮﻫ";
-pub const AXIS_1_MID: &str = "ﺏﻭﺮﻬﻟﺍﻭ ﺔﻬﺟﺍﻮﻤﻟﺍ ﻦﻴﺑ ﺩﺩﺮﺗ";
-pub const AXIS_1_POS: &str = "ﻊﻗﺍﻮﻟﺍ ﺔﻬﺟﺍﻮﻣﻭ ﺓﺮﻴﺼﺑﻭ ﺭﻮﻀﺣ";
-pub const AXIS_1_STATE_NEG: &str = "ﺮﻳﺪﺨﺗﻭ ﺏﻭﺮﻫ";
-pub const AXIS_1_STATE_MID: &str = "ﺩﺩﺮﺗ";
-pub const AXIS_1_STATE_POS: &str = "ﺓﺮﻴﺼﺑﻭ ﺭﻮﻀﺣ";
+pub const AXIS_0_STATE_POS: &str = "ﻲﺟﺭﺎﺧ ﻝﺪﻋ";
+pub const AXIS_1_LABEL: &str = "ﻮﻬﻟﺍ ﺔﻬﺟﺍﻮﻣ ﻲﻓ ﺎﻧﻷﺍ";
+pub const AXIS_1_LABEL_LOGICAL: &str = "ﺍﻷﻧﺎ ﻓﻲ ﻣﻮﺍﺟﻬﺔ ﺍﻟﻬﻮ";
+pub const AXIS_1_NEG: &str = "ﻢﻟﻷﺍ ﻦﻣ ﺏﻭﺮﻬﻟﺍﻭ ﻱﺰﻳﺮﻐﻟﺍ ﻉﺎﻓﺪﻧﻻﺍ";
+pub const AXIS_1_MID: &str = "ﻉﺎﻓﺪﻧﻻﺍﻭ ﻊﻗﺍﻮﻟﺍ ﻦﻴﺑ ﺢﺟﺭﺄﺘﻣ";
+pub const AXIS_1_POS: &str = "ﺲﻔﻨﻟﺍ ﻂﺒﺿﻭ ﻊﻗﺍﻮﻟﺍ ﺔﻬﺟﺍﻮﻣ";
+pub const AXIS_1_STATE_NEG: &str = "ﻮﻬﻟﺍ ﻉﺎﻓﺪﻧﺍ";
+pub const AXIS_1_STATE_MID: &str = "ﺢﺟﺭﺄﺘﻣ";
+pub const AXIS_1_STATE_POS: &str = "ﺎﻧﻷﺍ ﻲﻋﻭ";
 pub const AXIS_2_LABEL: &str = "ﺩﻭﺪﺤﻟﺍﻭ ﺉﺩﺎﺒﻤﻟﺎﺑ ﻡﺍﺰﺘﻟﻻﺍ";
 pub const AXIS_2_LABEL_LOGICAL: &str = "ﺍﻻﻟﺘﺰﺍﻡ ﺑﺎﻟﻤﺒﺎﺩﺉ ﻭﺍﻟﺤﺪﻭﺩ";
 pub const AXIS_2_NEG: &str = "ﺭﺍﺮﺳﻷﺍ ﺮﺴﻛﻭ ﺩﻭﺪﺤﻟﺍ ﺯﻭﺎﺠﺗ";
-pub const AXIS_2_MID: &str = "ﻂﻐﻀﻟﺍ ﺖﺤﺗ ﺔﻧﺮﻣ ﺩﻭﺪﺣ";
-pub const AXIS_2_POS: &str = "ﺩﻭﺪﺤﻟﺍﻭ ﺔﻣﺮﺤﻟﺍ ﻆﻔﺣ";
-pub const AXIS_2_STATE_NEG: &str = "ﺯﻭﺎﺠﺘﻣ";
-pub const AXIS_2_STATE_MID: &str = "ﻥﺮﻣ";
-pub const AXIS_2_STATE_POS: &str = "ﻂﺒﻀﻨﻣ";
-pub const AXIS_3_LABEL: &str = "ﺭﺎﻌﺸﻟﺍﻭ ﺔﻄﻠﺴﻟﺍ ﻡﺃ ﻥﺎﺴﻧﻹﺍ";
-pub const AXIS_3_LABEL_LOGICAL: &str = "ﺍﻹﻧﺴﺎﻥ ﺃﻡ ﺍﻟﺴﻠﻄﺔ ﻭﺍﻟﺸﻌﺎﺭ";
-pub const AXIS_3_NEG: &str = "ﻥﺎﺴﻧﻹﺍ ﻕﻮﻓ ﺭﺎﻌﺸﻟﺍﻭ ﻡﺎﻈﻨﻟﺍ";
-pub const AXIS_3_MID: &str = "ﻡﺎﻈﻨﻟﺍﻭ ﺱﺎﻨﻟﺍ ﻦﻴﺑ ﺔﻘﻠﻗ ﺔﻧﺯﺍﻮﻣ";
-pub const AXIS_3_POS: &str = "ﻰﻟﻭﺃ ﺔﻳﺎﻏ ﻥﺎﺴﻧﻹﺍ";
-pub const AXIS_3_STATE_NEG: &str = "ﻻﻭﺃ ﻡﺎﻈﻨﻟﺍ";
-pub const AXIS_3_STATE_MID: &str = "ﺔﻧﺯﺍﻮﻣ";
+pub const AXIS_2_MID: &str = "ﻂﻐﻀﻟﺍ ﺖﺤﺗ ﻥﺮﻣ";
+pub const AXIS_2_POS: &str = "ﺭﻭﺪﻟﺍ ﺩﻭﺪﺣﻭ ﺔﻣﺮﺤﻟﺍ ﻆﻔﺣ";
+pub const AXIS_2_STATE_NEG: &str = "ﺩﻭﺪﺤﻠﻟ ﺯﻭﺎﺠﺘﻣ";
+pub const AXIS_2_STATE_MID: &str = "ﻂﻐﻀﻟﺍ ﺖﺤﺗ ﻥﺮﻣ";
+pub const AXIS_2_STATE_POS: &str = "ﺩﻭﺪﺤﻟﺎﺑ ﻂﺒﻀﻨﻣ";
+pub const AXIS_3_LABEL: &str = "«ﻦﺤﻨﻟﺍ» ﻥﺎﺑﻭﺫ ﻡﺃ ﻥﺎﺴﻧﻹﺍ";
+pub const AXIS_3_LABEL_LOGICAL: &str = "ﺍﻹﻧﺴﺎﻥ ﺃﻡ ﺫﻭﺑﺎﻥ «ﺍﻟﻨﺤﻦ»";
+pub const AXIS_3_NEG: &str = "ﻡﺎﻈﻨﻟﺍ ﻭﺃ ﺓﺮﻜﻔﻟﺍ ﻲﻓ ﺔﻳﻮﻬﻟﺍ ﻮﺤﻣ";
+pub const AXIS_3_MID: &str = "ﻡﺎﻈﻨﻟﺍﻭ ﺩﺮﻔﻟﺍ ﻦﻴﺑ ﺔﻘﻠﻗ ﺔﻧﺯﺍﻮﻣ";
+pub const AXIS_3_POS: &str = "ﺔﻠﻘﺘﺴﻣ ﺔﻳﺎﻏ ﺩﺮﻔﻟﺍ ﺔﻣﺍﺮﻛ";
+pub const AXIS_3_STATE_NEG: &str = "«ﻦﺤﻨﻟﺍ» ﻲﻓ ﻥﺎﺑﻭﺫ";
+pub const AXIS_3_STATE_MID: &str = "ﺔﻘﻠﻗ ﺔﻧﺯﺍﻮﻣ";
 pub const AXIS_3_STATE_POS: &str = "ﻻﻭﺃ ﻥﺎﺴﻧﻹﺍ";
 pub static AXIS_LABELS: [&str; 4] = [AXIS_0_LABEL, AXIS_1_LABEL, AXIS_2_LABEL, AXIS_3_LABEL];
 pub static AXIS_LABELS_LOGICAL: [&str; 4] = [
@@ -642,6 +645,29 @@ pub static AXIS_STATE_POS: [&str; 4] = [
     AXIS_1_STATE_POS,
     AXIS_2_STATE_POS,
     AXIS_3_STATE_POS,
+];
+
+pub struct GlossaryDef {
+    pub title: &'static str,
+    pub body: &'static str,
+}
+pub static CONCEPTS_GLOSSARY: [GlossaryDef; 4] = [
+    GlossaryDef {
+        title: "ﻲﻠﺧﺍﺪﻟﺍ ﻡﺃ ﻲﺟﺭﺎﺨﻟﺍ ﻝﺪﻌﻟﺍ",
+        body: "ﺍﻟﻌﺪﻝ ﺍﻟﺨﺎﺭﺟﻲ ﻳﻌﻨﻲ ﺍﻻﺣﺘﻜﺎﻡ ﻟﻤﺮﺟﻌﻴﺔ ﻣﺴﺘﻘﻠﺔ ﻭﻋﺪﻡ ﺗﻨﺼﻴﺐ ﻧﻔﺴﻚ ﺧﺼﻤﺎ ﻭﻗﺎﺿﻴﺎ؛ ﺃﻣﺎ ﺍﻟﺪﺍﺧﻠﻲ ﻓﻬﻮ ﺃﻥ ﺗﻨﺼﺐ ﻧﻔﺴﻚ ﺧﺼﻤﺎ ﻭﻗﺎﺿﻴﺎ ﻣﻌﺎ ﻭﺗﻨﻔﺬ ﺣﻜﻤﻚ ﺑﻬﻮﺍﻙ.",
+    },
+    GlossaryDef {
+        title: "«ﺪﻳﻭﺮﻓ» ﻮﻬﻟﺍ ﺔﻬﺟﺍﻮﻣ ﻲﻓ ﺎﻧﻷﺍ",
+        body: "ﺍﻷﻧﺎ ﻫﻲ ﺍﻟﺠﺎﻧﺐ ﺍﻟﻮﺍﻋﻲ ﺍﻟﺬﻱ ﻳﻮﺍﺟﻪ ﺍﻟﻮﺍﻗﻊ ﻭﻳﻀﺒﻂ ﺍﻟﻨﻔﺲ؛ ﺑﻴﻨﻤﺎ ﺍﻟﻬﻮ ﻫﻲ ﺍﻻﻧﺪﻓﺎﻉ ﺍﻟﻐﺮﻳﺰﻱ ﺧﻠﻒ ﺍﻟﺮﺍﺣﺔ ﺍﻟﻔﻮﺭﻳﺔ ﻭﺍﻟﻬﺮﻭﺏ ﻣﻦ ﺍﻷﻟﻢ.",
+    },
+    GlossaryDef {
+        title: "«ﻦﺤﻨﻟﺍ» ﻥﺎﺑﻭﺫ ﻡﺃ ﻥﺎﺴﻧﻹﺍ",
+        body: "ﺗﻘﺪﻳﻢ ﺍﻹﻧﺴﺎﻥ ﻳﺤﻔﻆ ﻛﺮﺍﻣﺔ ﺍﻟﻔﺮﺩ ﻛﻐﺎﻳﺔ ﻣﺴﺘﻘﻠﺔ؛ ﺃﻣﺎ ﺫﻭﺑﺎﻥ «ﺍﻟﻨﺤﻦ» ﻓﻬﻮ ﻣﺤﻮ ﺍﻟﻬﻮﻳﺔ ﺍﻟﻔﺮﺩﻳﺔ ﻭﺍﻻﻧﺪﻣﺎﺝ ﻓﻲ ﺍﻟﻔﻜﺮﺓ ﺃﻭ ﺍﻟﻨﻈﺎﻡ ﻋﻠﻰ ﺣﺴﺎﺏ ﺍﻟﺒﺸﺮ.",
+    },
+    GlossaryDef {
+        title: "ﺩﻭﺪﺤﻟﺍﻭ ﺉﺩﺎﺒﻤﻟﺎﺑ ﻡﺍﺰﺘﻟﻻﺍ",
+        body: "ﺣﻔﻆ ﺧﺼﻮﺻﻴﺔ ﺍﻟﻨﺎﺱ ﻭﺣﺪﻭﺩ ﺩﻭﺭﻙ ﺩﻭﻥ ﺗﻠﺼﺺ ﺃﻭ ﺻﻔﻘﺎﺕ ﺧﻔﻴﺔ، ﻣﻘﺎﺑﻞ ﺗﺠﺎﻭﺯ ﺍﻟﺤﺪﻭﺩ ﻭﻛﺴﺮ ﺍﻷﺳﺮﺍﺭ ﺗﺤﺖ ﺍﻟﻀﻐﻂ.",
+    },
 ];
 
 pub struct AxisReasonDef {
@@ -1011,7 +1037,7 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         choice: 0,
         axis: 1,
         delta: -3,
-        text: "ﻗﺒﻠﺖ ﻋﺮﺽ ﺍﻟﻘﺎﻫﺮﺓ ﻟﻠﻨﺠﺎﺓ ﺑﻨﻔﺴﻚ",
+        text: "ﻗﺒﻠﺖ ﻋﺮﺽ ﺍﻟﻘﺎﻫﺮﺓ ﻟﻤﻐﺎﺩﺭﺓ ﺍﻟﻤﺤﻄﺔ",
     },
     AxisReasonDef {
         scene: 8,

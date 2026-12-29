@@ -194,6 +194,11 @@ pub fn choose(state: &mut GameState, choice_pos: usize) -> Flow {
     if scene_idx == 15 && scene.is_alt {
         state.flags |= story::FLAG_SAVED_PEOPLE_FIRE | story::FLAG_S16_PREVENTED;
     }
+    // Immediate early exit when the player boards the night boat at Scene 15.
+    if scene_idx == 14 && state.flag(story::FLAG_ESCAPE_NIGHT) {
+        state.unlocked_endings |= 1 << 3;
+        return Flow::Ending(4);
+    }
     if scene.ending_trigger || scene_idx + 1 >= story::TOTAL_SCENES {
         let ending = state.resolve_ending();
         state.unlocked_endings |= 1 << (ending - 1);
@@ -236,7 +241,15 @@ impl BeatView {
 pub fn epilogue_beat(ending_num: u8, beat_idx: usize, state: &GameState) -> BeatView {
     let ending = ending_def(ending_num);
     let mut paragraphs = [""; MAX_PARAGRAPHS];
-    if let Some(b) = ending.epilogue_beats.get(beat_idx)
+    let beats = if ending_num == 4
+        && state.flag(story::FLAG_ESCAPE_NIGHT)
+        && !ending.epilogue_early_beats.is_empty()
+    {
+        ending.epilogue_early_beats
+    } else {
+        ending.epilogue_beats
+    };
+    if let Some(b) = beats.get(beat_idx)
         && beat_idx < 2
     {
         paragraphs[0] = b.text;

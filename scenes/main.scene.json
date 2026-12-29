@@ -2549,12 +2549,37 @@
        "height": 1810
       },
       {
-       "type": "button",
-       "name": "ending_analysis_btn",
-       "label": "ﺕﺎﺳﺎﻴﻘﻟﺍ ﻞﻴﻠﺤﺗ",
+       "type": "stack",
+       "direction": "row",
+       "gap": 16,
+       "children": [
+        {
+         "type": "button",
+         "name": "ending_next_btn",
+         "label": "ﺔﻴﻟﺎﺘﻟﺍ",
+         "width": 300,
+         "height": 88,
+         "disabled": false
+        },
+        {
+         "type": "text",
+         "text": "",
+         "size": 30,
+         "width": 352,
+         "height": 88,
+         "name": "ending_page_label"
+        },
+        {
+         "type": "button",
+         "name": "ending_prev_btn",
+         "label": "ﺔﻘﺑﺎﺴﻟﺍ",
+         "width": 300,
+         "height": 88,
+         "disabled": false
+        }
+       ],
        "width": 984,
-       "height": 96,
-       "disabled": false
+       "height": 88
       },
       {
        "type": "stack",
@@ -2591,111 +2616,6 @@
       64
      ],
      "name": "ending_screen"
-    },
-    {
-     "type": "stack",
-     "direction": "column",
-     "gap": 16,
-     "children": [
-      {
-       "type": "text",
-       "text": "ﺕﺎﺳﺎﻴﻘﻟﺍ ﻞﻴﻠﺤﺗ",
-       "size": 50,
-       "width": 984,
-       "height": 76
-      },
-      {
-       "type": "stack",
-       "direction": "row",
-       "gap": 0,
-       "children": [
-        {
-         "type": "stack",
-         "direction": "column",
-         "gap": 0,
-         "children": [],
-         "width": 392,
-         "height": 5
-        },
-        {
-         "type": "stack",
-         "direction": "column",
-         "gap": 0,
-         "children": [],
-         "width": 200,
-         "height": 5,
-         "fill": [
-          0.549,
-          0.1529,
-          0.1176,
-          1.0
-         ],
-         "corner_radius": 2,
-         "name": "ending_analysis_rule"
-        },
-        {
-         "type": "stack",
-         "direction": "column",
-         "gap": 0,
-         "children": [],
-         "width": 392,
-         "height": 5
-        }
-       ],
-       "width": 984,
-       "height": 5
-      },
-      {
-       "type": "stack",
-       "direction": "column",
-       "gap": 0,
-       "children": [],
-       "width": 984,
-       "height": 1816
-      },
-      {
-       "type": "button",
-       "name": "ending_summary_btn",
-       "label": "ﺔﻳﺎﻬﻨﻟﺍ ﺺﺨﻠﻣ",
-       "width": 984,
-       "height": 96,
-       "disabled": false
-      },
-      {
-       "type": "stack",
-       "direction": "row",
-       "gap": 16,
-       "children": [
-        {
-         "type": "button",
-         "name": "ending_p2_title_btn",
-         "label": "ﻑﻼﻐﻟﺍ ﻰﻟﺇ ﺓﺩﻮﻌﻟﺍ",
-         "width": 484,
-         "height": 88,
-         "disabled": false
-        },
-        {
-         "type": "button",
-         "name": "ending_p2_restart_btn",
-         "label": "ﺓﺪﻳﺪﺟ ﺔﻠﺣﺭ ﺀﺪﺑ",
-         "width": 484,
-         "height": 88,
-         "disabled": false
-        }
-       ],
-       "width": 984,
-       "height": 88
-      }
-     ],
-     "width": 1080,
-     "height": 2400,
-     "padding": [
-      48,
-      88,
-      48,
-      64
-     ],
-     "name": "ending_analysis_screen"
     }
    ],
    "width": 1080,

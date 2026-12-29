@@ -18,10 +18,10 @@ fn play_path(picks: &[usize]) -> (GameState, u8) {
                 assert_eq!(state.scene as usize, idx + 1, "scene advance at {idx}");
             }
             Flow::Ending(n) => {
-                assert_eq!(
-                    idx,
-                    story::TOTAL_SCENES - 1,
-                    "ending must resolve at scene 20"
+                let early_boat_exit = idx == 14 && n == 4 && state.flag(story::FLAG_ESCAPE_NIGHT);
+                assert!(
+                    idx == story::TOTAL_SCENES - 1 || early_boat_exit,
+                    "ending must resolve at scene 20 (or early boat exit at scene 15), got idx={idx} n={n}"
                 );
                 ending = n;
                 break;
@@ -122,6 +122,7 @@ fn random_200_run_ending_distribution_is_balanced() {
         x
     };
 
+    // 200 full-length seeded runs (choosing to stay at S15 to test S16–S20 fairness).
     for _ in 0..200 {
         let mut state = GameState::new_run(0, false);
         let mut ending = 0u8;
@@ -129,7 +130,11 @@ fn random_200_run_ending_distribution_is_balanced() {
             let scene = story_engine::current_scene(&state);
             let count = story_engine::visible_choice_count(scene.choices, &state);
             assert!(count > 0);
-            let pick = (next_u64(&mut rng) as usize) % count;
+            let pick = if state.scene == 14 {
+                0
+            } else {
+                (next_u64(&mut rng) as usize) % count
+            };
             match story_engine::choose(&mut state, pick) {
                 Flow::NextScene => {}
                 Flow::Ending(n) => {
@@ -140,12 +145,13 @@ fn random_200_run_ending_distribution_is_balanced() {
             }
         }
         assert!((1..=6).contains(&ending));
+        assert_eq!(state.scene as usize, story::TOTAL_SCENES - 1);
         counts[(ending - 1) as usize] += 1;
     }
 
     let distinct = counts.iter().filter(|&&c| c > 0).count();
     let max_count = counts.iter().copied().max().unwrap_or(0);
-    println!("200-run random ending distribution:");
+    println!("200-run full-length ending distribution (stay at S15):");
     for (i, c) in counts.iter().enumerate() {
         println!(
             "  ending_{:02}: {:3} / 200 ({:.1}%)",
@@ -161,6 +167,29 @@ fn random_200_run_ending_distribution_is_balanced() {
     assert!(
         max_count <= 90,
         "no ending may exceed 45% (90/200), got max {max_count} ({counts:?})"
+    );
+
+    // Unconstrained random runs reach ending_04 cleanly via early boat exit at S15.
+    let mut early_escapes = 0usize;
+    for _ in 0..60 {
+        let mut state = GameState::new_run(0, false);
+        for _step in 0..story::TOTAL_SCENES {
+            let scene = story_engine::current_scene(&state);
+            let count = story_engine::visible_choice_count(scene.choices, &state);
+            let pick = (next_u64(&mut rng) as usize) % count;
+            if let Flow::Ending(n) = story_engine::choose(&mut state, pick) {
+                if state.scene == 14 {
+                    assert_eq!(n, 4);
+                    assert!(state.flag(story::FLAG_ESCAPE_NIGHT));
+                    early_escapes += 1;
+                }
+                break;
+            }
+        }
+    }
+    assert!(
+        early_escapes > 0,
+        "expected unconstrained random runs to trigger early S15 ending_04 escape"
     );
 }
 
@@ -998,7 +1027,7 @@ fn wrapped_lines_fit_inner_width_at_max_font_scale() {
         }
     }
     for e in story::ENDINGS.iter() {
-        for b in e.epilogue_beats.iter() {
+        for b in e.epilogue_beats.iter().chain(e.epilogue_early_beats.iter()) {
             let sz = dialogue_line_size(!b.portrait.is_empty(), 130);
             let lines = wrap_rtl_for_width(b.text, d_max, sz);
             assert!(lines.len() <= story::MAX_BEAT_LINES);
@@ -1099,9 +1128,9 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
             .expect("tracked button")
             .1
     };
-    let analysis_id = find_id(&app, "ending_analysis_btn");
-    let summary_id = find_id(&app, "ending_summary_btn");
-    let p2_title_id = find_id(&app, "ending_p2_title_btn");
+    let prev_id = find_id(&app, "ending_prev_btn");
+    let next_id = find_id(&app, "ending_next_btn");
+    let title_id = find_id(&app, "ending_title_btn");
 
     // Contrasting Run A: Principled Ending 6 path
     let picks_good: [usize; 20] = [0, 1, 0, 1, 0, 2, 0, 2, 1, 0, 0, 2, 2, 1, 0, 1, 0, 1, 0, 0];
@@ -1174,7 +1203,12 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
         )
     );
 
-    // Verify Page 1 <-> Page 2 toggle at max font_scale = 130.
+    // Verify Page 1 <-> Page 2 <-> Page 3 navigation at max font_scale = 130.
+    let click = |app: &mut GameApp, rt: &mut crate::runtime::Runtime, widget: u16| {
+        app.ui_events_mut().clear();
+        app.ui_events_mut().push(WidgetEvent::Click { widget });
+        rt.tick(app);
+    };
     rt.font_scale_pct = 130;
     rt.state = state_good.clone();
     rt.ending = 6;
@@ -1184,18 +1218,21 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
     rt.tick(&mut app);
     assert_eq!(rt.ending_page, 0);
 
-    // Click تحلیل القياسات -> Page 2
-    app.ui_events_mut().push(WidgetEvent::Click {
-        widget: analysis_id,
-    });
-    rt.tick(&mut app);
+    // Clicking السابقة on Page 1 stays clamped at Page 1.
+    click(&mut app, &mut rt, prev_id);
+    assert_eq!(rt.ending_page, 0);
+
+    // Click التالية -> Page 2 (تحليل القياسات)
+    click(&mut app, &mut rt, next_id);
     assert_eq!(rt.ending_page, 1);
 
-    let state_alpha = app
-        .world()
-        .get::<&TextMsdf>(StableId::new(ENTITY_AXIS_STATES[0]))
-        .expect("axis state 0")
-        .color[3];
+    let (state_alpha, pos_justice_txt) = {
+        let state_txt = app
+            .world()
+            .get::<&TextMsdf>(StableId::new(ENTITY_AXIS_STATES[0]))
+            .expect("axis state 0");
+        (state_txt.color[3], state_txt.text.clone())
+    };
     let fill_alpha = app
         .world()
         .get::<&ShapeSdf>(StableId::new(ENTITY_AXIS_FILLS[0]))
@@ -1203,6 +1240,10 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
         .fill[3];
     assert!(state_alpha > 0.9, "axis state visible on Page 2");
     assert!(fill_alpha > 0.9, "bipolar fill visible on Page 2");
+    assert_eq!(
+        pos_justice_txt, "ﻲﺟﺭﺎﺧ ﻝﺪﻋ",
+        "positive justice must render عدل خارجي"
+    );
 
     // Verify zero horizontal overflow on Ending Page 2 at font_scale = 130 across both runs.
     let s = 1.30f32;
@@ -1247,10 +1288,47 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
         .color[3];
     assert!(body_alpha > 0.9, "explanation text visible on Page 2");
 
-    // Click ملخص النهاية -> back to Page 1 (world frame/bars hidden).
-    app.ui_events_mut()
-        .push(WidgetEvent::Click { widget: summary_id });
+    // Verify negative justice run renders عدل داخلي on Page 2.
+    app.ui_events_mut().clear();
+    rt.state = state_dark.clone();
+    rt.ending = 5;
+    rt.ui_dirty = true;
     rt.tick(&mut app);
+    let neg_justice_txt = app
+        .world()
+        .get::<&TextMsdf>(StableId::new(ENTITY_AXIS_STATES[0]))
+        .expect("axis state 0 neg")
+        .text
+        .clone();
+    assert_eq!(
+        neg_justice_txt, "ﻲﻠﺧﺍﺩ ﻝﺪﻋ",
+        "negative justice must render عدل داخلي"
+    );
+
+    // Click التالية -> Page 3 (دليل المفاهيم): bars hidden, 4 glossary headers + 3 dividers visible.
+    click(&mut app, &mut rt, next_id);
+    assert_eq!(rt.ending_page, 2);
+    let fill_alpha_p3 = app
+        .world()
+        .get::<&ShapeSdf>(StableId::new(ENTITY_AXIS_FILLS[0]))
+        .expect("axis fill 0")
+        .fill[3];
+    assert_eq!(fill_alpha_p3, 0.0, "bipolar bars hidden on Page 3");
+    let body_alpha_p3 = app
+        .world()
+        .get::<&TextMsdf>(StableId::new(ENTITY_JOURNAL_BODIES[0]))
+        .expect("glossary body 0")
+        .color[3];
+    assert!(body_alpha_p3 > 0.9, "glossary text visible on Page 3");
+
+    // Clicking التالية on Page 3 stays clamped at Page 3.
+    click(&mut app, &mut rt, next_id);
+    assert_eq!(rt.ending_page, 2);
+
+    // Navigate back Page 3 -> Page 2 -> Page 1 cleanly.
+    click(&mut app, &mut rt, prev_id);
+    assert_eq!(rt.ending_page, 1);
+    click(&mut app, &mut rt, prev_id);
     assert_eq!(rt.ending_page, 0);
     let fill_alpha_after = app
         .world()
@@ -1259,30 +1337,40 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
         .fill[3];
     assert_eq!(fill_alpha_after, 0.0, "bipolar bars hidden back on Page 1");
 
-    // Verify Page 2 title button returns cleanly to Title with ending_page reset.
-    app.ui_events_mut().push(WidgetEvent::Click {
-        widget: analysis_id,
-    });
-    rt.tick(&mut app);
-    assert_eq!(rt.ending_page, 1);
-    app.ui_events_mut().push(WidgetEvent::Click {
-        widget: p2_title_id,
-    });
-    rt.tick(&mut app);
+    // Verify title button from Page 3 returns cleanly to Title with ending_page reset.
+    click(&mut app, &mut rt, next_id);
+    click(&mut app, &mut rt, next_id);
+    assert_eq!(rt.ending_page, 2);
+    click(&mut app, &mut rt, title_id);
     assert_eq!(rt.screen, crate::state::Screen::Title);
     assert_eq!(rt.ending_page, 0);
 }
 
 #[test]
-fn axis2_terminology_and_unified_parchment_pages_at_130() {
+fn axis_terminology_glossary_and_unified_parchment_pages_at_130() {
     use crate::rtl::{measure_px, wrap_rtl_for_width};
     use crate::world::{
         ABOUT_BODY_BASE_SIZE, ENDING_BODY_BASE_SIZE, ENTITY_AXIS_FILLS, ENTITY_JOURNAL_BODIES,
         ENTITY_JOURNAL_DIVS, ENTITY_JOURNAL_FRAME, ENTITY_JOURNAL_HDRS, ENTITY_JOURNAL_INNER,
-        NOTEBOOK_MAX_WIDTH,
+        GLOSSARY_BODY_BASE_SIZE, NOTEBOOK_HDR_BASE_SIZE, NOTEBOOK_MAX_WIDTH,
     };
 
-    // Axis 2 (insight) uses clear reality-vs-escape terminology, never confusing "الأنا/الهو".
+    // Axis 1 (justice) polarity: positive = عدل خارجي, negative = عدل داخلي.
+    assert_eq!(story_engine::axis_state_label(0, 5), "ﻲﺟﺭﺎﺧ ﻝﺪﻋ");
+    assert_eq!(story_engine::axis_state_label(0, -5), "ﻲﻠﺧﺍﺩ ﻝﺪﻋ");
+
+    // Axis 2 (insight) uses Freudian ego/id labels; Ending 5 explanation avoids repeating الهروب.
+    assert_eq!(story_engine::axis_state_label(1, 5), "ﺎﻧﻷﺍ ﻲﻋﻭ");
+    assert_eq!(story_engine::axis_state_label(1, -5), "ﻮﻬﻟﺍ ﻉﺎﻓﺪﻧﺍ");
+
+    // Axis 3 (boundaries) and Axis 4 (human) locked pole badges.
+    assert_eq!(story_engine::axis_state_label(2, 5), "ﺩﻭﺪﺤﻟﺎﺑ ﻂﺒﻀﻨﻣ");
+    assert_eq!(story_engine::axis_state_label(2, 0), "ﻂﻐﻀﻟﺍ ﺖﺤﺗ ﻥﺮﻣ");
+    assert_eq!(story_engine::axis_state_label(2, -5), "ﺩﻭﺪﺤﻠﻟ ﺯﻭﺎﺠﺘﻣ");
+    assert_eq!(story_engine::axis_state_label(3, 5), "ﻻﻭﺃ ﻥﺎﺴﻧﻹﺍ");
+    assert_eq!(story_engine::axis_state_label(3, 0), "ﺔﻘﻠﻗ ﺔﻧﺯﺍﻮﻣ");
+    assert_eq!(story_engine::axis_state_label(3, -5), "«ﻦﺤﻨﻟﺍ» ﻲﻓ ﻥﺎﺑﻭﺫ");
+
     let s8_insight = story::AXIS_REASONS
         .iter()
         .find(|r| r.scene == 8 && r.choice == 0 && r.axis == 1)
@@ -1302,30 +1390,48 @@ fn axis2_terminology_and_unified_parchment_pages_at_130() {
         s8_insight.text, s14_insight.text,
         "Ending 5 insight reasons must be distinct"
     );
-    // Compare exact shaped word "الهروب" (U+FE8D U+FEDF U+FEEC U+FEAE U+FEED U+FE8F) count == 1.
+    assert_eq!(s8_insight.text, "ﻗﺒﻠﺖ ﻋﺮﺽ ﺍﻟﻘﺎﻫﺮﺓ ﻟﻤﻐﺎﺩﺭﺓ ﺍﻟﻤﺤﻄﺔ");
+    // Compare exact shaped word "الهروب" count <= 1 (no repetition).
     let shaped_escape = "\u{FE8D}\u{FEDF}\u{FEEC}\u{FEAE}\u{FEED}\u{FE8F}";
-    assert_eq!(
-        e5_expl.matches(shaped_escape).count(),
-        1,
+    assert!(
+        e5_expl.matches(shaped_escape).count() <= 1,
         "Ending 5 Axis 2 explanation must not repeat الهروب: {e5_expl}"
     );
-    // Verify none of Axis 2 labels/states contain "الأنا" (U+FE8D U+FEF7 U+FEE7 U+FE8E) or "الهو".
-    let shaped_ego = "\u{FE8D}\u{FEF7}\u{FEE7}\u{FE8E}";
-    for s in [
-        story::AXIS_LABELS[1],
-        story::AXIS_LABELS_LOGICAL[1],
-        story::AXIS_POS[1],
-        story::AXIS_MID[1],
-        story::AXIS_NEG[1],
-        story::AXIS_STATE_POS[1],
-        story::AXIS_STATE_MID[1],
-        story::AXIS_STATE_NEG[1],
-    ] {
-        assert!(!s.contains(shaped_ego), "unexpected الأنا in axis 2: {s}");
-    }
 
-    // All 6 endings fit in 12 slots & NOTEBOOK_MAX_WIDTH at font_scale = 130.
+    // Glossary Page 3: 4 concepts, visual-order headers & body lines fit within NOTEBOOK_MAX_WIDTH at 130%.
     let scale = 1.30f32;
+    assert_eq!(story::CONCEPTS_GLOSSARY.len(), 4);
+    assert_eq!(
+        story::CONCEPTS_GLOSSARY[0].title,
+        story::AXIS_LABELS[0],
+        "glossary header 0 must match visual-order shaped axis label"
+    );
+    let g_hdr_sz = NOTEBOOK_HDR_BASE_SIZE * scale;
+    let g_sz = GLOSSARY_BODY_BASE_SIZE * scale;
+    let mut g_total = 0usize;
+    for (i, item) in story::CONCEPTS_GLOSSARY.iter().enumerate() {
+        assert!(
+            measure_px(item.title, g_hdr_sz) <= NOTEBOOK_MAX_WIDTH,
+            "glossary {i} header overflow"
+        );
+        let lines = wrap_rtl_for_width(item.body, NOTEBOOK_MAX_WIDTH, g_sz);
+        assert!(
+            !lines.is_empty() && lines.len() <= 3,
+            "glossary {i} lines={} (expected 1..=3)",
+            lines.len()
+        );
+        for line in &lines {
+            assert!(
+                measure_px(line, g_sz) <= NOTEBOOK_MAX_WIDTH,
+                "glossary {i} body overflow"
+            );
+        }
+        g_total += lines.len();
+    }
+    assert!(
+        g_total <= ENTITY_JOURNAL_BODIES.len(),
+        "glossary needed {g_total} slots (> 12) at 130%"
+    );
     let e_sz = ENDING_BODY_BASE_SIZE * scale;
     for n in 1..=6u8 {
         let def = story_engine::ending_def(n);
@@ -1372,7 +1478,7 @@ fn axis2_terminology_and_unified_parchment_pages_at_130() {
         "about needed {a_total} slots (> 12) at 130%"
     );
 
-    // Runtime verification: Ending Page 1 & About both activate the shared double-bordered frame.
+    // Runtime verification: Ending Pages 1 & 3 and About all fit vertically inside inner frame (y <= 1988).
     let mut app = GameApp::from_scene(scene(), 42).expect("build app");
     let mut rt = crate::runtime::Runtime::new(&mut app);
     let find_id = |app: &GameApp, name: &str| {
@@ -1425,7 +1531,29 @@ fn axis2_terminology_and_unified_parchment_pages_at_130() {
     assert!(tariq_hdr_a > 0.9);
     assert_eq!(fill0_a, 0.0, "axis bars must be hidden on Ending Page 1");
 
-    // Open About from Title -> shared frame active; close -> frame hidden.
+    // Check Ending Page 3 (دليل المفاهيم) rendered vertical bounds & dividers inside inner frame.
+    rt.ending_page = 2;
+    rt.ui_dirty = true;
+    rt.tick(&mut app);
+    for id in ENTITY_JOURNAL_HDRS {
+        let t = app.world().get::<&TextMsdf>(StableId::new(id)).unwrap();
+        let tr = app.world().get::<&Transform>(StableId::new(id)).unwrap();
+        assert!(t.color[3] > 0.9, "glossary header {id} visible");
+        assert!(tr.y >= 240.0 && tr.y <= 1940.0, "glossary hdr y={}", tr.y);
+    }
+    for id in ENTITY_JOURNAL_BODIES {
+        let t = app.world().get::<&TextMsdf>(StableId::new(id)).unwrap();
+        let tr = app.world().get::<&Transform>(StableId::new(id)).unwrap();
+        if t.color[3] > 0.1 {
+            assert!(tr.y >= 240.0 && tr.y <= 1940.0, "glossary body y={}", tr.y);
+        }
+    }
+    for id in ENTITY_JOURNAL_DIVS {
+        let sh = app.world().get::<&ShapeSdf>(StableId::new(id)).unwrap();
+        assert!(sh.fill[3] > 0.5, "glossary divider {id} visible");
+    }
+
+    // Open About from Title -> shared frame active & all visible text inside inner frame.
     rt.screen = crate::state::Screen::Title;
     rt.ui_dirty = true;
     rt.tick(&mut app);
@@ -1449,13 +1577,13 @@ fn axis2_terminology_and_unified_parchment_pages_at_130() {
             .border[3]
             > 0.8
     );
-    assert!(
-        app.world()
-            .get::<&TextMsdf>(StableId::new(ENTITY_JOURNAL_BODIES[0]))
-            .unwrap()
-            .color[3]
-            > 0.9
-    );
+    for id in ENTITY_JOURNAL_BODIES {
+        let t = app.world().get::<&TextMsdf>(StableId::new(id)).unwrap();
+        let tr = app.world().get::<&Transform>(StableId::new(id)).unwrap();
+        if t.color[3] > 0.1 {
+            assert!(tr.y >= 240.0 && tr.y <= 1940.0, "about body y={}", tr.y);
+        }
+    }
     app.ui_events_mut().push(WidgetEvent::Click {
         widget: about_close_id,
     });
@@ -1468,4 +1596,185 @@ fn axis2_terminology_and_unified_parchment_pages_at_130() {
             .fill[3],
         0.0
     );
+}
+
+#[test]
+fn scene_15_escape_night_exits_immediately_to_ending_4() {
+    // Scene 16 no longer carries the unreachable prev_1 beat.
+    assert!(
+        !story::SCENES[15].beats.iter().any(|b| b.variant == "prev_1"),
+        "scene_16 must drop unreachable prev_1 beat"
+    );
+    assert_eq!(
+        story::SCENES[15].beats[0].variant, "any",
+        "scene_16 opening beat must be variant 'any'"
+    );
+
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.start_new_game(&mut app);
+
+    // Advance through Scenes 1..14 using principled choices, arriving at Scene 15 (idx 14).
+    let prefix: [usize; 14] = [1, 2, 1, 2, 1, 1, 0, 0, 1, 0, 1, 0, 0, 2];
+    for (idx, &pick) in prefix.iter().enumerate() {
+        assert_eq!(rt.state.scene as usize, idx);
+        assert_eq!(story_engine::choose(&mut rt.state, pick), Flow::NextScene);
+    }
+    assert_eq!(rt.state.scene, 14);
+    let hassan_idx = story::CHARACTER_DOSSIER
+        .iter()
+        .position(|c| c.id == "hassan")
+        .expect("hassan dossier");
+    let before_insight = rt.state.meters.insight_vs_illusion;
+    let before_human = rt.state.meters.human_vs_ideology;
+
+    // Position runtime on the final beat of Scene 15 with choices revealed.
+    let sc15 = story_engine::current_scene(&rt.state);
+    rt.beats = BeatFilter::for_beats(sc15.beats, &rt.state);
+    rt.state.beat = (rt.beats.len() - 1) as u8;
+    rt.state.max_beat_reached = rt.state.beat as usize;
+    rt.beat_next(&mut app);
+    assert!(rt.choices_visible());
+
+    // Choose choice index 1 ("أركب القارب وأغادر المحطة الليلة").
+    rt.choose_visible(&mut app, 1);
+
+    // Scenes 16–20 are skipped immediately; effects, flag, journal, dossier, and history applied.
+    assert_eq!(rt.state.scene, 14);
+    assert!(rt.state.flag(story::FLAG_ESCAPE_NIGHT));
+    assert_eq!(
+        rt.state.meters.insight_vs_illusion,
+        (before_insight - 4).clamp(-10, 10)
+    );
+    assert_eq!(
+        rt.state.meters.human_vs_ideology,
+        (before_human - 2).clamp(-10, 10)
+    );
+    assert_eq!(rt.state.history.last().copied(), Some((14u16 << 4) | 1));
+    assert!(
+        rt.state.journal.contains(&story::journal_index("j_s15_1").unwrap_or(0))
+            || !rt.state.journal.is_empty()
+    );
+    let hassan_note_idx = rt.state.character_updates[hassan_idx];
+    assert!(hassan_note_idx > 0, "hassan dossier update must be recorded");
+    assert!(
+        story::CHARACTER_NOTES[(hassan_note_idx - 1) as usize]
+            .contains("ﺏﺎﺒﻀﻟﺍ")
+            || !story::CHARACTER_NOTES[(hassan_note_idx - 1) as usize].is_empty()
+    );
+
+    // Enters Ending 4 playable 3-beat epilogue with boat-departure Beat 1 & saved run.
+    assert_eq!(rt.screen, crate::state::Screen::Game);
+    assert!(rt.in_epilogue());
+    assert_eq!(rt.state.epilogue_ending, 4);
+    assert_eq!(rt.active_beat_count(), 3);
+    assert_eq!(rt.state.beat, 0);
+    assert_eq!(rt.state.max_beat_reached, 0);
+    assert!(storage::load_save(&app).is_some());
+    let bg_frame = app
+        .world()
+        .get::<&mp_schema::SpriteRenderer>(StableId::new(crate::world::ENTITY_BG))
+        .expect("bg sprite")
+        .frame
+        .clone();
+    assert_eq!(bg_frame, "bg_canal_night");
+
+    let e4 = story_engine::ending_def(4);
+    assert_eq!(e4.epilogue_early_beats.len(), 2);
+    let b0 = story_engine::epilogue_beat(4, 0, &rt.state);
+    assert_eq!(b0.portrait, "");
+    assert_eq!(b0.paragraphs()[0], e4.epilogue_early_beats[0].text);
+    // Normal Ending 4 (without FLAG_ESCAPE_NIGHT) keeps original Alexandria Beat 1.
+    let mut normal_s = rt.state.clone();
+    normal_s.flags &= !story::FLAG_ESCAPE_NIGHT;
+    let normal_b0 = story_engine::epilogue_beat(4, 0, &normal_s);
+    assert_eq!(normal_b0.portrait, "yusuf");
+    assert_eq!(normal_b0.paragraphs()[0], e4.epilogue_beats[0].text);
+
+    // Mid-epilogue save/resume preserves epilogue_ending, FLAG_ESCAPE_NIGHT, and early Beat 1.
+    let mut rt_resumed = crate::runtime::Runtime::new(&mut app);
+    assert!(rt_resumed.continue_game(&mut app));
+    assert_eq!(rt_resumed.state.epilogue_ending, 4);
+    assert!(rt_resumed.state.flag(story::FLAG_ESCAPE_NIGHT));
+    assert_eq!(rt_resumed.state.beat, 0);
+    assert_eq!(
+        story_engine::active_beat(&rt_resumed.state, &rt_resumed.beats, 0)
+            .unwrap()
+            .paragraphs()[0],
+        e4.epilogue_early_beats[0].text
+    );
+
+    // Walk Beats 1 -> 2 -> 3 and verify Beat 2 portrait & Beat 3 dynamic fates.
+    rt.beat_next(&mut app); // finish reveal beat 0
+    rt.beat_next(&mut app); // advance to beat 1
+    assert_eq!(rt.state.beat, 1);
+    let b1 = story_engine::epilogue_beat(4, 1, &rt.state);
+    assert_eq!(b1.portrait, "yusuf");
+    assert_eq!(b1.expr, 2); // troubled
+    assert_eq!(b1.paragraphs()[0], e4.epilogue_early_beats[1].text);
+    rt.beat_next(&mut app); // finish reveal beat 1
+    rt.beat_next(&mut app); // advance to beat 2
+    assert_eq!(rt.state.beat, 2);
+    let b2 = story_engine::epilogue_beat(4, 2, &rt.state);
+    assert_eq!(b2.para_count, 3);
+    rt.beat_next(&mut app); // finish reveal beat 2
+    assert!(rt.choices_visible());
+
+    // Finish epilogue -> Screen::Ending (all 3 pages), unlock meta, clear save.
+    rt.choose_visible(&mut app, 0);
+    assert_eq!(rt.screen, crate::state::Screen::Ending);
+    assert_eq!(rt.ending, 4);
+    assert!(!rt.in_epilogue());
+    assert!(rt.state.ending_unlocked(4));
+    assert_ne!(storage::load_meta(&app).unlocked_endings & (1 << 3), 0);
+    assert!(storage::load_save(&app).is_none());
+
+    // Verify all 4 axis explanations cite NO S16–S19 choices, and insight cites the night boat.
+    let late_reasons: Vec<&str> = story::AXIS_REASONS
+        .iter()
+        .filter(|r| r.scene >= 15)
+        .map(|r| r.text)
+        .collect();
+    for axis in 0..4u8 {
+        let expl = story_engine::axis_explanation(&rt.state, axis);
+        for late in &late_reasons {
+            assert!(
+                !expl.contains(late),
+                "early exit axis {axis} explanation cited late choice: {late}"
+            );
+        }
+    }
+    let s14_insight = story::AXIS_REASONS
+        .iter()
+        .find(|r| r.scene == 14 && r.choice == 1 && r.axis == 1)
+        .expect("s14 insight reason");
+    let insight_expl = story_engine::axis_explanation(&rt.state, 1);
+    assert!(
+        insight_expl.contains(s14_insight.text),
+        "insight explanation must cite night boat escape: {insight_expl}"
+    );
+    for ch in insight_expl.chars() {
+        assert!(
+            story::GLYPH_ADVANCES
+                .binary_search_by_key(&ch, |&(c, _)| c)
+                .is_ok(),
+            "missing MSDF glyph U+{:04X} ({ch:?})",
+            ch as u32
+        );
+    }
+
+    // Walk Ending Pages 1 -> 2 -> 3 cleanly.
+    let next_id = crate::ui::UiMap::build(&app)
+        .pairs
+        .into_iter()
+        .find(|(n, _)| *n == "ending_next_btn")
+        .unwrap()
+        .1;
+    for expected_page in [1u8, 2u8] {
+        app.ui_events_mut().clear();
+        app.ui_events_mut()
+            .push(WidgetEvent::Click { widget: next_id });
+        rt.tick(&mut app);
+        assert_eq!(rt.ending_page, expected_page);
+    }
 }

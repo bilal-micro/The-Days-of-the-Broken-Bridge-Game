@@ -266,6 +266,9 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         "UI_ENDING_ANALYSIS_TITLE": meta["ending_analysis_title"],
         "UI_ENDING_ANALYSIS_BTN": meta["ending_analysis_btn"],
         "UI_ENDING_SUMMARY_BTN": meta["ending_summary_btn"],
+        "UI_ENDING_GLOSSARY_TITLE": meta["ending_glossary_title"],
+        "UI_ENDING_PREV": meta["ending_prev"],
+        "UI_ENDING_NEXT": meta["ending_next"],
         "UI_EXIT_BTN": "خروج",
     }
     for name, text in ui_single.items():
@@ -310,6 +313,15 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
                 f"expr: {expr_ids_ep[beat['expr']]}, variant: \"any\", text: {rs(btext)} }},"
             )
         w("];")
+        w(f"pub static ENDING_{n:02d}_EARLY_EPI_BEATS: &[BeatDef] = &[")
+        for bi, beat in enumerate(ep.get("early_beats", [])):
+            btext = shaper.logical(beat["text"], f"ending_{n:02d} early epi beat[{bi}]")
+            stats["max_beat_lines"] = max(stats["max_beat_lines"], 1)
+            w(
+                f"    BeatDef {{ speaker: {rs(beat['speaker'])}, portrait: {rs(beat['portrait'])}, "
+                f"expr: {expr_ids_ep[beat['expr']]}, variant: \"any\", text: {rs(btext)} }},"
+            )
+        w("];")
     w("")
     ep_fates = story["epilogue_fates"]
     w("pub static EPILOGUE_TARIQ: [&str; 5] = [")
@@ -339,6 +351,7 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("    pub epilogue_bg: &'static str,")
     w("    pub epilogue_location: &'static str,")
     w("    pub epilogue_beats: &'static [BeatDef],")
+    w("    pub epilogue_early_beats: &'static [BeatDef],")
     w("}")
     w("pub static ENDINGS: [EndingDef; 6] = [")
     for n in range(1, 7):
@@ -347,7 +360,8 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
             f"body: ENDING_{n:02d}_BODY, body_logical: ENDING_{n:02d}_BODY_LOGICAL, "
             f"tariq: ENDING_{n:02d}_TARIQ, tariq_logical: ENDING_{n:02d}_TARIQ_LOGICAL, "
             f"epilogue_bg: ENDING_{n:02d}_EPI_BG, epilogue_location: ENDING_{n:02d}_EPI_LOC, "
-            f"epilogue_beats: ENDING_{n:02d}_EPI_BEATS }},"
+            f"epilogue_beats: ENDING_{n:02d}_EPI_BEATS, "
+            f"epilogue_early_beats: ENDING_{n:02d}_EARLY_EPI_BEATS }},"
         )
     w("];")
     w("")
@@ -381,6 +395,17 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("pub static AXIS_STATE_NEG: [&str; 4] = [AXIS_0_STATE_NEG, AXIS_1_STATE_NEG, AXIS_2_STATE_NEG, AXIS_3_STATE_NEG];")
     w("pub static AXIS_STATE_MID: [&str; 4] = [AXIS_0_STATE_MID, AXIS_1_STATE_MID, AXIS_2_STATE_MID, AXIS_3_STATE_MID];")
     w("pub static AXIS_STATE_POS: [&str; 4] = [AXIS_0_STATE_POS, AXIS_1_STATE_POS, AXIS_2_STATE_POS, AXIS_3_STATE_POS];")
+    w("")
+
+    # Concepts glossary (Ending Page 3: دليل المفاهيم)
+    glossary = story.get("concepts_glossary", [])
+    w("pub struct GlossaryDef { pub title: &'static str, pub body: &'static str }")
+    w(f"pub static CONCEPTS_GLOSSARY: [GlossaryDef; {len(glossary)}] = [")
+    for gi, item in enumerate(glossary):
+        gtitle = shaper.single(item["title"], f"glossary[{gi}] title", 1, max_bytes=MAX_WORLD_BYTES)
+        gbody = shaper.logical(item["body"], f"glossary[{gi}] body")
+        w(f"    GlossaryDef {{ title: {rs(gtitle)}, body: {rs(gbody)} }},")
+    w("];")
     w("")
 
     # Dynamic Ending Page 2 explanation clauses derived from recorded choices
@@ -755,6 +780,7 @@ def build_baked(story: dict, shaper: Shaper) -> dict:
         "hint_choose", "ending_kicker", "ending_tariq_label", "restart",
         "to_title", "ending_choose", "title_hint",
         "ending_analysis_title", "ending_analysis_btn", "ending_summary_btn",
+        "ending_glossary_title", "ending_prev", "ending_next",
     ]
     out: dict = {"ui": {}, "about_lines": [], "axes": [], "endings": {}, "scenes": []}
     for k in ui_keys:

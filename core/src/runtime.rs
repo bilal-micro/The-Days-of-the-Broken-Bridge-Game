@@ -32,8 +32,8 @@ enum Action {
     BeatPrev,
     BeatNext,
     Choice(usize),
-    EndingAnalysis,
-    EndingSummary,
+    EndingPrev,
+    EndingNext,
     Restart,
     ToTitle,
 }
@@ -507,18 +507,17 @@ impl Runtime {
                     self.choose_visible(app, index);
                 }
             }
-            Action::EndingAnalysis => {
-                if self.screen == Screen::Ending && self.ending_page != 1 {
-                    self.ending_page = 1;
+            Action::EndingPrev => {
+                if self.screen == Screen::Ending && self.ending_page > 0 {
+                    self.ending_page -= 1;
                     self.audio.cue(app, Cue::Page, self.state.muted);
                     self.ui_dirty = true;
                 }
             }
-            Action::EndingSummary => {
-                if self.screen == Screen::Ending && self.ending_page != 0 {
-                    self.ending_page = 0;
-                    world::set_journal_visible(app, false);
-                    self.audio.cue(app, Cue::Advance, self.state.muted);
+            Action::EndingNext => {
+                if self.screen == Screen::Ending && self.ending_page < 2 {
+                    self.ending_page += 1;
+                    self.audio.cue(app, Cue::Page, self.state.muted);
                     self.ui_dirty = true;
                 }
             }
@@ -560,10 +559,10 @@ impl Runtime {
             "choice_2" => Some(Action::Choice(1)),
             "choice_3" => Some(Action::Choice(2)),
             "choice_4" => Some(Action::Choice(3)),
-            "ending_analysis_btn" => Some(Action::EndingAnalysis),
-            "ending_summary_btn" => Some(Action::EndingSummary),
-            "ending_restart_btn" | "ending_p2_restart_btn" => Some(Action::Restart),
-            "ending_title_btn" | "ending_p2_title_btn" => Some(Action::ToTitle),
+            "ending_prev_btn" => Some(Action::EndingPrev),
+            "ending_next_btn" => Some(Action::EndingNext),
+            "ending_restart_btn" => Some(Action::Restart),
+            "ending_title_btn" => Some(Action::ToTitle),
             _ => None,
         }
     }

@@ -16,7 +16,7 @@ const SCREENS: [(&str, Screen); 5] = [
     ("about_screen", Screen::About),
 ];
 
-const TRACKED: [&str; 28] = [
+const TRACKED: [&str; 26] = [
     "start_btn",
     "continue_btn",
     "about_btn",
@@ -39,12 +39,10 @@ const TRACKED: [&str; 28] = [
     "dossier_next_btn",
     "dossier_close_btn",
     "about_close_btn",
-    "ending_analysis_btn",
+    "ending_prev_btn",
+    "ending_next_btn",
     "ending_restart_btn",
     "ending_title_btn",
-    "ending_summary_btn",
-    "ending_p2_restart_btn",
-    "ending_p2_title_btn",
 ];
 
 const UI_BEAT_NEXT: &str = "ﻲﻟﺎﺘﻟﺍ"; // التالي
@@ -131,8 +129,7 @@ pub fn sync(app: &mut GameApp, rt: &Runtime) {
         app.ui_set_visible(name, screen == rt.screen);
     }
     let in_ending = rt.screen == Screen::Ending;
-    app.ui_set_visible("ending_screen", in_ending && rt.ending_page == 0);
-    app.ui_set_visible("ending_analysis_screen", in_ending && rt.ending_page == 1);
+    app.ui_set_visible("ending_screen", in_ending);
     match rt.screen {
         Screen::Title => {
             app.ui_set_disabled("continue_btn", !rt.has_save);
@@ -274,11 +271,28 @@ fn sync_dossier(app: &mut GameApp, rt: &Runtime) {
 }
 
 fn sync_ending(app: &mut GameApp, rt: &Runtime) {
-    if rt.ending_page == 1 {
-        world::apply_ending_analysis_page(app, &rt.state, rt.font_scale_pct);
-        return;
+    let page = (rt.ending_page as usize).min(2);
+    app.ui_set_label("ending_page_label", story::journal_page_label(page + 1, 3));
+    app.ui_set_disabled("ending_prev_btn", page == 0);
+    app.ui_set_disabled("ending_next_btn", page >= 2);
+    match page {
+        1 => {
+            app.ui_set_label("ending_title", story::UI_ENDING_ANALYSIS_TITLE);
+            world::apply_ending_analysis_page(app, &rt.state, rt.font_scale_pct);
+        }
+        2 => {
+            app.ui_set_label("ending_title", story::UI_ENDING_GLOSSARY_TITLE);
+            world::apply_ending_glossary_page(app, rt.font_scale_pct);
+        }
+        _ => {
+            let ending = story_engine::ending_def(rt.ending);
+            app.ui_set_label("ending_title", ending.title);
+            world::apply_ending_summary_page(
+                app,
+                rt.ending,
+                rt.state.unlocked_count(),
+                rt.font_scale_pct,
+            );
+        }
     }
-    let ending = story_engine::ending_def(rt.ending);
-    app.ui_set_label("ending_title", ending.title);
-    world::apply_ending_summary_page(app, rt.ending, rt.state.unlocked_count(), rt.font_scale_pct);
 }
