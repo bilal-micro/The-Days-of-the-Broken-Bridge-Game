@@ -59,7 +59,7 @@ fn all_six_endings_are_reachable_through_choices() {
         (
             "ending_04",
             4,
-            [1, 2, 1, 2, 0, 1, 0, 0, 1, 0, 0, 1, 0, 2, 1, 0, 0, 1, 0, 0],
+            [1, 2, 1, 2, 1, 1, 0, 0, 1, 0, 1, 0, 0, 2, 1, 1, 0, 1, 0, 0],
         ),
         (
             "ending_05",
@@ -84,25 +84,135 @@ fn all_six_endings_are_reachable_through_choices() {
 
 #[test]
 fn ending_priority_true_and_escape_and_deal_rules() {
-    // Rare true ending outranks everything when its condition holds.
+    // Rare true ending requires !deal, all>=2, sum>=10, saved_fire, !opened_amina, honest.
     let mut s = GameState::new_run(0, false);
     s.meters = Meters {
-        justice_vs_ego: 5,
-        insight_vs_illusion: 5,
-        boundaries_vs_intrusion: 5,
-        human_vs_ideology: 5,
+        justice_vs_ego: 3,
+        insight_vs_illusion: 3,
+        boundaries_vs_intrusion: 2,
+        human_vs_ideology: 2,
     };
-    s.flags |=
-        story::FLAG_SAVED_PEOPLE_FIRE | story::FLAG_ESCAPE_NIGHT | story::FLAG_TOOK_CAIRO_DEAL;
+    s.flags = story::FLAG_SAVED_PEOPLE_FIRE | story::FLAG_HONEST_TESTIMONY;
     assert_eq!(s.resolve_ending(), 6);
 
-    // Opening Amina's letter disqualifies the true ending.
-    s.flags |= story::FLAG_OPENED_AMINA;
-    assert_eq!(s.resolve_ending(), 4, "escape flag resolves next");
+    // Opening Amina's letter disqualifies true ending; escape boosts ending 4.
+    s.flags |= story::FLAG_OPENED_AMINA | story::FLAG_ESCAPE_NIGHT;
+    assert_eq!(s.resolve_ending(), 4);
 
-    // Without escape, the secret Cairo deal resolves to the fallback ending.
-    s.flags &= !story::FLAG_ESCAPE_NIGHT;
+    // Cairo deal forces ending 5.
+    s.flags |= story::FLAG_TOOK_CAIRO_DEAL;
     assert_eq!(s.resolve_ending(), 5);
+
+    // Rustum retained also forces ending 5.
+    s.flags &= !story::FLAG_TOOK_CAIRO_DEAL;
+    s.ruler = 4;
+    assert_eq!(s.resolve_ending(), 5);
+}
+
+#[test]
+fn random_200_run_ending_distribution_is_balanced() {
+    let mut counts = [0usize; 6];
+    let mut rng: u64 = 0x9E37_79B9_7F4A_7C15;
+    let next_u64 = |st: &mut u64| {
+        let mut x = *st;
+        x ^= x << 13;
+        x ^= x >> 7;
+        x ^= x << 17;
+        *st = x;
+        x
+    };
+
+    for _ in 0..200 {
+        let mut state = GameState::new_run(0, false);
+        let mut ending = 0u8;
+        for _step in 0..story::TOTAL_SCENES {
+            let scene = story_engine::current_scene(&state);
+            let count = story_engine::visible_choice_count(scene.choices, &state);
+            assert!(count > 0);
+            let pick = (next_u64(&mut rng) as usize) % count;
+            match story_engine::choose(&mut state, pick) {
+                Flow::NextScene => {}
+                Flow::Ending(n) => {
+                    ending = n;
+                    break;
+                }
+                Flow::Stay => panic!("invalid pick {pick}"),
+            }
+        }
+        assert!((1..=6).contains(&ending));
+        counts[(ending - 1) as usize] += 1;
+    }
+
+    let distinct = counts.iter().filter(|&&c| c > 0).count();
+    let max_count = counts.iter().copied().max().unwrap_or(0);
+    println!("200-run random ending distribution:");
+    for (i, c) in counts.iter().enumerate() {
+        println!(
+            "  ending_{:02}: {:3} / 200 ({:.1}%)",
+            i + 1,
+            c,
+            (*c as f32) * 100.0 / 200.0
+        );
+    }
+    assert!(
+        distinct >= 4,
+        "expected >= 4 distinct endings, got {distinct} ({counts:?})"
+    );
+    assert!(
+        max_count <= 90,
+        "no ending may exceed 45% (90/200), got max {max_count} ({counts:?})"
+    );
+}
+
+#[test]
+fn conditional_branches_switch_scenes_and_backgrounds() {
+    // S07: Mansour cold & letters sealed -> Workshop Meeting
+    let mut s = GameState::new_run(0, false);
+    s.scene = 6;
+    assert!(!story_engine::use_alt_branch(6, &s));
+    assert_eq!(story_engine::current_scene(&s).bg, "bg_audit_office");
+    s.trust.mansour = -1;
+    assert!(story_engine::use_alt_branch(6, &s));
+    assert_eq!(story_engine::current_scene(&s).bg, "bg_locomotive_shed");
+    s.flags |= story::FLAG_OPENED_LETTER_S03;
+    assert!(!story_engine::use_alt_branch(6, &s));
+
+    // S13: Protected mail + balanced council -> Clinic Medicine Crisis
+    let mut s = GameState::new_run(0, false);
+    s.scene = 12;
+    assert!(!story_engine::use_alt_branch(12, &s));
+    assert_eq!(story_engine::current_scene(&s).bg, "bg_audit_office");
+    s.meters.boundaries_vs_intrusion = 2;
+    s.ruler = 3;
+    assert!(story_engine::use_alt_branch(12, &s));
+    assert_eq!(story_engine::current_scene(&s).bg, "bg_clinic");
+
+    // S14: Balanced council -> Workers' Strike (not Salem's trial)
+    let mut s = GameState::new_run(0, false);
+    s.scene = 13;
+    s.ruler = 1;
+    assert!(!story_engine::use_alt_branch(13, &s));
+    s.ruler = 3;
+    assert!(story_engine::use_alt_branch(13, &s));
+    assert_ne!(
+        story_engine::current_scene(&s).title,
+        story::SCENES[13].title
+    );
+
+    // S16: Transparent & principled balanced council -> Prevented Sabotage
+    let mut s = GameState::new_run(0, false);
+    s.scene = 15;
+    assert!(!story_engine::use_alt_branch(15, &s));
+    assert_eq!(story_engine::current_scene(&s).bg, "bg_fire_archive");
+    s.ruler = 3;
+    s.meters.justice_vs_ego = 2;
+    s.meters.boundaries_vs_intrusion = 2;
+    assert!(story_engine::use_alt_branch(15, &s));
+    assert_eq!(story_engine::current_scene(&s).bg, "bg_audit_office");
+    // Choosing any option in S16 alt preserves saved_people_in_fire = true
+    assert_eq!(story_engine::choose(&mut s, 0), Flow::NextScene);
+    assert!(s.flag(story::FLAG_SAVED_PEOPLE_FIRE));
+    assert!(s.flag(story::FLAG_S16_PREVENTED));
 }
 
 #[test]
@@ -152,10 +262,10 @@ fn scene_10_fourth_choice_requires_cairo_deal() {
     let scene10 = &story::SCENES[9];
     let mut s = GameState::new_run(0, false);
     s.scene = 9;
-    assert_eq!(story_engine::visible_choice_count(scene10, &s), 3);
+    assert_eq!(story_engine::visible_choice_count(scene10.choices, &s), 3);
     s.flags |= story::FLAG_TOOK_CAIRO_DEAL;
-    assert_eq!(story_engine::visible_choice_count(scene10, &s), 4);
-    let visible = story_engine::visible_choices(scene10, &s);
+    assert_eq!(story_engine::visible_choice_count(scene10.choices, &s), 4);
+    let visible = story_engine::visible_choices(scene10.choices, &s);
     assert_eq!(visible[3], Some(3));
 }
 
@@ -186,6 +296,7 @@ fn thresholds_record_reflections_once_and_cap_journal() {
         requires_took_deal: false,
         effects: fx,
         journal: 1,
+        char_updates: &[],
     };
     s.apply_choice(&choice);
     assert!(s.threshold_mask != 0);
@@ -290,6 +401,96 @@ fn save_roundtrip_and_storage_meta_persist() {
 
     storage::clear_save(&mut app);
     assert!(storage::load_save(&app).is_none());
+}
+
+#[test]
+fn mid_game_save_resume_roundtrip_scene7_beat2() {
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.start_new_game(&mut app);
+    rt.state.scene = 6; // Scene 07 (Day 8)
+    rt.state.sync_scene_meta();
+    rt.state.beat = 2;
+    rt.state.max_beat_reached = 3;
+    rt.state.meters = Meters {
+        justice_vs_ego: 4,
+        insight_vs_illusion: 1,
+        boundaries_vs_intrusion: 3,
+        human_vs_ideology: 2,
+    };
+    rt.state.trust = Trust {
+        kamal: 3,
+        mansour: -1,
+    };
+    rt.state.flags = story::FLAG_S07_WORKSHOP;
+    rt.state.push_journal(9);
+    rt.state.push_journal(12);
+    rt.state.character_updates[0] = 3;
+    rt.state.character_updates[3] = 1;
+    rt.state.record_choice(5, 2);
+    storage::persist_save(&mut app, &rt.state);
+
+    let encoded = storage::encode_save(&rt.state).expect("encode");
+    let decoded = storage::decode_save(&encoded).expect("decode");
+    assert_eq!(decoded.scene, 6);
+    assert_eq!(decoded.current_scene_id, "scene_07");
+    assert_eq!(decoded.day, 8);
+    assert_eq!(decoded.beat, 2);
+    assert_eq!(decoded.max_beat_reached, 3);
+    assert_eq!(decoded.meters, rt.state.meters);
+    assert_eq!(decoded.trust, rt.state.trust);
+    assert_eq!(decoded.flags, rt.state.flags);
+    assert_eq!(decoded.journal, rt.state.journal);
+    assert_eq!(decoded.character_updates, rt.state.character_updates);
+    assert_eq!(decoded.history, rt.state.history);
+
+    // Resume into a brand-new Runtime instance backed by the same storage.
+    let mut rt2 = crate::runtime::Runtime::new(&mut app);
+    assert!(rt2.continue_game(&mut app));
+    assert_eq!(rt2.screen, crate::state::Screen::Game);
+    assert_eq!(rt2.state.scene, 6);
+    assert_eq!(rt2.state.beat, 2);
+    assert_eq!(rt2.state.max_beat_reached, 3);
+    assert_eq!(rt2.state.meters, rt.state.meters);
+    assert_eq!(rt2.state.flags, rt.state.flags);
+    assert_eq!(rt2.state.journal, rt.state.journal);
+    assert_eq!(rt2.state.character_updates, rt.state.character_updates);
+    assert_eq!(
+        story_engine::current_scene(&rt2.state).bg,
+        "bg_locomotive_shed"
+    );
+
+    // Backward-compat: legacy save JSON missing new fields deserializes cleanly via #[serde(default)].
+    let legacy = br#"{"version":1,"data":{"scene":3,"beat":1,"meters":{"justice_vs_ego":1,"insight_vs_illusion":0,"boundaries_vs_intrusion":2,"human_vs_ideology":1},"trust":{"kamal":1,"mansour":0},"ruler":0,"tariq":0,"flags":0,"journal":[1],"threshold_mask":0,"history":[1],"unlocked_endings":0,"muted":false}}"#;
+    let legacy_state = storage::decode_save(legacy).expect("legacy save must deserialize");
+    assert_eq!(legacy_state.scene, 3);
+    assert_eq!(legacy_state.current_scene_id, "scene_04");
+    assert_eq!(legacy_state.day, 4);
+    assert_eq!(legacy_state.beat, 1);
+    assert_eq!(legacy_state.character_updates, [0; 7]);
+}
+
+#[test]
+fn character_dossier_tracks_updates_and_closes_to_same_beat() {
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.start_new_game(&mut app);
+    // Advance to end of scene 1 and pick choice 1 (Kamal)
+    for _ in 0..20 {
+        rt.beat_next(&mut app);
+    }
+    rt.choose_visible(&mut app, 1);
+    assert_eq!(rt.state.scene, 1);
+    assert!(rt.state.character_updates[0] != 0, "kamal status updated");
+
+    let saved_beat = rt.state.beat;
+    rt.open_dossier(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::Dossier);
+    rt.tick(&mut app);
+    rt.close_dossier(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::Game);
+    assert_eq!(rt.state.scene, 1);
+    assert_eq!(rt.state.beat, saved_beat);
 }
 
 #[test]
