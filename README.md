@@ -30,6 +30,20 @@
 
 ---
 
+## لقطات من اللعبة (بدون حرق)
+
+| شاشة البداية | مقدمة اليوم الأول | القرار الافتتاحي | عن القصة |
+| :---: | :---: | :---: | :---: |
+| ![شاشة البداية](docs/images/title.png) | ![مقدمة اليوم الأول مع يوسف المنياوي](docs/images/prologue_yusuf.png) | ![القرار الافتتاحي في ليلة سقوط الجسر](docs/images/first_choice.png) | ![شاشة عن القصة](docs/images/about.png) |
+
+### الخلفيات والبورتريهات (16-bit Pixel Art)
+
+![الخلفيات العشر لمحطة وادي الملح](docs/images/backgrounds_sheet.png)
+
+![بورتريهات الشخصيات الثماني بثلاثة تعبيرات لكل شخصية](docs/images/portraits_sheet.png)
+
+---
+
 ## التقنيات المستخدمة
 
 | الطبقة | التقنية / الأداة |
@@ -87,6 +101,13 @@
 ---
 
 ## التشغيل وخط البناء
+
+**المستودع الرسمي:** <https://github.com/bilal-micro/The-Days-of-the-Broken-Bridge-Game>
+
+```bash
+git clone https://github.com/bilal-micro/The-Days-of-the-Broken-Bridge-Game.git
+cd The-Days-of-the-Broken-Bridge-Game
+```
 
 ### 1. إعادة بناء البيانات والمشهد والأصول وإعادات التشغيل
 
@@ -147,6 +168,8 @@ mp build android --release --apk --aab --json
   5. [خط البناء والاختبارات والبناء للمنصات](docs/context/05_pipeline_testing_and_builds.md)
 - **المخططات المعمارية (`docs/flows/`):**
   - [فهرس مخططات Excalidraw v2](docs/flows/README.md) — 5 مخططات تفاعلية تشرح المعمارية ودورة التحديث وتدفق الحالة وخط البناء العربي ومزامنة الواجهة والصوت.
+- **وثيقة المشروع التعريفية:**
+  - [الكتيّب التعريفي للعبة (CODE_ARTIFACT.md)](docs/CODE_ARTIFACT.md) — فكرة القصة، الجوانب النفسية والفلسفية، نظام النهايات، والمميزات والجانب التقني.
 
 ---
 
