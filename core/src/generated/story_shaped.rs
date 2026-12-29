@@ -243,6 +243,7 @@ pub static ENDING_01_EPI_BEATS: &[BeatDef] = &[
         text: "ﻭﻗﻊ ﺑﻬﺪﻭﺀ ﻗﺮﺍﺭ ﻧﻘﻞ ﻛﺎﺗﺐ ﺷﺎﺏ ﺍﺷﺘﻜﻰ ﻣﻦ ﻧﻘﺺ ﺍﻟﻌﻬﺪﺓ. ﻭﺣﻴﻦ ﻧﻈﺮ ﻓﻲ ﺯﺟﺎﺝ ﺍﻟﻨﺎﻓﺬﺓ، ﻟﻤﺢ ﺍﺑﺘﺴﺎﻣﺔ ﺍﻟﻤﺄﻣﻮﺭ ﺭﺳﺘﻢ ﺍﻟﺒﺎﺭﺩﺓ ﺗﻨﻈﺮ ﺇﻟﻴﻪ.",
     },
 ];
+pub static ENDING_01_EARLY_EPI_BEATS: &[BeatDef] = &[];
 pub const ENDING_02_ID: &str = "ending_02";
 pub const ENDING_02_TITLE: &str = "ﻲﺟﺎﻌﻟﺍ ﺝﺮﺒﻟﺍ ﻲﻓ ﺱﺎﺒﻋ";
 pub const ENDING_02_BG: &str = "bg_director_office";
@@ -287,6 +288,7 @@ pub static ENDING_02_EPI_BEATS: &[BeatDef] = &[
         text: "ﻓﻲ ﻓﺠﺮ ﺑﺎﺭﺩ، ﻋﺜﺮ ﻋﻠﻴﻪ ﺧﻔﺮﺍﺀ ﺍﻟﺴﻜﺔ ﻳﺴﻴﺮ ﺣﺎﻓﻴﺎ ﻓﻮﻕ ﺍﻟﻘﻀﺒﺎﻥ ﻭﺣﺪﻩ. ﻛﺎﻥ ﻳﺘﻤﺘﻢ ﺑﺄﺳﺮﺍﺭ ﺍﻟﻨﺎﺱ ﻭﻳﺘﺮﻙ ﺍﻟﻤﻈﺎﺭﻳﻒ ﺍﻟﻤﻤﺰﻗﺔ ﺗﺘﻄﺎﻳﺮ ﻣﻊ ﺍﻟﺮﻳﺢ.",
     },
 ];
+pub static ENDING_02_EARLY_EPI_BEATS: &[BeatDef] = &[];
 pub const ENDING_03_ID: &str = "ending_03";
 pub const ENDING_03_TITLE: &str = "ﺔﺸﺋﺎﻄﻟﺍ ﺔﻘﻠﻄﻟﺍ";
 pub const ENDING_03_BG: &str = "bg_fire_archive";
@@ -330,6 +332,7 @@ pub static ENDING_03_EPI_BEATS: &[BeatDef] = &[
         text: "ﻓﻲ ﻟﻴﻠﺔ ﻓﻮﺿﻮﻳﺔ ﻋﻨﺪ ﻋﻨﺒﺮ ﺍﻟﻘﺎﻃﺮﺍﺕ، ﺍﺷﺘﺒﻚ ﺍﻟﻐﺎﺿﺒﻮﻥ ﺑﺎﻟﺨﻔﺮﺍﺀ ﻭﺳﻂ ﺍﻟﺮﻛﺎﻡ. ﺳﻘﻂ ﻳﻮﺳﻒ ﻭﺣﻴﺪﺍ ﻓﻲ ﺍﻟﻈﻼﻡ ﻟﻘﻀﻴﺔ ﻣﺮﺓ ﻟﻢ ﻳﻘﻒ ﺃﺣﺪ ﻟﻴﺮﻓﻌﻬﺎ.",
     },
 ];
+pub static ENDING_03_EARLY_EPI_BEATS: &[BeatDef] = &[];
 pub const ENDING_04_ID: &str = "ending_04";
 pub const ENDING_04_TITLE: &str = "ﺔﻣﺩﺎﻘﻟﺍ ﺔﻄﺤﻤﻟﺍ";
 pub const ENDING_04_BG: &str = "bg_canal_night";
@@ -368,6 +371,22 @@ pub static ENDING_04_EPI_BEATS: &[BeatDef] = &[
         expr: 2,
         variant: "any",
         text: "ﻛﻞ ﻣﺴﺎﺀ ﻳﺠﻠﺲ ﻭﺣﺪﻩ ﻣﺤﺪﻗﺎ ﻓﻲ ﺳﺎﻋﺘﻪ ﺍﻟﻤﺘﻮﻗﻔﺔ ﻣﻨﺬ ﻟﻴﻠﺔ ﺍﻟﺴﻴﻞ. ﺛﻢ ﻳﺠﻤﻊ ﺣﻘﻴﺒﺘﻪ ﺍﻟﺠﻠﺪﻳﺔ ﻣﻦ ﺟﺪﻳﺪ ﻭﻳﻄﻠﺐ ﻧﻘﻼ ﺇﻟﻰ ﻣﺪﻳﻨﺔ ﺭﺍﺑﻌﺔ.",
+    },
+];
+pub static ENDING_04_EARLY_EPI_BEATS: &[BeatDef] = &[
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "any",
+        text: "ﺍﻧﺰﻟﻖ ﺍﻟﻘﺎﺭﺏ ﻓﻲ ﻣﻴﺎﻩ ﺍﻟﺘﺮﻋﺔ ﺍﻟﺒﺎﺭﺩﺓ، ﻭﺍﺑﺘﻌﺪﺕ ﺃﺿﻮﺍﺀ ﻭﺍﺩﻱ ﺍﻟﻤﻠﺢ ﺣﺘﻰ ﺍﺧﺘﻔﺖ ﻓﻲ ﺍﻟﻀﺒﺎﺏ. ﻏﺎﺩﺭ ﻳﻮﺳﻒ ﻗﺒﻞ ﻭﺻﻮﻝ ﺍﻟﻘﻄﺎﺭ، ﻭﻟﻢ ﻳﻌﺮﻑ ﺃﺑﺪﺍ ﻛﻴﻒ ﺍﻧﺘﻬﺖ ﺍﻟﻠﻴﻠﺔ ﺍﻷﺧﻴﺮﺓ ﻫﻨﺎﻙ.",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "yusuf",
+        expr: 2,
+        variant: "any",
+        text: "ﺑﻌﺪ ﻋﺎﻡ ﻓﻲ ﺍﻹﺳﻜﻨﺪﺭﻳﺔ، ﻳﺠﻠﺲ ﻳﻮﺳﻒ ﻭﺣﺪﻩ ﻛﻞ ﻣﺴﺎﺀ ﻣﺤﺪﻗﺎ ﻓﻲ ﺳﺎﻋﺘﻪ ﺍﻟﻤﺘﻮﻗﻔﺔ ﻣﻨﺬ ﻟﻴﻠﺔ ﺍﻟﺴﻴﻞ، ﺛﻢ ﻳﺠﻤﻊ ﺣﻘﻴﺒﺘﻪ ﺍﻟﺠﻠﺪﻳﺔ ﻭﻳﻄﻠﺐ ﻧﻘﻼ ﺇﻟﻰ ﻣﺪﻳﻨﺔ ﺭﺍﺑﻌﺔ.",
     },
 ];
 pub const ENDING_05_ID: &str = "ending_05";
@@ -412,6 +431,7 @@ pub static ENDING_05_EPI_BEATS: &[BeatDef] = &[
         text: "ﻓﻲ ﺻﺒﺎﺡ ﻫﺎﺩﺉ، ﻭﺟﺪ ﺍﻟﻌﻤﺎﻝ ﻣﻌﻄﻔﻪ ﺍﻟﺮﻣﺎﺩﻱ ﻭﻣﻔﻜﺮﺗﻪ ﻣﻄﻮﻳﻴﻦ ﺑﻌﻨﺎﻳﺔ ﻋﻨﺪ ﺣﺎﻓﺔ ﺍﻟﺠﺴﺮ ﺍﻟﻤﺮﻣﻢ. ﻭﻟﻢ ﻳﻌﺪ ﻳﻮﺳﻒ ﺇﻟﻰ ﻏﺮﻓﺘﻪ ﺃﺑﺪﺍ.",
     },
 ];
+pub static ENDING_05_EARLY_EPI_BEATS: &[BeatDef] = &[];
 pub const ENDING_06_ID: &str = "ending_06";
 pub const ENDING_06_TITLE: &str = "ﻢﻴﻘﺘﺴﻤﻟﺍ ﻥﺍﺰﻴﻤﻟﺍ";
 pub const ENDING_06_BG: &str = "bg_canal_night";
@@ -457,6 +477,7 @@ pub static ENDING_06_EPI_BEATS: &[BeatDef] = &[
         text: "ﻋﻨﺪ ﺍﻟﻐﺮﻭﺏ ﺍﻟﺬﻫﺒﻲ ﺗﺤﺖ ﺑﺮﺝ ﺍﻟﻤﻴﺎﻩ، ﺟﻠﺲ ﺑﻬﺪﻭﺀ ﻣﻊ ﺍﻟﺸﻴﺦ ﺣﺴﻦ. ﻭﻓﻲ ﻳﺪﻩ ﻛﺎﻧﺖ ﺳﺎﻋﺔ ﺍﻟﺠﻴﺐ ﺍﻟﻤﺮﻣﻤﺔ ﺗﺪﻕ ﺑﺜﺒﺎﺕ ﻟﻠﻤﺮﺓ ﺍﻷﻭﻟﻰ.",
     },
 ];
+pub static ENDING_06_EARLY_EPI_BEATS: &[BeatDef] = &[];
 
 pub static EPILOGUE_TARIQ: [&str; 5] = [
     "ﻃﺎﺭﻕ ﻭﺍﺻﻞ ﻋﻤﻠﻪ ﻓﻲ ﺍﻟﺒﺮﻳﺪ ﺑﺼﻤﺖ ﺛﻘﻴﻞ.",         // default
@@ -485,6 +506,7 @@ pub struct EndingDef {
     pub epilogue_bg: &'static str,
     pub epilogue_location: &'static str,
     pub epilogue_beats: &'static [BeatDef],
+    pub epilogue_early_beats: &'static [BeatDef],
 }
 pub static ENDINGS: [EndingDef; 6] = [
     EndingDef {
@@ -498,6 +520,7 @@ pub static ENDINGS: [EndingDef; 6] = [
         epilogue_bg: ENDING_01_EPI_BG,
         epilogue_location: ENDING_01_EPI_LOC,
         epilogue_beats: ENDING_01_EPI_BEATS,
+        epilogue_early_beats: ENDING_01_EARLY_EPI_BEATS,
     },
     EndingDef {
         id: ENDING_02_ID,
@@ -510,6 +533,7 @@ pub static ENDINGS: [EndingDef; 6] = [
         epilogue_bg: ENDING_02_EPI_BG,
         epilogue_location: ENDING_02_EPI_LOC,
         epilogue_beats: ENDING_02_EPI_BEATS,
+        epilogue_early_beats: ENDING_02_EARLY_EPI_BEATS,
     },
     EndingDef {
         id: ENDING_03_ID,
@@ -522,6 +546,7 @@ pub static ENDINGS: [EndingDef; 6] = [
         epilogue_bg: ENDING_03_EPI_BG,
         epilogue_location: ENDING_03_EPI_LOC,
         epilogue_beats: ENDING_03_EPI_BEATS,
+        epilogue_early_beats: ENDING_03_EARLY_EPI_BEATS,
     },
     EndingDef {
         id: ENDING_04_ID,
@@ -534,6 +559,7 @@ pub static ENDINGS: [EndingDef; 6] = [
         epilogue_bg: ENDING_04_EPI_BG,
         epilogue_location: ENDING_04_EPI_LOC,
         epilogue_beats: ENDING_04_EPI_BEATS,
+        epilogue_early_beats: ENDING_04_EARLY_EPI_BEATS,
     },
     EndingDef {
         id: ENDING_05_ID,
@@ -546,6 +572,7 @@ pub static ENDINGS: [EndingDef; 6] = [
         epilogue_bg: ENDING_05_EPI_BG,
         epilogue_location: ENDING_05_EPI_LOC,
         epilogue_beats: ENDING_05_EPI_BEATS,
+        epilogue_early_beats: ENDING_05_EARLY_EPI_BEATS,
     },
     EndingDef {
         id: ENDING_06_ID,
@@ -558,6 +585,7 @@ pub static ENDINGS: [EndingDef; 6] = [
         epilogue_bg: ENDING_06_EPI_BG,
         epilogue_location: ENDING_06_EPI_LOC,
         epilogue_beats: ENDING_06_EPI_BEATS,
+        epilogue_early_beats: ENDING_06_EARLY_EPI_BEATS,
     },
 ];
 
@@ -1117,7 +1145,7 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         choice: 1,
         axis: 1,
         delta: -4,
-        text: "ﻗﺮﺭﺕ ﺍﻟﻬﺮﻭﺏ ﺑﺎﻟﻘﺎﺭﺏ ﺍﻟﻠﻴﻠﻲ",
+        text: "ﺭﻛﺒﺖ ﺍﻟﻘﺎﺭﺏ ﺍﻟﻠﻴﻠﻲ ﻭﻏﺎﺩﺭﺕ ﺍﻟﻤﺤﻄﺔ ﻗﺒﻞ ﺍﻟﻤﻮﺍﺟﻬﺔ",
     },
     AxisReasonDef {
         scene: 15,
@@ -1573,7 +1601,7 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         choice: 1,
         axis: 3,
         delta: -2,
-        text: "ﻗﺮﺭﺕ ﺍﻟﻤﻐﺎﺩﺭﺓ ﺑﺎﻟﻘﺎﺭﺏ ﺍﻟﻠﻴﻠﻲ",
+        text: "ﻏﺎﺩﺭﺕ ﺍﻟﻤﺤﻄﺔ ﺑﺎﻟﻘﺎﺭﺏ ﺍﻟﻠﻴﻠﻲ",
     },
     AxisReasonDef {
         scene: 15,
@@ -1779,7 +1807,7 @@ pub static CHARACTER_NOTES: [&str; 72] = [
     "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺳﻤﻊ ﺍﻋﺘﺮﺍﻓﻚ ﺑﺎﻟﺨﻮﻑ ﻣﻦ ﺍﻟﻬﺮﻭﺏ ﻓﺮﺑﺖ ﻋﻠﻰ ﻛﺘﻔﻚ.",   // cn_hassan_s5_honest
     "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻧﺼﺤﻚ ﺑﺄﻻ ﺗﻘﻊ ﻓﻲ ﺣﺐ ﺍﻟﺴﻴﻄﺮﺓ ﻭﺃﻧﺖ ﺗﺴﺎﻋﺪ ﺍﻟﻨﺎﺱ.",  // cn_hassan_s5_serve
     "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺍﺑﺘﺴﻢ ﺑﻬﺪﻭﺀ ﺣﻴﻦ ﺍﺧﺘﺮﺕ ﺍﻟﺒﻘﺎﺀ ﻭﻣﻮﺍﺟﻬﺔ ﺍﻟﺤﺴﺎﺏ.",  // cn_hassan_s15_stay
-    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺭﺍﻗﺒﻚ ﺑﺤﺰﻥ ﻭﺃﻧﺖ ﺗﻔﻜﺮ ﻓﻲ ﺍﻟﻘﺎﺭﺏ ﺍﻟﻠﻴﻠﻲ.",        // cn_hassan_s15_boat
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺭﺍﻗﺒﻚ ﺑﺤﺰﻥ ﺻﺎﻣﺖ ﻭﺃﻧﺖ ﺗﺼﻌﺪ ﺍﻟﻘﺎﺭﺏ ﻭﺗﻐﺎﺩﺭ ﻓﻲ ﺍﻟﻀﺒﺎﺏ.", // cn_hassan_s15_boat
     "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺍﻃﻤﺄﻧﺖ ﻹﻧﻘﺎﺫ ﺍﻟﻄﻔﻞ ﻭﺗﻮﻓﻴﺮ ﺍﻟﺪﻭﺍﺀ ﻟﻠﻌﻴﺎﺩﺓ.",     // cn_amina_s4_saved
     "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺗﻀﺎﻳﻘﺖ ﻣﻦ ﺗﺴﻮﻳﺔ ﻣﻨﺼﻮﺭ ﺭﻏﻢ ﻧﺠﺎﺓ ﺍﻟﻄﻔﻞ.",         // cn_amina_s4_deal
     "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺍﻧﻀﻤﺖ ﺇﻟﻰ ﺍﻟﻤﺠﻠﺲ ﺍﻟﻤﺸﺘﺮﻙ ﻟﻤﺘﺎﺑﻌﺔ ﺍﻟﻌﻴﺎﺩﺓ ﻭﺍﻟﻤﺆﻭﻧﺔ.", // cn_amina_s10_council
@@ -2108,7 +2136,7 @@ pub static JOURNALS: [JournalDef; 74] = [
     }, // j_s14_3
     JournalDef {
         header: "ﺔﻋﺮﺘﻟﺍ ﺊﻃﺎﺷ : 18 ﻡﻮﻴﻟﺍ",
-        text: "ﻭﻗﻔﺖ ﻋﻨﺪ ﺍﻟﺘﺮﻋﺔ ﺃﻓﻜﺮ ﻓﻲ ﺍﻟﻘﺎﺭﺏ ﺍﻟﻠﻴﻠﻲ؛ ﻟﻴﺲ ﺧﻮﻓﺎ ﻣﻦ ﺃﺣﺪ، ﺑﻞ ﻷﻧﻨﻲ ﺗﻌﺒﺖ ﻣﻦ ﻣﻮﺍﺟﻬﺔ ﻧﻔﺴﻲ.",
+        text: "ﺭﻛﺒﺖ ﺍﻟﻘﺎﺭﺏ ﻓﻲ ﺍﻟﻈﻼﻡ ﻭﺗﺮﻛﺖ ﺃﺿﻮﺍﺀ ﺍﻟﻤﺤﻄﺔ ﺗﺨﺘﻔﻲ ﺧﻠﻔﻲ ﻓﻲ ﺍﻟﻀﺒﺎﺏ ﻗﺒﻞ ﻭﺻﻮﻝ ﺍﻟﻘﻄﺎﺭ.",
     }, // j_s15_1
     JournalDef {
         header: "ﺔﻋﺮﺘﻟﺍ ﺊﻃﺎﺷ : 18 ﻡﻮﻴﻟﺍ",
@@ -4226,7 +4254,7 @@ pub static S15_CHOICES: &[ChoiceDef] = &[
         char_updates: &[(4, 55)],
     },
     ChoiceDef {
-        label: "ﺔﻠﻴﻠﻟﺍ ﺓﺭﺩﺎﻐﻤﻟﺍ ﻰﻠﻋ ﺩﺎﻴﺼﻟﺍ ﻊﻣ ﻖﻔﺗﺃ",
+        label: "ﺔﻠﻴﻠﻟﺍ ﺔﻄﺤﻤﻟﺍ ﺭﺩﺎﻏﺃﻭ ﺏﺭﺎﻘﻟﺍ ﺐﻛﺭﺃ",
         requires_took_deal: false,
         effects: Effects {
             justice: 0,
@@ -4250,14 +4278,7 @@ pub static S16_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
-        variant: "prev_1",
-        text: "ﺑﻴﻨﻤﺎ ﻛﻨﺖ ﺃﺟﻤﻊ ﺃﻏﺮﺍﺿﻲ ﻟﻠﻤﻐﺎﺩﺭﺓ ﻣﻊ ﺍﻟﺼﻴﺎﺩ، ﺗﺸﻖ ﺻﺮﺧﺎﺕ ﺍﻟﺤﺮﻳﻖ ﺳﻜﻮﻥ ﺍﻟﻠﻴﻞ ﻓﻲ ﺍﻟﻤﺤﻄﺔ.",
-    },
-    BeatDef {
-        speaker: "",
-        portrait: "",
-        expr: 0,
-        variant: "prev_0",
+        variant: "any",
         text: "ﻣﺎ ﺇﻥ ﻋﺪﺕ ﺇﻟﻰ ﻏﺮﻓﺘﻲ ﻓﻲ ﺍﻟﻤﺤﻄﺔ ﺣﺘﻰ ﺍﻧﺪﻟﻌﺖ ﺍﻟﻨﺎﺭ ﻓﺠﺄﺓ ﻓﻲ ﻗﻠﺐ ﺍﻟﻤﺒﻨﻰ ﺍﻟﺮﺋﻴﺴﻲ.",
     },
     BeatDef {

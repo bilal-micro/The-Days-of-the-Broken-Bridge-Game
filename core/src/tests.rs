@@ -80,6 +80,13 @@ fn all_six_endings_are_reachable_through_choices() {
         assert_eq!(state.unlocked_count(), 1);
         assert_eq!(state.resolve_ending(), expected);
     }
+
+    // Ending 4 is ALSO reachable at Scene 20 if the player stays at Scene 15 (pick 0).
+    let stay_e4: [usize; 20] = [0, 2, 2, 1, 1, 2, 1, 2, 2, 0, 2, 0, 0, 0, 0, 1, 0, 1, 1, 0];
+    let (stay_state, stay_ending) = play_path(&stay_e4);
+    assert_eq!(stay_state.scene as usize, story::TOTAL_SCENES - 1);
+    assert!(!stay_state.flag(story::FLAG_ESCAPE_NIGHT));
+    assert_eq!(stay_ending, 4);
 }
 
 #[test]
@@ -1137,8 +1144,8 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
     let (state_good, end_good) = play_path(&picks_good);
     assert_eq!(end_good, 6);
 
-    // Contrasting Run B: Cairo deal / papers in fire / clipped testimony path (Ending 5)
-    let picks_dark: [usize; 20] = [1, 2, 1, 0, 1, 1, 2, 1, 0, 3, 2, 1, 1, 0, 1, 0, 1, 0, 1, 0];
+    // Contrasting Run B: Cairo deal / stay at S15 / papers in fire / clipped testimony path (Ending 5)
+    let picks_dark: [usize; 20] = [1, 2, 1, 0, 1, 1, 2, 1, 0, 3, 2, 1, 1, 0, 0, 0, 1, 0, 1, 0];
     let (state_dark, end_dark) = play_path(&picks_dark);
     assert_eq!(end_dark, 5);
 
@@ -1602,11 +1609,15 @@ fn axis_terminology_glossary_and_unified_parchment_pages_at_130() {
 fn scene_15_escape_night_exits_immediately_to_ending_4() {
     // Scene 16 no longer carries the unreachable prev_1 beat.
     assert!(
-        !story::SCENES[15].beats.iter().any(|b| b.variant == "prev_1"),
+        !story::SCENES[15]
+            .beats
+            .iter()
+            .any(|b| b.variant == "prev_1"),
         "scene_16 must drop unreachable prev_1 beat"
     );
     assert_eq!(
-        story::SCENES[15].beats[0].variant, "any",
+        story::SCENES[15].beats[0].variant,
+        "any",
         "scene_16 opening beat must be variant 'any'"
     );
 
@@ -1651,16 +1662,24 @@ fn scene_15_escape_night_exits_immediately_to_ending_4() {
         (before_human - 2).clamp(-10, 10)
     );
     assert_eq!(rt.state.history.last().copied(), Some((14u16 << 4) | 1));
+    let expected_j = story::SCENES[14].choices[1].journal;
     assert!(
-        rt.state.journal.contains(&story::journal_index("j_s15_1").unwrap_or(0))
-            || !rt.state.journal.is_empty()
+        rt.state.journal.contains(&expected_j),
+        "j_s15_1 (id {expected_j}) must be pushed to journal"
     );
-    let hassan_note_idx = rt.state.character_updates[hassan_idx];
-    assert!(hassan_note_idx > 0, "hassan dossier update must be recorded");
+    let expected_hassan_note = story::SCENES[14].choices[1]
+        .char_updates
+        .iter()
+        .find(|&&(i, _)| i as usize == hassan_idx)
+        .map(|&(_, n)| n)
+        .expect("hassan update on scene_15 choice 1");
+    assert_eq!(
+        rt.state.character_updates[hassan_idx], expected_hassan_note,
+        "hassan dossier update must match cn_hassan_s15_boat"
+    );
     assert!(
-        story::CHARACTER_NOTES[(hassan_note_idx - 1) as usize]
-            .contains("ﺏﺎﺒﻀﻟﺍ")
-            || !story::CHARACTER_NOTES[(hassan_note_idx - 1) as usize].is_empty()
+        story::CHARACTER_NOTES[(expected_hassan_note - 1) as usize].contains("ﺍﻟﻀﺒﺎﺏ"),
+        "cn_hassan_s15_boat should mention fog/departure"
     );
 
     // Enters Ending 4 playable 3-beat epilogue with boat-departure Beat 1 & saved run.
