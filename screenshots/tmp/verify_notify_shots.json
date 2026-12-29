@@ -1,0 +1,50 @@
+{
+  "out_dir": "screenshots/tmp",
+  "shots": [
+    {
+      "name": "verify_notify_toast",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 166,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_notify_toast.json"
+    },
+    {
+      "name": "verify_notify_toast_130",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 186,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_notify_toast_130.json"
+    },
+    {
+      "name": "verify_notify_journal_fresh",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 178,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_notify_journal.json"
+    },
+    {
+      "name": "verify_notify_dossier_fresh",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 178,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_notify_dossier.json"
+    },
+    {
+      "name": "verify_title_font130",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 22,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_notify_toast_130.json"
+    }
+  ]
+}
