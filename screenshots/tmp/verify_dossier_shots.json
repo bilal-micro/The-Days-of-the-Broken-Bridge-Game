@@ -1,0 +1,32 @@
+{
+  "out_dir": "screenshots/tmp",
+  "shots": [
+    {
+      "name": "verify_hud_topbar",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 1396,
+      "seed": 42,
+      "input": "screenshots/tmp/verify_dossier_replay.json"
+    },
+    {
+      "name": "verify_dossier_page1",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 1428,
+      "seed": 42,
+      "input": "screenshots/tmp/verify_dossier_replay.json"
+    },
+    {
+      "name": "verify_dossier_page2",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 1460,
+      "seed": 42,
+      "input": "screenshots/tmp/verify_dossier_replay.json"
+    }
+  ]
+}
