@@ -177,8 +177,20 @@ pub fn choose(state: &mut GameState, choice_pos: usize) -> Flow {
     let Some(choice) = scene.choices.get(orig) else {
         return Flow::Stay;
     };
+    let mansour_idx = story::CHARACTER_DOSSIER
+        .iter()
+        .position(|c| c.id == "mansour");
+    let prev_mansour_note = mansour_idx.map(|i| state.character_updates[i]);
     state.record_choice(scene_idx as u8, orig as u8);
     state.apply_choice(choice);
+    // In Scene 13 (main branch), cn_mansour_s13_press only applies when Mansour actually rules.
+    if scene_idx == 12
+        && !scene.is_alt
+        && state.ruler != 2
+        && let (Some(i), Some(prev)) = (mansour_idx, prev_mansour_note)
+    {
+        state.character_updates[i] = prev;
+    }
     if scene_idx == 15 && scene.is_alt {
         state.flags |= story::FLAG_SAVED_PEOPLE_FIRE | story::FLAG_S16_PREVENTED;
     }

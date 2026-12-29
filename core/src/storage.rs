@@ -8,12 +8,38 @@ pub const KEY_SAVE: &str = "am_save";
 pub const KEY_META: &str = "am_meta";
 pub const SAVE_VERSION: u32 = 1;
 pub const META_VERSION: u32 = 1;
+pub const FONT_SCALES: [u8; 4] = [85, 100, 115, 130];
+pub const DEFAULT_FONT_SCALE: u8 = 100;
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+fn default_font_scale() -> u8 {
+    DEFAULT_FONT_SCALE
+}
+
+pub fn normalize_font_scale(pct: u8) -> u8 {
+    let raw = if pct == 0 { DEFAULT_FONT_SCALE } else { pct };
+    FONT_SCALES
+        .into_iter()
+        .min_by_key(|&step| step.abs_diff(raw))
+        .unwrap_or(DEFAULT_FONT_SCALE)
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct MetaState {
     pub unlocked_endings: u8,
     pub muted: bool,
+    #[serde(default = "default_font_scale")]
+    pub font_scale_pct: u8,
+}
+
+impl Default for MetaState {
+    fn default() -> Self {
+        Self {
+            unlocked_endings: 0,
+            muted: false,
+            font_scale_pct: DEFAULT_FONT_SCALE,
+        }
+    }
 }
 
 /// Queue reads for both persistent slots; safe to call before any reply exists.

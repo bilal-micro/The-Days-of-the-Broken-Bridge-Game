@@ -10,6 +10,7 @@ pub const ENTITY_PORTRAIT: u64 = 11;
 pub const ENTITY_CARD: u64 = 13;
 pub const ENTITY_ACCENT: u64 = 14;
 pub const ENTITY_CARD_INNER: u64 = 15;
+pub const ENTITY_TITLE_CARD: u64 = 16;
 pub const ENTITY_SPEAKER: u64 = 30;
 pub const ENTITY_LINES: [u64; 6] = [31, 32, 33, 34, 35, 36];
 pub const ENTITY_HINT: u64 = 37;
@@ -92,6 +93,64 @@ fn set_shape_alpha(app: &mut GameApp, id: u64, visible: bool) {
                 shape.fill[3] = if visible { 0.95 } else { 0.0 };
             }
             _ => {}
+        }
+    }
+}
+
+pub fn set_title_visible(app: &mut GameApp, visible: bool) {
+    if let Ok(mut shape) = app
+        .world_mut()
+        .get::<&mut ShapeSdf>(StableId::new(ENTITY_TITLE_CARD))
+    {
+        shape.fill[3] = if visible { 0.93 } else { 0.0 };
+        shape.border[3] = if visible { 1.0 } else { 0.0 };
+        shape.shadow_strength = if visible { 0.35 } else { 0.0 };
+    }
+}
+
+pub fn apply_font_scale(app: &mut GameApp, scale_pct: u8) {
+    let s = (scale_pct.clamp(85, 130) as f32) / 100.0;
+    let has_portrait = app
+        .world()
+        .get::<&SpriteRenderer>(StableId::new(ENTITY_PORTRAIT))
+        .map(|sp| sp.color[3] > 0.0)
+        .unwrap_or(false);
+    let base_line = if has_portrait { 46.0 } else { 48.0 };
+    let base_step = if has_portrait { 60.0 } else { 62.0 };
+    let base_y0 = if has_portrait { 1174.0 } else { 1172.0 };
+    let step = if s > 1.0 {
+        base_step
+    } else {
+        base_step * s.max(0.88)
+    };
+    if let Ok(mut t) = app
+        .world_mut()
+        .get::<&mut TextMsdf>(StableId::new(ENTITY_SPEAKER))
+    {
+        t.size = 38.0 * s;
+    }
+    if let Ok(mut t) = app
+        .world_mut()
+        .get::<&mut TextMsdf>(StableId::new(ENTITY_HINT))
+    {
+        t.size = 28.0 * s;
+    }
+    for (i, id) in ENTITY_LINES.iter().enumerate() {
+        if let Ok(mut t) = app.world_mut().get::<&mut TextMsdf>(StableId::new(*id)) {
+            t.size = base_line * s;
+        }
+        if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(*id)) {
+            tr.y = base_y0 + (i as f32) * step;
+        }
+    }
+    for id in ENTITY_JOURNAL_HDRS {
+        if let Ok(mut t) = app.world_mut().get::<&mut TextMsdf>(StableId::new(id)) {
+            t.size = 36.0 * s;
+        }
+    }
+    for id in ENTITY_JOURNAL_BODIES {
+        if let Ok(mut t) = app.world_mut().get::<&mut TextMsdf>(StableId::new(id)) {
+            t.size = 38.0 * s;
         }
     }
 }

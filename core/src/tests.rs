@@ -232,8 +232,67 @@ fn scene_10_inversion_selects_distinct_act3_beats() {
     assert!(!has_variant(&kamal, "ruler_mansour"));
     assert!(has_variant(&mansour, "ruler_mansour"));
     assert!(has_variant(&council, "ruler_council"));
-    assert!(has_variant(&rustum, "ruler_council"));
+    assert!(!has_variant(&council, "ruler_rustum"));
+    assert!(has_variant(&rustum, "ruler_rustum"));
+    assert!(!has_variant(&rustum, "ruler_council"));
     assert!(kamal.len() != mansour.len());
+}
+
+#[test]
+fn continuity_guards_for_scene_08_13_and_18() {
+    // S08 suppresses prev_0/1/2 chess beats when flag_s07_workshop is active.
+    let mut s8 = GameState::new_run(0, false);
+    s8.scene = 7;
+    s8.record_choice(6, 1);
+    s8.flags |= story::FLAG_S07_WORKSHOP;
+    let f8 = BeatFilter::for_beats(story_engine::current_scene(&s8).beats, &s8);
+    let variants8: Vec<_> = (0..f8.len())
+        .filter_map(|i| f8.beat_from(story::SCENES[7].beats, i))
+        .map(|b| b.variant)
+        .collect();
+    assert!(variants8.contains(&"flag_s07_workshop"));
+    assert!(!variants8.iter().any(|v| v.starts_with("prev_")));
+
+    // S13 does not assign Mansour's pressure note when Kamal (or anyone != Mansour) rules.
+    let mansour_idx = story::CHARACTER_DOSSIER
+        .iter()
+        .position(|c| c.id == "mansour")
+        .unwrap();
+    let mut s13_k = GameState::new_run(0, false);
+    s13_k.scene = 12;
+    s13_k.ruler = 1;
+    s13_k.character_updates[mansour_idx] = 7;
+    assert_eq!(story_engine::choose(&mut s13_k, 1), Flow::NextScene);
+    assert_eq!(s13_k.character_updates[mansour_idx], 7);
+
+    let mut s13_m = GameState::new_run(0, false);
+    s13_m.scene = 12;
+    s13_m.ruler = 2;
+    s13_m.character_updates[mansour_idx] = 7;
+    assert_eq!(story_engine::choose(&mut s13_m, 1), Flow::NextScene);
+    assert_ne!(s13_m.character_updates[mansour_idx], 7);
+
+    // S18 selects mutually exclusive opening beats based on s16_prevented.
+    let mut s18_prev = GameState::new_run(0, false);
+    s18_prev.scene = 17;
+    s18_prev.flags |= story::FLAG_S16_PREVENTED;
+    let f18_prev = BeatFilter::for_beats(story::SCENES[17].beats, &s18_prev);
+    let v18_prev: Vec<_> = (0..f18_prev.len())
+        .filter_map(|i| f18_prev.beat_from(story::SCENES[17].beats, i))
+        .map(|b| b.variant)
+        .collect();
+    assert!(v18_prev.contains(&"flag_s16_prevented"));
+    assert!(!v18_prev.contains(&"flag_not_s16_prevented"));
+
+    let mut s18_fire = GameState::new_run(0, false);
+    s18_fire.scene = 17;
+    let f18_fire = BeatFilter::for_beats(story::SCENES[17].beats, &s18_fire);
+    let v18_fire: Vec<_> = (0..f18_fire.len())
+        .filter_map(|i| f18_fire.beat_from(story::SCENES[17].beats, i))
+        .map(|b| b.variant)
+        .collect();
+    assert!(v18_fire.contains(&"flag_not_s16_prevented"));
+    assert!(!v18_fire.contains(&"flag_s16_prevented"));
 }
 
 #[test]
@@ -395,6 +454,7 @@ fn save_roundtrip_and_storage_meta_persist() {
     let meta = MetaState {
         unlocked_endings: 0b0010_0100,
         muted: true,
+        font_scale_pct: 115,
     };
     storage::persist_meta(&mut app, &meta);
     assert_eq!(storage::load_meta(&app), meta);
@@ -491,6 +551,60 @@ fn character_dossier_tracks_updates_and_closes_to_same_beat() {
     assert_eq!(rt.screen, crate::state::Screen::Game);
     assert_eq!(rt.state.scene, 1);
     assert_eq!(rt.state.beat, saved_beat);
+}
+
+#[test]
+fn font_scale_controls_clamp_persist_and_scale_dialogue_text() {
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    assert_eq!(rt.font_scale_pct, 100);
+    let find_id = |app: &GameApp, name: &str| {
+        crate::ui::UiMap::build(app)
+            .pairs
+            .into_iter()
+            .find(|(n, _)| *n == name)
+            .expect("tracked button")
+            .1
+    };
+    let inc = find_id(&app, "font_inc_btn");
+    let dec = find_id(&app, "font_dec_btn");
+
+    // Step up twice: 100 -> 115 -> 130, then clamp.
+    for _ in 0..3 {
+        app.ui_events_mut().push(WidgetEvent::Click { widget: inc });
+        rt.tick(&mut app);
+    }
+    assert_eq!(rt.font_scale_pct, 130);
+    assert_eq!(storage::load_meta(&app).font_scale_pct, 130);
+
+    // Starting a game applies the scaled font size to dialogue TextMsdf.
+    rt.start_new_game(&mut app);
+    let line_size_big = app
+        .world()
+        .get::<&TextMsdf>(StableId::new(crate::world::ENTITY_LINES[0]))
+        .expect("line 1")
+        .size;
+    assert!(
+        line_size_big > 55.0,
+        "expected scaled > 55, got {line_size_big}"
+    );
+
+    // Step down four times: 130 -> 115 -> 100 -> 85, then clamp.
+    for _ in 0..4 {
+        app.ui_events_mut().push(WidgetEvent::Click { widget: dec });
+        rt.tick(&mut app);
+    }
+    assert_eq!(rt.font_scale_pct, 85);
+    assert_eq!(storage::load_meta(&app).font_scale_pct, 85);
+    let line_size_small = app
+        .world()
+        .get::<&TextMsdf>(StableId::new(crate::world::ENTITY_LINES[0]))
+        .expect("line 1")
+        .size;
+    assert!(
+        line_size_small < 44.0,
+        "expected scaled < 44, got {line_size_small}"
+    );
 }
 
 #[test]

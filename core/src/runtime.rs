@@ -26,6 +26,8 @@ enum Action {
     DossierPrev,
     DossierNext,
     Mute,
+    FontDec,
+    FontInc,
     BeatPrev,
     BeatNext,
     Choice(usize),
@@ -38,6 +40,7 @@ pub struct Runtime {
     pub state: GameState,
     pub beats: BeatFilter,
     pub has_save: bool,
+    pub font_scale_pct: u8,
     pub ending: u8,
     pub journal_page: usize,
     pub dossier_page: usize,
@@ -68,6 +71,7 @@ impl Runtime {
             state,
             beats,
             has_save: false,
+            font_scale_pct: storage::DEFAULT_FONT_SCALE,
             ending: 0,
             journal_page: 0,
             dossier_page: 0,
@@ -123,6 +127,7 @@ impl Runtime {
         MetaState {
             unlocked_endings: self.state.unlocked_endings,
             muted: self.state.muted,
+            font_scale_pct: self.font_scale_pct,
         }
     }
 
@@ -161,6 +166,7 @@ impl Runtime {
         };
         world::set_dialogue_visible(app, true);
         world::show_portrait(app, view.portrait, view.expr);
+        world::apply_font_scale(app, self.font_scale_pct);
         let total = view.total_chars();
         self.reveal_ticks = 0;
         self.reveal_done = instant || total == 0;
@@ -450,6 +456,24 @@ impl Runtime {
                 self.audio.cue(app, Cue::Tap, self.state.muted);
                 self.ui_dirty = true;
             }
+            Action::FontDec | Action::FontInc => {
+                let idx = storage::FONT_SCALES
+                    .iter()
+                    .position(|&v| v == self.font_scale_pct)
+                    .unwrap_or(1);
+                let next_idx = if action == Action::FontDec {
+                    idx.saturating_sub(1)
+                } else {
+                    (idx + 1).min(storage::FONT_SCALES.len() - 1)
+                };
+                if next_idx != idx {
+                    self.font_scale_pct = storage::FONT_SCALES[next_idx];
+                    world::apply_font_scale(app, self.font_scale_pct);
+                    storage::persist_meta(app, &self.meta());
+                    self.audio.cue(app, Cue::Tap, self.state.muted);
+                    self.ui_dirty = true;
+                }
+            }
             Action::BeatPrev => self.beat_prev(app),
             Action::BeatNext => self.beat_next(app),
             Action::Choice(index) => {
@@ -485,6 +509,8 @@ impl Runtime {
             "journal_prev_btn" => Some(Action::JournalPrev),
             "journal_next_btn" => Some(Action::JournalNext),
             "mute_btn" => Some(Action::Mute),
+            "font_dec_btn" => Some(Action::FontDec),
+            "font_inc_btn" => Some(Action::FontInc),
             "beat_prev_btn" => Some(Action::BeatPrev),
             "beat_next_btn" => Some(Action::BeatNext),
             "choice_1" => Some(Action::Choice(0)),
@@ -535,6 +561,8 @@ impl Runtime {
             self.state.unlocked_endings |= meta.unlocked_endings;
             if !self.run_started && !self.meta_loaded {
                 self.state.muted = meta.muted;
+                self.font_scale_pct = storage::normalize_font_scale(meta.font_scale_pct);
+                world::apply_font_scale(app, self.font_scale_pct);
                 self.meta_loaded = true;
             }
             if !self.run_started && !self.save_loaded {

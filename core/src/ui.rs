@@ -17,10 +17,12 @@ const SCREENS: [(&str, Screen); 6] = [
     ("ending_screen", Screen::Ending),
 ];
 
-const TRACKED: [&str; 21] = [
+const TRACKED: [&str; 23] = [
     "start_btn",
     "continue_btn",
     "about_btn",
+    "font_inc_btn",
+    "font_dec_btn",
     "characters_btn",
     "journal_btn",
     "mute_btn",
@@ -137,12 +139,19 @@ fn walk(def: &WidgetDef, next: &mut u16, out: &mut Vec<(String, u16)>) {
 
 /// Queue every UI write needed by the current runtime state.
 pub fn sync(app: &mut GameApp, rt: &Runtime) {
+    world::set_title_visible(app, rt.screen == Screen::Title);
     for (name, screen) in SCREENS {
         app.ui_set_visible(name, screen == rt.screen);
     }
     match rt.screen {
         Screen::Title => {
             app.ui_set_disabled("continue_btn", !rt.has_save);
+            let font_label = format!("{} :ﻂﺨﻟﺍ ﻢﺠﺣ", rt.font_scale_pct);
+            app.ui_set_label("font_size_label", &font_label);
+            let min_scale = crate::storage::FONT_SCALES[0];
+            let max_scale = crate::storage::FONT_SCALES[crate::storage::FONT_SCALES.len() - 1];
+            app.ui_set_disabled("font_dec_btn", rt.font_scale_pct <= min_scale);
+            app.ui_set_disabled("font_inc_btn", rt.font_scale_pct >= max_scale);
         }
         Screen::Game => sync_game(app, rt),
         Screen::Journal => sync_journal(app, rt),
