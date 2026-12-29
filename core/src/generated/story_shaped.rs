@@ -213,8 +213,15 @@ pub static ENDING_01_BODY: &[&str] = &[
     ".ﺎﻣﺎﻤﺗ",
     ".ﻥﺎﺴﻧﻹﺍ ﺕﺮﺴﺧﻭ ،ﺭﺎﻌﺸﻠﻟ ﺕﺮﺼﺘﻧﺍ",
 ];
+pub static ENDING_01_BODY_LOGICAL: &[&str] = &[
+    "ﺗﻌﻮﺩ ﺇﻟﻰ ﺍﻟﻘﺎﻫﺮﺓ ﻓﻲ ﺍﻟﺪﺭﺟﺔ ﺍﻷﻭﻟﻰ ﺑﺠﺎﻧﺐ ﺍﻟﺪﻛﺘﻮﺭ ﻛﻤﺎﻝ، ﻭﺗﻜﺘﺐ ﻋﻨﻜﻤﺎ ﺗﻘﺎﺭﻳﺮ ﺑﻮﺻﻔﻜﻤﺎ ﻣﻨﻘﺬﻱ ﺍﻟﻤﺤﻄﺔ.",
+    "ﻓﻲ ﺍﻟﻤﻘﺎﺑﻞ ﻳﻨﻘﻞ ﺍﻷﺳﻄﻰ ﺳﺎﻟﻢ ﺇﻟﻰ ﻣﺤﻄﺔ ﺑﻌﻴﺪﺓ، ﻭﻳﻄﺮﺩ ﻃﺎﺭﻕ ﻣﻦ ﻣﻜﺘﺐ ﺍﻟﺒﺮﻳﺪ ﺑﻼ ﺷﻬﺎﺩﺓ.",
+    "ﺗﻨﻈﺮ ﻣﻦ ﻧﺎﻓﺬﺓ ﺍﻟﻘﻄﺎﺭ ﺇﻟﻰ ﻭﺟﻬﻚ ﻋﻠﻰ ﺍﻟﺰﺟﺎﺝ، ﻓﺘﺮﺍﻩ ﻳﺸﺒﻪ ﻭﺟﻪ ﺍﻟﻤﺄﻣﻮﺭ ﺭﺳﺘﻢ ﺗﻤﺎﻣﺎ.",
+    "ﺍﻧﺘﺼﺮﺕ ﻟﻠﺸﻌﺎﺭ، ﻭﺧﺴﺮﺕ ﺍﻹﻧﺴﺎﻥ.",
+];
 pub static ENDING_01_TARIQ: &[&str] =
     &["ﻲﻓ ﻞﻤﺤﻳ ،ﺪﻳﺮﺒﻟﺍ ﺐﺘﻜﻣ ﻦﻣ ﺩﻭﺮﻄﻣ ﻕﺭﺎﻃ", ".ﻊﻴﻗﻮﺗ ﻼﺑ ﺔﻗﺭﻭ ﻪﺒﻴﺟ"];
+pub const ENDING_01_TARIQ_LOGICAL: &str = "ﻃﺎﺭﻕ ﻣﻄﺮﻭﺩ ﻣﻦ ﻣﻜﺘﺐ ﺍﻟﺒﺮﻳﺪ، ﻳﺤﻤﻞ ﻓﻲ ﺟﻴﺒﻪ ﻭﺭﻗﺔ ﺑﻼ ﺗﻮﻗﻴﻊ.";
 pub const ENDING_01_EPI_BG: &str = "bg_director_office";
 pub const ENDING_01_EPI_LOC: &str = "ﺓﺮﻫﺎﻘﻟﺍ ،ﺓﺭﺍﺩﻹﺍ ﺐﺘﻜﻣ";
 pub static ENDING_01_EPI_BEATS: &[BeatDef] = &[
@@ -247,10 +254,18 @@ pub static ENDING_02_BODY: &[&str] = &[
     ".ﺓﺩﺭﺎﺑ",
     ".ﺔﻨﻴﻜﺴﻟﺍ ﺕﺪﻘﻔﻓ ،ﺭﺍﺮﺳﻷﺍ ﺖﻜﻠﻣ",
 ];
+pub static ENDING_02_BODY_LOGICAL: &[&str] = &[
+    "ﺗﺮﻓﺾ ﺍﻟﻌﻮﺩﺓ ﺇﻟﻰ ﺍﻟﻘﺎﻫﺮﺓ ﻭﺗﺒﻘﻰ ﻣﺪﻳﺮﺍ ﻟﻠﻤﺤﻄﺔ ﺑﺪﻋﻢ ﺧﻔﻲ ﻣﻦ ﺍﻷﺳﺘﺎﺫ ﻣﻨﺼﻮﺭ.",
+    "ﻛﻞ ﺷﻲﺀ ﻫﺎﺩﺉ ﻭﻣﻄﻴﻊ، ﻻ ﺃﺣﺪ ﻳﺮﻓﻊ ﺻﻮﺗﻪ ﻓﻲ ﺍﻟﻤﻤﺮﺍﺕ، ﻭﻻ ﺃﺣﺪ ﻳﻨﻈﺮ ﻓﻲ ﻋﻴﻨﻴﻚ.",
+    "ﺗﺠﻠﺲ ﻛﻞ ﻟﻴﻠﺔ ﻭﺣﺪﻙ ﺗﻔﺘﺢ ﺍﻟﺮﺳﺎﺋﻞ ﻭﺗﻘﺮﺃ ﻣﺎ ﻳﻘﻮﻟﻪ ﺍﻟﻨﺎﺱ ﻋﻨﻚ ﻓﻲ ﻭﺣﺪﺓ ﺑﺎﺭﺩﺓ.",
+    "ﻣﻠﻜﺖ ﺍﻷﺳﺮﺍﺭ، ﻓﻔﻘﺪﺕ ﺍﻟﺴﻜﻴﻨﺔ.",
+];
 pub static ENDING_02_TARIQ: &[&str] = &[
     "ﻲﻓ ﻦﻴﻤﻠﻜﺘﻤﻟﺍ ﺀﺎﻤﺳﺃ ﻚﻟ ﺐﺘﻜﻳ ﻕﺭﺎﻃ",
     ".ﺡﺎﺒﺻ ﻞﻛ ﺭﺬﺘﻌﻳ ﻢﺛ ،ﺓﺮﻴﻐﺻ ﺔﺳﺍﺮﻛ",
 ];
+pub const ENDING_02_TARIQ_LOGICAL: &str =
+    "ﻃﺎﺭﻕ ﻳﻜﺘﺐ ﻟﻚ ﺃﺳﻤﺎﺀ ﺍﻟﻤﺘﻜﻠﻤﻴﻦ ﻓﻲ ﻛﺮﺍﺳﺔ ﺻﻐﻴﺮﺓ، ﺛﻢ ﻳﻌﺘﺬﺭ ﻛﻞ ﺻﺒﺎﺡ.";
 pub const ENDING_02_EPI_BG: &str = "bg_station_rain";
 pub const ENDING_02_EPI_LOC: &str = "ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﻒﻴﺻﺭ";
 pub static ENDING_02_EPI_BEATS: &[BeatDef] = &[
@@ -282,10 +297,18 @@ pub static ENDING_03_BODY: &[&str] = &[
     ".ﺎﻬﺴﻔﻧ ﺓﻮﺴﻘﻟﺍ ﻚﻌﻣ ﺖﻠﻘﻧ ﻚﻧﺃ ﻒﺸﺘﻜﺗ",
     ".ﺀﺎﻳﺮﺑﻷﺍ ﺖﺒﺻﺄﻓ ،ﻝﺪﻌﻟﺍ ﺕﺮﻜﺘﺣﺍ",
 ];
+pub static ENDING_03_BODY_LOGICAL: &[&str] = &[
+    "ﺗﻨﺠﺢ ﺃﻭﺭﺍﻗﻚ ﻓﻲ ﺇﺳﻘﺎﻁ ﺭﺳﺘﻢ ﻭﺧﺼﻮﻣﻪ، ﻭﺗﻌﻮﺩ ﺇﻟﻰ ﺍﻟﻘﺎﻫﺮﺓ ﺑﺘﺮﻗﻴﺔ ﻭﺍﺳﻢ ﻧﻈﻴﻒ.",
+    "ﻟﻜﻦ ﺍﻟﻔﻮﺿﻰ ﺍﻟﺘﻲ ﺃﺷﻌﻠﺘﻬﺎ ﺗﺆﺩﻱ ﺇﻟﻰ ﻓﺼﻞ ﻋﻤﺎﻝ ﺃﺑﺮﻳﺎﺀ، ﻭﺗﻨﻜﺴﺮ ﺭﻭﺡ ﻃﺎﺭﻕ ﻭﺳﻂ ﺍﻟﺼﺮﺍﻉ.",
+    "ﺗﺠﻠﺲ ﻓﻲ ﻣﻜﺘﺒﻚ ﺍﻟﺠﺪﻳﺪ ﻣﻨﺘﺼﺮﺍ، ﺛﻢ ﺗﻜﺘﺸﻒ ﺃﻧﻚ ﻧﻘﻠﺖ ﻣﻌﻚ ﺍﻟﻘﺴﻮﺓ ﻧﻔﺴﻬﺎ.",
+    "ﺍﺣﺘﻜﺮﺕ ﺍﻟﻌﺪﻝ، ﻓﺄﺻﺒﺖ ﺍﻷﺑﺮﻳﺎﺀ.",
+];
 pub static ENDING_03_TARIQ: &[&str] = &[
     "ﻥﺃ ﻕﺪﺼﻳ ﻻ ،ﺮﻤﻤﻟﺍ ﺮﺧﺁ ﻲﻓ ﻡﻭﺰﻬﻣ ﻕﺭﺎﻃ",
     ".ﺓﺭﺍﺩﻹﺍ ﺏﺎﺑ ﻰﻠﻋ ﺭﺎﺻ ﻚﻤﺳﺍ",
 ];
+pub const ENDING_03_TARIQ_LOGICAL: &str =
+    "ﻃﺎﺭﻕ ﻣﻬﺰﻭﻡ ﻓﻲ ﺁﺧﺮ ﺍﻟﻤﻤﺮ، ﻻ ﻳﺼﺪﻕ ﺃﻥ ﺍﺳﻤﻚ ﺻﺎﺭ ﻋﻠﻰ ﺑﺎﺏ ﺍﻹﺩﺍﺭﺓ.";
 pub const ENDING_03_EPI_BG: &str = "bg_locomotive_shed";
 pub const ENDING_03_EPI_LOC: &str = "ﺕﺍﺮﻃﺎﻘﻟﺍ ﺮﺒﻨﻋ";
 pub static ENDING_03_EPI_BEATS: &[BeatDef] = &[
@@ -317,8 +340,15 @@ pub static ENDING_04_BODY: &[&str] = &[
     ".ﺝﺭﺎﺨﻟﺍ ﻦﻣ ﻚﺗﺎﻴﺣ ﺮﻴﻐﺘﺗ",
     ".ﺖﺒﻫﺫ ﺎﻤﻨﻳﺃ ﻚﻌﻣ ﺮﻓﺎﺴﻳ ﺏﻭﺮﻬﻟﺍ ﻦﻜﻟ",
 ];
+pub static ENDING_04_BODY_LOGICAL: &[&str] = &[
+    "ﺗﻬﺮﺏ ﻗﺒﻞ ﻭﺻﻮﻝ ﺍﻟﻘﻄﺎﺭ ﺃﻭ ﺗﻄﻠﺐ ﻧﻘﻼ ﺇﻟﻰ ﻓﺮﻉ ﺑﻌﻴﺪ. ﺍﻟﻤﻜﺎﻥ ﺃﺟﻤﻞ ﻭﺍﻟﻮﺟﻮﻩ ﺟﺪﻳﺪﺓ.",
+    "ﺗﻔﺘﺢ ﺳﺎﻋﺘﻚ ﺍﻟﻘﺪﻳﻤﺔ ﻓﺘﺠﺪﻫﺎ ﻣﺎ ﺯﺍﻟﺖ ﻭﺍﻗﻔﺔ ﻋﻨﺪ ﺍﻟﺪﻗﻴﻘﺔ ﻧﻔﺴﻬﺎ ﺍﻟﺘﻲ ﺗﻮﻗﻔﺖ ﻓﻴﻬﺎ ﻟﻴﻠﺔ ﺍﻟﺴﻴﻞ.",
+    "ﺗﻐﻴﺮ ﺍﻟﻤﻜﺎﻥ ﻭﺍﻷﺳﻤﺎﺀ ﻭﺗﻨﺘﻈﺮ ﺃﻥ ﺗﺘﻐﻴﺮ ﺣﻴﺎﺗﻚ ﻣﻦ ﺍﻟﺨﺎﺭﺝ.",
+    "ﻟﻜﻦ ﺍﻟﻬﺮﻭﺏ ﻳﺴﺎﻓﺮ ﻣﻌﻚ ﺃﻳﻨﻤﺎ ﺫﻫﺒﺖ.",
+];
 pub static ENDING_04_TARIQ: &[&str] =
     &["،ﺩﻮﻌﻳ ﻦﻟ ﻼﺟﺭ ﻒﻴﺻﺮﻟﺍ ﻰﻠﻋ ﺮﻈﺘﻨﻳ ﻕﺭﺎﻃ", ".ﺪﻳﺮﺒﻟﺍ ﺮﺘﻓﺩ ﻖﻠﻐﻳ ﻢﺛ"];
+pub const ENDING_04_TARIQ_LOGICAL: &str = "ﻃﺎﺭﻕ ﻳﻨﺘﻈﺮ ﻋﻠﻰ ﺍﻟﺮﺻﻴﻒ ﺭﺟﻼ ﻟﻦ ﻳﻌﻮﺩ، ﺛﻢ ﻳﻐﻠﻖ ﺩﻓﺘﺮ ﺍﻟﺒﺮﻳﺪ.";
 pub const ENDING_04_EPI_BG: &str = "bg_canal_night";
 pub const ENDING_04_EPI_LOC: &str = "ﺔﻳﺭﺪﻨﻜﺳﻹﺍ";
 pub static ENDING_04_EPI_BEATS: &[BeatDef] = &[
@@ -353,7 +383,14 @@ pub static ENDING_05_BODY: &[&str] = &[
     "ﻦﻴﺤﻳ ﺮﻴﻤﻀﻟﺍﻭ ﺱﺎﻨﻟﺍ ﻦﻋ ﻪﺗﺮﺧﺃ ﻦﻳﺩ ﻞﻛ",
     ".ﺭﺎﻄﻘﻟﺍ ﻝﻮﺻﻭ ﻡﻮﻳ ﻩﺩﺍﺪﺳ",
 ];
+pub static ENDING_05_BODY_LOGICAL: &[&str] = &[
+    "ﺻﻔﻘﺔ ﻭﺭﺍﺀ ﺻﻔﻘﺔ، ﻭﺳﻜﻮﺕ ﻭﺭﺍﺀ ﺳﻜﻮﺕ. ﺗﻌﻮﺩ ﺍﻟﻤﺤﻄﺔ ﻛﻤﺎ ﻛﺎﻧﺖ، ﺑﻞ ﺃﺳﻮﺃ ﻣﻤﺎ ﺑﺪﺃﺕ.",
+    "ﺗﺘﺮﻙ ﺁﻣﻨﺔ ﺍﻟﻌﻴﺎﺩﺓ، ﻭﻳﻔﻘﺪ ﺍﻟﻌﻤﺎﻝ ﺛﻘﺘﻬﻢ ﻓﻲ ﺃﻱ ﻛﻠﻤﺔ ﺣﻖ، ﻭﻳﻐﻠﻖ ﺍﻟﺸﻴﺦ ﺣﺴﻦ ﺑﺎﺑﻪ.",
+    "ﻳﺘﻤﺘﻢ ﻭﻫﻮ ﻳﻤﺴﻚ ﺍﻟﺴﺎﻋﺔ ﺍﻟﺼﺪﺋﺔ: «ﻟﻢ ﻳﻐﻠﺐ ﺍﻟﺒﺎﻃﻞ ﺑﻘﻮﺗﻪ، ﺑﻞ ﻏﻠﺐ ﺑﺴﻜﻮﺕ ﺍﻟﺼﺎﻟﺤﻴﻦ.»",
+    "ﻛﻞ ﺩﻳﻦ ﺃﺧﺮﺗﻪ ﻋﻦ ﺍﻟﻨﺎﺱ ﻭﺍﻟﻀﻤﻴﺮ ﻳﺤﻴﻦ ﺳﺪﺍﺩﻩ ﻳﻮﻡ ﻭﺻﻮﻝ ﺍﻟﻘﻄﺎﺭ.",
+];
 pub static ENDING_05_TARIQ: &[&str] = &["ﺭﺎﺻﻭ ،ﺎﺌﻴﺷ ﻝﻮﻘﻳ ﻻﺃ ﻚﻨﻣ ﻢﻠﻌﺗ ﻕﺭﺎﻃ", ".ﺔﻟﻵﺎﻛ ﻕﺍﺭﻭﻷﺍ ﻢﺘﺨﻳ"];
+pub const ENDING_05_TARIQ_LOGICAL: &str = "ﻃﺎﺭﻕ ﺗﻌﻠﻢ ﻣﻨﻚ ﺃﻻ ﻳﻘﻮﻝ ﺷﻴﺌﺎ، ﻭﺻﺎﺭ ﻳﺨﺘﻢ ﺍﻷﻭﺭﺍﻕ ﻛﺎﻵﻟﺔ.";
 pub const ENDING_05_EPI_BG: &str = "bg_canal_night";
 pub const ENDING_05_EPI_LOC: &str = "ﻢﻣﺮﻤﻟﺍ ﺮﺴﺠﻟﺍ";
 pub static ENDING_05_EPI_BEATS: &[BeatDef] = &[
@@ -387,10 +424,18 @@ pub static ENDING_06_BODY: &[&str] = &[
     "ﺩﻮﻘﻳ ﻦﻣ ﺖﻧﺃ ﺕﺮﺻ ،ﻲﻨﺑ ﺎﻳ ﻂﻘﻓ ﻥﻵﺍ»",
     "«.ﻙﺩﻮﻘﻳ ﻦﻣ ﺖﻗﻮﻟﺍ ﻻ ،ﺖﻗﻮﻟﺍ",
 ];
+pub static ENDING_06_BODY_LOGICAL: &[&str] = &[
+    "ﺳﻮﺍﺀ ﻃﺎﻟﺖ ﺍﻟﻨﺎﺭ ﺍﻷﻭﺭﺍﻕ ﺃﻡ ﺑﻘﻴﺖ ﺳﺎﻟﻤﺔ، ﻟﻢ ﺗﺴﺎﻭﻡ ﻋﻠﻰ ﺍﻷﺭﻭﺍﺡ ﻭﺷﻬﺪﺕ ﺑﺎﻟﺤﻖ ﺍﻟﻜﺎﻣﻞ ﺃﻣﺎﻡ ﻟﺠﻨﺔ ﺍﻟﺘﻔﺘﻴﺶ.",
+    "ﺗﺨﺴﺮ ﺍﻟﺘﺮﻗﻴﺔ ﺍﻟﺴﻬﻠﺔ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ، ﻟﻜﻦ ﺍﻟﻤﺤﻄﺔ ﺗﺤﺼﻞ ﻋﻠﻰ ﺇﺩﺍﺭﺓ ﻧﺰﻳﻬﺔ ﻳﺸﺎﺭﻙ ﻓﻴﻬﺎ ﺳﺎﻟﻢ ﻭﺁﻣﻨﺔ.",
+    "ﻗﺒﻞ ﺻﻌﻮﺩﻙ ﺍﻟﻘﻄﺎﺭ، ﻳﻨﺎﻭﻟﻚ ﺍﻟﺸﻴﺦ ﺣﺴﻦ ﺳﺎﻋﺘﻚ ﻭﻫﻲ ﺗﺪﻕ ﺑﺎﻧﺘﻈﺎﻡ ﻣﻦ ﺟﺪﻳﺪ.",
+    "«ﺍﻵﻥ ﻓﻘﻂ ﻳﺎ ﺑﻨﻲ، ﺻﺮﺕ ﺃﻧﺖ ﻣﻦ ﻳﻘﻮﺩ ﺍﻟﻮﻗﺖ، ﻻ ﺍﻟﻮﻗﺖ ﻣﻦ ﻳﻘﻮﺩﻙ.»",
+];
 pub static ENDING_06_TARIQ: &[&str] = &[
     "ﻞﺋﺎﺳﺭ ﻆﻔﺤﻳ ،ﻦﻴﻣﺃ ﺪﻳﺮﺑ ﺐﺗﺎﻛ ﻕﺭﺎﻃ",
     ".ﻪﻟ ﺲﻴﻟ ﺎﻣ ﺢﺘﻔﻳ ﻻﻭ ﺱﺎﻨﻟﺍ",
 ];
+pub const ENDING_06_TARIQ_LOGICAL: &str =
+    "ﻃﺎﺭﻕ ﻛﺎﺗﺐ ﺑﺮﻳﺪ ﺃﻣﻴﻦ، ﻳﺤﻔﻆ ﺭﺳﺎﺋﻞ ﺍﻟﻨﺎﺱ ﻭﻻ ﻳﻔﺘﺢ ﻣﺎ ﻟﻴﺲ ﻟﻪ.";
 pub const ENDING_06_EPI_BG: &str = "bg_water_tower";
 pub const ENDING_06_EPI_LOC: &str = "ﻩﺎﻴﻤﻟﺍ ﺝﺮﺑ ﺖﺤﺗ";
 pub static ENDING_06_EPI_BEATS: &[BeatDef] = &[
@@ -431,7 +476,9 @@ pub struct EndingDef {
     pub title: &'static str,
     pub bg: &'static str,
     pub body: &'static [&'static str],
+    pub body_logical: &'static [&'static str],
     pub tariq: &'static [&'static str],
+    pub tariq_logical: &'static str,
     pub epilogue_bg: &'static str,
     pub epilogue_location: &'static str,
     pub epilogue_beats: &'static [BeatDef],
@@ -442,7 +489,9 @@ pub static ENDINGS: [EndingDef; 6] = [
         title: ENDING_01_TITLE,
         bg: ENDING_01_BG,
         body: ENDING_01_BODY,
+        body_logical: ENDING_01_BODY_LOGICAL,
         tariq: ENDING_01_TARIQ,
+        tariq_logical: ENDING_01_TARIQ_LOGICAL,
         epilogue_bg: ENDING_01_EPI_BG,
         epilogue_location: ENDING_01_EPI_LOC,
         epilogue_beats: ENDING_01_EPI_BEATS,
@@ -452,7 +501,9 @@ pub static ENDINGS: [EndingDef; 6] = [
         title: ENDING_02_TITLE,
         bg: ENDING_02_BG,
         body: ENDING_02_BODY,
+        body_logical: ENDING_02_BODY_LOGICAL,
         tariq: ENDING_02_TARIQ,
+        tariq_logical: ENDING_02_TARIQ_LOGICAL,
         epilogue_bg: ENDING_02_EPI_BG,
         epilogue_location: ENDING_02_EPI_LOC,
         epilogue_beats: ENDING_02_EPI_BEATS,
@@ -462,7 +513,9 @@ pub static ENDINGS: [EndingDef; 6] = [
         title: ENDING_03_TITLE,
         bg: ENDING_03_BG,
         body: ENDING_03_BODY,
+        body_logical: ENDING_03_BODY_LOGICAL,
         tariq: ENDING_03_TARIQ,
+        tariq_logical: ENDING_03_TARIQ_LOGICAL,
         epilogue_bg: ENDING_03_EPI_BG,
         epilogue_location: ENDING_03_EPI_LOC,
         epilogue_beats: ENDING_03_EPI_BEATS,
@@ -472,7 +525,9 @@ pub static ENDINGS: [EndingDef; 6] = [
         title: ENDING_04_TITLE,
         bg: ENDING_04_BG,
         body: ENDING_04_BODY,
+        body_logical: ENDING_04_BODY_LOGICAL,
         tariq: ENDING_04_TARIQ,
+        tariq_logical: ENDING_04_TARIQ_LOGICAL,
         epilogue_bg: ENDING_04_EPI_BG,
         epilogue_location: ENDING_04_EPI_LOC,
         epilogue_beats: ENDING_04_EPI_BEATS,
@@ -482,7 +537,9 @@ pub static ENDINGS: [EndingDef; 6] = [
         title: ENDING_05_TITLE,
         bg: ENDING_05_BG,
         body: ENDING_05_BODY,
+        body_logical: ENDING_05_BODY_LOGICAL,
         tariq: ENDING_05_TARIQ,
+        tariq_logical: ENDING_05_TARIQ_LOGICAL,
         epilogue_bg: ENDING_05_EPI_BG,
         epilogue_location: ENDING_05_EPI_LOC,
         epilogue_beats: ENDING_05_EPI_BEATS,
@@ -492,7 +549,9 @@ pub static ENDINGS: [EndingDef; 6] = [
         title: ENDING_06_TITLE,
         bg: ENDING_06_BG,
         body: ENDING_06_BODY,
+        body_logical: ENDING_06_BODY_LOGICAL,
         tariq: ENDING_06_TARIQ,
+        tariq_logical: ENDING_06_TARIQ_LOGICAL,
         epilogue_bg: ENDING_06_EPI_BG,
         epilogue_location: ENDING_06_EPI_LOC,
         epilogue_beats: ENDING_06_EPI_BEATS,
@@ -516,6 +575,13 @@ pub static ABOUT_LINES: &[&str] = &[
     "ﻦﻴﺣ ﻚﻔﻗﻮﻣ ﺮﺘﺧﺍﻭ ،ﺭﺍﻮﺤﻟﺍ ﺔﻌﺑﺎﺘﻤﻟ",
     ".ﺖﻗﻮﻟﺍ ﻦﻴﺤﻳ",
 ];
+pub static ABOUT_PARAS_LOGICAL: &[&str] = &[
+    "ﺧﺮﻳﻒ 1966. ﻳﺪﻣﺮ ﺳﻴﻞ ﻋﻨﻴﻒ ﺍﻟﺠﺴﺮ ﺍﻟﺤﺪﻳﺪﻱ ﺍﻟﻮﺣﻴﺪ ﻟﻤﺤﻄﺔ ﻭﺍﺩﻱ ﺍﻟﻤﻠﺢ، ﻓﻴﻨﻘﻄﻊ ﺳﺘﻮﻥ ﺷﺨﺼﺎ ﻋﻦ ﺍﻟﻌﺎﻟﻢ 21 ﻳﻮﻣﺎ.",
+    "ﺃﻧﺖ ﻳﻮﺳﻒ ﺍﻟﻤﻨﻴﺎﻭﻱ، ﻣﻮﻇﻒ ﺣﻜﻮﻣﻲ ﻧﻘﻞ ﻣﻦ ﺍﻟﻘﺎﻫﺮﺓ ﺇﻟﻰ ﻫﺬﻩ ﺍﻟﻤﺤﻄﺔ ﺍﻟﺼﺤﺮﺍﻭﻳﺔ ﻋﻘﺎﺑﺎ ﺑﻌﺪ ﺧﻼﻑ ﻣﻊ ﻣﺪﻳﺮﻩ.",
+    "ﺑﻴﻦ ﻣﺨﺰﻥ ﺍﻟﻤﺆﻭﻧﺔ ﻭﺍﻟﺪﻭﺍﺀ ﺍﻟﻤﻐﻠﻖ ﻭﻏﺮﻓﺔ ﺍﻟﺒﺮﻳﺪ ﺍﻟﻤﻜﺪﺳﺔ ﺑﺎﻟﺮﺳﺎﺋﻞ، ﺗﺘﺨﺬ ﻗﺮﺍﺭﺍﺗﻚ ﻛﻞ ﻳﻮﻡ ﺑﻼ ﻣﻘﺎﻳﻴﺲ ﻇﺎﻫﺮﺓ.",
+    "ﻋﺸﺮﻭﻥ ﻣﺸﻬﺪﺍ ﻭﺃﺭﺑﻌﺔ ﻓﺼﻮﻝ ﻭﺳﺖ ﻧﻬﺎﻳﺎﺕ. ﻛﻞ ﻗﺮﺍﺭ ﻳﺘﺮﻙ ﺃﺛﺮﺍ ﺣﻘﻴﻘﻴﺎ ﻓﻲ ﺃﻫﻞ ﺍﻟﻤﺤﻄﺔ ﻭﻓﻲ ﻣﻔﻜﺮﺗﻚ.",
+    "ﺍﻟﻠﻌﺐ ﺑﺎﻟﻠﻤﺲ ﺃﻭ ﺍﻟﻔﺄﺭﺓ: ﺍﺿﻐﻂ ﻟﻤﺘﺎﺑﻌﺔ ﺍﻟﺤﻮﺍﺭ، ﻭﺍﺧﺘﺮ ﻣﻮﻗﻔﻚ ﺣﻴﻦ ﻳﺤﻴﻦ ﺍﻟﻮﻗﺖ.",
+];
 
 pub const AXIS_0_LABEL: &str = "«ﻲﺟﺭﺎﺧ ﻡﺃ ﻲﻠﺧﺍﺩ» ﻝﺪﻌﻟﺍ ﺭﻮﻈﻨﻣ";
 pub const AXIS_0_LABEL_LOGICAL: &str = "ﻣﻨﻈﻮﺭ ﺍﻟﻌﺪﻝ «ﺩﺍﺧﻠﻲ ﺃﻡ ﺧﺎﺭﺟﻲ»";
@@ -525,14 +591,14 @@ pub const AXIS_0_POS: &str = "ﻂﺒﻀﻨﻣ ﻲﻠﺧﺍﺩ ﻝﺪﻋ";
 pub const AXIS_0_STATE_NEG: &str = "ﻲﺟﺭﺎﺧ";
 pub const AXIS_0_STATE_MID: &str = "ﺢﺟﺭﺄﺘﻣ";
 pub const AXIS_0_STATE_POS: &str = "ﻲﻠﺧﺍﺩ";
-pub const AXIS_1_LABEL: &str = "ﻮﻬﻟﺍ ﺔﻬﺟﺍﻮﻣ ﻲﻓ ﺎﻧﻷﺍ";
-pub const AXIS_1_LABEL_LOGICAL: &str = "ﺍﻷﻧﺎ ﻓﻲ ﻣﻮﺍﺟﻬﺔ ﺍﻟﻬﻮ";
-pub const AXIS_1_NEG: &str = "ﺏﻭﺮﻬﻟﺍﻭ ﻮﻬﻟﺍ ﻉﺎﻓﺪﻧﺍ";
-pub const AXIS_1_MID: &str = "ﺏﻭﺮﻬﻟﺍﻭ ﺓﺮﻴﺼﺒﻟﺍ ﻦﻴﺑ ﺩﺩﺮﺗ";
-pub const AXIS_1_POS: &str = "ﻊﻗﺍﻮﻟﺍ ﺔﻬﺟﺍﻮﻣﻭ ﺎﻧﻷﺍ ﻲﻋﻭ";
-pub const AXIS_1_STATE_NEG: &str = "ﻮﻬﻟﺍ ﻉﺎﻓﺪﻧﺍ";
-pub const AXIS_1_STATE_MID: &str = "ﺩﺩﺮﺘﻣ";
-pub const AXIS_1_STATE_POS: &str = "ﺎﻧﻷﺍ ﻲﻋﻭ";
+pub const AXIS_1_LABEL: &str = "ﺏﻭﺮﻬﻟﺍ ﻡﺃ ﻊﻗﺍﻮﻟﺍ ﺔﻬﺟﺍﻮﻣ";
+pub const AXIS_1_LABEL_LOGICAL: &str = "ﻣﻮﺍﺟﻬﺔ ﺍﻟﻮﺍﻗﻊ ﺃﻡ ﺍﻟﻬﺮﻭﺏ";
+pub const AXIS_1_NEG: &str = "ﺮﻳﺪﺨﺗﻭ ﺏﻭﺮﻫ";
+pub const AXIS_1_MID: &str = "ﺏﻭﺮﻬﻟﺍﻭ ﺔﻬﺟﺍﻮﻤﻟﺍ ﻦﻴﺑ ﺩﺩﺮﺗ";
+pub const AXIS_1_POS: &str = "ﻊﻗﺍﻮﻟﺍ ﺔﻬﺟﺍﻮﻣﻭ ﺓﺮﻴﺼﺑﻭ ﺭﻮﻀﺣ";
+pub const AXIS_1_STATE_NEG: &str = "ﺮﻳﺪﺨﺗﻭ ﺏﻭﺮﻫ";
+pub const AXIS_1_STATE_MID: &str = "ﺩﺩﺮﺗ";
+pub const AXIS_1_STATE_POS: &str = "ﺓﺮﻴﺼﺑﻭ ﺭﻮﻀﺣ";
 pub const AXIS_2_LABEL: &str = "ﺩﻭﺪﺤﻟﺍﻭ ﺉﺩﺎﺒﻤﻟﺎﺑ ﻡﺍﺰﺘﻟﻻﺍ";
 pub const AXIS_2_LABEL_LOGICAL: &str = "ﺍﻻﻟﺘﺰﺍﻡ ﺑﺎﻟﻤﺒﺎﺩﺉ ﻭﺍﻟﺤﺪﻭﺩ";
 pub const AXIS_2_NEG: &str = "ﺭﺍﺮﺳﻷﺍ ﺮﺴﻛﻭ ﺩﻭﺪﺤﻟﺍ ﺯﻭﺎﺠﺗ";
@@ -945,7 +1011,7 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         choice: 0,
         axis: 1,
         delta: -3,
-        text: "ﻗﺒﻠﺖ ﻋﺮﺽ ﺍﻟﻘﺎﻫﺮﺓ ﻟﻠﻬﺮﻭﺏ",
+        text: "ﻗﺒﻠﺖ ﻋﺮﺽ ﺍﻟﻘﺎﻫﺮﺓ ﻟﻠﻨﺠﺎﺓ ﺑﻨﻔﺴﻚ",
     },
     AxisReasonDef {
         scene: 8,

@@ -287,12 +287,17 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         w(f"pub const ENDING_{n:02d}_TITLE: &str = {rs(shaper.single(e['title'], f'ending{n} title'))};")
         w(f"pub const ENDING_{n:02d}_BG: &str = {rs(e['bg'])};")
         body_lines: list[str] = []
+        body_logical: list[str] = []
         for bi, para in enumerate(e["body"]):
             body_lines += shaper.wrap(para, f"ending_{n:02d} body[{bi}]", MAX_ENDING_LINES)
+            body_logical.append(shaper.logical(para, f"ending_{n:02d} body_logical[{bi}]"))
         stats["max_ending_lines"] = max(stats["max_ending_lines"], len(body_lines))
         w(f"pub static ENDING_{n:02d}_BODY: &[&str] = {rs_list(body_lines)};")
+        w(f"pub static ENDING_{n:02d}_BODY_LOGICAL: &[&str] = {rs_list(body_logical)};")
         tar = shaper.wrap(e["tariq"], f"ending_{n:02d} tariq", 2)
+        tar_logical = shaper.logical(e["tariq"], f"ending_{n:02d} tariq_logical")
         w(f"pub static ENDING_{n:02d}_TARIQ: &[&str] = {rs_list(tar)};")
+        w(f"pub const ENDING_{n:02d}_TARIQ_LOGICAL: &str = {rs(tar_logical)};")
         ep = e["epilogue"]
         w(f"pub const ENDING_{n:02d}_EPI_BG: &str = {rs(ep['bg'])};")
         w(f"pub const ENDING_{n:02d}_EPI_LOC: &str = {rs(shaper.single(ep['location'], f'ending{n} epi loc'))};")
@@ -328,7 +333,9 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("    pub title: &'static str,")
     w("    pub bg: &'static str,")
     w("    pub body: &'static [&'static str],")
+    w("    pub body_logical: &'static [&'static str],")
     w("    pub tariq: &'static [&'static str],")
+    w("    pub tariq_logical: &'static str,")
     w("    pub epilogue_bg: &'static str,")
     w("    pub epilogue_location: &'static str,")
     w("    pub epilogue_beats: &'static [BeatDef],")
@@ -337,19 +344,23 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     for n in range(1, 7):
         w(
             f"    EndingDef {{ id: ENDING_{n:02d}_ID, title: ENDING_{n:02d}_TITLE, bg: ENDING_{n:02d}_BG, "
-            f"body: ENDING_{n:02d}_BODY, tariq: ENDING_{n:02d}_TARIQ, "
+            f"body: ENDING_{n:02d}_BODY, body_logical: ENDING_{n:02d}_BODY_LOGICAL, "
+            f"tariq: ENDING_{n:02d}_TARIQ, tariq_logical: ENDING_{n:02d}_TARIQ_LOGICAL, "
             f"epilogue_bg: ENDING_{n:02d}_EPI_BG, epilogue_location: ENDING_{n:02d}_EPI_LOC, "
             f"epilogue_beats: ENDING_{n:02d}_EPI_BEATS }},"
         )
     w("];")
     w("")
 
-    # About lines flattened
+    # About lines flattened + logical-order paragraphs for dynamic parchment-frame wrapping
     about_lines: list[str] = []
+    about_paras_logical: list[str] = []
     for i, para in enumerate(story["about_lines"]):
         about_lines += shaper.wrap(para, f"about[{i}]", MAX_ABOUT_LINES)
+        about_paras_logical.append(shaper.logical(para, f"about_logical[{i}]"))
     stats["max_about_lines"] = len(about_lines)
     w(f"pub static ABOUT_LINES: &[&str] = {rs_list(about_lines)};")
+    w(f"pub static ABOUT_PARAS_LOGICAL: &[&str] = {rs_list(about_paras_logical)};")
     w("")
 
     # Axes
