@@ -129,7 +129,7 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
         title_card,
         stack([], height=660, width=968),
         button("start_btn", ui["start"], 968, 128),
-        button("continue_btn", ui["continue"], 968, 116, disabled=True),
+        button("continue_btn", ui["continue"], 968, 116, disabled=False),
         button("about_btn", ui["about"], 968, 116),
         stack([], height=320, width=968),
         footer_card,
@@ -137,11 +137,12 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
 
     # ---- Gameplay screen ----
     top_row = stack([
-        txt(b["day_labels"][0], 34, 245, 64, name="day_label"),
-        txt(b["act_names"][0], 30, 445, 64, name="act_label"),
-        button("journal_btn", ui["journal_btn"], 176, 74),
-        button("mute_btn", ui["mute_on"], 122, 74),
-    ], direction="row", width=1024, height=74, gap=12)
+        txt(b["day_labels"][0], 28, 198, 64, name="day_label"),
+        txt(b["act_names"][0], 23, 336, 64, name="act_label"),
+        button("characters_btn", ui["characters_btn"], 190, 74),
+        button("journal_btn", ui["journal_btn"], 146, 74),
+        button("mute_btn", ui["mute_on"], 110, 74),
+    ], direction="row", width=1024, height=74, gap=11)
     top_bar = stack([
         top_row,
         txt(sc0["location"], 30, 1024, 48, name="location_label"),
@@ -186,9 +187,9 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
         stack([], width=392, height=5),
     ], direction="row", width=984, height=5, gap=0)
     journal_nav_row = stack([
-        button("journal_next_btn", ui["journal_next"], 300, 88, disabled=True),
+        button("journal_next_btn", ui["journal_next"], 300, 88, disabled=False),
         txt("", 30, 352, 88, name="journal_page_label"),
-        button("journal_prev_btn", ui["journal_prev"], 300, 88, disabled=True),
+        button("journal_prev_btn", ui["journal_prev"], 300, 88, disabled=False),
     ], direction="row", width=984, height=88, gap=16)
     journal_screen = stack([
         txt(ui["journal_title"], 50, 984, 76),
@@ -197,6 +198,25 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
         journal_nav_row,
         button("journal_close_btn", ui["journal_close"], 984, 104),
     ], width=1080, height=2400, padding=[48, 88, 48, 64], gap=16, name="journal_screen")
+
+    # ---- Dossier screen (reuses world-space parchment notebook frame) ----
+    dossier_rule_row = stack([
+        stack([], width=392, height=5),
+        rule("dossier_rule", 200, 5),
+        stack([], width=392, height=5),
+    ], direction="row", width=984, height=5, gap=0)
+    dossier_nav_row = stack([
+        button("dossier_next_btn", ui["dossier_next"], 300, 88, disabled=False),
+        txt("", 30, 352, 88, name="dossier_page_label"),
+        button("dossier_prev_btn", ui["dossier_prev"], 300, 88, disabled=False),
+    ], direction="row", width=984, height=88, gap=16)
+    dossier_screen = stack([
+        txt(ui["dossier_title"], 50, 984, 76),
+        dossier_rule_row,
+        stack([], width=984, height=1816),
+        dossier_nav_row,
+        button("dossier_close_btn", ui["dossier_close"], 984, 104),
+    ], width=1080, height=2400, padding=[48, 88, 48, 64], gap=16, name="dossier_screen")
 
     # ---- About screen ----
     about_children = [
@@ -261,6 +281,7 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
             title_screen,
             game_screen,
             journal_screen,
+            dossier_screen,
             about_screen,
             ending_screen,
         ], width=1080, height=2400, padding=[0, 0, 0, 0], gap=0),
