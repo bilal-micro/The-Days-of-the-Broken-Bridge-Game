@@ -198,3 +198,98 @@ pub fn ending_def(number: u8) -> &'static story::EndingDef {
     let idx = (number.clamp(1, 6) - 1) as usize;
     &story::ENDINGS[idx]
 }
+
+pub const EPILOGUE_BEATS: usize = 3;
+
+#[derive(Clone, Copy)]
+pub struct BeatView {
+    pub speaker_label: &'static str,
+    pub portrait: &'static str,
+    pub expr: u8,
+    pub lines: [&'static str; story::MAX_BEAT_LINES],
+    pub line_count: usize,
+}
+
+impl BeatView {
+    pub fn lines(&self) -> &[&'static str] {
+        &self.lines[..self.line_count]
+    }
+
+    pub fn total_chars(&self) -> usize {
+        self.lines().iter().map(|line| line.chars().count()).sum()
+    }
+}
+
+pub fn epilogue_beat(ending_num: u8, beat_idx: usize, state: &GameState) -> BeatView {
+    let ending = ending_def(ending_num);
+    let mut lines = [""; story::MAX_BEAT_LINES];
+    let mut count = 0usize;
+    if let Some(b) = ending.epilogue_beats.get(beat_idx)
+        && beat_idx < 2
+    {
+        for &l in b.lines.iter().take(story::MAX_BEAT_LINES) {
+            lines[count] = l;
+            count += 1;
+        }
+        let speaker_label = if b.speaker.is_empty() {
+            ending.title
+        } else {
+            story::character_name(b.speaker)
+        };
+        return BeatView {
+            speaker_label,
+            portrait: b.portrait,
+            expr: b.expr,
+            lines,
+            line_count: count,
+        };
+    }
+    let tariq_idx = (state.tariq as usize).min(4);
+    let salem_idx = usize::from(state.flag(story::FLAG_SALEM_ARRESTED));
+    let amina_idx = usize::from(state.flag(story::FLAG_OPENED_AMINA));
+    for part in [
+        story::EPILOGUE_TARIQ[tariq_idx],
+        story::EPILOGUE_SALEM[salem_idx],
+        story::EPILOGUE_AMINA[amina_idx],
+    ] {
+        for &l in part {
+            if count < story::MAX_BEAT_LINES {
+                lines[count] = l;
+                count += 1;
+            }
+        }
+    }
+    BeatView {
+        speaker_label: ending.title,
+        portrait: "",
+        expr: 0,
+        lines,
+        line_count: count,
+    }
+}
+
+pub fn active_beat(state: &GameState, filter: &BeatFilter, beat_idx: usize) -> Option<BeatView> {
+    if state.epilogue_ending != 0 {
+        return Some(epilogue_beat(state.epilogue_ending, beat_idx, state));
+    }
+    let scene = current_scene(state);
+    let b = filter.beat_from(scene.beats, beat_idx)?;
+    let mut lines = [""; story::MAX_BEAT_LINES];
+    let mut count = 0usize;
+    for &l in b.lines.iter().take(story::MAX_BEAT_LINES) {
+        lines[count] = l;
+        count += 1;
+    }
+    let speaker_label = if b.speaker.is_empty() {
+        scene.title
+    } else {
+        story::character_name(b.speaker)
+    };
+    Some(BeatView {
+        speaker_label,
+        portrait: b.portrait,
+        expr: b.expr,
+        lines,
+        line_count: count,
+    })
+}

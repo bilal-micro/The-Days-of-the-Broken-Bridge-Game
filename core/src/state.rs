@@ -86,6 +86,7 @@ pub struct GameState {
     pub history: Vec<u16>,
     pub unlocked_endings: u8,
     pub muted: bool,
+    pub epilogue_ending: u8,
 }
 
 impl Default for GameState {
@@ -113,6 +114,7 @@ impl GameState {
             history: Vec::new(),
             unlocked_endings,
             muted,
+            epilogue_ending: 0,
         };
         s.sync_scene_meta();
         s
@@ -136,6 +138,9 @@ impl GameState {
         }
         if (self.scene as usize) >= story::TOTAL_SCENES {
             return false;
+        }
+        if self.epilogue_ending > 6 {
+            self.epilogue_ending = 0;
         }
         self.sync_scene_meta();
         true

@@ -153,12 +153,7 @@ pub fn sync(app: &mut GameApp, rt: &Runtime) {
 }
 
 fn sync_game(app: &mut GameApp, rt: &Runtime) {
-    let scene = story_engine::current_scene(&rt.state);
-    let day_idx = (scene.day as usize).clamp(1, 21) - 1;
-    let act_idx = (scene.act as usize).clamp(1, 4) - 1;
-    app.ui_set_label("day_label", story::DAY_LABELS[day_idx]);
-    app.ui_set_label("act_label", story::ACT_NAMES[act_idx]);
-    app.ui_set_label("location_label", scene.location);
+    let in_epilogue = rt.in_epilogue();
     app.ui_set_label(
         "mute_btn",
         if rt.state.muted {
@@ -167,8 +162,7 @@ fn sync_game(app: &mut GameApp, rt: &Runtime) {
             story::UI_MUTE_ON
         },
     );
-
-    let total_beats = rt.beats.len().max(1);
+    let total_beats = rt.active_beat_count().max(1);
     let beat_idx = (rt.state.beat as usize).min(total_beats - 1);
     let last_beat = total_beats - 1;
     let show = rt.choices_visible();
@@ -177,15 +171,41 @@ fn sync_game(app: &mut GameApp, rt: &Runtime) {
     let counter = format!("{total_beats} ﻦﻣ {}", beat_idx + 1);
     app.ui_set_label("beat_counter_label", &counter);
     app.ui_set_disabled("beat_prev_btn", beat_idx == 0);
-    let next_label = if !show && beat_idx < last_beat && choices_unlocked {
+    let next_label = if !show && beat_idx < last_beat && choices_unlocked && !in_epilogue {
         UI_BEAT_CHOICES
     } else {
         UI_BEAT_NEXT
     };
     app.ui_set_label("beat_next_btn", next_label);
     app.ui_set_disabled("beat_next_btn", show);
-
     app.ui_set_visible("choices_hint_wrap", show);
+
+    if in_epilogue {
+        let ending = story_engine::ending_def(rt.state.epilogue_ending);
+        app.ui_set_label("day_label", story::UI_EPILOGUE_LABEL);
+        app.ui_set_label("act_label", ending.title);
+        app.ui_set_label("location_label", ending.epilogue_location);
+        if show {
+            app.ui_set_label("choices_hint", story::UI_EPILOGUE_HINT);
+        }
+        for (i, name) in CHOICE_NAMES.iter().enumerate() {
+            if show && i == 0 {
+                app.ui_set_visible(name, true);
+                app.ui_set_disabled(name, false);
+                app.ui_set_label(name, story::UI_EPILOGUE_BTN);
+            } else {
+                app.ui_set_visible(name, false);
+            }
+        }
+        return;
+    }
+
+    let scene = story_engine::current_scene(&rt.state);
+    let day_idx = (scene.day as usize).clamp(1, 21) - 1;
+    let act_idx = (scene.act as usize).clamp(1, 4) - 1;
+    app.ui_set_label("day_label", story::DAY_LABELS[day_idx]);
+    app.ui_set_label("act_label", story::ACT_NAMES[act_idx]);
+    app.ui_set_label("location_label", scene.location);
     if show {
         app.ui_set_label(
             "choices_hint",

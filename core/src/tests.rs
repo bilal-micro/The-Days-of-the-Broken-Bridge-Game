@@ -646,3 +646,159 @@ fn in_scene_beat_navigation_reviews_instantly_and_guards_choices() {
     assert_eq!(rt.state.max_beat_reached, 0);
     assert_eq!(rt.state.history.len(), 1);
 }
+
+#[test]
+fn epilogue_plays_three_beats_for_all_six_endings_and_unlocks_meta() {
+    let expected_bgs = [
+        "bg_director_office",
+        "bg_station_rain",
+        "bg_locomotive_shed",
+        "bg_canal_night",
+        "bg_canal_night",
+        "bg_water_tower",
+    ];
+    for n in 1..=6u8 {
+        let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+        let mut rt = crate::runtime::Runtime::new(&mut app);
+        rt.start_new_game(&mut app);
+        // Jump to final beat of scene 20 (ending trigger).
+        rt.state.scene = (story::TOTAL_SCENES - 1) as u8;
+        rt.state.sync_scene_meta();
+        rt.state.beat = 0;
+        rt.state.max_beat_reached = 0;
+        rt.start_epilogue(&mut app, n);
+
+        assert_eq!(rt.screen, crate::state::Screen::Game);
+        assert!(rt.in_epilogue());
+        assert_eq!(rt.state.epilogue_ending, n);
+        assert_eq!(rt.active_beat_count(), 3);
+        assert_eq!(
+            story_engine::ending_def(n).epilogue_bg,
+            expected_bgs[(n - 1) as usize]
+        );
+
+        let bg_frame = app
+            .world()
+            .get::<&mp_schema::SpriteRenderer>(StableId::new(crate::world::ENTITY_BG))
+            .expect("bg sprite")
+            .frame
+            .clone();
+        assert_eq!(bg_frame, expected_bgs[(n - 1) as usize]);
+
+        // Beat 1 starts revealing; final button hidden.
+        assert_eq!(rt.state.beat, 0);
+        assert!(!rt.reveal_done());
+        assert!(!rt.choices_visible());
+        rt.beat_next(&mut app);
+        assert!(rt.reveal_done());
+        assert!(!rt.choices_visible());
+
+        // Beat 2.
+        rt.beat_next(&mut app);
+        assert_eq!(rt.state.beat, 1);
+        assert!(!rt.reveal_done());
+        rt.beat_next(&mut app);
+        assert!(rt.reveal_done());
+        assert!(!rt.choices_visible());
+
+        // Beat 3 (dynamic fate summary).
+        rt.beat_next(&mut app);
+        assert_eq!(rt.state.beat, 2);
+        assert!(!rt.reveal_done());
+        rt.beat_next(&mut app);
+        assert!(rt.reveal_done());
+        assert!(rt.choices_visible());
+
+        // Previous steps back cleanly to Beat 2 and hides final button.
+        rt.beat_prev(&mut app);
+        assert_eq!(rt.state.beat, 1);
+        assert!(rt.reveal_done());
+        assert!(!rt.choices_visible());
+        rt.choose_visible(&mut app, 0);
+        assert_eq!(rt.screen, crate::state::Screen::Game);
+
+        // Next returns instantly to Beat 3 with final button visible.
+        rt.beat_next(&mut app);
+        assert_eq!(rt.state.beat, 2);
+        assert!(rt.reveal_done());
+        assert!(rt.choices_visible());
+
+        // Verify mid-epilogue save/resume restores exact epilogue ending & beat.
+        let mut rt_resumed = crate::runtime::Runtime::new(&mut app);
+        assert!(rt_resumed.continue_game(&mut app));
+        assert_eq!(rt_resumed.screen, crate::state::Screen::Game);
+        assert_eq!(rt_resumed.state.epilogue_ending, n);
+        assert_eq!(rt_resumed.state.beat, 2);
+
+        // Tapping final button advances to Screen::Ending, clears save, persists unlocked bit.
+        rt.choose_visible(&mut app, 0);
+        assert_eq!(rt.screen, crate::state::Screen::Ending);
+        assert!(!rt.in_epilogue());
+        assert_eq!(rt.ending, n);
+        assert!(rt.state.ending_unlocked(n));
+        assert!(storage::load_save(&app).is_none());
+        let meta = storage::load_meta(&app);
+        assert_ne!(meta.unlocked_endings & (1 << (n - 1)), 0);
+    }
+}
+
+#[test]
+fn epilogue_beat3_reflects_tariq_salem_and_amina_flags() {
+    let mut s = GameState::new_run(0, false);
+    s.epilogue_ending = 6;
+    s.tariq = 3; // principled
+    let v_clean = story_engine::epilogue_beat(6, 2, &s);
+    assert_eq!(v_clean.lines()[0], story::EPILOGUE_TARIQ[3][0]);
+    assert_eq!(v_clean.lines()[1], story::EPILOGUE_SALEM[0][0]);
+    assert_eq!(v_clean.lines()[2], story::EPILOGUE_AMINA[0][0]);
+
+    s.tariq = 2; // spy
+    s.flags = story::FLAG_SALEM_ARRESTED | story::FLAG_OPENED_AMINA;
+    let v_dark = story_engine::epilogue_beat(6, 2, &s);
+    assert_eq!(v_dark.lines()[0], story::EPILOGUE_TARIQ[2][0]);
+    assert_eq!(v_dark.lines()[1], story::EPILOGUE_SALEM[1][0]);
+    assert_eq!(v_dark.lines()[2], story::EPILOGUE_AMINA[1][0]);
+    assert_ne!(v_clean.lines(), v_dark.lines());
+
+    // All 5 tariq paths and 2x2 salem/amina combinations fit within MAX_BEAT_LINES.
+    for t in 0..=4u8 {
+        for salem in [false, true] {
+            for amina in [false, true] {
+                let mut st = GameState::new_run(0, false);
+                st.tariq = t;
+                if salem {
+                    st.flags |= story::FLAG_SALEM_ARRESTED;
+                }
+                if amina {
+                    st.flags |= story::FLAG_OPENED_AMINA;
+                }
+                let view = story_engine::epilogue_beat(1, 2, &st);
+                assert!(view.line_count >= 3 && view.line_count <= story::MAX_BEAT_LINES);
+            }
+        }
+    }
+}
+
+#[test]
+fn scene_20_choice_transitions_into_epilogue_then_ending() {
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.start_new_game(&mut app);
+    rt.state.scene = (story::TOTAL_SCENES - 1) as u8;
+    rt.state.sync_scene_meta();
+    rt.state.beat = 0;
+    rt.state.max_beat_reached = 0;
+    rt.state.flags = story::FLAG_TOOK_CAIRO_DEAL; // guarantees ending 5
+    // Sync filtered beats for scene 20 and walk to its last beat.
+    let sc20 = story_engine::current_scene(&rt.state);
+    rt.beats = BeatFilter::for_beats(sc20.beats, &rt.state);
+    rt.state.beat = (rt.beats.len() - 1) as u8;
+    rt.state.max_beat_reached = rt.state.beat as usize;
+    rt.beat_next(&mut app); // finish reveal
+    assert!(rt.choices_visible());
+
+    rt.choose_visible(&mut app, 0);
+    assert_eq!(rt.screen, crate::state::Screen::Game);
+    assert_eq!(rt.state.epilogue_ending, 5);
+    assert_eq!(rt.state.beat, 0);
+}

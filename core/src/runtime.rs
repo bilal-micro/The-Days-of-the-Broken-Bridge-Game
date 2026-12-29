@@ -57,10 +57,6 @@ pub struct Runtime {
     applied_mute: Option<bool>,
 }
 
-fn total_chars(beat: &story::BeatDef) -> usize {
-    beat.lines.iter().map(|line| line.chars().count()).sum()
-}
-
 impl Runtime {
     pub fn new(app: &mut GameApp) -> Self {
         let map = UiMap::build(app);
@@ -92,11 +88,24 @@ impl Runtime {
         }
     }
 
+    pub fn in_epilogue(&self) -> bool {
+        self.state.epilogue_ending != 0
+    }
+
+    pub fn active_beat_count(&self) -> usize {
+        if self.in_epilogue() {
+            story_engine::EPILOGUE_BEATS
+        } else {
+            self.beats.len()
+        }
+    }
+
     pub fn choices_visible(&self) -> bool {
+        let total = self.active_beat_count();
         self.screen == Screen::Game
             && self.reveal_done
-            && self.beats.len() > 0
-            && (self.state.beat as usize) + 1 >= self.beats.len()
+            && total > 0
+            && (self.state.beat as usize) + 1 >= total
     }
 
     #[cfg(test)]
@@ -130,6 +139,13 @@ impl Runtime {
     }
 
     fn rebuild_beats(&mut self) {
+        if self.in_epilogue() {
+            self.state.beat = self
+                .state
+                .beat
+                .min((story_engine::EPILOGUE_BEATS - 1) as u8);
+            return;
+        }
         let scene = story_engine::current_scene(&self.state);
         self.beats = BeatFilter::for_beats(scene.beats, &self.state);
         if self.state.beat as usize >= self.beats.len() {
@@ -138,13 +154,14 @@ impl Runtime {
     }
 
     fn enter_beat(&mut self, app: &mut GameApp, instant: bool) {
-        let scene = story_engine::current_scene(&self.state);
-        let Some(beat) = self.beats.beat_from(scene.beats, self.state.beat as usize) else {
+        let Some(view) =
+            story_engine::active_beat(&self.state, &self.beats, self.state.beat as usize)
+        else {
             return;
         };
         world::set_dialogue_visible(app, true);
-        world::show_portrait(app, beat.portrait, beat.expr);
-        let total = total_chars(beat);
+        world::show_portrait(app, view.portrait, view.expr);
+        let total = view.total_chars();
         self.reveal_ticks = 0;
         self.reveal_done = instant || total == 0;
         if self.reveal_done {
@@ -175,7 +192,7 @@ impl Runtime {
             self.dialogue_dirty = true;
             self.ui_dirty = true;
             self.audio.cue(app, Cue::Advance, self.state.muted);
-        } else if (self.state.beat as usize) + 1 < self.beats.len() {
+        } else if (self.state.beat as usize) + 1 < self.active_beat_count() {
             self.state.beat += 1;
             let already_seen = (self.state.beat as usize) <= self.state.max_beat_reached;
             self.enter_beat(app, already_seen);
@@ -222,10 +239,16 @@ impl Runtime {
         self.screen = Screen::Game;
         world::set_journal_visible(app, false);
         self.rebuild_beats();
-        let scene = story_engine::current_scene(&self.state);
-        world::set_bg(app, scene.bg);
+        if self.in_epilogue() {
+            self.ending = self.state.epilogue_ending;
+            world::set_bg(app, story_engine::ending_def(self.ending).epilogue_bg);
+            self.audio.for_ending();
+        } else {
+            let scene = story_engine::current_scene(&self.state);
+            world::set_bg(app, scene.bg);
+            self.audio.for_scene(self.state.scene as usize);
+        }
         self.enter_beat(app, true);
-        self.audio.for_scene(self.state.scene as usize);
         self.begin_fade(26);
         self.ui_dirty = true;
         true
@@ -242,8 +265,48 @@ impl Runtime {
         self.ui_dirty = true;
     }
 
+    pub fn start_epilogue(&mut self, app: &mut GameApp, number: u8) {
+        self.ending = number;
+        self.state.epilogue_ending = number;
+        self.state.beat = 0;
+        self.state.max_beat_reached = 0;
+        self.screen = Screen::Game;
+        world::set_bg(app, story_engine::ending_def(number).epilogue_bg);
+        self.enter_beat(app, false);
+        self.audio.for_ending();
+        self.audio.cue(app, Cue::Page, self.state.muted);
+        self.begin_fade(34);
+        self.save_active_run(app);
+        self.ui_dirty = true;
+    }
+
+    fn finish_epilogue(&mut self, app: &mut GameApp) {
+        let number = self.state.epilogue_ending.max(self.ending).clamp(1, 6);
+        self.ending = number;
+        self.state.epilogue_ending = 0;
+        self.state.unlocked_endings |= 1 << (number - 1);
+        self.screen = Screen::Ending;
+        world::set_bg(app, story_engine::ending_def(number).bg);
+        world::show_portrait(app, "", 0);
+        world::set_dialogue_visible(app, false);
+        self.has_save = false;
+        storage::clear_save(app);
+        storage::persist_meta(app, &self.meta());
+        self.audio.for_ending();
+        self.audio.cue(app, Cue::Page, self.state.muted);
+        self.begin_fade(36);
+        self.ui_dirty = true;
+    }
+
     pub fn choose_visible(&mut self, app: &mut GameApp, pos: usize) {
         if !self.choices_visible() {
+            return;
+        }
+        if self.in_epilogue() {
+            if pos == 0 {
+                self.audio.cue(app, Cue::Choose, self.state.muted);
+                self.finish_epilogue(app);
+            }
             return;
         }
         self.audio.cue(app, Cue::Choose, self.state.muted);
@@ -259,21 +322,7 @@ impl Runtime {
                 self.save_active_run(app);
                 self.ui_dirty = true;
             }
-            Flow::Ending(number) => {
-                self.ending = number;
-                self.screen = Screen::Ending;
-                let ending = story_engine::ending_def(number);
-                world::set_bg(app, ending.bg);
-                world::show_portrait(app, "", 0);
-                world::set_dialogue_visible(app, false);
-                self.has_save = false;
-                storage::clear_save(app);
-                storage::persist_meta(app, &self.meta());
-                self.audio.for_ending();
-                self.audio.cue(app, Cue::Page, self.state.muted);
-                self.begin_fade(36);
-                self.ui_dirty = true;
-            }
+            Flow::Ending(number) => self.start_epilogue(app, number),
             Flow::Stay => {}
         }
     }
@@ -509,11 +558,12 @@ impl Runtime {
         if tapped {
             self.beat_next(app);
         }
-        let scene = story_engine::current_scene(&self.state);
-        let Some(beat) = self.beats.beat_from(scene.beats, self.state.beat as usize) else {
+        let Some(view) =
+            story_engine::active_beat(&self.state, &self.beats, self.state.beat as usize)
+        else {
             return;
         };
-        let total = total_chars(beat);
+        let total = view.total_chars();
         if !self.reveal_done {
             self.reveal_ticks = self.reveal_ticks.saturating_add(1);
             if self.reveal_ticks.is_multiple_of(3) {
@@ -529,17 +579,12 @@ impl Runtime {
             self.dialogue_dirty = true;
         }
         if self.dialogue_dirty {
-            let speaker = if beat.speaker.is_empty() {
-                scene.title
-            } else {
-                story::character_name(beat.speaker)
-            };
             let budget = if self.reveal_done {
                 None
             } else {
                 Some((self.reveal_ticks as usize) * REVEAL_SPEED)
             };
-            world::apply_dialogue(app, speaker, beat.lines, budget, "");
+            world::apply_dialogue(app, view.speaker_label, view.lines(), budget, "");
             self.dialogue_dirty = false;
         }
     }
