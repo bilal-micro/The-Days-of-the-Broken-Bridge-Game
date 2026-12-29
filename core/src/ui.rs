@@ -331,6 +331,7 @@ fn sync_ending(app: &mut GameApp, rt: &Runtime) {
             world::apply_ending_summary_page(
                 app,
                 rt.ending,
+                rt.state.tariq,
                 rt.state.unlocked_count(),
                 rt.font_scale_pct,
             );

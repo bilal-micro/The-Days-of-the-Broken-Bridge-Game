@@ -803,6 +803,7 @@ fn clear_notebook_slots(app: &mut GameApp, hdr_size: f32, body_size: f32) {
 pub fn apply_ending_summary_page(
     app: &mut GameApp,
     ending_num: u8,
+    tariq_state: u8,
     unlocked_count: u8,
     font_scale_pct: u8,
 ) {
@@ -868,7 +869,8 @@ pub fn apply_ending_summary_page(
     );
     y += hdr_gap;
 
-    for line in rtl::wrap_rtl_for_width(ending.tariq_logical, NOTEBOOK_MAX_WIDTH, body_size) {
+    let tariq_fate = story::EPILOGUE_TARIQ[(tariq_state as usize).min(4)];
+    for line in rtl::wrap_rtl_for_width(tariq_fate, NOTEBOOK_MAX_WIDTH, body_size) {
         if slot >= ENTITY_JOURNAL_BODIES.len() {
             break;
         }

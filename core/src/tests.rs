@@ -1453,18 +1453,20 @@ fn axis_terminology_glossary_and_unified_parchment_pages_at_130() {
             }
             total += lines.len();
         }
-        let t_lines = wrap_rtl_for_width(def.tariq_logical, NOTEBOOK_MAX_WIDTH, e_sz);
-        for line in &t_lines {
+        for (t_idx, fate) in story::EPILOGUE_TARIQ.iter().enumerate() {
+            let t_lines = wrap_rtl_for_width(fate, NOTEBOOK_MAX_WIDTH, e_sz);
+            for line in &t_lines {
+                assert!(
+                    measure_px(line, e_sz) <= NOTEBOOK_MAX_WIDTH,
+                    "ending {n} dynamic tariq[{t_idx}] overflow"
+                );
+            }
             assert!(
-                measure_px(line, e_sz) <= NOTEBOOK_MAX_WIDTH,
-                "ending {n} tariq overflow"
+                total + t_lines.len() <= ENTITY_JOURNAL_BODIES.len(),
+                "ending {n} with tariq[{t_idx}] needed {} slots (> 12) at 130%",
+                total + t_lines.len()
             );
         }
-        total += t_lines.len();
-        assert!(
-            total <= ENTITY_JOURNAL_BODIES.len(),
-            "ending {n} needed {total} slots (> 12) at 130%"
-        );
     }
 
     // About page fits in 12 slots & NOTEBOOK_MAX_WIDTH at font_scale = 130.
@@ -2016,4 +2018,66 @@ fn notifications_counters_toast_and_fresh_badges_work_end_to_end() {
         visible_lines >= 2,
         "expected person + journal lines visible"
     );
+}
+
+#[test]
+fn ending_page1_tariq_fate_matches_epilogue_beat3() {
+    use crate::rtl::wrap_rtl_for_width;
+    use crate::runtime::Runtime;
+    use crate::world::{ENDING_BODY_BASE_SIZE, ENTITY_JOURNAL_BODIES, NOTEBOOK_MAX_WIDTH};
+
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = Runtime::new(&mut app);
+    let mut s = GameState::new_run(0, false);
+    s.epilogue_ending = 1; // static ending_01.tariq says fired
+    s.tariq = 3; // principled -> contradicts static ending_01.tariq
+    rt.state = s;
+    rt.ending = 1;
+    rt.ending_page = 0;
+    rt.screen = crate::state::Screen::Ending;
+
+    crate::ui::sync(&mut app, &rt);
+    let ep_view = story_engine::epilogue_beat(1, 2, &rt.state);
+    let expected_lines = wrap_rtl_for_width(
+        ep_view.paragraphs()[0],
+        NOTEBOOK_MAX_WIDTH,
+        ENDING_BODY_BASE_SIZE,
+    );
+    assert_eq!(ep_view.paragraphs()[0], story::EPILOGUE_TARIQ[3]);
+
+    let rendered: Vec<String> = ENTITY_JOURNAL_BODIES
+        .iter()
+        .filter_map(|&id| {
+            let t = app.world().get::<&TextMsdf>(StableId::new(id)).unwrap();
+            (t.color[3] > 0.1).then(|| t.text.clone())
+        })
+        .collect();
+    for line in &expected_lines {
+        assert!(
+            rendered.contains(line),
+            "Ending Page 1 missing dynamic EPILOGUE_TARIQ[3] line {line:?}; got {rendered:?}"
+        );
+    }
+
+    // Switching tariq state updates Ending Page 1 immediately.
+    rt.state.tariq = 2; // spy
+    crate::ui::sync(&mut app, &rt);
+    let spy_lines = wrap_rtl_for_width(
+        story::EPILOGUE_TARIQ[2],
+        NOTEBOOK_MAX_WIDTH,
+        ENDING_BODY_BASE_SIZE,
+    );
+    let rendered_spy: Vec<String> = ENTITY_JOURNAL_BODIES
+        .iter()
+        .filter_map(|&id| {
+            let t = app.world().get::<&TextMsdf>(StableId::new(id)).unwrap();
+            (t.color[3] > 0.1).then(|| t.text.clone())
+        })
+        .collect();
+    for line in &spy_lines {
+        assert!(
+            rendered_spy.contains(line),
+            "Ending Page 1 missing dynamic EPILOGUE_TARIQ[2] line {line:?}"
+        );
+    }
 }
