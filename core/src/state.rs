@@ -83,6 +83,8 @@ pub struct GameState {
     pub flags: u16,
     pub journal: Vec<u8>,
     pub character_updates: [u8; 7],
+    pub unread_journal: u8,
+    pub unread_persons_mask: u8,
     pub threshold_mask: u8,
     pub history: Vec<u16>,
     pub unlocked_endings: u8,
@@ -111,6 +113,8 @@ impl GameState {
             flags: 0,
             journal: Vec::new(),
             character_updates: [0; 7],
+            unread_journal: 0,
+            unread_persons_mask: 0,
             threshold_mask: 0,
             history: Vec::new(),
             unlocked_endings,
@@ -143,8 +147,14 @@ impl GameState {
         if self.epilogue_ending > 6 {
             self.epilogue_ending = 0;
         }
+        self.unread_journal = self.unread_journal.min(self.journal.len() as u8);
+        self.unread_persons_mask &= 0x7f;
         self.sync_scene_meta();
         true
+    }
+
+    pub fn unread_persons_count(&self) -> u8 {
+        (self.unread_persons_mask & 0x7f).count_ones() as u8
     }
 
     pub fn reset_run(&mut self) {
@@ -171,20 +181,33 @@ impl GameState {
         self.flags = (self.flags | fx.set_flags) & !fx.clear_flags;
     }
 
+    #[cfg(test)]
     pub fn push_journal(&mut self, id: u8) {
+        let _ = self.push_journal_tracked(id);
+    }
+
+    pub fn push_journal_tracked(&mut self, id: u8) -> bool {
         if id == 0 || self.journal.last() == Some(&id) {
-            return;
+            return false;
         }
         if self.journal.len() >= MAX_JOURNAL {
             self.journal.remove(0);
         }
         self.journal.push(id);
+        self.unread_journal = self.unread_journal.saturating_add(1).min(MAX_JOURNAL as u8);
+        true
     }
 
     /// Apply a choice atomically: effects, journal entry, character updates, threshold reflections.
+    #[cfg(test)]
     pub fn apply_choice(&mut self, choice: &story::ChoiceDef) {
+        let _ = self.apply_choice_with_counts(choice);
+    }
+
+    /// Apply a choice and return how many new journal entries were appended.
+    pub fn apply_choice_with_counts(&mut self, choice: &story::ChoiceDef) -> u8 {
         self.apply_effects(&choice.effects);
-        self.push_journal(choice.journal);
+        let mut added = u8::from(self.push_journal_tracked(choice.journal));
         for &(npc_idx, note_id) in choice.char_updates {
             if let Some(slot) = self.character_updates.get_mut(npc_idx as usize) {
                 *slot = note_id;
@@ -195,8 +218,9 @@ impl GameState {
                 break;
             };
             self.threshold_mask |= bit;
-            self.push_journal(journal);
+            added = added.saturating_add(u8::from(self.push_journal_tracked(journal)));
         }
+        added
     }
 
     pub fn record_choice(&mut self, scene: u8, choice: u8) {

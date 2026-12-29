@@ -1797,3 +1797,223 @@ fn scene_15_escape_night_exits_immediately_to_ending_4() {
         assert_eq!(rt.ending_page, expected_page);
     }
 }
+
+#[test]
+fn notifications_counters_toast_and_fresh_badges_work_end_to_end() {
+    use crate::world::{
+        ENTITY_AXIS_STATES, ENTITY_NOTIFY_ACCENT, ENTITY_NOTIFY_BG, ENTITY_NOTIFY_LINES,
+        format_journal_notify, format_person_notify,
+    };
+    let find_id = |app: &GameApp, target: &str| {
+        crate::ui::UiMap::build(app)
+            .pairs
+            .into_iter()
+            .find(|(n, _)| *n == target)
+            .unwrap()
+            .1
+    };
+
+    // 1. All notification & badge glyphs exist in baked MSDF font.
+    let samples = [
+        story::UI_BADGE_NEW.to_owned(),
+        format_person_notify(0b000_0001),
+        format_person_notify(0b000_1111),
+        format_journal_notify(1),
+        format_journal_notify(2),
+        format!("4 :{}", story::UI_CHARACTERS_BTN),
+        format!("2 :{}", story::UI_JOURNAL_BTN),
+    ];
+    for s in &samples {
+        for ch in s.chars() {
+            assert!(
+                story::GLYPH_ADVANCES
+                    .binary_search_by_key(&ch, |&(c, _)| c)
+                    .is_ok(),
+                "missing MSDF glyph U+{:04X} ({ch:?}) in {s:?}",
+                ch as u32
+            );
+        }
+    }
+
+    // 2. Old saves without unread fields deserialize cleanly with defaults (0, 0).
+    let mut legacy = serde_json::to_value(GameState::new_run(0, false)).unwrap();
+    legacy.as_object_mut().unwrap().remove("unread_journal");
+    legacy
+        .as_object_mut()
+        .unwrap()
+        .remove("unread_persons_mask");
+    let loaded: GameState = serde_json::from_value(legacy).unwrap();
+    assert_eq!(loaded.unread_journal, 0);
+    assert_eq!(loaded.unread_persons_mask, 0);
+
+    // 3. Scene 13 Mansour rollback must NOT flag Mansour when ruler != 2.
+    let mansour_idx = story::CHARACTER_DOSSIER
+        .iter()
+        .position(|c| c.id == "mansour")
+        .unwrap();
+    let mut s13 = GameState::new_run(0, false);
+    s13.scene = 12;
+    s13.ruler = 1; // Kamal rules, not Mansour -> main branch, Mansour rolled back
+    let out = story_engine::choose_with_outcome(&mut s13, 0);
+    assert_eq!(out.updated_npcs_mask & (1 << mansour_idx), 0);
+    assert_eq!(s13.unread_persons_mask & (1 << mansour_idx), 0);
+
+    // 4. Full runtime flow: Scene 1 choice -> toast visible -> fade out -> counters persist -> open clears & marks fresh.
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.start_new_game(&mut app);
+    rt.state.beat = (rt.beats.len() - 1) as u8;
+    rt.state.max_beat_reached = rt.state.beat as usize;
+    rt.beat_next(&mut app);
+    assert!(rt.choices_visible());
+    rt.choose_visible(&mut app, 0); // Scene 1 choice 0 updates kamal + writes j_s1_1
+    rt.tick(&mut app);
+
+    assert!(rt.state.unread_journal >= 1);
+    assert!(rt.state.unread_persons_count() >= 1);
+    assert!(rt.notify_ticks > 0);
+    assert!(
+        app.world()
+            .get::<&ShapeSdf>(StableId::new(ENTITY_NOTIFY_BG))
+            .unwrap()
+            .fill[3]
+            > 0.9,
+        "toast bg must be visible after choice"
+    );
+    assert!(
+        app.world()
+            .get::<&ShapeSdf>(StableId::new(ENTITY_NOTIFY_ACCENT))
+            .unwrap()
+            .fill[3]
+            > 0.9,
+        "toast accent must be visible"
+    );
+    assert!(
+        app.world()
+            .get::<&TextMsdf>(StableId::new(ENTITY_NOTIFY_LINES[0]))
+            .unwrap()
+            .color[3]
+            > 0.9,
+        "toast line 1 must be visible"
+    );
+
+    // Save/load preserves unread counts.
+    let saved = storage::decode_save(&storage::encode_save(&rt.state).unwrap()).unwrap();
+    assert_eq!(saved.unread_journal, rt.state.unread_journal);
+    assert_eq!(saved.unread_persons_mask, rt.state.unread_persons_mask);
+
+    // Deterministic fade and expiry (no wall clock).
+    rt.notify_ticks = crate::runtime::NOTIFY_FADE_TICKS / 2;
+    rt.tick(&mut app);
+    let mid_alpha = app
+        .world()
+        .get::<&ShapeSdf>(StableId::new(ENTITY_NOTIFY_BG))
+        .unwrap()
+        .fill[3];
+    assert!(
+        mid_alpha > 0.1 && mid_alpha < 0.9,
+        "mid fade alpha={mid_alpha}"
+    );
+    rt.notify_ticks = 1;
+    rt.tick(&mut app);
+    assert_eq!(rt.notify_ticks, 0);
+    assert_eq!(
+        app.world()
+            .get::<&ShapeSdf>(StableId::new(ENTITY_NOTIFY_BG))
+            .unwrap()
+            .fill[3],
+        0.0
+    );
+
+    // Open Journal -> clears unread_journal, shows `جديد` badge opposite newest entry.
+    let journal_btn = find_id(&app, "journal_btn");
+    let journal_close = find_id(&app, "journal_close_btn");
+    app.ui_events_mut().clear();
+    app.ui_events_mut().push(WidgetEvent::Click {
+        widget: journal_btn,
+    });
+    rt.tick(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::Journal);
+    assert_eq!(rt.state.unread_journal, 0);
+    {
+        let j_badge = app
+            .world()
+            .get::<&TextMsdf>(StableId::new(ENTITY_AXIS_STATES[0]))
+            .unwrap();
+        assert_eq!(j_badge.text, story::UI_BADGE_NEW);
+        assert!(j_badge.color[3] > 0.9);
+    }
+    app.ui_events_mut().clear();
+    app.ui_events_mut().push(WidgetEvent::Click {
+        widget: journal_close,
+    });
+    rt.tick(&mut app);
+    assert_eq!(rt.journal_fresh_count, 0);
+
+    // Open Dossier with a Page-2 NPC (tariq = index 6) updated -> badge appears on Page 2.
+    let tariq_idx = story::CHARACTER_DOSSIER
+        .iter()
+        .position(|c| c.id == "tariq")
+        .unwrap();
+    rt.state.unread_persons_mask = 1 << tariq_idx;
+    let chars_btn = find_id(&app, "characters_btn");
+    let dossier_next = find_id(&app, "dossier_next_btn");
+    let dossier_close = find_id(&app, "dossier_close_btn");
+    app.ui_events_mut().clear();
+    app.ui_events_mut()
+        .push(WidgetEvent::Click { widget: chars_btn });
+    rt.tick(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::Dossier);
+    assert_eq!(rt.state.unread_persons_mask, 0);
+    // Flip to Page 2 (shows indices 4, 5, 6 -> tariq is card_idx 2)
+    app.ui_events_mut().clear();
+    app.ui_events_mut().push(WidgetEvent::Click {
+        widget: dossier_next,
+    });
+    rt.tick(&mut app);
+    {
+        let d_badge = app
+            .world()
+            .get::<&TextMsdf>(StableId::new(ENTITY_AXIS_STATES[2]))
+            .unwrap();
+        assert_eq!(d_badge.text, story::UI_BADGE_NEW);
+        assert!(d_badge.color[3] > 0.9);
+    }
+    app.ui_events_mut().clear();
+    app.ui_events_mut().push(WidgetEvent::Click {
+        widget: dossier_close,
+    });
+    rt.tick(&mut app);
+    assert_eq!(rt.dossier_fresh_mask, 0);
+
+    // 5. Max stress test at font_scale = 130 with 4 NPCs + 2 journal entries stays above portraits (y < 447).
+    crate::world::apply_notify_toast(&mut app, 2, 0b000_1111, 130, 1.0);
+    let bg_tr = app
+        .world()
+        .get::<&Transform>(StableId::new(ENTITY_NOTIFY_BG))
+        .unwrap();
+    let bg_sh = app
+        .world()
+        .get::<&ShapeSdf>(StableId::new(ENTITY_NOTIFY_BG))
+        .unwrap();
+    let bottom = bg_tr.y + bg_sh.size[1] * 0.5;
+    assert!(
+        bottom < 440.0,
+        "toast bottom {bottom} must stay above portrait top (~447)"
+    );
+    assert!(
+        bg_tr.y - bg_sh.size[1] * 0.5 >= 170.0,
+        "toast top must stay below top_bar (164)"
+    );
+    let mut visible_lines = 0usize;
+    for &id in &ENTITY_NOTIFY_LINES {
+        let t = app.world().get::<&TextMsdf>(StableId::new(id)).unwrap();
+        if t.color[3] > 0.1 {
+            visible_lines += 1;
+        }
+    }
+    assert!(
+        visible_lines >= 2,
+        "expected person + journal lines visible"
+    );
+}

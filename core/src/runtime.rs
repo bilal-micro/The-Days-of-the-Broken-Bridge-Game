@@ -10,6 +10,8 @@ use crate::ui::UiMap;
 use crate::world;
 
 pub const REVEAL_SPEED: usize = 2;
+pub const NOTIFY_TICKS: u16 = 270;
+pub const NOTIFY_FADE_TICKS: u16 = 36;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Action {
@@ -48,6 +50,11 @@ pub struct Runtime {
     pub ending_page: u8,
     pub journal_page: usize,
     pub dossier_page: usize,
+    pub notify_ticks: u16,
+    pub notify_journal_count: u8,
+    pub notify_persons_mask: u8,
+    pub journal_fresh_count: usize,
+    pub dossier_fresh_mask: u8,
     pub ui_dirty: bool,
     widget_ids: Vec<(&'static str, u16)>,
     reveal_ticks: u16,
@@ -80,6 +87,11 @@ impl Runtime {
             ending_page: 0,
             journal_page: 0,
             dossier_page: 0,
+            notify_ticks: 0,
+            notify_journal_count: 0,
+            notify_persons_mask: 0,
+            journal_fresh_count: 0,
+            dossier_fresh_mask: 0,
             ui_dirty: true,
             widget_ids: map.pairs,
             reveal_ticks: 0,
@@ -120,6 +132,33 @@ impl Runtime {
     #[cfg(test)]
     pub fn reveal_done(&self) -> bool {
         self.reveal_done
+    }
+
+    pub fn notify_alpha(&self) -> f32 {
+        if self.notify_ticks == 0 {
+            0.0
+        } else if self.notify_ticks <= NOTIFY_FADE_TICKS {
+            self.notify_ticks as f32 / NOTIFY_FADE_TICKS as f32
+        } else {
+            1.0
+        }
+    }
+
+    fn trigger_notify(&mut self, journal_added: u8, persons_mask: u8) {
+        let mask = persons_mask & 0x7f;
+        if journal_added == 0 && mask == 0 {
+            return;
+        }
+        self.notify_journal_count = journal_added;
+        self.notify_persons_mask = mask;
+        self.notify_ticks = NOTIFY_TICKS;
+    }
+
+    fn clear_notify(&mut self, app: &mut GameApp) {
+        self.notify_ticks = 0;
+        self.notify_journal_count = 0;
+        self.notify_persons_mask = 0;
+        world::hide_notify(app);
     }
 
     fn mark_beat_reached(&mut self) -> bool {
@@ -215,6 +254,9 @@ impl Runtime {
     pub fn start_new_game(&mut self, app: &mut GameApp) {
         self.run_started = true;
         self.state.reset_run();
+        self.journal_fresh_count = 0;
+        self.dossier_fresh_mask = 0;
+        self.clear_notify(app);
         self.state.sync_scene_meta();
         self.screen = Screen::Game;
         self.state.scene = 0;
@@ -247,6 +289,9 @@ impl Runtime {
         self.state.sync_scene_meta();
         self.run_started = true;
         self.has_save = true;
+        self.journal_fresh_count = 0;
+        self.dossier_fresh_mask = 0;
+        self.clear_notify(app);
         self.screen = Screen::Game;
         world::set_journal_visible(app, false);
         self.rebuild_beats();
@@ -277,6 +322,9 @@ impl Runtime {
     fn show_title(&mut self, app: &mut GameApp) {
         self.screen = Screen::Title;
         self.ending_page = 0;
+        self.journal_fresh_count = 0;
+        self.dossier_fresh_mask = 0;
+        self.clear_notify(app);
         world::set_journal_visible(app, false);
         world::set_bg(app, "bg_station_rain");
         world::show_portrait(app, "", 0);
@@ -308,6 +356,9 @@ impl Runtime {
         self.state.epilogue_ending = 0;
         self.state.unlocked_endings |= 1 << (number - 1);
         self.screen = Screen::Ending;
+        self.journal_fresh_count = 0;
+        self.dossier_fresh_mask = 0;
+        self.clear_notify(app);
         world::set_journal_visible(app, false);
         world::set_bg(app, story_engine::ending_def(number).bg);
         world::show_portrait(app, "", 0);
@@ -333,8 +384,10 @@ impl Runtime {
             return;
         }
         self.audio.cue(app, Cue::Choose, self.state.muted);
-        match story_engine::choose(&mut self.state, pos) {
+        let outcome = story_engine::choose_with_outcome(&mut self.state, pos);
+        match outcome.flow {
             Flow::NextScene => {
+                self.trigger_notify(outcome.journal_added, outcome.updated_npcs_mask);
                 self.rebuild_beats();
                 let scene = story_engine::current_scene(&self.state);
                 world::set_bg(app, scene.bg);
@@ -345,7 +398,10 @@ impl Runtime {
                 self.save_active_run(app);
                 self.ui_dirty = true;
             }
-            Flow::Ending(number) => self.start_epilogue(app, number),
+            Flow::Ending(number) => {
+                self.trigger_notify(outcome.journal_added, outcome.updated_npcs_mask);
+                self.start_epilogue(app, number);
+            }
             Flow::Stay => {}
         }
     }
@@ -355,6 +411,12 @@ impl Runtime {
             self.foreground = Screen::Game;
             self.screen = Screen::Dossier;
             self.dossier_page = 0;
+            self.dossier_fresh_mask = self.state.unread_persons_mask;
+            if self.state.unread_persons_mask != 0 {
+                self.state.unread_persons_mask = 0;
+                self.save_active_run(app);
+            }
+            self.clear_notify(app);
             world::set_dialogue_visible(app, false);
             world::set_journal_visible(app, true);
             self.audio.cue(app, Cue::Page, self.state.muted);
@@ -364,6 +426,7 @@ impl Runtime {
 
     pub fn close_dossier(&mut self, app: &mut GameApp) {
         if self.screen == Screen::Dossier {
+            self.dossier_fresh_mask = 0;
             self.screen = self.foreground;
             world::set_journal_visible(app, false);
             world::set_dialogue_visible(app, true);
@@ -408,6 +471,16 @@ impl Runtime {
                     self.foreground = Screen::Game;
                     self.screen = Screen::Journal;
                     self.journal_page = 0;
+                    self.journal_fresh_count = self
+                        .state
+                        .journal
+                        .len()
+                        .min(self.state.unread_journal as usize);
+                    if self.state.unread_journal != 0 {
+                        self.state.unread_journal = 0;
+                        self.save_active_run(app);
+                    }
+                    self.clear_notify(app);
                     world::set_dialogue_visible(app, false);
                     world::set_journal_visible(app, true);
                     self.audio.cue(app, Cue::Page, self.state.muted);
@@ -416,6 +489,7 @@ impl Runtime {
             }
             Action::JournalClose => {
                 if self.screen == Screen::Journal {
+                    self.journal_fresh_count = 0;
                     self.screen = self.foreground;
                     world::set_journal_visible(app, false);
                     world::set_dialogue_visible(app, true);
@@ -679,6 +753,24 @@ impl Runtime {
         }
     }
 
+    fn update_notify(&mut self, app: &mut GameApp) {
+        if self.screen != Screen::Game || self.notify_ticks == 0 {
+            return;
+        }
+        self.notify_ticks -= 1;
+        if self.notify_ticks == 0 {
+            self.clear_notify(app);
+        } else if self.notify_ticks <= NOTIFY_FADE_TICKS {
+            world::apply_notify_toast(
+                app,
+                self.notify_journal_count,
+                self.notify_persons_mask,
+                self.font_scale_pct,
+                self.notify_alpha(),
+            );
+        }
+    }
+
     pub fn tick(&mut self, app: &mut GameApp) {
         self.absorb_storage(app);
         let clicked = self.handle_clicks(app);
@@ -695,6 +787,7 @@ impl Runtime {
             self.update_game(app, tapped);
         }
         self.update_fade(app);
+        self.update_notify(app);
         if self.applied_mute != Some(self.state.muted) {
             crate::audio::set_muted(app, self.state.muted);
             self.applied_mute = Some(self.state.muted);

@@ -34,6 +34,7 @@ impl GamePlugin for DaysOfTheBrokenBridge {
         // The authored scene opens on the title screen: hide gameplay world
         // layers immediately so tick-0 snapshots are already clean.
         world::set_dialogue_visible(app, false);
+        world::hide_notify(app);
         world::show_portrait(app, "", 0);
         world::fade_overlay(app, 0.0);
 

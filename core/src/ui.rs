@@ -132,6 +132,7 @@ pub fn sync(app: &mut GameApp, rt: &Runtime) {
     app.ui_set_visible("ending_screen", in_ending);
     match rt.screen {
         Screen::Title => {
+            world::hide_notify(app);
             app.ui_set_disabled("continue_btn", !rt.has_save);
             let font_label = format!("{} :ﻂﺨﻟﺍ ﻢﺠﺣ", rt.font_scale_pct);
             app.ui_set_label("font_size_label", &font_label);
@@ -141,14 +142,47 @@ pub fn sync(app: &mut GameApp, rt: &Runtime) {
             app.ui_set_disabled("font_inc_btn", rt.font_scale_pct >= max_scale);
         }
         Screen::Game => sync_game(app, rt),
-        Screen::Journal => sync_journal(app, rt),
-        Screen::Dossier => sync_dossier(app, rt),
-        Screen::About => world::apply_about_page(app, rt.font_scale_pct),
-        Screen::Ending => sync_ending(app, rt),
+        Screen::Journal => {
+            world::hide_notify(app);
+            sync_journal(app, rt);
+        }
+        Screen::Dossier => {
+            world::hide_notify(app);
+            sync_dossier(app, rt);
+        }
+        Screen::About => {
+            world::hide_notify(app);
+            world::apply_about_page(app, rt.font_scale_pct);
+        }
+        Screen::Ending => {
+            world::hide_notify(app);
+            sync_ending(app, rt);
+        }
     }
 }
 
 fn sync_game(app: &mut GameApp, rt: &Runtime) {
+    let unread_p = rt.state.unread_persons_count();
+    let chars_label = if unread_p > 0 {
+        format!("{unread_p} :{}", story::UI_CHARACTERS_BTN)
+    } else {
+        story::UI_CHARACTERS_BTN.to_owned()
+    };
+    app.ui_set_label("characters_btn", &chars_label);
+    let unread_j = rt.state.unread_journal;
+    let journal_label = if unread_j > 0 {
+        format!("{unread_j} :{}", story::UI_JOURNAL_BTN)
+    } else {
+        story::UI_JOURNAL_BTN.to_owned()
+    };
+    app.ui_set_label("journal_btn", &journal_label);
+    world::apply_notify_toast(
+        app,
+        rt.notify_journal_count,
+        rt.notify_persons_mask,
+        rt.font_scale_pct,
+        rt.notify_alpha(),
+    );
     let in_epilogue = rt.in_epilogue();
     app.ui_set_label(
         "mute_btn",
@@ -248,6 +282,7 @@ fn sync_journal(app: &mut GameApp, rt: &Runtime) {
         page,
         rt.font_scale_pct,
         story::UI_JOURNAL_EMPTY,
+        rt.journal_fresh_count,
     );
     app.ui_set_label(
         "journal_page_label",
@@ -261,7 +296,13 @@ fn sync_dossier(app: &mut GameApp, rt: &Runtime) {
     let per_page = world::dossier_per_page(rt.font_scale_pct);
     let total_pages = story::DOSSIER_COUNT.div_ceil(per_page).max(1);
     let page = rt.dossier_page.min(total_pages - 1);
-    world::apply_dossier_page(app, &rt.state.character_updates, page, rt.font_scale_pct);
+    world::apply_dossier_page(
+        app,
+        &rt.state.character_updates,
+        page,
+        rt.font_scale_pct,
+        rt.dossier_fresh_mask,
+    );
     app.ui_set_label(
         "dossier_page_label",
         story::journal_page_label(page + 1, total_pages),

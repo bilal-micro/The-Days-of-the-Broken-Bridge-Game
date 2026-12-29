@@ -163,52 +163,94 @@ pub enum Flow {
     Ending(u8),
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ChoiceOutcome {
+    pub flow: Flow,
+    pub journal_added: u8,
+    pub updated_npcs_mask: u8,
+}
+
 /// Resolve a visible choice slot (0-based among currently shown choices).
+#[cfg(test)]
 pub fn choose(state: &mut GameState, choice_pos: usize) -> Flow {
+    choose_with_outcome(state, choice_pos).flow
+}
+
+/// Resolve a visible choice slot and report actual journal entries and NPCs updated.
+pub fn choose_with_outcome(state: &mut GameState, choice_pos: usize) -> ChoiceOutcome {
+    let stay = ChoiceOutcome {
+        flow: Flow::Stay,
+        journal_added: 0,
+        updated_npcs_mask: 0,
+    };
     let scene_idx = state.scene as usize;
     if scene_idx >= story::TOTAL_SCENES {
-        return Flow::Stay;
+        return stay;
     }
     let scene = current_scene(state);
     let visible = visible_choices(scene.choices, state);
     let Some(Some(orig)) = visible.get(choice_pos).copied() else {
-        return Flow::Stay;
+        return stay;
     };
     let Some(choice) = scene.choices.get(orig) else {
-        return Flow::Stay;
+        return stay;
     };
     let mansour_idx = story::CHARACTER_DOSSIER
         .iter()
         .position(|c| c.id == "mansour");
-    let prev_mansour_note = mansour_idx.map(|i| state.character_updates[i]);
+    let prev_chars = state.character_updates;
     state.record_choice(scene_idx as u8, orig as u8);
-    state.apply_choice(choice);
+    let journal_added = state.apply_choice_with_counts(choice);
     // In Scene 13 (main branch), cn_mansour_s13_press only applies when Mansour actually rules.
     if scene_idx == 12
         && !scene.is_alt
         && state.ruler != 2
-        && let (Some(i), Some(prev)) = (mansour_idx, prev_mansour_note)
+        && let Some(i) = mansour_idx
     {
-        state.character_updates[i] = prev;
+        state.character_updates[i] = prev_chars[i];
     }
+    let mut updated_npcs_mask = 0u8;
+    for (i, (&after, &before)) in state
+        .character_updates
+        .iter()
+        .zip(prev_chars.iter())
+        .enumerate()
+    {
+        if after != before && i < 7 {
+            updated_npcs_mask |= 1 << i;
+        }
+    }
+    state.unread_persons_mask |= updated_npcs_mask;
     if scene_idx == 15 && scene.is_alt {
         state.flags |= story::FLAG_SAVED_PEOPLE_FIRE | story::FLAG_S16_PREVENTED;
     }
     // Immediate early exit when the player boards the night boat at Scene 15.
     if scene_idx == 14 && state.flag(story::FLAG_ESCAPE_NIGHT) {
         state.unlocked_endings |= 1 << 3;
-        return Flow::Ending(4);
+        return ChoiceOutcome {
+            flow: Flow::Ending(4),
+            journal_added,
+            updated_npcs_mask,
+        };
     }
     if scene.ending_trigger || scene_idx + 1 >= story::TOTAL_SCENES {
         let ending = state.resolve_ending();
         state.unlocked_endings |= 1 << (ending - 1);
-        return Flow::Ending(ending);
+        return ChoiceOutcome {
+            flow: Flow::Ending(ending),
+            journal_added,
+            updated_npcs_mask,
+        };
     }
     state.scene = (scene_idx + 1) as u8;
     state.sync_scene_meta();
     state.beat = 0;
     state.max_beat_reached = 0;
-    Flow::NextScene
+    ChoiceOutcome {
+        flow: Flow::NextScene,
+        journal_added,
+        updated_npcs_mask,
+    }
 }
 
 pub fn ending_def(number: u8) -> &'static story::EndingDef {

@@ -26,6 +26,14 @@ pub const ENTITY_AXIS_STATES: [u64; 4] = [76, 77, 78, 79];
 pub const ENTITY_AXIS_TRACKS: [u64; 4] = [80, 81, 82, 83];
 pub const ENTITY_AXIS_FILLS: [u64; 4] = [84, 85, 86, 87];
 pub const ENTITY_AXIS_TICKS: [u64; 4] = [88, 89, 90, 91];
+pub const ENTITY_NOTIFY_BG: u64 = 92;
+pub const ENTITY_NOTIFY_ACCENT: u64 = 93;
+pub const ENTITY_NOTIFY_LINES: [u64; 3] = [94, 95, 96];
+pub const NOTIFY_CARD_TOP: f32 = 186.0;
+pub const NOTIFY_MAX_WIDTH: f32 = 880.0;
+pub const NOTIFY_TEXT_X: f32 = 982.0;
+pub const NOTIFY_LINE1_BASE_SIZE: f32 = 30.0;
+pub const NOTIFY_LINE2_BASE_SIZE: f32 = 28.0;
 pub const JOURNAL_PER_PAGE: usize = 4;
 pub const DIALOGUE_TEXT_X: f32 = 992.0;
 pub const DIALOGUE_MAX_WIDTH: f32 = 896.0;
@@ -402,6 +410,7 @@ pub fn apply_journal_page(
     page: usize,
     font_scale_pct: u8,
     empty_text: &str,
+    fresh_count: usize,
 ) {
     set_journal_visible(app, true);
     hide_axis_analysis(app);
@@ -465,6 +474,23 @@ pub fn apply_journal_page(
             tr.y = y;
         }
         set_text(app, hdr_id, entry.header, COL_SPEAKER);
+        if start + idx < fresh_count && idx < ENTITY_AXIS_STATES.len() {
+            let badge_id = ENTITY_AXIS_STATES[idx];
+            if let Ok(mut t) = app
+                .world_mut()
+                .get::<&mut TextMsdf>(StableId::new(badge_id))
+            {
+                t.size = AXIS_STATE_BASE_SIZE * s;
+            }
+            if let Ok(mut tr) = app
+                .world_mut()
+                .get::<&mut Transform>(StableId::new(badge_id))
+            {
+                tr.x = 100.0;
+                tr.y = y;
+            }
+            set_text(app, badge_id, story::UI_BADGE_NEW, COL_POS);
+        }
         y += hdr_gap;
 
         let lines = rtl::wrap_rtl_for_width(entry.text, NOTEBOOK_MAX_WIDTH, body_size);
@@ -498,7 +524,13 @@ pub fn apply_journal_page(
 
 /// Render NPC dossier cards inside the shared parchment frame:
 /// 4 cards/page at <= 100%, dynamically switching to 3 cards/page at >= 115%.
-pub fn apply_dossier_page(app: &mut GameApp, updates: &[u8; 7], page: usize, font_scale_pct: u8) {
+pub fn apply_dossier_page(
+    app: &mut GameApp,
+    updates: &[u8; 7],
+    page: usize,
+    font_scale_pct: u8,
+    fresh_mask: u8,
+) {
     set_journal_visible(app, true);
     hide_axis_analysis(app);
     let per_page = dossier_per_page(font_scale_pct);
@@ -540,6 +572,23 @@ pub fn apply_dossier_page(app: &mut GameApp, updates: &[u8; 7], page: usize, fon
             tr.y = y;
         }
         set_text(app, hdr_id, def.header, COL_SPEAKER);
+        if (fresh_mask & (1 << npc_idx)) != 0 && card_idx < ENTITY_AXIS_STATES.len() {
+            let badge_id = ENTITY_AXIS_STATES[card_idx];
+            if let Ok(mut t) = app
+                .world_mut()
+                .get::<&mut TextMsdf>(StableId::new(badge_id))
+            {
+                t.size = AXIS_STATE_BASE_SIZE * s;
+            }
+            if let Ok(mut tr) = app
+                .world_mut()
+                .get::<&mut Transform>(StableId::new(badge_id))
+            {
+                tr.x = 100.0;
+                tr.y = y;
+            }
+            set_text(app, badge_id, story::UI_BADGE_NEW, COL_POS);
+        }
         y += hdr_gap;
 
         let bio_lines = rtl::wrap_rtl_for_width(def.bio, NOTEBOOK_MAX_WIDTH, body_size);
@@ -963,6 +1012,179 @@ pub fn apply_about_page(app: &mut GameApp, font_scale_pct: u8) {
         }
         if idx < 3 {
             y += para_gap;
+        }
+    }
+}
+
+pub fn hide_notify(app: &mut GameApp) {
+    if let Ok(mut shape) = app
+        .world_mut()
+        .get::<&mut ShapeSdf>(StableId::new(ENTITY_NOTIFY_BG))
+    {
+        shape.fill[3] = 0.0;
+        shape.border[3] = 0.0;
+        shape.shadow_strength = 0.0;
+    }
+    if let Ok(mut shape) = app
+        .world_mut()
+        .get::<&mut ShapeSdf>(StableId::new(ENTITY_NOTIFY_ACCENT))
+    {
+        shape.fill[3] = 0.0;
+    }
+    for id in ENTITY_NOTIFY_LINES {
+        set_text(app, id, ".", COL_EMPTY);
+    }
+}
+
+/// Format logical-order Arabic notification text naming every updated person.
+pub fn format_person_notify(mask: u8) -> String {
+    let mut names = Vec::new();
+    for (i, &short_name) in story::DOSSIER_SHORT_NAMES.iter().enumerate() {
+        if (mask & (1 << i)) != 0 {
+            names.push(short_name);
+        }
+    }
+    match names.len() {
+        0 => String::new(),
+        1 => format!("{} {}", story::UI_NOTIFY_PERSON_ONE, names[0]),
+        _ => format!("{} {}", story::UI_NOTIFY_PERSON_MANY, names.join("، ")),
+    }
+}
+
+/// Format logical-order Arabic notification text for newly written journal entries.
+pub fn format_journal_notify(count: u8) -> String {
+    match count {
+        0 => String::new(),
+        1 => story::UI_NOTIFY_JOURNAL_ONE.to_owned(),
+        n => format!("{} {n}", story::UI_NOTIFY_JOURNAL_PREFIX),
+    }
+}
+
+/// Render the transient Stardew parchment notification banner beneath `top_bar`.
+/// Stays strictly above character portrait tops (`y >= 447`) even at `font_scale = 130`.
+pub fn apply_notify_toast(
+    app: &mut GameApp,
+    journal_count: u8,
+    persons_mask: u8,
+    font_scale_pct: u8,
+    alpha: f32,
+) {
+    let a = alpha.clamp(0.0, 1.0);
+    let mask = persons_mask & 0x7f;
+    if a <= 0.01 || (journal_count == 0 && mask == 0) {
+        hide_notify(app);
+        return;
+    }
+    let s = ((font_scale_pct.clamp(85, 130) as f32) / 100.0).min(1.18);
+    let size_primary = NOTIFY_LINE1_BASE_SIZE * s;
+    let size_secondary = NOTIFY_LINE2_BASE_SIZE * s;
+
+    let mut rows: Vec<(String, [f32; 4], f32)> = Vec::with_capacity(3);
+    let person_msg = format_person_notify(mask);
+    if !person_msg.is_empty() {
+        let max_p = if journal_count > 0 { 2 } else { 3 };
+        for line in rtl::wrap_rtl_for_width(&person_msg, NOTIFY_MAX_WIDTH, size_primary)
+            .into_iter()
+            .take(max_p)
+        {
+            rows.push((
+                line,
+                [
+                    COL_SPEAKER[0],
+                    COL_SPEAKER[1],
+                    COL_SPEAKER[2],
+                    COL_SPEAKER[3] * a,
+                ],
+                size_primary,
+            ));
+        }
+    }
+    let journal_msg = format_journal_notify(journal_count);
+    if !journal_msg.is_empty() && rows.len() < 3 {
+        let base_col = if person_msg.is_empty() {
+            COL_SPEAKER
+        } else {
+            COL_INK
+        };
+        let sz = if person_msg.is_empty() {
+            size_primary
+        } else {
+            size_secondary
+        };
+        if let Some(line) = rtl::wrap_rtl_for_width(&journal_msg, NOTIFY_MAX_WIDTH, sz)
+            .into_iter()
+            .next()
+        {
+            rows.push((
+                line,
+                [base_col[0], base_col[1], base_col[2], base_col[3] * a],
+                sz,
+            ));
+        }
+    }
+    if rows.is_empty() {
+        hide_notify(app);
+        return;
+    }
+
+    let line_step = match rows.len() {
+        1 => 0.0,
+        _ => 42.0 + 4.0 * s,
+    };
+    let card_h = match rows.len() {
+        1 => 84.0,
+        2 => 128.0,
+        _ => 176.0,
+    };
+    let card_y = NOTIFY_CARD_TOP + card_h * 0.5;
+    if let Ok(mut tr) = app
+        .world_mut()
+        .get::<&mut Transform>(StableId::new(ENTITY_NOTIFY_BG))
+    {
+        tr.x = 540.0;
+        tr.y = card_y;
+    }
+    if let Ok(mut shape) = app
+        .world_mut()
+        .get::<&mut ShapeSdf>(StableId::new(ENTITY_NOTIFY_BG))
+    {
+        shape.size = [960.0, card_h];
+        shape.fill[3] = 0.96 * a;
+        shape.border[3] = 1.0 * a;
+        shape.shadow_strength = 0.28 * a;
+    }
+    if let Ok(mut tr) = app
+        .world_mut()
+        .get::<&mut Transform>(StableId::new(ENTITY_NOTIFY_ACCENT))
+    {
+        tr.x = 1004.0;
+        tr.y = card_y;
+    }
+    if let Ok(mut shape) = app
+        .world_mut()
+        .get::<&mut ShapeSdf>(StableId::new(ENTITY_NOTIFY_ACCENT))
+    {
+        shape.size = [8.0, (card_h - 28.0).max(32.0)];
+        shape.fill[3] = 0.95 * a;
+    }
+
+    let first_y = match rows.len() {
+        1 => card_y - 2.0,
+        2 => card_y - line_step * 0.5 - 2.0,
+        _ => card_y - line_step - 2.0,
+    };
+    for (i, &id) in ENTITY_NOTIFY_LINES.iter().enumerate() {
+        if let Some((text, color, sz)) = rows.get(i) {
+            if let Ok(mut t) = app.world_mut().get::<&mut TextMsdf>(StableId::new(id)) {
+                t.size = *sz;
+            }
+            if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(id)) {
+                tr.x = NOTIFY_TEXT_X;
+                tr.y = first_y + (i as f32) * line_step;
+            }
+            set_text(app, id, text, *color);
+        } else {
+            set_text(app, id, ".", COL_EMPTY);
         }
     }
 }
