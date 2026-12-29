@@ -2399,189 +2399,8 @@
        "type": "text",
        "text": "ﺔﺼﻘﻟﺍ ﻦﻋ",
        "size": 50,
-       "width": 968,
-       "height": 84
-      },
-      {
-       "type": "stack",
-       "direction": "column",
-       "gap": 0,
-       "children": [],
-       "width": 200,
-       "height": 5,
-       "fill": [
-        0.549,
-        0.1529,
-        0.1176,
-        1.0
-       ],
-       "corner_radius": 2,
-       "name": "about_rule"
-      },
-      {
-       "type": "stack",
-       "direction": "column",
-       "gap": 0,
-       "children": [],
-       "width": 968,
-       "height": 40
-      },
-      {
-       "type": "text",
-       "text": "ﻱﺪﻳﺪﺤﻟﺍ ﺮﺴﺠﻟﺍ ﻒﻴﻨﻋ ﻞﻴﺳ ﺮﻣﺪﻳ .1966 ﻒﻳﺮﺧ",
-       "size": 28,
-       "width": 968,
-       "height": 52
-      },
-      {
-       "type": "text",
-       "text": "ﻊﻄﻘﻨﻴﻓ ،ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﺔﻄﺤﻤﻟ ﺪﻴﺣﻮﻟﺍ",
-       "size": 28,
-       "width": 968,
-       "height": 52
-      },
-      {
-       "type": "text",
-       "text": ".ﺎﻣﻮﻳ 21 ﻢﻟﺎﻌﻟﺍ ﻦﻋ ﺎﺼﺨﺷ ﻥﻮﺘﺳ",
-       "size": 28,
-       "width": 968,
-       "height": 52
-      },
-      {
-       "type": "text",
-       "text": "ﻞﻘﻧ ﻲﻣﻮﻜﺣ ﻒﻇﻮﻣ ،ﻱﻭﺎﻴﻨﻤﻟﺍ ﻒﺳﻮﻳ ﺖﻧﺃ",
-       "size": 28,
-       "width": 968,
-       "height": 52
-      },
-      {
-       "type": "text",
-       "text": "ﺔﻄﺤﻤﻟﺍ ﻩﺬﻫ ﻰﻟﺇ ﺓﺮﻫﺎﻘﻟﺍ ﻦﻣ",
-       "size": 28,
-       "width": 968,
-       "height": 52
-      },
-      {
-       "type": "text",
-       "text": ".ﻩﺮﻳﺪﻣ ﻊﻣ ﻑﻼﺧ ﺪﻌﺑ ﺎﺑﺎﻘﻋ ﺔﻳﻭﺍﺮﺤﺼﻟﺍ",
-       "size": 28,
-       "width": 968,
-       "height": 52
-      },
-      {
-       "type": "text",
-       "text": "ﻖﻠﻐﻤﻟﺍ ﺀﺍﻭﺪﻟﺍﻭ ﺔﻧﻭﺆﻤﻟﺍ ﻥﺰﺨﻣ ﻦﻴﺑ",
-       "size": 28,
-       "width": 968,
-       "height": 52
-      },
-      {
-       "type": "text",
-       "text": "،ﻞﺋﺎﺳﺮﻟﺎﺑ ﺔﺳﺪﻜﻤﻟﺍ ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏﻭ",
-       "size": 28,
-       "width": 968,
-       "height": 52
-      },
-      {
-       "type": "text",
-       "text": ".ﺓﺮﻫﺎﻇ ﺲﻴﻳﺎﻘﻣ ﻼﺑ ﻡﻮﻳ ﻞﻛ ﻚﺗﺍﺭﺍﺮﻗ ﺬﺨﺘﺗ",
-       "size": 28,
-       "width": 968,
-       "height": 52
-      },
-      {
-       "type": "text",
-       "text": ".ﺕﺎﻳﺎﻬﻧ ﺖﺳﻭ ﻝﻮﺼﻓ ﺔﻌﺑﺭﺃﻭ ﺍﺪﻬﺸﻣ ﻥﻭﺮﺸﻋ",
-       "size": 28,
-       "width": 968,
-       "height": 52
-      },
-      {
-       "type": "text",
-       "text": "ﻞﻫﺃ ﻲﻓ ﺎﻴﻘﻴﻘﺣ ﺍﺮﺛﺃ ﻙﺮﺘﻳ ﺭﺍﺮﻗ ﻞﻛ",
-       "size": 28,
-       "width": 968,
-       "height": 52
-      },
-      {
-       "type": "text",
-       "text": ".ﻚﺗﺮﻜﻔﻣ ﻲﻓﻭ ﺔﻄﺤﻤﻟﺍ",
-       "size": 28,
-       "width": 968,
-       "height": 52
-      },
-      {
-       "type": "text",
-       "text": "ﻂﻐﺿﺍ :ﺓﺭﺄﻔﻟﺍ ﻭﺃ ﺲﻤﻠﻟﺎﺑ ﺐﻌﻠﻟﺍ",
-       "size": 28,
-       "width": 968,
-       "height": 52
-      },
-      {
-       "type": "text",
-       "text": "ﻦﻴﺣ ﻚﻔﻗﻮﻣ ﺮﺘﺧﺍﻭ ،ﺭﺍﻮﺤﻟﺍ ﺔﻌﺑﺎﺘﻤﻟ",
-       "size": 28,
-       "width": 968,
-       "height": 52
-      },
-      {
-       "type": "text",
-       "text": ".ﺖﻗﻮﻟﺍ ﻦﻴﺤﻳ",
-       "size": 28,
-       "width": 968,
-       "height": 52
-      },
-      {
-       "type": "button",
-       "name": "about_close_btn",
-       "label": "ﻕﻼﻏﺇ",
-       "width": 968,
-       "height": 104,
-       "disabled": false
-      }
-     ],
-     "width": 1080,
-     "height": 2400,
-     "padding": [
-      56,
-      200,
-      56,
-      90
-     ],
-     "fill": [
-      0.949,
-      0.9059,
-      0.8078,
-      0.96
-     ],
-     "border": [
-      0.3608,
-      0.2275,
-      0.1294,
-      1.0
-     ],
-     "border_width": 6,
-     "name": "about_screen"
-    },
-    {
-     "type": "stack",
-     "direction": "column",
-     "gap": 14,
-     "children": [
-      {
-       "type": "text",
-       "text": "ﻥﺍﺰﻴﻤﻟﺍ ﺮﻳﺮﻘﺗ",
-       "size": 28,
-       "width": 988,
-       "height": 48
-      },
-      {
-       "type": "text",
-       "text": "",
-       "size": 52,
-       "width": 988,
-       "height": 92,
-       "name": "ending_title"
+       "width": 984,
+       "height": 76
       },
       {
        "type": "stack",
@@ -2593,7 +2412,7 @@
          "direction": "column",
          "gap": 0,
          "children": [],
-         "width": 394,
+         "width": 392,
          "height": 5
         },
         {
@@ -2610,18 +2429,18 @@
           1.0
          ],
          "corner_radius": 2,
-         "name": "ending_rule"
+         "name": "about_rule"
         },
         {
          "type": "stack",
          "direction": "column",
          "gap": 0,
          "children": [],
-         "width": 394,
+         "width": 392,
          "height": 5
         }
        ],
-       "width": 988,
+       "width": 984,
        "height": 5
       },
       {
@@ -2629,195 +2448,112 @@
        "direction": "column",
        "gap": 0,
        "children": [],
-       "width": 988,
-       "height": 24
+       "width": 984,
+       "height": 1816
       },
       {
-       "type": "text",
-       "text": "",
-       "size": 34,
-       "width": 988,
-       "height": 60,
-       "name": "ending_1"
-      },
-      {
-       "type": "text",
-       "text": "",
-       "size": 34,
-       "width": 988,
-       "height": 60,
-       "name": "ending_2"
-      },
-      {
-       "type": "text",
-       "text": "",
-       "size": 34,
-       "width": 988,
-       "height": 60,
-       "name": "ending_3"
-      },
-      {
-       "type": "text",
-       "text": "",
-       "size": 34,
-       "width": 988,
-       "height": 60,
-       "name": "ending_4"
-      },
-      {
-       "type": "text",
-       "text": "",
-       "size": 34,
-       "width": 988,
-       "height": 60,
-       "name": "ending_5"
-      },
-      {
-       "type": "text",
-       "text": "",
-       "size": 34,
-       "width": 988,
-       "height": 60,
-       "name": "ending_6"
-      },
-      {
-       "type": "text",
-       "text": "",
-       "size": 34,
-       "width": 988,
-       "height": 60,
-       "name": "ending_7"
-      },
-      {
-       "type": "text",
-       "text": "",
-       "size": 34,
-       "width": 988,
-       "height": 60,
-       "name": "ending_8"
-      },
-      {
-       "type": "text",
-       "text": "",
-       "size": 34,
-       "width": 988,
-       "height": 60,
-       "name": "ending_9"
-      },
-      {
-       "type": "text",
-       "text": "",
-       "size": 34,
-       "width": 988,
-       "height": 60,
-       "name": "ending_10"
-      },
-      {
-       "type": "text",
-       "text": "",
-       "size": 34,
-       "width": 988,
-       "height": 60,
-       "name": "ending_11"
-      },
-      {
-       "type": "text",
-       "text": "",
-       "size": 34,
-       "width": 988,
-       "height": 60,
-       "name": "ending_12"
-      },
+       "type": "button",
+       "name": "about_close_btn",
+       "label": "ﻕﻼﻏﺇ",
+       "width": 984,
+       "height": 104,
+       "disabled": false
+      }
+     ],
+     "width": 1080,
+     "height": 2400,
+     "padding": [
+      48,
+      88,
+      48,
+      64
+     ],
+     "name": "about_screen"
+    },
+    {
+     "type": "stack",
+     "direction": "column",
+     "gap": 16,
+     "children": [
       {
        "type": "stack",
        "direction": "column",
-       "gap": 0,
-       "children": [],
-       "width": 988,
-       "height": 26
-      },
-      {
-       "type": "stack",
-       "direction": "column",
-       "gap": 10,
+       "gap": 8,
        "children": [
         {
          "type": "text",
-         "text": "ﻕﺭﺎﻃ ﺮﻴﺼﻣ",
+         "text": "ﻥﺍﺰﻴﻤﻟﺍ ﺮﻳﺮﻘﺗ",
          "size": 28,
-         "width": 924,
-         "height": 46
+         "width": 984,
+         "height": 42
         },
         {
          "type": "text",
          "text": "",
-         "size": 31,
-         "width": 924,
-         "height": 54,
-         "name": "ending_tariq_1"
+         "size": 50,
+         "width": 984,
+         "height": 76,
+         "name": "ending_title"
         },
         {
-         "type": "text",
-         "text": "",
-         "size": 31,
-         "width": 924,
-         "height": 54,
-         "name": "ending_tariq_2"
+         "type": "stack",
+         "direction": "row",
+         "gap": 0,
+         "children": [
+          {
+           "type": "stack",
+           "direction": "column",
+           "gap": 0,
+           "children": [],
+           "width": 392,
+           "height": 5
+          },
+          {
+           "type": "stack",
+           "direction": "column",
+           "gap": 0,
+           "children": [],
+           "width": 200,
+           "height": 5,
+           "fill": [
+            0.549,
+            0.1529,
+            0.1176,
+            1.0
+           ],
+           "corner_radius": 2,
+           "name": "ending_rule"
+          },
+          {
+           "type": "stack",
+           "direction": "column",
+           "gap": 0,
+           "children": [],
+           "width": 392,
+           "height": 5
+          }
+         ],
+         "width": 984,
+         "height": 5
         }
        ],
-       "width": 988,
-       "padding": [
-        32,
-        24,
-        32,
-        24
-       ],
-       "fill": [
-        0.9176,
-        0.8549,
-        0.7216,
-        0.96
-       ],
-       "corner_radius": 14,
-       "border": [
-        0.651,
-        0.4863,
-        0.3216,
-        1.0
-       ],
-       "border_width": 3,
-       "name": "ending_tariq_card"
+       "width": 984,
+       "name": "ending_header"
       },
       {
        "type": "stack",
        "direction": "column",
        "gap": 0,
        "children": [],
-       "width": 988,
-       "height": 18
-      },
-      {
-       "type": "text",
-       "text": "6 ﻦﻣ 0 :ﺔﻔﺸﺘﻜﻤﻟﺍ ﺕﺎﻳﺎﻬﻨﻟﺍ",
-       "size": 30,
-       "width": 988,
-       "height": 52,
-       "name": "ending_progress"
-      },
-      {
-       "type": "stack",
-       "direction": "column",
-       "gap": 0,
-       "children": [],
-       "width": 988,
-       "height": 44
+       "width": 984,
+       "height": 1810
       },
       {
        "type": "button",
        "name": "ending_analysis_btn",
        "label": "ﺕﺎﺳﺎﻴﻘﻟﺍ ﻞﻴﻠﺤﺗ",
-       "width": 988,
-       "height": 112,
+       "width": 984,
+       "height": 96,
        "disabled": false
       },
       {
@@ -2829,44 +2565,31 @@
          "type": "button",
          "name": "ending_title_btn",
          "label": "ﻑﻼﻐﻟﺍ ﻰﻟﺇ ﺓﺩﻮﻌﻟﺍ",
-         "width": 486,
-         "height": 98,
+         "width": 484,
+         "height": 88,
          "disabled": false
         },
         {
          "type": "button",
          "name": "ending_restart_btn",
          "label": "ﺓﺪﻳﺪﺟ ﺔﻠﺣﺭ ﺀﺪﺑ",
-         "width": 486,
-         "height": 98,
+         "width": 484,
+         "height": 88,
          "disabled": false
         }
        ],
-       "width": 988,
-       "height": 98
+       "width": 984,
+       "height": 88
       }
      ],
      "width": 1080,
      "height": 2400,
      "padding": [
-      46,
-      130,
-      46,
-      70
+      48,
+      52,
+      48,
+      64
      ],
-     "fill": [
-      0.949,
-      0.9059,
-      0.8078,
-      0.96
-     ],
-     "border": [
-      0.3608,
-      0.2275,
-      0.1294,
-      1.0
-     ],
-     "border_width": 6,
      "name": "ending_screen"
     },
     {

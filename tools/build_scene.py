@@ -241,58 +241,40 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
         button("dossier_close_btn", ui["dossier_close"], 984, 104),
     ], width=1080, height=2400, padding=[48, 88, 48, 64], gap=16, name="dossier_screen")
 
-    # ---- About screen ----
-    about_children = [
-        txt(ui["about_title"], 50, 968, 84),
+    # ---- About screen (reuses world-space parchment notebook frame) ----
+    about_rule_row = stack([
+        stack([], width=392, height=5),
         rule("about_rule", 200, 5),
-        stack([], height=40, width=968),
-    ]
-    for i in range(15):
-        line = b["about_lines"][i] if i < len(b["about_lines"]) else ""
-        about_children.append(txt(line, 28, 968, 52))
-    about_children.append(button("about_close_btn", ui["about_close"], 968, 104))
-    about_screen = stack(about_children, width=1080, height=2400,
-                         padding=[56, 200, 56, 90], gap=16,
-                         fill=[PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.96],
-                         border=WOOD_DARK, border_width=6, name="about_screen")
+        stack([], width=392, height=5),
+    ], direction="row", width=984, height=5, gap=0)
+    about_screen = stack([
+        txt(ui["about_title"], 50, 984, 76),
+        about_rule_row,
+        stack([], width=984, height=1816),
+        button("about_close_btn", ui["about_close"], 984, 104),
+    ], width=1080, height=2400, padding=[48, 88, 48, 64], gap=16, name="about_screen")
 
-    # ---- Ending screen (Page 1: summary) ----
+    # ---- Ending screen (Page 1: summary, reuses world-space parchment frame) ----
     ending_rule_row = stack([
-        stack([], width=394, height=5),
+        stack([], width=392, height=5),
         rule("ending_rule", 200, 5),
-        stack([], width=394, height=5),
-    ], direction="row", width=988, height=5, gap=0)
-    tariq_card = stack([
-        txt(ui["ending_tariq_label"], 28, 924, 46),
-        txt("", 31, 924, 54, name="ending_tariq_1"),
-        txt("", 31, 924, 54, name="ending_tariq_2"),
-    ], width=988, padding=[32, 24, 32, 24], gap=10,
-        fill=[PARCHMENT_BTN[0], PARCHMENT_BTN[1], PARCHMENT_BTN[2], 0.96],
-        corner_radius=14, border=WOOD_TRIM, border_width=3, name="ending_tariq_card")
-    ending_nav_row = stack([
-        button("ending_title_btn", ui["to_title"], 486, 98),
-        button("ending_restart_btn", ui["restart"], 486, 98),
-    ], direction="row", width=988, height=98, gap=16)
-
-    ending_children = [
-        txt(ui["ending_kicker"], 28, 988, 48),
-        txt("", 52, 988, 92, name="ending_title"),
+        stack([], width=392, height=5),
+    ], direction="row", width=984, height=5, gap=0)
+    ending_header = stack([
+        txt(ui["ending_kicker"], 28, 984, 42),
+        txt("", 50, 984, 76, name="ending_title"),
         ending_rule_row,
-        stack([], height=24, width=988),
-    ]
-    for i in range(1, 13):
-        ending_children.append(txt("", 34, 988, 60, name=f"ending_{i}"))
-    ending_children.append(stack([], height=26, width=988))
-    ending_children.append(tariq_card)
-    ending_children.append(stack([], height=18, width=988))
-    ending_children.append(txt(b["progress"][0], 30, 988, 52, name="ending_progress"))
-    ending_children.append(stack([], height=44, width=988))
-    ending_children.append(button("ending_analysis_btn", ui["ending_analysis_btn"], 988, 112))
-    ending_children.append(ending_nav_row)
-    ending_screen = stack(ending_children, width=1080, height=2400,
-                          padding=[46, 130, 46, 70], gap=14,
-                          fill=[PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.96],
-                          border=WOOD_DARK, border_width=6, name="ending_screen")
+    ], width=984, gap=8, name="ending_header")
+    ending_nav_row = stack([
+        button("ending_title_btn", ui["to_title"], 484, 88),
+        button("ending_restart_btn", ui["restart"], 484, 88),
+    ], direction="row", width=984, height=88, gap=16)
+    ending_screen = stack([
+        ending_header,
+        stack([], width=984, height=1810),
+        button("ending_analysis_btn", ui["ending_analysis_btn"], 984, 96),
+        ending_nav_row,
+    ], width=1080, height=2400, padding=[48, 52, 48, 64], gap=16, name="ending_screen")
 
     # ---- Ending analysis screen (Page 2: reuses world-space parchment frame) ----
     ending_analysis_rule_row = stack([
