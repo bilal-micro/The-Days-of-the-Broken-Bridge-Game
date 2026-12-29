@@ -218,6 +218,11 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         "UI_TO_TITLE": meta["to_title"],
         "UI_ENDING_CHOOSE": meta["ending_choose"],
         "UI_TITLE_HINT": meta["title_hint"],
+        "UI_CHARACTERS_BTN": meta["characters_btn"],
+        "UI_DOSSIER_TITLE": meta["dossier_title"],
+        "UI_DOSSIER_CLOSE": meta["dossier_close"],
+        "UI_DOSSIER_PREV": meta["dossier_prev"],
+        "UI_DOSSIER_NEXT": meta["dossier_next"],
     }
     for name, text in ui_single.items():
         vis = shaper.single(text, name, max_lines=1)
@@ -288,6 +293,51 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("}")
     w("")
 
+    # Dossier NPC definitions & dynamic status notes (7 key NPCs)
+    npc_order = ["kamal", "mansour", "rustum", "salem", "hassan", "amina", "tariq"]
+    npc_idx = {k: i for i, k in enumerate(npc_order)}
+    char_notes = story.get("character_notes", {})
+    note_order = list(char_notes.keys())
+    note_ids = {k: i + 1 for i, k in enumerate(note_order)}
+    DOSSIER_WRAP_PX = 860.0
+    DOSSIER_REF_SIZE = 36.0
+    w(f"pub const DOSSIER_COUNT: usize = {len(npc_order)};")
+    w("pub struct CharacterDossierDef {")
+    w("    pub id: &'static str,")
+    w("    pub header: &'static str,")
+    w("    pub bio: &'static [&'static str],")
+    w("    pub initial: &'static [&'static str],")
+    w("}")
+    w(f"pub static CHARACTER_DOSSIER: [CharacterDossierDef; {len(npc_order)}] = [")
+    for key in npc_order:
+        c = characters[key]
+        hdr = shaper.single(f"{c['name']} : {c['role']}", f"dossier hdr {key}", 1, max_bytes=MAX_WORLD_BYTES)
+        bio = shaper.wrap(c["bio"], f"dossier bio {key}", 1, max_bytes=MAX_WORLD_BYTES, max_px=DOSSIER_WRAP_PX, font_size=DOSSIER_REF_SIZE)
+        init = shaper.wrap(f"آخر موقف معه: {c['initial']}", f"dossier init {key}", 2, max_bytes=MAX_WORLD_BYTES, max_px=DOSSIER_WRAP_PX, font_size=DOSSIER_REF_SIZE)
+        w(f"    CharacterDossierDef {{ id: {rs(key)}, header: {rs(hdr)}, bio: {rs_list(bio)}, initial: {rs_list(init)} }},")
+    w("];")
+    w("")
+    w(f"pub static CHARACTER_NOTES: [&[&str]; {len(note_order)}] = [")
+    for nk in note_order:
+        nlines = shaper.wrap(
+            f"آخر موقف معه: {char_notes[nk]}",
+            f"char_note {nk}",
+            2,
+            max_bytes=MAX_WORLD_BYTES,
+            max_px=DOSSIER_WRAP_PX,
+            font_size=DOSSIER_REF_SIZE,
+        )
+        w(f"    {rs_list(nlines)}, // {nk}")
+    w("];")
+    w("pub fn character_status_lines(npc_idx: usize, note_id: u8) -> &'static [&'static str] {")
+    w("    if note_id > 0 && (note_id as usize) <= CHARACTER_NOTES.len() {")
+    w("        CHARACTER_NOTES[(note_id - 1) as usize]")
+    w("    } else {")
+    w("        CHARACTER_DOSSIER[npc_idx.min(DOSSIER_COUNT - 1)].initial")
+    w("    }")
+    w("}")
+    w("")
+
     # Day labels 1..=21
     for d in range(1, 22):
         vis = shaper.single(f"اليوم {d:02d} من 21", f"day {d}")
@@ -341,6 +391,12 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
             jk = ch.get("journal")
             if jk:
                 journal_scene_header[jk] = hdr
+        if "alt" in sc:
+            ahdr = f"اليوم {sc['day']:02d} : {sc['alt']['location']}"
+            for ch in sc["alt"]["choices"]:
+                jk = ch.get("journal")
+                if jk:
+                    journal_scene_header[jk] = ahdr
 
     # Journal entries: ids assigned 1..N in dict order
     journal_total = len(journals)
@@ -383,12 +439,20 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("    pub kamal: i8, pub mansour: i8,")
     w("    pub ruler: u8, pub tariq: u8, pub set_flags: u16, pub clear_flags: u16,")
     w("}")
-    w("pub struct ChoiceDef { pub label: &'static str, pub requires_took_deal: bool, pub effects: Effects, pub journal: u8 }")
+    w("pub struct ChoiceDef {")
+    w("    pub label: &'static str, pub requires_took_deal: bool, pub effects: Effects,")
+    w("    pub journal: u8, pub char_updates: &'static [(u8, u8)],")
+    w("}")
     w("pub struct BeatDef { pub speaker: &'static str, pub portrait: &'static str, pub expr: u8, pub variant: &'static str, pub lines: &'static [&'static str] }")
+    w("pub struct SceneAltDef {")
+    w("    pub title: &'static str, pub bg: &'static str, pub location: &'static str,")
+    w("    pub beats: &'static [BeatDef], pub choices: &'static [ChoiceDef],")
+    w("}")
     w("pub struct SceneDef {")
     w("    pub id: &'static str, pub title: &'static str, pub day: u8, pub act: u8,")
     w("    pub bg: &'static str, pub location: &'static str, pub ending_trigger: bool,")
     w("    pub beats: &'static [BeatDef], pub choices: &'static [ChoiceDef],")
+    w("    pub alt: Option<&'static SceneAltDef>,")
     w("}")
     w("")
     flag_bits = {
@@ -399,19 +463,22 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         "escape_night": 1 << 4,
         "honest_testimony": 1 << 5,
         "vengeful_testimony": 1 << 6,
+        "opened_letter_s03": 1 << 7,
+        "s13_clinic": 1 << 8,
+        "s14_strike": 1 << 9,
+        "s16_prevented": 1 << 10,
+        "s07_workshop": 1 << 11,
     }
     ruler_ids = {"": 0, "kamal_committee": 1, "mansour_shadow": 2, "balanced_council": 3, "rustum_retained": 4}
     tariq_ids = {"": 0, "zealot": 1, "spy": 2, "principled": 3, "broken": 4}
     expr_ids = {"neutral": 0, "intense": 1, "troubled": 2}
 
-    # Static beat/choice arrays per scene
-    for si, sc in enumerate(scenes):
-        var = f"S{si + 1:02d}"
-        w(f"pub static {var}_BEATS: &[BeatDef] = &[")
-        for bi, beat in enumerate(sc["beats"]):
+    def emit_beats_choices(var_prefix: str, beats_data: list, choices_data: list, label_prefix: str):
+        w(f"pub static {var_prefix}_BEATS: &[BeatDef] = &[")
+        for bi, beat in enumerate(beats_data):
             lines = shaper.wrap(
                 beat["text"],
-                f"{sc['id']} beat[{bi}]",
+                f"{label_prefix} beat[{bi}]",
                 MAX_DIALOGUE_LINES,
                 max_bytes=MAX_WORLD_BYTES,
                 max_px=DIALOGUE_WRAP_PX,
@@ -423,9 +490,9 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
                 f"expr: {expr_ids[beat['expr']]}, variant: {rs(beat['variant'])}, lines: {rs_list(lines)} }},"
             )
         w("];")
-        w(f"pub static {var}_CHOICES: &[ChoiceDef] = &[")
-        for ci, ch in enumerate(sc["choices"]):
-            label = shaper.single(ch["label"], f"{sc['id']} choice[{ci}]", MAX_CHOICE_LINES)
+        w(f"pub static {var_prefix}_CHOICES: &[ChoiceDef] = &[")
+        for ci, ch in enumerate(choices_data):
+            label = shaper.single(ch["label"], f"{label_prefix} choice[{ci}]", MAX_CHOICE_LINES)
             stats["max_choice_bytes"] = max(stats["max_choice_bytes"], len(label.encode("utf-8")))
             fx = ch["effects"]
             set_bits = 0
@@ -438,6 +505,9 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
             req = ch.get("requires", "")
             if req not in ("", "took_cairo_deal"):
                 raise SystemExit(f"unknown requires {req!r}")
+            cu = ch.get("char_updates", {})
+            cu_pairs = ", ".join(f"({npc_idx[k]}, {note_ids[v]})" for k, v in cu.items())
+            cu_rs = f"&[{cu_pairs}]" if cu_pairs else "&[]"
             w(
                 "    ChoiceDef { "
                 f"label: {rs(label)}, requires_took_deal: {'true' if req == 'took_cairo_deal' else 'false'}, "
@@ -446,22 +516,40 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
                 f"kamal: {fx['kamal']}, mansour: {fx['mansour']}, "
                 f"ruler: {ruler_ids[fx['ruler']]}, tariq: {tariq_ids[fx['tariq']]}, "
                 f"set_flags: {set_bits}, clear_flags: {clear_bits} }}, "
-                f"journal: {jid} }},"
+                f"journal: {jid}, char_updates: {cu_rs} }},"
             )
         w("];")
         w("")
+
+    # Static beat/choice arrays per scene (+ optional alt branch)
+    for si, sc in enumerate(scenes):
+        var = f"S{si + 1:02d}"
+        emit_beats_choices(var, sc["beats"], sc["choices"], sc["id"])
+        if "alt" in sc:
+            alt = sc["alt"]
+            alt_var = f"{var}_ALT"
+            emit_beats_choices(alt_var, alt["beats"], alt["choices"], f"{sc['id']}.alt")
+            alt_loc = shaper.single(alt["location"], f"{sc['id']}.alt location", 1)
+            alt_title = shaper.single(alt["title"], f"{sc['id']}.alt title", 1)
+            w(
+                f"pub static {alt_var}: SceneAltDef = SceneAltDef {{ "
+                f"title: {rs(alt_title)}, bg: {rs(alt['bg'])}, location: {rs(alt_loc)}, "
+                f"beats: {alt_var}_BEATS, choices: {alt_var}_CHOICES }};"
+            )
+            w("")
 
     w("pub static SCENES: [SceneDef; 20] = [")
     for si, sc in enumerate(scenes):
         var = f"S{si + 1:02d}"
         location = shaper.single(sc["location"], f"{sc['id']} location", 1)
         title = shaper.single(sc["title"], f"{sc['id']} title", 1)
+        alt_ref = f"Some(&{var}_ALT)" if "alt" in sc else "None"
         w(
             "    SceneDef { "
             f"id: {rs(sc['id'])}, title: {rs(title)}, day: {sc['day']}, act: {sc['act']}, "
             f"bg: {rs(sc['bg'])}, location: {rs(location)}, "
             f"ending_trigger: {'true' if sc.get('ending_trigger') else 'false'}, "
-            f"beats: {var}_BEATS, choices: {var}_CHOICES }},"
+            f"beats: {var}_BEATS, choices: {var}_CHOICES, alt: {alt_ref} }},"
         )
     w("];")
     w("")
@@ -503,18 +591,23 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("    }")
     w("    let last_choice = state.history.last().map(|&h| (h & 0x0f) as u8);")
     w("    match variant {")
-    w("        \"prev_0\" => last_choice == Some(0),")
-    w("        \"prev_1\" => last_choice == Some(1),")
-    w("        \"prev_2\" => last_choice == Some(2),")
+    w("        \"prev_0\" => last_choice == Some(0) && !(state.scene == 7 && state.flag(FLAG_S07_WORKSHOP)),")
+    w("        \"prev_1\" => last_choice == Some(1) && !(state.scene == 7 && state.flag(FLAG_S07_WORKSHOP)),")
+    w("        \"prev_2\" => last_choice == Some(2) && !(state.scene == 7 && state.flag(FLAG_S07_WORKSHOP)),")
     w("        \"prev_3\" => last_choice == Some(3),")
     w("        \"flag_took_deal\" => state.flag(FLAG_TOOK_CAIRO_DEAL),")
     w("        \"flag_no_deal\" => !state.flag(FLAG_TOOK_CAIRO_DEAL),")
-    w("        \"flag_opened_amina\" => state.flag(FLAG_OPENED_AMINA),")
-    w("        \"flag_closed_amina\" => !state.flag(FLAG_OPENED_AMINA),")
-    w("        \"flag_salem_arrested\" => state.flag(FLAG_SALEM_ARRESTED),")
-    w("        \"flag_salem_free\" => !state.flag(FLAG_SALEM_ARRESTED),")
+    w("        \"flag_opened_amina\" => state.flag(FLAG_OPENED_AMINA) && !state.flag(FLAG_S13_CLINIC),")
+    w("        \"flag_closed_amina\" => !state.flag(FLAG_OPENED_AMINA) && !state.flag(FLAG_S13_CLINIC),")
+    w("        \"flag_s07_workshop\" => state.flag(FLAG_S07_WORKSHOP),")
+    w("        \"flag_s13_clinic\" => state.flag(FLAG_S13_CLINIC),")
+    w("        \"flag_s14_strike\" => state.flag(FLAG_S14_STRIKE),")
+    w("        \"flag_s16_prevented\" => state.flag(FLAG_S16_PREVENTED),")
+    w("        \"flag_salem_arrested\" => state.flag(FLAG_SALEM_ARRESTED) && !state.flag(FLAG_S14_STRIKE),")
+    w("        \"flag_salem_free\" => !state.flag(FLAG_SALEM_ARRESTED) && !state.flag(FLAG_S14_STRIKE),")
     w("        \"flag_saved_fire\" => state.flag(FLAG_SAVED_PEOPLE_FIRE),")
-    w("        \"flag_files_fire\" => !state.flag(FLAG_SAVED_PEOPLE_FIRE),")
+    w("        \"flag_saved_actual_fire\" => state.flag(FLAG_SAVED_PEOPLE_FIRE) && !state.flag(FLAG_S16_PREVENTED),")
+    w("        \"flag_files_fire\" => !state.flag(FLAG_SAVED_PEOPLE_FIRE) && !state.flag(FLAG_S16_PREVENTED),")
     w("        \"trust_kamal_high\" => state.trust.kamal >= state.trust.mansour && state.trust.kamal > 0,")
     w("        \"trust_mansour_high\" => state.trust.mansour > state.trust.kamal && state.trust.mansour > 0,")
     w("        _ => false,")
@@ -528,6 +621,11 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("pub const FLAG_ESCAPE_NIGHT: u16 = 1 << 4;")
     w("pub const FLAG_HONEST_TESTIMONY: u16 = 1 << 5;")
     w("pub const FLAG_VENGEFUL_TESTIMONY: u16 = 1 << 6;")
+    w("pub const FLAG_OPENED_LETTER_S03: u16 = 1 << 7;")
+    w("pub const FLAG_S13_CLINIC: u16 = 1 << 8;")
+    w("pub const FLAG_S14_STRIKE: u16 = 1 << 9;")
+    w("pub const FLAG_S16_PREVENTED: u16 = 1 << 10;")
+    w("pub const FLAG_S07_WORKSHOP: u16 = 1 << 11;")
     w("")
     w("pub fn threshold_journal(state: &crate::state::GameState, mask: u8) -> Option<(u8, u8)> {")
     w("    for t in THRESHOLDS.iter() {")
@@ -553,6 +651,7 @@ def build_baked(story: dict, shaper: Shaper) -> dict:
         "title", "subtitle", "tagline", "footer", "start", "continue", "about",
         "journal_btn", "journal_title", "journal_empty", "journal_close",
         "journal_prev", "journal_next",
+        "characters_btn", "dossier_title", "dossier_close", "dossier_prev", "dossier_next",
         "about_title", "about_close", "mute_on", "mute_off", "hint_tap",
         "hint_choose", "ending_kicker", "ending_tariq_label", "restart",
         "to_title", "ending_choose", "title_hint",
