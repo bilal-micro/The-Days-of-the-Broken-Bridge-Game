@@ -34,7 +34,10 @@
     "dossier_next": "التالية",
     "epilogue_label": "مشهد الخاتمة",
     "epilogue_btn": "عرض تقرير الميزان",
-    "epilogue_hint": "نهاية الحكاية"
+    "epilogue_hint": "نهاية الحكاية",
+    "ending_analysis_title": "تحليل القياسات",
+    "ending_analysis_btn": "تحليل القياسات",
+    "ending_summary_btn": "ملخص النهاية"
   },
   "about_lines": [
     "خريف 1966. يدمر سيل عنيف الجسر الحديدي الوحيد لمحطة وادي الملح، فينقطع ستون شخصاً عن العالم 21 يوماً.",
@@ -46,27 +49,43 @@
   "axes": [
     {
       "id": "justice",
-      "label": "العدل في مواجهة الأنا",
-      "neg": "انتقام واحتكار",
-      "pos": "تطهر وعدل منضبط"
+      "label": "منظور العدل (داخلي أم خارجي)",
+      "pos": "عدل داخلي منضبط",
+      "mid": "متأرجح بين المبدأ والنتيجة",
+      "neg": "عدل خارجي للثأر والغلبة",
+      "state_pos": "داخلي",
+      "state_mid": "متأرجح",
+      "state_neg": "خارجي"
     },
     {
       "id": "insight",
-      "label": "العدسة والإدراك",
-      "neg": "هروب وتخدير",
-      "pos": "بصيرة وتقدير الحاضر"
+      "label": "الأنا في مواجهة الهو",
+      "pos": "وعي الأنا ومواجهة الواقع",
+      "mid": "تردد بين البصيرة والهروب",
+      "neg": "اندفاع الهو والهروب",
+      "state_pos": "وعي الأنا",
+      "state_mid": "متردد",
+      "state_neg": "اندفاع الهو"
     },
     {
       "id": "boundaries",
-      "label": "فقه الحدود",
-      "neg": "تلصص وديون",
-      "pos": "حفظ الحرمة والحدود"
+      "label": "الالتزام بالمبادئ والحدود",
+      "pos": "حفظ الحرمة والحدود",
+      "mid": "حدود مرنة تحت الضغط",
+      "neg": "تجاوز الحدود وكسر الأسرار",
+      "state_pos": "منضبط",
+      "state_mid": "مرن",
+      "state_neg": "متجاوز"
     },
     {
       "id": "human",
-      "label": "الإنسان والمشروع",
-      "neg": "سحق الإنسان للشعار",
-      "pos": "الإنسان غاية أولى"
+      "label": "الإنسان أم السلطة والشعار",
+      "pos": "الإنسان غاية أولى",
+      "mid": "موازنة قلقة بين الناس والنظام",
+      "neg": "النظام والشعار فوق الإنسان",
+      "state_pos": "الإنسان أولا",
+      "state_mid": "موازنة",
+      "state_neg": "النظام أولا"
     }
   ],
   "characters": {
@@ -3298,6 +3317,976 @@
           "journal": ""
         }
       ]
+    }
+  ],
+  "axis_reasons": [
+    {
+      "scene": 1,
+      "alt": false,
+      "choice": 0,
+      "axis": "justice",
+      "delta": -1,
+      "text": "أطلعت كمال على دفتر المخزن"
+    },
+    {
+      "scene": 1,
+      "alt": false,
+      "choice": 1,
+      "axis": "justice",
+      "delta": 2,
+      "text": "سجلت النقص رسميا"
+    },
+    {
+      "scene": 1,
+      "alt": false,
+      "choice": 2,
+      "axis": "justice",
+      "delta": -2,
+      "text": "أخفيت دفتر المخزن"
+    },
+    {
+      "scene": 3,
+      "alt": false,
+      "choice": 1,
+      "axis": "justice",
+      "delta": 2,
+      "text": "رفعت محضرا رسميا لرستم"
+    },
+    {
+      "scene": 3,
+      "alt": false,
+      "choice": 2,
+      "axis": "justice",
+      "delta": -1,
+      "text": "فتحت الخزانة خارج النظام"
+    },
+    {
+      "scene": 5,
+      "alt": false,
+      "choice": 2,
+      "axis": "justice",
+      "delta": 1,
+      "text": "أعدت الدقيق وقاسمت فرج مؤونتك"
+    },
+    {
+      "scene": 6,
+      "alt": true,
+      "choice": 0,
+      "axis": "justice",
+      "delta": -1,
+      "text": "داهمت المخزن دون دليل"
+    },
+    {
+      "scene": 6,
+      "alt": true,
+      "choice": 1,
+      "axis": "justice",
+      "delta": 1,
+      "text": "تتبعت الصناديق بهدوء"
+    },
+    {
+      "scene": 6,
+      "alt": true,
+      "choice": 2,
+      "axis": "justice",
+      "delta": 2,
+      "text": "وثقت الواقعة بشاهدين"
+    },
+    {
+      "scene": 7,
+      "alt": false,
+      "choice": 2,
+      "axis": "justice",
+      "delta": 2,
+      "text": "اقترحت مجلسا مشتركا"
+    },
+    {
+      "scene": 8,
+      "alt": false,
+      "choice": 0,
+      "axis": "justice",
+      "delta": -4,
+      "text": "قبلت صفقة القاهرة"
+    },
+    {
+      "scene": 8,
+      "alt": false,
+      "choice": 1,
+      "axis": "justice",
+      "delta": 4,
+      "text": "رفضت صفقة القاهرة"
+    },
+    {
+      "scene": 8,
+      "alt": false,
+      "choice": 2,
+      "axis": "justice",
+      "delta": -2,
+      "text": "لوحت بدفتر المخزن للضغط"
+    },
+    {
+      "scene": 9,
+      "alt": false,
+      "choice": 0,
+      "axis": "justice",
+      "delta": 1,
+      "text": "شكلت مجلسا يضم العمال"
+    },
+    {
+      "scene": 9,
+      "alt": false,
+      "choice": 3,
+      "axis": "justice",
+      "delta": -2,
+      "text": "أبقيت رستم في موقعه"
+    },
+    {
+      "scene": 10,
+      "alt": false,
+      "choice": 0,
+      "axis": "justice",
+      "delta": 2,
+      "text": "طالبت بمساواة الحصص"
+    },
+    {
+      "scene": 11,
+      "alt": false,
+      "choice": 1,
+      "axis": "justice",
+      "delta": -2,
+      "text": "أوقفت طارق عن المكتب"
+    },
+    {
+      "scene": 11,
+      "alt": false,
+      "choice": 2,
+      "axis": "justice",
+      "delta": 2,
+      "text": "تحملت المسؤولية مع طارق"
+    },
+    {
+      "scene": 12,
+      "alt": true,
+      "choice": 0,
+      "axis": "justice",
+      "delta": 1,
+      "text": "قدمت الدواء للأطفال وكبار السن"
+    },
+    {
+      "scene": 12,
+      "alt": true,
+      "choice": 1,
+      "axis": "justice",
+      "delta": 2,
+      "text": "قسمت الدواء بالتساوي"
+    },
+    {
+      "scene": 12,
+      "alt": true,
+      "choice": 2,
+      "axis": "justice",
+      "delta": -1,
+      "text": "قصرت الدواء على بعض العمال"
+    },
+    {
+      "scene": 13,
+      "alt": false,
+      "choice": 2,
+      "axis": "justice",
+      "delta": -1,
+      "text": "أبعدت سالم لبيته للتهدئة"
+    },
+    {
+      "scene": 13,
+      "alt": true,
+      "choice": 0,
+      "axis": "justice",
+      "delta": 2,
+      "text": "فتحت دفاتر الوقود للعمال"
+    },
+    {
+      "scene": 13,
+      "alt": true,
+      "choice": 1,
+      "axis": "justice",
+      "delta": -1,
+      "text": "أغلقت باب الورشة أمام العمال"
+    },
+    {
+      "scene": 14,
+      "alt": false,
+      "choice": 0,
+      "axis": "justice",
+      "delta": 1,
+      "text": "عدت إلى المحطة ولم تهرب"
+    },
+    {
+      "scene": 15,
+      "alt": false,
+      "choice": 0,
+      "axis": "justice",
+      "delta": -4,
+      "text": "اخترت الأوراق ليلة الحريق"
+    },
+    {
+      "scene": 15,
+      "alt": false,
+      "choice": 1,
+      "axis": "justice",
+      "delta": 3,
+      "text": "أنقذت طارق والمريض ليلة الحريق"
+    },
+    {
+      "scene": 15,
+      "alt": true,
+      "choice": 0,
+      "axis": "justice",
+      "delta": 3,
+      "text": "رحمت المخرب وكشفت محرضه"
+    },
+    {
+      "scene": 15,
+      "alt": true,
+      "choice": 2,
+      "axis": "justice",
+      "delta": -2,
+      "text": "احتفظت بالاعتراف ورقة ضغط"
+    },
+    {
+      "scene": 16,
+      "alt": false,
+      "choice": 1,
+      "axis": "justice",
+      "delta": -3,
+      "text": "وافقت على تقرير كمال المشترك"
+    },
+    {
+      "scene": 17,
+      "alt": false,
+      "choice": 0,
+      "axis": "justice",
+      "delta": -2,
+      "text": "أخذت نسخة منصور الاحتياطية"
+    },
+    {
+      "scene": 18,
+      "alt": false,
+      "choice": 0,
+      "axis": "justice",
+      "delta": 3,
+      "text": "شهدت بالحق الكامل"
+    },
+    {
+      "scene": 18,
+      "alt": false,
+      "choice": 1,
+      "axis": "justice",
+      "delta": -2,
+      "text": "قدمت شهادة مقتضبة"
+    },
+    {
+      "scene": 18,
+      "alt": false,
+      "choice": 2,
+      "axis": "justice",
+      "delta": -3,
+      "text": "أدنت الجميع للمحاسبة الفورية"
+    },
+    {
+      "scene": 0,
+      "alt": false,
+      "choice": 0,
+      "axis": "insight",
+      "delta": 1,
+      "text": "نزلت لتفقد بيوت العمال"
+    },
+    {
+      "scene": 1,
+      "alt": false,
+      "choice": 1,
+      "axis": "insight",
+      "delta": 1,
+      "text": "أثبت النقص في الدفتر رسميا"
+    },
+    {
+      "scene": 4,
+      "alt": false,
+      "choice": 0,
+      "axis": "insight",
+      "delta": 1,
+      "text": "اخترت ترك المحطة بحال أفضل"
+    },
+    {
+      "scene": 4,
+      "alt": false,
+      "choice": 1,
+      "axis": "insight",
+      "delta": -2,
+      "text": "طلبت استرداد اسمك بالقاهرة"
+    },
+    {
+      "scene": 4,
+      "alt": false,
+      "choice": 2,
+      "axis": "insight",
+      "delta": 2,
+      "text": "اعترفت بخوفك من الهروب"
+    },
+    {
+      "scene": 6,
+      "alt": false,
+      "choice": 0,
+      "axis": "insight",
+      "delta": 2,
+      "text": "أغلقت باب ملفات المحطة"
+    },
+    {
+      "scene": 6,
+      "alt": false,
+      "choice": 1,
+      "axis": "insight",
+      "delta": -2,
+      "text": "واجهت كمال بحديث منصور"
+    },
+    {
+      "scene": 6,
+      "alt": true,
+      "choice": 1,
+      "axis": "insight",
+      "delta": 2,
+      "text": "تتبعت الصناديق لكشف الحقيقة"
+    },
+    {
+      "scene": 6,
+      "alt": true,
+      "choice": 2,
+      "axis": "insight",
+      "delta": 1,
+      "text": "وثقت الواقعة وانتظرت الدليل"
+    },
+    {
+      "scene": 7,
+      "alt": false,
+      "choice": 0,
+      "axis": "insight",
+      "delta": -1,
+      "text": "اكتفيت بتهدئة الساحة"
+    },
+    {
+      "scene": 8,
+      "alt": false,
+      "choice": 0,
+      "axis": "insight",
+      "delta": -3,
+      "text": "قبلت عرض القاهرة للهروب"
+    },
+    {
+      "scene": 8,
+      "alt": false,
+      "choice": 1,
+      "axis": "insight",
+      "delta": 2,
+      "text": "تركت عرض القاهرة وأكملت التقرير"
+    },
+    {
+      "scene": 10,
+      "alt": false,
+      "choice": 1,
+      "axis": "insight",
+      "delta": -2,
+      "text": "تجنبت التدخل في قسمة الحصص"
+    },
+    {
+      "scene": 10,
+      "alt": false,
+      "choice": 2,
+      "axis": "insight",
+      "delta": -2,
+      "text": "وقعت اللائحة طلبا للاستقرار"
+    },
+    {
+      "scene": 11,
+      "alt": false,
+      "choice": 2,
+      "axis": "insight",
+      "delta": 3,
+      "text": "وقفت مع طارق وتحملت المسؤولية"
+    },
+    {
+      "scene": 12,
+      "alt": false,
+      "choice": 0,
+      "axis": "insight",
+      "delta": -1,
+      "text": "أتلفت رسالة آمنة سريعا"
+    },
+    {
+      "scene": 12,
+      "alt": true,
+      "choice": 0,
+      "axis": "insight",
+      "delta": 1,
+      "text": "قدمت الأطفال وكبار السن بالدواء"
+    },
+    {
+      "scene": 13,
+      "alt": true,
+      "choice": 0,
+      "axis": "insight",
+      "delta": 2,
+      "text": "تحاورت مع العمال بالدفاتر"
+    },
+    {
+      "scene": 13,
+      "alt": true,
+      "choice": 2,
+      "axis": "insight",
+      "delta": -1,
+      "text": "تركت غيرك يواجه العمال"
+    },
+    {
+      "scene": 14,
+      "alt": false,
+      "choice": 0,
+      "axis": "insight",
+      "delta": 4,
+      "text": "عدت للمحطة ورفضت القارب"
+    },
+    {
+      "scene": 14,
+      "alt": false,
+      "choice": 1,
+      "axis": "insight",
+      "delta": -4,
+      "text": "قررت الهروب بالقارب الليلي"
+    },
+    {
+      "scene": 15,
+      "alt": true,
+      "choice": 0,
+      "axis": "insight",
+      "delta": 2,
+      "text": "استجوبت المخرب بهدوء"
+    },
+    {
+      "scene": 16,
+      "alt": false,
+      "choice": 0,
+      "axis": "insight",
+      "delta": 2,
+      "text": "رفضت مذكرة كمال"
+    },
+    {
+      "scene": 17,
+      "alt": false,
+      "choice": 1,
+      "axis": "insight",
+      "delta": 3,
+      "text": "تركت نسخة منصور الاحتياطية"
+    },
+    {
+      "scene": 18,
+      "alt": false,
+      "choice": 0,
+      "axis": "insight",
+      "delta": 2,
+      "text": "شهدت بالحق وقدمت استقالتك"
+    },
+    {
+      "scene": 18,
+      "alt": false,
+      "choice": 1,
+      "axis": "insight",
+      "delta": -1,
+      "text": "قدمت شهادة مقتضبة"
+    },
+    {
+      "scene": 0,
+      "alt": false,
+      "choice": 2,
+      "axis": "boundaries",
+      "delta": 1,
+      "text": "راجعت اللوائح مع منصور"
+    },
+    {
+      "scene": 2,
+      "alt": false,
+      "choice": 0,
+      "axis": "boundaries",
+      "delta": 3,
+      "text": "أعدت ختم البريد دون قراءته"
+    },
+    {
+      "scene": 2,
+      "alt": false,
+      "choice": 1,
+      "axis": "boundaries",
+      "delta": -3,
+      "text": "قرأت الرسالتين السريتين"
+    },
+    {
+      "scene": 2,
+      "alt": false,
+      "choice": 2,
+      "axis": "boundaries",
+      "delta": -1,
+      "text": "فتحت رسالة التاجر"
+    },
+    {
+      "scene": 3,
+      "alt": false,
+      "choice": 0,
+      "axis": "boundaries",
+      "delta": -2,
+      "text": "قبلت تسوية منصور للدواء"
+    },
+    {
+      "scene": 5,
+      "alt": false,
+      "choice": 0,
+      "axis": "boundaries",
+      "delta": -1,
+      "text": "أخذت إقرارا على فرج"
+    },
+    {
+      "scene": 5,
+      "alt": false,
+      "choice": 2,
+      "axis": "boundaries",
+      "delta": 1,
+      "text": "قاسمت فرج مؤونتك دون إقرار"
+    },
+    {
+      "scene": 6,
+      "alt": false,
+      "choice": 0,
+      "axis": "boundaries",
+      "delta": 1,
+      "text": "أغلقت باب ملفات المحطة"
+    },
+    {
+      "scene": 6,
+      "alt": false,
+      "choice": 2,
+      "axis": "boundaries",
+      "delta": -3,
+      "text": "طلبت ملفات المحطة الخاصة"
+    },
+    {
+      "scene": 6,
+      "alt": true,
+      "choice": 1,
+      "axis": "boundaries",
+      "delta": 1,
+      "text": "التزمت بتتبع الصناديق دون اقتحام"
+    },
+    {
+      "scene": 6,
+      "alt": true,
+      "choice": 2,
+      "axis": "boundaries",
+      "delta": 1,
+      "text": "انتظرت الدليل بشاهدين"
+    },
+    {
+      "scene": 8,
+      "alt": false,
+      "choice": 2,
+      "axis": "boundaries",
+      "delta": -1,
+      "text": "هددت بدفتر المخزن"
+    },
+    {
+      "scene": 11,
+      "alt": false,
+      "choice": 0,
+      "axis": "boundaries",
+      "delta": -3,
+      "text": "طلبت من طارق التروي الحذر"
+    },
+    {
+      "scene": 12,
+      "alt": false,
+      "choice": 0,
+      "axis": "boundaries",
+      "delta": 1,
+      "text": "أتلفت رسالة آمنة دون قراءتها"
+    },
+    {
+      "scene": 12,
+      "alt": false,
+      "choice": 1,
+      "axis": "boundaries",
+      "delta": -4,
+      "text": "قرأت رسالة آمنة الخاصة"
+    },
+    {
+      "scene": 12,
+      "alt": false,
+      "choice": 2,
+      "axis": "boundaries",
+      "delta": 4,
+      "text": "أعدت رسالة آمنة مغلقة"
+    },
+    {
+      "scene": 12,
+      "alt": true,
+      "choice": 0,
+      "axis": "boundaries",
+      "delta": 2,
+      "text": "وزعت الدواء وفق الأولوية الإنسانية"
+    },
+    {
+      "scene": 12,
+      "alt": true,
+      "choice": 1,
+      "axis": "boundaries",
+      "delta": 1,
+      "text": "قسمت الجرعات بالتساوي"
+    },
+    {
+      "scene": 13,
+      "alt": true,
+      "choice": 0,
+      "axis": "boundaries",
+      "delta": 1,
+      "text": "كشفت الدفاتر في حوار مفتوح"
+    },
+    {
+      "scene": 15,
+      "alt": true,
+      "choice": 0,
+      "axis": "boundaries",
+      "delta": 2,
+      "text": "احترمت حدود التحقيق دون ابتزاز"
+    },
+    {
+      "scene": 15,
+      "alt": true,
+      "choice": 2,
+      "axis": "boundaries",
+      "delta": -2,
+      "text": "خبأت الاعتراف للضغط على رستم"
+    },
+    {
+      "scene": 17,
+      "alt": false,
+      "choice": 0,
+      "axis": "boundaries",
+      "delta": -4,
+      "text": "أخذت نسخة منصور الاحتياطية"
+    },
+    {
+      "scene": 17,
+      "alt": false,
+      "choice": 1,
+      "axis": "boundaries",
+      "delta": 3,
+      "text": "تركت نسخة منصور مكانها"
+    },
+    {
+      "scene": 18,
+      "alt": false,
+      "choice": 0,
+      "axis": "boundaries",
+      "delta": 1,
+      "text": "شهدت بحدود الحق الواضح"
+    },
+    {
+      "scene": 0,
+      "alt": false,
+      "choice": 0,
+      "axis": "human",
+      "delta": 2,
+      "text": "تفقدت بيوت العمال مع سالم"
+    },
+    {
+      "scene": 0,
+      "alt": false,
+      "choice": 1,
+      "axis": "human",
+      "delta": 1,
+      "text": "رافقت كمال للمخزن"
+    },
+    {
+      "scene": 3,
+      "alt": false,
+      "choice": 1,
+      "axis": "human",
+      "delta": 2,
+      "text": "حملت محضر الدواء رسميا"
+    },
+    {
+      "scene": 3,
+      "alt": false,
+      "choice": 2,
+      "axis": "human",
+      "delta": 1,
+      "text": "أنقذت الطفل من نقص الدواء"
+    },
+    {
+      "scene": 4,
+      "alt": false,
+      "choice": 0,
+      "axis": "human",
+      "delta": 1,
+      "text": "أردت ترك المحطة بحال أفضل"
+    },
+    {
+      "scene": 5,
+      "alt": false,
+      "choice": 0,
+      "axis": "human",
+      "delta": -1,
+      "text": "أخذت إقرارا على فرج"
+    },
+    {
+      "scene": 5,
+      "alt": false,
+      "choice": 1,
+      "axis": "human",
+      "delta": -2,
+      "text": "أحلت فرج للتحقيق"
+    },
+    {
+      "scene": 5,
+      "alt": false,
+      "choice": 2,
+      "axis": "human",
+      "delta": 2,
+      "text": "قاسمت فرج مؤونتك"
+    },
+    {
+      "scene": 6,
+      "alt": true,
+      "choice": 0,
+      "axis": "human",
+      "delta": 1,
+      "text": "واجهت رستم في المخزن"
+    },
+    {
+      "scene": 7,
+      "alt": false,
+      "choice": 1,
+      "axis": "human",
+      "delta": -1,
+      "text": "أيدت لجنة الإدارة"
+    },
+    {
+      "scene": 7,
+      "alt": false,
+      "choice": 2,
+      "axis": "human",
+      "delta": 3,
+      "text": "اقترحت مجلسا مشتركا مع العمال"
+    },
+    {
+      "scene": 9,
+      "alt": false,
+      "choice": 0,
+      "axis": "human",
+      "delta": 1,
+      "text": "ضممت سالم وآمنة لمجلس الإدارة"
+    },
+    {
+      "scene": 10,
+      "alt": false,
+      "choice": 0,
+      "axis": "human",
+      "delta": 3,
+      "text": "رفضت مضاعفة الحصص وطالبت بالمساواة"
+    },
+    {
+      "scene": 10,
+      "alt": false,
+      "choice": 1,
+      "axis": "human",
+      "delta": -1,
+      "text": "اكتفيت بالجرد دون نصرة العمال"
+    },
+    {
+      "scene": 10,
+      "alt": false,
+      "choice": 2,
+      "axis": "human",
+      "delta": -3,
+      "text": "وقعت لائحة الحصص للنظام"
+    },
+    {
+      "scene": 11,
+      "alt": false,
+      "choice": 0,
+      "axis": "human",
+      "delta": -2,
+      "text": "ثنيت طارق عن موقفه"
+    },
+    {
+      "scene": 12,
+      "alt": false,
+      "choice": 1,
+      "axis": "human",
+      "delta": -3,
+      "text": "لوحت برسالة آمنة لإسكاتها"
+    },
+    {
+      "scene": 12,
+      "alt": false,
+      "choice": 2,
+      "axis": "human",
+      "delta": 2,
+      "text": "أعدت رسالة آمنة مغلقة"
+    },
+    {
+      "scene": 12,
+      "alt": true,
+      "choice": 0,
+      "axis": "human",
+      "delta": 3,
+      "text": "أعطيت الدواء للأطفال وكبار السن"
+    },
+    {
+      "scene": 12,
+      "alt": true,
+      "choice": 1,
+      "axis": "human",
+      "delta": 1,
+      "text": "قسمت الدواء بالتساوي"
+    },
+    {
+      "scene": 12,
+      "alt": true,
+      "choice": 2,
+      "axis": "human",
+      "delta": -2,
+      "text": "حرمت الضعفاء من الدواء"
+    },
+    {
+      "scene": 13,
+      "alt": false,
+      "choice": 0,
+      "axis": "human",
+      "delta": -4,
+      "text": "وقعت محضر اعتقال سالم"
+    },
+    {
+      "scene": 13,
+      "alt": false,
+      "choice": 1,
+      "axis": "human",
+      "delta": 4,
+      "text": "رفضت محضر سالم ووقفت معه"
+    },
+    {
+      "scene": 13,
+      "alt": false,
+      "choice": 2,
+      "axis": "human",
+      "delta": -2,
+      "text": "أبعدت سالم لبيته مؤقتا"
+    },
+    {
+      "scene": 13,
+      "alt": true,
+      "choice": 0,
+      "axis": "human",
+      "delta": 3,
+      "text": "فتحت الدفاتر للعمال وتحاورت معهم"
+    },
+    {
+      "scene": 13,
+      "alt": true,
+      "choice": 1,
+      "axis": "human",
+      "delta": -2,
+      "text": "أغلقت الورشة ضد العمال"
+    },
+    {
+      "scene": 13,
+      "alt": true,
+      "choice": 2,
+      "axis": "human",
+      "delta": -1,
+      "text": "تركت العمال بلا سند"
+    },
+    {
+      "scene": 14,
+      "alt": false,
+      "choice": 1,
+      "axis": "human",
+      "delta": -2,
+      "text": "قررت المغادرة بالقارب الليلي"
+    },
+    {
+      "scene": 15,
+      "alt": false,
+      "choice": 0,
+      "axis": "human",
+      "delta": -4,
+      "text": "أنقذت الأوراق وتركت المرضى"
+    },
+    {
+      "scene": 15,
+      "alt": false,
+      "choice": 1,
+      "axis": "human",
+      "delta": 4,
+      "text": "أنقذت طارق والمريض ليلة الحريق"
+    },
+    {
+      "scene": 15,
+      "alt": true,
+      "choice": 0,
+      "axis": "human",
+      "delta": 3,
+      "text": "رحمت المخرب واستجوبته"
+    },
+    {
+      "scene": 15,
+      "alt": true,
+      "choice": 1,
+      "axis": "human",
+      "delta": -2,
+      "text": "حبست المخرب علنا للردع"
+    },
+    {
+      "scene": 16,
+      "alt": false,
+      "choice": 0,
+      "axis": "human",
+      "delta": 3,
+      "text": "تمسكت بروايتك ضد مذكرة كمال"
+    },
+    {
+      "scene": 16,
+      "alt": false,
+      "choice": 1,
+      "axis": "human",
+      "delta": -4,
+      "text": "وافقت على تقرير كمال المشترك"
+    },
+    {
+      "scene": 18,
+      "alt": false,
+      "choice": 0,
+      "axis": "human",
+      "delta": 3,
+      "text": "شهدت بالحق الكامل للعمال"
+    },
+    {
+      "scene": 18,
+      "alt": false,
+      "choice": 1,
+      "axis": "human",
+      "delta": -3,
+      "text": "أغلقت الملف بشهادة مقتضبة"
+    },
+    {
+      "scene": 18,
+      "alt": false,
+      "choice": 2,
+      "axis": "human",
+      "delta": -2,
+      "text": "أدنت الجميع للمحاسبة الفورية"
     }
   ]
 }

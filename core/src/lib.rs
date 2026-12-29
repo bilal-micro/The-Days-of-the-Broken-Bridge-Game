@@ -5,6 +5,7 @@
 //! rendered through a single baked MSDF font.
 mod audio;
 mod generated;
+mod rtl;
 mod runtime;
 mod state;
 mod storage;

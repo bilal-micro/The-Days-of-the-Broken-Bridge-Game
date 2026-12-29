@@ -25,6 +25,7 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "story_source.json"
+MSDF_JSON = ROOT / "assets" / "fonts" / "arabic_main.msdf.json"
 FONT_PATH = Path("/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf")
 MAX_BYTES = 94  # headroom under MindPalace MAX_UI_LABEL_BYTES = 96
 MAX_WORLD_BYTES = 180  # world-space TextMsdf entities (not subject to 96B UI cap)
@@ -152,6 +153,15 @@ class Shaper:
         lines = self.wrap(text, where, max_lines, max_bytes=max_bytes)
         return " ".join(lines) if lines else ""
 
+    def logical(self, text: str, where: str, max_bytes: int = 1024) -> str:
+        """Shape Arabic into logical-order Presentation Forms-B without line breaks."""
+        clean = sanitize(text)
+        if not clean:
+            return ""
+        reshaped = arabic_reshaper.reshape(clean).strip()
+        self.check(reshaped, where, max_bytes=max_bytes)
+        return reshaped
+
 
 def rs(s: str) -> str:
     return json.dumps(s, ensure_ascii=False)
@@ -191,6 +201,33 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w(f"pub const MAX_BEAT_LINES: usize = {MAX_DIALOGUE_LINES};")
     w("")
 
+    # Export exact baked MSDF glyph advance metrics for runtime width-aware RTL wrapping.
+    msdf_data = json.loads(MSDF_JSON.read_text(encoding="utf-8"))
+    msdf_ref = float(msdf_data["size"])
+    msdf_glyphs = sorted(msdf_data["glyphs"].items(), key=lambda kv: ord(kv[0]))
+    w(f"pub const GLYPH_ADV_REF_SIZE: f32 = {msdf_ref:.1f};")
+    w("pub static GLYPH_ADVANCES: &[(char, f32)] = &[")
+    for ch, info in msdf_glyphs:
+        if ch == "\\":
+            ch_lit = "'\\\\'"
+        elif ch == "'":
+            ch_lit = "'\\''"
+        else:
+            ch_lit = f"'{ch}'"
+        w(f"    ({ch_lit}, {float(info['advance']):.3f}),")
+    w("];")
+    w("pub fn glyph_advance(ch: char, font_size: f32) -> f32 {")
+    w("    let base = GLYPH_ADVANCES")
+    w("        .binary_search_by_key(&ch, |&(c, _)| c)")
+    w("        .map(|i| GLYPH_ADVANCES[i].1)")
+    w("        .unwrap_or(GLYPH_ADV_REF_SIZE * 0.45);")
+    w("    base * (font_size / GLYPH_ADV_REF_SIZE)")
+    w("}")
+    w("pub fn measure_text_px(text: &str, font_size: f32) -> f32 {")
+    w("    text.chars().map(|c| glyph_advance(c, font_size)).sum()")
+    w("}")
+    w("")
+
     # UI chrome strings
     ui_single = {
         "UI_TITLE": meta["title"],
@@ -226,10 +263,18 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         "UI_EPILOGUE_LABEL": meta["epilogue_label"],
         "UI_EPILOGUE_BTN": meta["epilogue_btn"],
         "UI_EPILOGUE_HINT": meta["epilogue_hint"],
+        "UI_ENDING_ANALYSIS_TITLE": meta["ending_analysis_title"],
+        "UI_ENDING_ANALYSIS_BTN": meta["ending_analysis_btn"],
+        "UI_ENDING_SUMMARY_BTN": meta["ending_summary_btn"],
+        "UI_EXIT_BTN": "خروج",
     }
     for name, text in ui_single.items():
         vis = shaper.single(text, name, max_lines=1)
         w(f"pub const {name}: &str = {rs(vis)};")
+
+    # Logical-order shaped connectors for dynamic Ending Page 2 explanations
+    w(f"pub const UI_AXIS_REASON_PREFIX: &str = {rs(shaper.logical('لأنك', 'axis reason prefix'))};")
+    w(f"pub const UI_AXIS_REASON_FALLBACK: &str = {rs(shaper.logical('لم تظهر مواقف حاسمة كافية في هذا المحور.', 'axis reason fallback'))};")
 
     expr_ids_ep = {"neutral": 0, "intense": 1, "troubled": 2}
     # Order of 6 numbered endings: ending_01..ending_06 (index = number - 1)
@@ -253,57 +298,29 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         w(f"pub const ENDING_{n:02d}_EPI_LOC: &str = {rs(shaper.single(ep['location'], f'ending{n} epi loc'))};")
         w(f"pub static ENDING_{n:02d}_EPI_BEATS: &[BeatDef] = &[")
         for bi, beat in enumerate(ep["beats"]):
-            blines = shaper.wrap(
-                beat["text"],
-                f"ending_{n:02d} epi beat[{bi}]",
-                MAX_DIALOGUE_LINES,
-                max_bytes=MAX_WORLD_BYTES,
-                max_px=DIALOGUE_WRAP_PX,
-                font_size=DIALOGUE_REF_SIZE,
-            )
-            stats["max_beat_lines"] = max(stats["max_beat_lines"], len(blines))
+            btext = shaper.logical(beat["text"], f"ending_{n:02d} epi beat[{bi}]")
+            stats["max_beat_lines"] = max(stats["max_beat_lines"], 1)
             w(
                 f"    BeatDef {{ speaker: {rs(beat['speaker'])}, portrait: {rs(beat['portrait'])}, "
-                f"expr: {expr_ids_ep[beat['expr']]}, variant: \"any\", lines: {rs_list(blines)} }},"
+                f"expr: {expr_ids_ep[beat['expr']]}, variant: \"any\", text: {rs(btext)} }},"
             )
         w("];")
     w("")
     ep_fates = story["epilogue_fates"]
-    w("pub static EPILOGUE_TARIQ: [&[&str]; 5] = [")
+    w("pub static EPILOGUE_TARIQ: [&str; 5] = [")
     for key in ["default", "zealot", "spy", "principled", "broken"]:
-        flines = shaper.wrap(
-            ep_fates["tariq"][key],
-            f"epi_fate tariq.{key}",
-            2,
-            max_bytes=MAX_WORLD_BYTES,
-            max_px=DIALOGUE_WRAP_PX,
-            font_size=DIALOGUE_REF_SIZE,
-        )
-        w(f"    {rs_list(flines)}, // {key}")
+        ftext = shaper.logical(ep_fates["tariq"][key], f"epi_fate tariq.{key}")
+        w(f"    {rs(ftext)}, // {key}")
     w("];")
-    w("pub static EPILOGUE_SALEM: [&[&str]; 2] = [")
+    w("pub static EPILOGUE_SALEM: [&str; 2] = [")
     for key in ["free", "arrested"]:
-        flines = shaper.wrap(
-            ep_fates["salem"][key],
-            f"epi_fate salem.{key}",
-            2,
-            max_bytes=MAX_WORLD_BYTES,
-            max_px=DIALOGUE_WRAP_PX,
-            font_size=DIALOGUE_REF_SIZE,
-        )
-        w(f"    {rs_list(flines)}, // {key}")
+        ftext = shaper.logical(ep_fates["salem"][key], f"epi_fate salem.{key}")
+        w(f"    {rs(ftext)}, // {key}")
     w("];")
-    w("pub static EPILOGUE_AMINA: [&[&str]; 2] = [")
+    w("pub static EPILOGUE_AMINA: [&str; 2] = [")
     for key in ["closed", "opened"]:
-        flines = shaper.wrap(
-            ep_fates["amina"][key],
-            f"epi_fate amina.{key}",
-            2,
-            max_bytes=MAX_WORLD_BYTES,
-            max_px=DIALOGUE_WRAP_PX,
-            font_size=DIALOGUE_REF_SIZE,
-        )
-        w(f"    {rs_list(flines)}, // {key}")
+        ftext = shaper.logical(ep_fates["amina"][key], f"epi_fate amina.{key}")
+        w(f"    {rs(ftext)}, // {key}")
     w("];")
     w("")
     w("pub struct EndingDef {")
@@ -338,12 +355,35 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     # Axes
     for i, ax in enumerate(axes):
         w(f"pub const AXIS_{i}_LABEL: &str = {rs(shaper.single(ax['label'], f'axis{i} label'))};")
+        w(f"pub const AXIS_{i}_LABEL_LOGICAL: &str = {rs(shaper.logical(ax['label'], f'axis{i} label logical'))};")
         w(f"pub const AXIS_{i}_NEG: &str = {rs(shaper.single(ax['neg'], f'axis{i} neg'))};")
+        w(f"pub const AXIS_{i}_MID: &str = {rs(shaper.single(ax['mid'], f'axis{i} mid'))};")
         w(f"pub const AXIS_{i}_POS: &str = {rs(shaper.single(ax['pos'], f'axis{i} pos'))};")
+        w(f"pub const AXIS_{i}_STATE_NEG: &str = {rs(shaper.single(ax['state_neg'], f'axis{i} state neg'))};")
+        w(f"pub const AXIS_{i}_STATE_MID: &str = {rs(shaper.single(ax['state_mid'], f'axis{i} state mid'))};")
+        w(f"pub const AXIS_{i}_STATE_POS: &str = {rs(shaper.single(ax['state_pos'], f'axis{i} state pos'))};")
     w("pub static AXIS_LABELS: [&str; 4] = [AXIS_0_LABEL, AXIS_1_LABEL, AXIS_2_LABEL, AXIS_3_LABEL];")
-    w("")
+    w("pub static AXIS_LABELS_LOGICAL: [&str; 4] = [AXIS_0_LABEL_LOGICAL, AXIS_1_LABEL_LOGICAL, AXIS_2_LABEL_LOGICAL, AXIS_3_LABEL_LOGICAL];")
     w("pub static AXIS_NEG: [&str; 4] = [AXIS_0_NEG, AXIS_1_NEG, AXIS_2_NEG, AXIS_3_NEG];")
+    w("pub static AXIS_MID: [&str; 4] = [AXIS_0_MID, AXIS_1_MID, AXIS_2_MID, AXIS_3_MID];")
     w("pub static AXIS_POS: [&str; 4] = [AXIS_0_POS, AXIS_1_POS, AXIS_2_POS, AXIS_3_POS];")
+    w("pub static AXIS_STATE_NEG: [&str; 4] = [AXIS_0_STATE_NEG, AXIS_1_STATE_NEG, AXIS_2_STATE_NEG, AXIS_3_STATE_NEG];")
+    w("pub static AXIS_STATE_MID: [&str; 4] = [AXIS_0_STATE_MID, AXIS_1_STATE_MID, AXIS_2_STATE_MID, AXIS_3_STATE_MID];")
+    w("pub static AXIS_STATE_POS: [&str; 4] = [AXIS_0_STATE_POS, AXIS_1_STATE_POS, AXIS_2_STATE_POS, AXIS_3_STATE_POS];")
+    w("")
+
+    # Dynamic Ending Page 2 explanation clauses derived from recorded choices
+    axis_id_map = {"justice": 0, "insight": 1, "boundaries": 2, "human": 3}
+    axis_reasons = story.get("axis_reasons", [])
+    w("pub struct AxisReasonDef { pub scene: u8, pub is_alt: bool, pub choice: u8, pub axis: u8, pub delta: i8, pub text: &'static str }")
+    w(f"pub static AXIS_REASONS: [AxisReasonDef; {len(axis_reasons)}] = [")
+    for ri, r in enumerate(axis_reasons):
+        rtext = shaper.logical(r["text"], f"axis_reason[{ri}]")
+        w(
+            f"    AxisReasonDef {{ scene: {r['scene']}, is_alt: {'true' if r['alt'] else 'false'}, "
+            f"choice: {r['choice']}, axis: {axis_id_map[r['axis']]}, delta: {r['delta']}, text: {rs(rtext)} }},"
+        )
+    w("];")
     w("")
 
     # Character names
@@ -371,31 +411,24 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("pub struct CharacterDossierDef {")
     w("    pub id: &'static str,")
     w("    pub header: &'static str,")
-    w("    pub bio: &'static [&'static str],")
-    w("    pub initial: &'static [&'static str],")
+    w("    pub bio: &'static str,")
+    w("    pub initial: &'static str,")
     w("}")
     w(f"pub static CHARACTER_DOSSIER: [CharacterDossierDef; {len(npc_order)}] = [")
     for key in npc_order:
         c = characters[key]
         hdr = shaper.single(f"{c['name']} : {c['role']}", f"dossier hdr {key}", 1, max_bytes=MAX_WORLD_BYTES)
-        bio = shaper.wrap(c["bio"], f"dossier bio {key}", 1, max_bytes=MAX_WORLD_BYTES, max_px=DOSSIER_WRAP_PX, font_size=DOSSIER_REF_SIZE)
-        init = shaper.wrap(f"آخر موقف معه: {c['initial']}", f"dossier init {key}", 2, max_bytes=MAX_WORLD_BYTES, max_px=DOSSIER_WRAP_PX, font_size=DOSSIER_REF_SIZE)
-        w(f"    CharacterDossierDef {{ id: {rs(key)}, header: {rs(hdr)}, bio: {rs_list(bio)}, initial: {rs_list(init)} }},")
+        bio = shaper.logical(c["bio"], f"dossier bio {key}")
+        init = shaper.logical(f"آخر موقف معه: {c['initial']}", f"dossier init {key}")
+        w(f"    CharacterDossierDef {{ id: {rs(key)}, header: {rs(hdr)}, bio: {rs(bio)}, initial: {rs(init)} }},")
     w("];")
     w("")
-    w(f"pub static CHARACTER_NOTES: [&[&str]; {len(note_order)}] = [")
+    w(f"pub static CHARACTER_NOTES: [&str; {len(note_order)}] = [")
     for nk in note_order:
-        nlines = shaper.wrap(
-            f"آخر موقف معه: {char_notes[nk]}",
-            f"char_note {nk}",
-            2,
-            max_bytes=MAX_WORLD_BYTES,
-            max_px=DOSSIER_WRAP_PX,
-            font_size=DOSSIER_REF_SIZE,
-        )
-        w(f"    {rs_list(nlines)}, // {nk}")
+        ntext = shaper.logical(f"آخر موقف معه: {char_notes[nk]}", f"char_note {nk}")
+        w(f"    {rs(ntext)}, // {nk}")
     w("];")
-    w("pub fn character_status_lines(npc_idx: usize, note_id: u8) -> &'static [&'static str] {")
+    w("pub fn character_status_text(npc_idx: usize, note_id: u8) -> &'static str {")
     w("    if note_id > 0 && (note_id as usize) <= CHARACTER_NOTES.len() {")
     w("        CHARACTER_NOTES[(note_id - 1) as usize]")
     w("    } else {")
@@ -469,21 +502,14 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     journal_order = list(journals.keys())
     journal_ids = {k: i + 1 for i, k in enumerate(journal_order)}
     w(f"pub const JOURNAL_COUNT: usize = {journal_total};")
-    w("pub struct JournalDef { pub header: &'static str, pub lines: &'static [&'static str] }")
+    w("pub struct JournalDef { pub header: &'static str, pub text: &'static str }")
     w(f"pub static JOURNALS: [JournalDef; {journal_total}] = [")
     for k in journal_order:
         raw_hdr = journal_scene_header.get(k, "خاطرة : وقفة مع النفس")
         hdr_vis = shaper.single(raw_hdr, f"journal header {k}", 1, max_bytes=MAX_WORLD_BYTES)
-        lines = shaper.wrap(
-            journals[k],
-            f"journal {k}",
-            MAX_JOURNAL_LINES,
-            max_bytes=MAX_WORLD_BYTES,
-            max_px=JOURNAL_WRAP_PX,
-            font_size=JOURNAL_REF_SIZE,
-        )
-        stats["max_journal_lines"] = max(stats["max_journal_lines"], len(lines))
-        w(f"    JournalDef {{ header: {rs(hdr_vis)}, lines: {rs_list(lines)} }}, // {k}")
+        jtext = shaper.logical(journals[k], f"journal {k}")
+        stats["max_journal_lines"] = max(stats["max_journal_lines"], 1)
+        w(f"    JournalDef {{ header: {rs(hdr_vis)}, text: {rs(jtext)} }}, // {k}")
     w("];")
     w("")
 
@@ -509,7 +535,7 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("    pub label: &'static str, pub requires_took_deal: bool, pub effects: Effects,")
     w("    pub journal: u8, pub char_updates: &'static [(u8, u8)],")
     w("}")
-    w("pub struct BeatDef { pub speaker: &'static str, pub portrait: &'static str, pub expr: u8, pub variant: &'static str, pub lines: &'static [&'static str] }")
+    w("pub struct BeatDef { pub speaker: &'static str, pub portrait: &'static str, pub expr: u8, pub variant: &'static str, pub text: &'static str }")
     w("pub struct SceneAltDef {")
     w("    pub title: &'static str, pub bg: &'static str, pub location: &'static str,")
     w("    pub beats: &'static [BeatDef], pub choices: &'static [ChoiceDef],")
@@ -542,18 +568,11 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     def emit_beats_choices(var_prefix: str, beats_data: list, choices_data: list, label_prefix: str):
         w(f"pub static {var_prefix}_BEATS: &[BeatDef] = &[")
         for bi, beat in enumerate(beats_data):
-            lines = shaper.wrap(
-                beat["text"],
-                f"{label_prefix} beat[{bi}]",
-                MAX_DIALOGUE_LINES,
-                max_bytes=MAX_WORLD_BYTES,
-                max_px=DIALOGUE_WRAP_PX,
-                font_size=DIALOGUE_REF_SIZE,
-            )
-            stats["max_beat_lines"] = max(stats["max_beat_lines"], len(lines))
+            btext = shaper.logical(beat["text"], f"{label_prefix} beat[{bi}]")
+            stats["max_beat_lines"] = max(stats["max_beat_lines"], 1)
             w(
                 f"    BeatDef {{ speaker: {rs(beat['speaker'])}, portrait: {rs(beat['portrait'])}, "
-                f"expr: {expr_ids[beat['expr']]}, variant: {rs(beat['variant'])}, lines: {rs_list(lines)} }},"
+                f"expr: {expr_ids[beat['expr']]}, variant: {rs(beat['variant'])}, text: {rs(btext)} }},"
             )
         w("];")
         w(f"pub static {var_prefix}_CHOICES: &[ChoiceDef] = &[")
@@ -630,8 +649,8 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("    Some(&JOURNALS[(id - 1) as usize])")
     w("}")
     w("")
-    w("pub fn journal_lines(id: u8) -> &'static [&'static str] {")
-    w("    journal_entry(id).map(|j| j.lines).unwrap_or(&[])")
+    w("pub fn journal_text(id: u8) -> &'static str {")
+    w("    journal_entry(id).map(|j| j.text).unwrap_or(\"\")")
     w("}")
     w("")
     w("pub fn scene_variant_matches(variant: &str, ruler: u8, tariq: u8) -> bool {")
@@ -724,6 +743,7 @@ def build_baked(story: dict, shaper: Shaper) -> dict:
         "about_title", "about_close", "mute_on", "mute_off", "hint_tap",
         "hint_choose", "ending_kicker", "ending_tariq_label", "restart",
         "to_title", "ending_choose", "title_hint",
+        "ending_analysis_title", "ending_analysis_btn", "ending_summary_btn",
     ]
     out: dict = {"ui": {}, "about_lines": [], "axes": [], "endings": {}, "scenes": []}
     for k in ui_keys:
@@ -734,7 +754,11 @@ def build_baked(story: dict, shaper: Shaper) -> dict:
         out["axes"].append({
             "label": shaper.single(ax["label"], "baked axis label"),
             "neg": shaper.single(ax["neg"], "baked axis neg"),
+            "mid": shaper.single(ax["mid"], "baked axis mid"),
             "pos": shaper.single(ax["pos"], "baked axis pos"),
+            "state_neg": shaper.single(ax["state_neg"], "baked axis state neg"),
+            "state_mid": shaper.single(ax["state_mid"], "baked axis state mid"),
+            "state_pos": shaper.single(ax["state_pos"], "baked axis state pos"),
         })
     by_num = {e["number"]: e for e in story["endings"]}
     for n in range(1, 7):
@@ -841,6 +865,13 @@ def main() -> int:
     out_rs = ROOT / "core" / "src" / "generated" / "story_shaped.rs"
     chars_file = ROOT / "tools" / "chars_used.txt"
     chars = "".join(sorted(shaper.used))
+    msdf_glyphs = set(json.loads(MSDF_JSON.read_text(encoding="utf-8"))["glyphs"].keys())
+    missing_msdf = [c for c in chars if c not in msdf_glyphs]
+    if missing_msdf:
+        raise SystemExit(
+            f"FAIL: {len(missing_msdf)} glyphs missing from {MSDF_JSON.name}: "
+            + ", ".join(f"U+{ord(c):04X} ({c!r})" for c in missing_msdf)
+        )
     if args.verify_only:
         if not out_rs.exists() or out_rs.read_text(encoding="utf-8") != rust_src:
             raise SystemExit("FAIL: generated story_shaped.rs is stale; rerun tools/shape_story.py")

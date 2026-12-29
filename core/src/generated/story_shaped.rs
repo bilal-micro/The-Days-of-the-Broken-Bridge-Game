@@ -6,6 +6,159 @@
 pub const TOTAL_SCENES: usize = 20;
 pub const MAX_BEAT_LINES: usize = 6;
 
+pub const GLYPH_ADV_REF_SIZE: f32 = 48.0;
+pub static GLYPH_ADVANCES: &[(char, f32)] = &[
+    (' ', 10.608),
+    ('!', 9.888),
+    ('.', 9.888),
+    ('0', 27.456),
+    ('1', 27.456),
+    ('2', 27.456),
+    ('3', 27.456),
+    ('4', 27.456),
+    ('5', 27.456),
+    ('6', 27.456),
+    ('7', 27.456),
+    ('8', 27.456),
+    ('9', 27.456),
+    (':', 9.888),
+    ('«', 19.872),
+    ('»', 19.872),
+    ('،', 10.176),
+    ('؛', 10.176),
+    ('؟', 20.400),
+    ('ﺀ', 20.976),
+    ('ﺁ', 11.424),
+    ('ﺃ', 11.424),
+    ('ﺄ', 12.144),
+    ('ﺅ', 22.464),
+    ('ﺆ', 22.464),
+    ('ﺇ', 12.288),
+    ('ﺉ', 29.664),
+    ('ﺊ', 32.976),
+    ('ﺋ', 13.200),
+    ('ﺌ', 14.016),
+    ('ﺍ', 11.424),
+    ('ﺎ', 12.144),
+    ('ﺏ', 37.056),
+    ('ﺐ', 39.216),
+    ('ﺑ', 13.200),
+    ('ﺒ', 14.016),
+    ('ﺓ', 19.584),
+    ('ﺔ', 22.416),
+    ('ﺕ', 37.056),
+    ('ﺖ', 39.216),
+    ('ﺗ', 13.200),
+    ('ﺘ', 17.280),
+    ('ﺙ', 37.056),
+    ('ﺚ', 39.216),
+    ('ﺛ', 13.200),
+    ('ﺜ', 17.280),
+    ('ﺝ', 30.528),
+    ('ﺞ', 31.968),
+    ('ﺟ', 30.528),
+    ('ﺠ', 31.968),
+    ('ﺡ', 30.528),
+    ('ﺢ', 31.968),
+    ('ﺣ', 30.528),
+    ('ﺤ', 31.968),
+    ('ﺥ', 30.528),
+    ('ﺦ', 31.968),
+    ('ﺧ', 30.528),
+    ('ﺨ', 31.968),
+    ('ﺩ', 19.872),
+    ('ﺪ', 22.752),
+    ('ﺫ', 19.872),
+    ('ﺬ', 22.752),
+    ('ﺭ', 18.528),
+    ('ﺮ', 19.392),
+    ('ﺯ', 18.528),
+    ('ﺰ', 19.392),
+    ('ﺱ', 48.624),
+    ('ﺲ', 48.816),
+    ('ﺳ', 31.584),
+    ('ﺴ', 31.824),
+    ('ﺵ', 48.624),
+    ('ﺶ', 48.816),
+    ('ﺷ', 31.584),
+    ('ﺸ', 31.824),
+    ('ﺹ', 52.608),
+    ('ﺺ', 52.752),
+    ('ﺻ', 37.728),
+    ('ﺼ', 37.344),
+    ('ﺽ', 52.608),
+    ('ﺾ', 52.752),
+    ('ﺿ', 37.728),
+    ('ﻀ', 37.344),
+    ('ﻁ', 36.912),
+    ('ﻂ', 37.200),
+    ('ﻃ', 31.680),
+    ('ﻄ', 30.192),
+    ('ﻆ', 37.200),
+    ('ﻇ', 31.680),
+    ('ﻈ', 30.192),
+    ('ﻉ', 28.992),
+    ('ﻊ', 22.896),
+    ('ﻋ', 24.240),
+    ('ﻌ', 19.872),
+    ('ﻍ', 28.992),
+    ('ﻎ', 22.896),
+    ('ﻏ', 24.240),
+    ('ﻐ', 19.872),
+    ('ﻑ', 40.704),
+    ('ﻒ', 39.216),
+    ('ﻓ', 20.160),
+    ('ﻔ', 18.576),
+    ('ﻕ', 31.056),
+    ('ﻖ', 30.816),
+    ('ﻗ', 20.160),
+    ('ﻘ', 18.576),
+    ('ﻙ', 26.784),
+    ('ﻚ', 35.328),
+    ('ﻛ', 19.920),
+    ('ﻜ', 22.032),
+    ('ﻝ', 28.560),
+    ('ﻞ', 28.368),
+    ('ﻟ', 10.176),
+    ('ﻠ', 11.760),
+    ('ﻡ', 23.472),
+    ('ﻢ', 25.344),
+    ('ﻣ', 21.888),
+    ('ﻤ', 19.824),
+    ('ﻥ', 28.128),
+    ('ﻦ', 28.080),
+    ('ﻧ', 13.200),
+    ('ﻨ', 14.016),
+    ('ﻩ', 19.584),
+    ('ﻪ', 21.696),
+    ('ﻫ', 24.384),
+    ('ﻬ', 18.288),
+    ('ﻭ', 22.464),
+    ('ﻮ', 22.464),
+    ('ﻯ', 29.664),
+    ('ﻰ', 32.976),
+    ('ﻱ', 29.664),
+    ('ﻲ', 32.976),
+    ('ﻳ', 16.464),
+    ('ﻴ', 17.280),
+    ('ﻵ', 24.864),
+    ('ﻷ', 24.864),
+    ('ﻸ', 29.280),
+    ('ﻹ', 24.864),
+    ('ﻻ', 24.864),
+    ('ﻼ', 29.280),
+];
+pub fn glyph_advance(ch: char, font_size: f32) -> f32 {
+    let base = GLYPH_ADVANCES
+        .binary_search_by_key(&ch, |&(c, _)| c)
+        .map(|i| GLYPH_ADVANCES[i].1)
+        .unwrap_or(GLYPH_ADV_REF_SIZE * 0.45);
+    base * (font_size / GLYPH_ADV_REF_SIZE)
+}
+pub fn measure_text_px(text: &str, font_size: f32) -> f32 {
+    text.chars().map(|c| glyph_advance(c, font_size)).sum()
+}
+
 pub const UI_TITLE: &str = "ﻉﻮﻄﻘﻤﻟﺍ ﺮﺴﺠﻟﺍ ﻡﺎﻳﺃ";
 pub const UI_SUBTITLE: &str = "1966 ﻒﻳﺮﺧ ،ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﺔﻄﺤﻣ";
 pub const UI_TAGLINE: &str = "ﻲﻗﻼﺧﺃﻭ ﻲﺴﻔﻧ ﻲﻠﻋﺎﻔﺗ ﺩﺮﺳ ﺔﺒﻌﻟ";
@@ -39,6 +192,12 @@ pub const UI_DOSSIER_NEXT: &str = "ﺔﻴﻟﺎﺘﻟﺍ";
 pub const UI_EPILOGUE_LABEL: &str = "ﺔﻤﺗﺎﺨﻟﺍ ﺪﻬﺸﻣ";
 pub const UI_EPILOGUE_BTN: &str = "ﻥﺍﺰﻴﻤﻟﺍ ﺮﻳﺮﻘﺗ ﺽﺮﻋ";
 pub const UI_EPILOGUE_HINT: &str = "ﺔﻳﺎﻜﺤﻟﺍ ﺔﻳﺎﻬﻧ";
+pub const UI_ENDING_ANALYSIS_TITLE: &str = "ﺕﺎﺳﺎﻴﻘﻟﺍ ﻞﻴﻠﺤﺗ";
+pub const UI_ENDING_ANALYSIS_BTN: &str = "ﺕﺎﺳﺎﻴﻘﻟﺍ ﻞﻴﻠﺤﺗ";
+pub const UI_ENDING_SUMMARY_BTN: &str = "ﺔﻳﺎﻬﻨﻟﺍ ﺺﺨﻠﻣ";
+pub const UI_EXIT_BTN: &str = "ﺝﻭﺮﺧ";
+pub const UI_AXIS_REASON_PREFIX: &str = "ﻷﻧﻚ";
+pub const UI_AXIS_REASON_FALLBACK: &str = "ﻟﻢ ﺗﻈﻬﺮ ﻣﻮﺍﻗﻒ ﺣﺎﺳﻤﺔ ﻛﺎﻓﻴﺔ ﻓﻲ ﻫﺬﺍ ﺍﻟﻤﺤﻮﺭ.";
 pub const ENDING_01_ID: &str = "ending_01";
 pub const ENDING_01_TITLE: &str = "ﺪﻳﺪﺠﻟﺍ ﻥﺍﻮﻠﻋ ﻑﻭﺅﺭ";
 pub const ENDING_01_BG: &str = "bg_station_rain";
@@ -64,22 +223,14 @@ pub static ENDING_01_EPI_BEATS: &[BeatDef] = &[
         portrait: "yusuf",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻒﻠﺧ ﻒﺳﻮﻳ ﺲﻠﺟ ،ﺓﺮﻫﺎﻘﻟﺎﺑ ﺢﻴﺴﻓ ﺐﺘﻜﻣ ﻲﻓ ﻡﺎﻋ ﺪﻌﺑ",
-            "ﻲﻓ ﺢﺠﻧ .ﻝﺎﻤﻛ ﺭﺍﻮﺟ ﻰﻟﺇ ﻪﻤﺳﺍ ﻞﻤﺤﺗ ﺔﻴﺳﺎﺤﻧ ﺔﺣﻮﻟ",
-            ".ﺎﻏﺭﺎﻓ ﻲﻘﺑ ﻪﻠﺧﺍﺩ ﻦﻜﻟ ،ﻪﻟ ﻂﻄﺧ ﺎﻣ ﻞﻛ",
-        ],
+        text: "ﺑﻌﺪ ﻋﺎﻡ ﻓﻲ ﻣﻜﺘﺐ ﻓﺴﻴﺢ ﺑﺎﻟﻘﺎﻫﺮﺓ، ﺟﻠﺲ ﻳﻮﺳﻒ ﺧﻠﻒ ﻟﻮﺣﺔ ﻧﺤﺎﺳﻴﺔ ﺗﺤﻤﻞ ﺍﺳﻤﻪ ﺇﻟﻰ ﺟﻮﺍﺭ ﻛﻤﺎﻝ. ﻧﺠﺢ ﻓﻲ ﻛﻞ ﻣﺎ ﺧﻄﻂ ﻟﻪ، ﻟﻜﻦ ﺩﺍﺧﻠﻪ ﺑﻘﻲ ﻓﺎﺭﻏﺎ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺺﻘﻧ ﻦﻣ ﻰﻜﺘﺷﺍ ﺏﺎﺷ ﺐﺗﺎﻛ ﻞﻘﻧ ﺭﺍﺮﻗ ﺀﻭﺪﻬﺑ ﻊﻗﻭ",
-            "ﺔﻣﺎﺴﺘﺑﺍ ﺢﻤﻟ ،ﺓﺬﻓﺎﻨﻟﺍ ﺝﺎﺟﺯ ﻲﻓ ﺮﻈﻧ ﻦﻴﺣﻭ .ﺓﺪﻬﻌﻟﺍ",
-            ".ﻪﻴﻟﺇ ﺮﻈﻨﺗ ﺓﺩﺭﺎﺒﻟﺍ ﻢﺘﺳﺭ ﺭﻮﻣﺄﻤﻟﺍ",
-        ],
+        text: "ﻭﻗﻊ ﺑﻬﺪﻭﺀ ﻗﺮﺍﺭ ﻧﻘﻞ ﻛﺎﺗﺐ ﺷﺎﺏ ﺍﺷﺘﻜﻰ ﻣﻦ ﻧﻘﺺ ﺍﻟﻌﻬﺪﺓ. ﻭﺣﻴﻦ ﻧﻈﺮ ﻓﻲ ﺯﺟﺎﺝ ﺍﻟﻨﺎﻓﺬﺓ، ﻟﻤﺢ ﺍﺑﺘﺴﺎﻣﺔ ﺍﻟﻤﺄﻣﻮﺭ ﺭﺳﺘﻢ ﺍﻟﺒﺎﺭﺩﺓ ﺗﻨﻈﺮ ﺇﻟﻴﻪ.",
     },
 ];
 pub const ENDING_02_ID: &str = "ending_02";
@@ -108,22 +259,14 @@ pub static ENDING_02_EPI_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺔﻄﺤﻤﻟﺍ ﻒﻴﺷﺭﻷ ﺎﻨﻴﻣﺃ ﻒﺳﻮﻳ ﻲﻘﺑ ،ﺮﻬﺷﺃ ﺔﺘﺳ ﺪﻌﺑ",
-            "ﺕﻮﺻ ﻪﻟ ﻖﺒﻳ ﻢﻟ .ﻪﻴﻨﻴﻋ ﻲﻓ ﺮﻈﻨﻟﺍ ﻊﻴﻤﺠﻟﺍ ﻰﺷﺎﺤﺗ ﺎﻤﻨﻴﺑ",
-            ".ﺔﻤﻳﺪﻘﻟﺍ ﻕﺍﺭﻭﻷﺍ ﺲﻤﻫ ﻯﻮﺳ ﻪﻌﻤﺴﻳ",
-        ],
+        text: "ﺑﻌﺪ ﺳﺘﺔ ﺃﺷﻬﺮ، ﺑﻘﻲ ﻳﻮﺳﻒ ﺃﻣﻴﻨﺎ ﻷﺭﺷﻴﻒ ﺍﻟﻤﺤﻄﺔ ﺑﻴﻨﻤﺎ ﺗﺤﺎﺷﻰ ﺍﻟﺠﻤﻴﻊ ﺍﻟﻨﻈﺮ ﻓﻲ ﻋﻴﻨﻴﻪ. ﻟﻢ ﻳﺒﻖ ﻟﻪ ﺻﻮﺕ ﻳﺴﻤﻌﻪ ﺳﻮﻯ ﻫﻤﺲ ﺍﻷﻭﺭﺍﻕ ﺍﻟﻘﺪﻳﻤﺔ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻕﻮﻓ ﺎﻴﻓﺎﺣ ﺮﻴﺴﻳ ﺔﻜﺴﻟﺍ ﺀﺍﺮﻔﺧ ﻪﻴﻠﻋ ﺮﺜﻋ ،ﺩﺭﺎﺑ ﺮﺠﻓ ﻲﻓ",
-            "ﻙﺮﺘﻳﻭ ﺱﺎﻨﻟﺍ ﺭﺍﺮﺳﺄﺑ ﻢﺘﻤﺘﻳ ﻥﺎﻛ .ﻩﺪﺣﻭ ﻥﺎﺒﻀﻘﻟﺍ",
-            ".ﺢﻳﺮﻟﺍ ﻊﻣ ﺮﻳﺎﻄﺘﺗ ﺔﻗﺰﻤﻤﻟﺍ ﻒﻳﺭﺎﻈﻤﻟﺍ",
-        ],
+        text: "ﻓﻲ ﻓﺠﺮ ﺑﺎﺭﺩ، ﻋﺜﺮ ﻋﻠﻴﻪ ﺧﻔﺮﺍﺀ ﺍﻟﺴﻜﺔ ﻳﺴﻴﺮ ﺣﺎﻓﻴﺎ ﻓﻮﻕ ﺍﻟﻘﻀﺒﺎﻥ ﻭﺣﺪﻩ. ﻛﺎﻥ ﻳﺘﻤﺘﻢ ﺑﺄﺳﺮﺍﺭ ﺍﻟﻨﺎﺱ ﻭﻳﺘﺮﻙ ﺍﻟﻤﻈﺎﺭﻳﻒ ﺍﻟﻤﻤﺰﻗﺔ ﺗﺘﻄﺎﻳﺮ ﻣﻊ ﺍﻟﺮﻳﺢ.",
     },
 ];
 pub const ENDING_03_ID: &str = "ending_03";
@@ -151,22 +294,14 @@ pub static ENDING_03_EPI_BEATS: &[BeatDef] = &[
         portrait: "yusuf",
         expr: 1,
         variant: "any",
-        lines: &[
-            "ﻝﺪﻌﻟﺍ ﻢﺳﺎﺑ ﺔﻄﺤﻤﻟﺍ ﻕﺰﻣﻭ ﻊﻴﻤﺠﻟﺍ ﻒﺳﻮﻳ ﻒﺸﻛ",
-            "ﻪﻘﻠﻏﺃ ﺏﺎﺑ ﻞﻛ .ﻪﺒﻧﺎﺟ ﻰﻟﺇ ﺪﺣﺍﻭ ﻒﻴﻠﺣ ﻖﺒﻳ ﻢﻠﻓ ،ﺭﺄﺜﻟﺍﻭ",
-            ".ﺪﻳﺪﺟ ﻭﺪﻋ ﻰﻟﺇ ﻝﻮﺤﺗ ﻪﻣﺎﻣﺃ",
-        ],
+        text: "ﻛﺸﻒ ﻳﻮﺳﻒ ﺍﻟﺠﻤﻴﻊ ﻭﻣﺰﻕ ﺍﻟﻤﺤﻄﺔ ﺑﺎﺳﻢ ﺍﻟﻌﺪﻝ ﻭﺍﻟﺜﺄﺭ، ﻓﻠﻢ ﻳﺒﻖ ﺣﻠﻴﻒ ﻭﺍﺣﺪ ﺇﻟﻰ ﺟﺎﻧﺒﻪ. ﻛﻞ ﺑﺎﺏ ﺃﻏﻠﻘﻪ ﺃﻣﺎﻣﻪ ﺗﺤﻮﻝ ﺇﻟﻰ ﻋﺪﻭ ﺟﺪﻳﺪ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻚﺒﺘﺷﺍ ،ﺕﺍﺮﻃﺎﻘﻟﺍ ﺮﺒﻨﻋ ﺪﻨﻋ ﺔﻳﻮﺿﻮﻓ ﺔﻠﻴﻟ ﻲﻓ",
-            "ﺍﺪﻴﺣﻭ ﻒﺳﻮﻳ ﻂﻘﺳ .ﻡﺎﻛﺮﻟﺍ ﻂﺳﻭ ﺀﺍﺮﻔﺨﻟﺎﺑ ﻥﻮﺒﺿﺎﻐﻟﺍ",
-            ".ﺎﻬﻌﻓﺮﻴﻟ ﺪﺣﺃ ﻒﻘﻳ ﻢﻟ ﺓﺮﻣ ﺔﻴﻀﻘﻟ ﻡﻼﻈﻟﺍ ﻲﻓ",
-        ],
+        text: "ﻓﻲ ﻟﻴﻠﺔ ﻓﻮﺿﻮﻳﺔ ﻋﻨﺪ ﻋﻨﺒﺮ ﺍﻟﻘﺎﻃﺮﺍﺕ، ﺍﺷﺘﺒﻚ ﺍﻟﻐﺎﺿﺒﻮﻥ ﺑﺎﻟﺨﻔﺮﺍﺀ ﻭﺳﻂ ﺍﻟﺮﻛﺎﻡ. ﺳﻘﻂ ﻳﻮﺳﻒ ﻭﺣﻴﺪﺍ ﻓﻲ ﺍﻟﻈﻼﻡ ﻟﻘﻀﻴﺔ ﻣﺮﺓ ﻟﻢ ﻳﻘﻒ ﺃﺣﺪ ﻟﻴﺮﻓﻌﻬﺎ.",
     },
 ];
 pub const ENDING_04_ID: &str = "ending_04";
@@ -192,22 +327,14 @@ pub static ENDING_04_EPI_BEATS: &[BeatDef] = &[
         portrait: "yusuf",
         expr: 2,
         variant: "any",
-        lines: &[
-            "ﺍﺪﻳﺪﺟ ﺎﺒﺘﻜﻣ ﻒﺳﻮﻳ ﺪﺟﻭ ،ﺔﻳﺭﺪﻨﻜﺳﻹﺍ ﻲﻓ ﻡﺎﻋ ﺪﻌﺑ",
-            "ﺖﻤﺼﻟﺍ ﻦﻜﻟ .ﺮﺤﺒﻟﺍ ﻰﻠﻋ ﻞﻄﺗ ﺔﻓﺮﻏﻭ ﺓﺪﻳﺪﺟ ﺎﻫﻮﺟﻭﻭ",
-            ".ﻙﺎﻨﻫ ﻰﻟﺇ ﻪﻠﺒﻗ ﻞﺻﻭ ﻪﻨﻣ ﺏﺮﻫ ﻱﺬﻟﺍ",
-        ],
+        text: "ﺑﻌﺪ ﻋﺎﻡ ﻓﻲ ﺍﻹﺳﻜﻨﺪﺭﻳﺔ، ﻭﺟﺪ ﻳﻮﺳﻒ ﻣﻜﺘﺒﺎ ﺟﺪﻳﺪﺍ ﻭﻭﺟﻮﻫﺎ ﺟﺪﻳﺪﺓ ﻭﻏﺮﻓﺔ ﺗﻄﻞ ﻋﻠﻰ ﺍﻟﺒﺤﺮ. ﻟﻜﻦ ﺍﻟﺼﻤﺖ ﺍﻟﺬﻱ ﻫﺮﺏ ﻣﻨﻪ ﻭﺻﻞ ﻗﺒﻠﻪ ﺇﻟﻰ ﻫﻨﺎﻙ.",
     },
     BeatDef {
         speaker: "",
         portrait: "yusuf",
         expr: 2,
         variant: "any",
-        lines: &[
-            "ﺔﻔﻗﻮﺘﻤﻟﺍ ﻪﺘﻋﺎﺳ ﻲﻓ ﺎﻗﺪﺤﻣ ﻩﺪﺣﻭ ﺲﻠﺠﻳ ﺀﺎﺴﻣ ﻞﻛ",
-            "ﺪﻳﺪﺟ ﻦﻣ ﺔﻳﺪﻠﺠﻟﺍ ﻪﺘﺒﻴﻘﺣ ﻊﻤﺠﻳ ﻢﺛ .ﻞﻴﺴﻟﺍ ﺔﻠﻴﻟ ﺬﻨﻣ",
-            ".ﺔﻌﺑﺍﺭ ﺔﻨﻳﺪﻣ ﻰﻟﺇ ﻼﻘﻧ ﺐﻠﻄﻳﻭ",
-        ],
+        text: "ﻛﻞ ﻣﺴﺎﺀ ﻳﺠﻠﺲ ﻭﺣﺪﻩ ﻣﺤﺪﻗﺎ ﻓﻲ ﺳﺎﻋﺘﻪ ﺍﻟﻤﺘﻮﻗﻔﺔ ﻣﻨﺬ ﻟﻴﻠﺔ ﺍﻟﺴﻴﻞ. ﺛﻢ ﻳﺠﻤﻊ ﺣﻘﻴﺒﺘﻪ ﺍﻟﺠﻠﺪﻳﺔ ﻣﻦ ﺟﺪﻳﺪ ﻭﻳﻄﻠﺐ ﻧﻘﻼ ﺇﻟﻰ ﻣﺪﻳﻨﺔ ﺭﺍﺑﻌﺔ.",
     },
 ];
 pub const ENDING_05_ID: &str = "ending_05";
@@ -235,22 +362,14 @@ pub static ENDING_05_EPI_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻲﻓ ﺔﻄﺤﻤﻟﺍ ﺖﻗﺮﻏ ،ﺔﺘﻣﺎﺼﻟﺍ ﺕﺎﻘﻔﺼﻟﺍ ﻦﻣ ﺮﻬﺷﺃ ﺪﻌﺑ",
-            "ﻥﺎﻛ ﻦﻣ ﻞﻛ ﺖﻤﺻﻭ ،ﺀﺎﻳﺮﺑﺃ ﻝﺎﻤﻋ ﻞﺼﻓﻭ ﻖﻤﻋﺃ ﺩﺎﺴﻓ",
-            ".ﻪﻛﺮﺘﻳ ﻢﻟ ﻒﺳﻮﻳ ﻪﻋﺎﺑ ﺎﻣ ﻞﻘﺛ ﻦﻜﻟ .ﻖﺣ ﺔﻤﻠﻛ ﺮﻈﺘﻨﻳ",
-        ],
+        text: "ﺑﻌﺪ ﺃﺷﻬﺮ ﻣﻦ ﺍﻟﺼﻔﻘﺎﺕ ﺍﻟﺼﺎﻣﺘﺔ، ﻏﺮﻗﺖ ﺍﻟﻤﺤﻄﺔ ﻓﻲ ﻓﺴﺎﺩ ﺃﻋﻤﻖ ﻭﻓﺼﻞ ﻋﻤﺎﻝ ﺃﺑﺮﻳﺎﺀ، ﻭﺻﻤﺖ ﻛﻞ ﻣﻦ ﻛﺎﻥ ﻳﻨﺘﻈﺮ ﻛﻠﻤﺔ ﺣﻖ. ﻟﻜﻦ ﺛﻘﻞ ﻣﺎ ﺑﺎﻋﻪ ﻳﻮﺳﻒ ﻟﻢ ﻳﺘﺮﻛﻪ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻪﺗﺮﻜﻔﻣﻭ ﻱﺩﺎﻣﺮﻟﺍ ﻪﻔﻄﻌﻣ ﻝﺎﻤﻌﻟﺍ ﺪﺟﻭ ،ﺉﺩﺎﻫ ﺡﺎﺒﺻ ﻲﻓ",
-            "ﺪﻌﻳ ﻢﻟﻭ .ﻢﻣﺮﻤﻟﺍ ﺮﺴﺠﻟﺍ ﺔﻓﺎﺣ ﺪﻨﻋ ﺔﻳﺎﻨﻌﺑ ﻦﻴﻳﻮﻄﻣ",
-            ".ﺍﺪﺑﺃ ﻪﺘﻓﺮﻏ ﻰﻟﺇ ﻒﺳﻮﻳ",
-        ],
+        text: "ﻓﻲ ﺻﺒﺎﺡ ﻫﺎﺩﺉ، ﻭﺟﺪ ﺍﻟﻌﻤﺎﻝ ﻣﻌﻄﻔﻪ ﺍﻟﺮﻣﺎﺩﻱ ﻭﻣﻔﻜﺮﺗﻪ ﻣﻄﻮﻳﻴﻦ ﺑﻌﻨﺎﻳﺔ ﻋﻨﺪ ﺣﺎﻓﺔ ﺍﻟﺠﺴﺮ ﺍﻟﻤﺮﻣﻢ. ﻭﻟﻢ ﻳﻌﺪ ﻳﻮﺳﻒ ﺇﻟﻰ ﻏﺮﻓﺘﻪ ﺃﺑﺪﺍ.",
     },
 ];
 pub const ENDING_06_ID: &str = "ending_06";
@@ -280,39 +399,31 @@ pub static ENDING_06_EPI_BEATS: &[BeatDef] = &[
         portrait: "yusuf",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺔﻠﻬﺴﻟﺍ ﺔﻴﻗﺮﺘﻟﺍ ﺮﺴﺧ ،ﺔﻠﻣﺎﻛ ﺔﻘﻴﻘﺤﻟﺍ ﻒﺳﻮﻳ ﻝﺎﻗ ﺎﻣﺪﻌﺑ",
-            "ﻖﺜﻳ ،ﺔﻔﻳﺮﺷ ﺔﻌﺿﺍﻮﺘﻣ ﺔﻔﻴﻇﻭ ﺭﺎﺘﺧﺍ ﻪﻨﻜﻟ .ﺓﺮﻫﺎﻘﻟﺍ ﻲﻓ",
-            ".ﻪﺘﻤﻠﻜﺑ ﺱﺎﻨﻟﺍ ﺎﻬﻴﻓ",
-        ],
+        text: "ﺑﻌﺪﻣﺎ ﻗﺎﻝ ﻳﻮﺳﻒ ﺍﻟﺤﻘﻴﻘﺔ ﻛﺎﻣﻠﺔ، ﺧﺴﺮ ﺍﻟﺘﺮﻗﻴﺔ ﺍﻟﺴﻬﻠﺔ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ. ﻟﻜﻨﻪ ﺍﺧﺘﺎﺭ ﻭﻇﻴﻔﺔ ﻣﺘﻮﺍﺿﻌﺔ ﺷﺮﻳﻔﺔ، ﻳﺜﻖ ﻓﻴﻬﺎ ﺍﻟﻨﺎﺱ ﺑﻜﻠﻤﺘﻪ.",
     },
     BeatDef {
         speaker: "",
         portrait: "yusuf",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻊﻣ ﺀﻭﺪﻬﺑ ﺲﻠﺟ ،ﻩﺎﻴﻤﻟﺍ ﺝﺮﺑ ﺖﺤﺗ ﻲﺒﻫﺬﻟﺍ ﺏﻭﺮﻐﻟﺍ ﺪﻨﻋ",
-            "ﺔﻤﻣﺮﻤﻟﺍ ﺐﻴﺠﻟﺍ ﺔﻋﺎﺳ ﺖﻧﺎﻛ ﻩﺪﻳ ﻲﻓﻭ .ﻦﺴﺣ ﺦﻴﺸﻟﺍ",
-            ".ﻰﻟﻭﻷﺍ ﺓﺮﻤﻠﻟ ﺕﺎﺒﺜﺑ ﻕﺪﺗ",
-        ],
+        text: "ﻋﻨﺪ ﺍﻟﻐﺮﻭﺏ ﺍﻟﺬﻫﺒﻲ ﺗﺤﺖ ﺑﺮﺝ ﺍﻟﻤﻴﺎﻩ، ﺟﻠﺲ ﺑﻬﺪﻭﺀ ﻣﻊ ﺍﻟﺸﻴﺦ ﺣﺴﻦ. ﻭﻓﻲ ﻳﺪﻩ ﻛﺎﻧﺖ ﺳﺎﻋﺔ ﺍﻟﺠﻴﺐ ﺍﻟﻤﺮﻣﻤﺔ ﺗﺪﻕ ﺑﺜﺒﺎﺕ ﻟﻠﻤﺮﺓ ﺍﻷﻭﻟﻰ.",
     },
 ];
 
-pub static EPILOGUE_TARIQ: [&[&str]; 5] = [
-    &[".ﻞﻴﻘﺛ ﺖﻤﺼﺑ ﺪﻳﺮﺒﻟﺍ ﻲﻓ ﻪﻠﻤﻋ ﻞﺻﺍﻭ ﻕﺭﺎﻃ"],         // default
-    &[".ﺱﺎﻨﻟﺍ ﺔﻘﺣﻼﻣﻭ ﻰﻤﻋﻷﺍ ﺱﺎﻤﺤﻟﺍ ﻰﻟﺇ ﻑﺮﺼﻧﺍ ﻕﺭﺎﻃ"],   // zealot
-    &[".ﺓﺮﻴﻐﺻ ﺔﺳﺍﺮﻛ ﻲﻓ ﺱﺎﻨﻟﺍ ﺲﻤﻫ ﻞﻘﻨﻳ ﺭﺎﺻ ﻕﺭﺎﻃ"],     // spy
-    &[".ﻪﻟ ﺲﻴﻟ ﺎﻣ ﺢﺘﻔﻳ ﻻ ﺎﻨﻴﻣﺃ ﺪﻳﺮﺑ ﺐﺗﺎﻛ ﻲﻘﺑ ﻕﺭﺎﻃ"],  // principled
-    &[".ﻪﻴﻨﻴﻋ ﻊﻓﺮﻳ ﺪﻌﻳ ﻢﻟﻭ ﺮﻤﻤﻟﺍ ﺮﺧﺁ ﻲﻓ ﺮﺴﻜﻧﺍ ﻕﺭﺎﻃ"], // broken
+pub static EPILOGUE_TARIQ: [&str; 5] = [
+    "ﻃﺎﺭﻕ ﻭﺍﺻﻞ ﻋﻤﻠﻪ ﻓﻲ ﺍﻟﺒﺮﻳﺪ ﺑﺼﻤﺖ ﺛﻘﻴﻞ.",         // default
+    "ﻃﺎﺭﻕ ﺍﻧﺼﺮﻑ ﺇﻟﻰ ﺍﻟﺤﻤﺎﺱ ﺍﻷﻋﻤﻰ ﻭﻣﻼﺣﻘﺔ ﺍﻟﻨﺎﺱ.",   // zealot
+    "ﻃﺎﺭﻕ ﺻﺎﺭ ﻳﻨﻘﻞ ﻫﻤﺲ ﺍﻟﻨﺎﺱ ﻓﻲ ﻛﺮﺍﺳﺔ ﺻﻐﻴﺮﺓ.",     // spy
+    "ﻃﺎﺭﻕ ﺑﻘﻲ ﻛﺎﺗﺐ ﺑﺮﻳﺪ ﺃﻣﻴﻨﺎ ﻻ ﻳﻔﺘﺢ ﻣﺎ ﻟﻴﺲ ﻟﻪ.",  // principled
+    "ﻃﺎﺭﻕ ﺍﻧﻜﺴﺮ ﻓﻲ ﺁﺧﺮ ﺍﻟﻤﻤﺮ ﻭﻟﻢ ﻳﻌﺪ ﻳﺮﻓﻊ ﻋﻴﻨﻴﻪ.", // broken
 ];
-pub static EPILOGUE_SALEM: [&[&str]; 2] = [
-    &[".ﺔﺷﺭﻮﻟﺍ ﺔﻣﺍﺮﻛ ﻆﻔﺤﻳ ﻪﻟﺎﻤﻋ ﻦﻴﺑ ﻲﻘﺑ ﻢﻟﺎﺳ"],   // free
-    &[".ﻞﻘﻨﻟﺍﻭ ﻖﻴﻘﺤﺘﻟﺍ ﻥﺍﺭﺪﺟ ﻒﻠﺧ ﺍﺪﻴﻌﺑ ﻞﻇ ﻢﻟﺎﺳ"], // arrested
+pub static EPILOGUE_SALEM: [&str; 2] = [
+    "ﺳﺎﻟﻢ ﺑﻘﻲ ﺑﻴﻦ ﻋﻤﺎﻟﻪ ﻳﺤﻔﻆ ﻛﺮﺍﻣﺔ ﺍﻟﻮﺭﺷﺔ.",   // free
+    "ﺳﺎﻟﻢ ﻇﻞ ﺑﻌﻴﺪﺍ ﺧﻠﻒ ﺟﺪﺭﺍﻥ ﺍﻟﺘﺤﻘﻴﻖ ﻭﺍﻟﻨﻘﻞ.", // arrested
 ];
-pub static EPILOGUE_AMINA: [&[&str]; 2] = [
-    &[".ﺔﻘﺛﻭ ﺀﻭﺪﻬﺑ ﺓﺩﺎﻴﻌﻟﺍ ﻲﻓ ﺎﻬﻠﻤﻋ ﺖﻠﺻﺍﻭ ﺔﻨﻣﺁ"], // closed
-    &[".ﺖﻠﺣﺭﻭ ﺓﺩﺎﻴﻌﻟﺍ ﺏﺎﺑ ﺖﻘﻠﻏﺄﻓ ،ﺎﻫﺮﺳ ﺮﺴﻛ ﺮﻔﻐﺗ ﻢﻟ ﺔﻨﻣﺁ"], // opened
+pub static EPILOGUE_AMINA: [&str; 2] = [
+    "ﺁﻣﻨﺔ ﻭﺍﺻﻠﺖ ﻋﻤﻠﻬﺎ ﻓﻲ ﺍﻟﻌﻴﺎﺩﺓ ﺑﻬﺪﻭﺀ ﻭﺛﻘﺔ.", // closed
+    "ﺁﻣﻨﺔ ﻟﻢ ﺗﻐﻔﺮ ﻛﺴﺮ ﺳﺮﻫﺎ، ﻓﺄﻏﻠﻘﺖ ﺑﺎﺏ ﺍﻟﻌﻴﺎﺩﺓ ﻭﺭﺣﻠﺖ.", // opened
 ];
 
 pub struct EndingDef {
@@ -406,22 +517,1045 @@ pub static ABOUT_LINES: &[&str] = &[
     ".ﺖﻗﻮﻟﺍ ﻦﻴﺤﻳ",
 ];
 
-pub const AXIS_0_LABEL: &str = "ﺎﻧﻷﺍ ﺔﻬﺟﺍﻮﻣ ﻲﻓ ﻝﺪﻌﻟﺍ";
-pub const AXIS_0_NEG: &str = "ﺭﺎﻜﺘﺣﺍﻭ ﻡﺎﻘﺘﻧﺍ";
-pub const AXIS_0_POS: &str = "ﻂﺒﻀﻨﻣ ﻝﺪﻋﻭ ﺮﻬﻄﺗ";
-pub const AXIS_1_LABEL: &str = "ﻙﺍﺭﺩﻹﺍﻭ ﺔﺳﺪﻌﻟﺍ";
-pub const AXIS_1_NEG: &str = "ﺮﻳﺪﺨﺗﻭ ﺏﻭﺮﻫ";
-pub const AXIS_1_POS: &str = "ﺮﺿﺎﺤﻟﺍ ﺮﻳﺪﻘﺗﻭ ﺓﺮﻴﺼﺑ";
-pub const AXIS_2_LABEL: &str = "ﺩﻭﺪﺤﻟﺍ ﻪﻘﻓ";
-pub const AXIS_2_NEG: &str = "ﻥﻮﻳﺩﻭ ﺺﺼﻠﺗ";
+pub const AXIS_0_LABEL: &str = "«ﻲﺟﺭﺎﺧ ﻡﺃ ﻲﻠﺧﺍﺩ» ﻝﺪﻌﻟﺍ ﺭﻮﻈﻨﻣ";
+pub const AXIS_0_LABEL_LOGICAL: &str = "ﻣﻨﻈﻮﺭ ﺍﻟﻌﺪﻝ «ﺩﺍﺧﻠﻲ ﺃﻡ ﺧﺎﺭﺟﻲ»";
+pub const AXIS_0_NEG: &str = "ﺔﺒﻠﻐﻟﺍﻭ ﺭﺄﺜﻠﻟ ﻲﺟﺭﺎﺧ ﻝﺪﻋ";
+pub const AXIS_0_MID: &str = "ﺔﺠﻴﺘﻨﻟﺍﻭ ﺃﺪﺒﻤﻟﺍ ﻦﻴﺑ ﺢﺟﺭﺄﺘﻣ";
+pub const AXIS_0_POS: &str = "ﻂﺒﻀﻨﻣ ﻲﻠﺧﺍﺩ ﻝﺪﻋ";
+pub const AXIS_0_STATE_NEG: &str = "ﻲﺟﺭﺎﺧ";
+pub const AXIS_0_STATE_MID: &str = "ﺢﺟﺭﺄﺘﻣ";
+pub const AXIS_0_STATE_POS: &str = "ﻲﻠﺧﺍﺩ";
+pub const AXIS_1_LABEL: &str = "ﻮﻬﻟﺍ ﺔﻬﺟﺍﻮﻣ ﻲﻓ ﺎﻧﻷﺍ";
+pub const AXIS_1_LABEL_LOGICAL: &str = "ﺍﻷﻧﺎ ﻓﻲ ﻣﻮﺍﺟﻬﺔ ﺍﻟﻬﻮ";
+pub const AXIS_1_NEG: &str = "ﺏﻭﺮﻬﻟﺍﻭ ﻮﻬﻟﺍ ﻉﺎﻓﺪﻧﺍ";
+pub const AXIS_1_MID: &str = "ﺏﻭﺮﻬﻟﺍﻭ ﺓﺮﻴﺼﺒﻟﺍ ﻦﻴﺑ ﺩﺩﺮﺗ";
+pub const AXIS_1_POS: &str = "ﻊﻗﺍﻮﻟﺍ ﺔﻬﺟﺍﻮﻣﻭ ﺎﻧﻷﺍ ﻲﻋﻭ";
+pub const AXIS_1_STATE_NEG: &str = "ﻮﻬﻟﺍ ﻉﺎﻓﺪﻧﺍ";
+pub const AXIS_1_STATE_MID: &str = "ﺩﺩﺮﺘﻣ";
+pub const AXIS_1_STATE_POS: &str = "ﺎﻧﻷﺍ ﻲﻋﻭ";
+pub const AXIS_2_LABEL: &str = "ﺩﻭﺪﺤﻟﺍﻭ ﺉﺩﺎﺒﻤﻟﺎﺑ ﻡﺍﺰﺘﻟﻻﺍ";
+pub const AXIS_2_LABEL_LOGICAL: &str = "ﺍﻻﻟﺘﺰﺍﻡ ﺑﺎﻟﻤﺒﺎﺩﺉ ﻭﺍﻟﺤﺪﻭﺩ";
+pub const AXIS_2_NEG: &str = "ﺭﺍﺮﺳﻷﺍ ﺮﺴﻛﻭ ﺩﻭﺪﺤﻟﺍ ﺯﻭﺎﺠﺗ";
+pub const AXIS_2_MID: &str = "ﻂﻐﻀﻟﺍ ﺖﺤﺗ ﺔﻧﺮﻣ ﺩﻭﺪﺣ";
 pub const AXIS_2_POS: &str = "ﺩﻭﺪﺤﻟﺍﻭ ﺔﻣﺮﺤﻟﺍ ﻆﻔﺣ";
-pub const AXIS_3_LABEL: &str = "ﻉﻭﺮﺸﻤﻟﺍﻭ ﻥﺎﺴﻧﻹﺍ";
-pub const AXIS_3_NEG: &str = "ﺭﺎﻌﺸﻠﻟ ﻥﺎﺴﻧﻹﺍ ﻖﺤﺳ";
+pub const AXIS_2_STATE_NEG: &str = "ﺯﻭﺎﺠﺘﻣ";
+pub const AXIS_2_STATE_MID: &str = "ﻥﺮﻣ";
+pub const AXIS_2_STATE_POS: &str = "ﻂﺒﻀﻨﻣ";
+pub const AXIS_3_LABEL: &str = "ﺭﺎﻌﺸﻟﺍﻭ ﺔﻄﻠﺴﻟﺍ ﻡﺃ ﻥﺎﺴﻧﻹﺍ";
+pub const AXIS_3_LABEL_LOGICAL: &str = "ﺍﻹﻧﺴﺎﻥ ﺃﻡ ﺍﻟﺴﻠﻄﺔ ﻭﺍﻟﺸﻌﺎﺭ";
+pub const AXIS_3_NEG: &str = "ﻥﺎﺴﻧﻹﺍ ﻕﻮﻓ ﺭﺎﻌﺸﻟﺍﻭ ﻡﺎﻈﻨﻟﺍ";
+pub const AXIS_3_MID: &str = "ﻡﺎﻈﻨﻟﺍﻭ ﺱﺎﻨﻟﺍ ﻦﻴﺑ ﺔﻘﻠﻗ ﺔﻧﺯﺍﻮﻣ";
 pub const AXIS_3_POS: &str = "ﻰﻟﻭﺃ ﺔﻳﺎﻏ ﻥﺎﺴﻧﻹﺍ";
+pub const AXIS_3_STATE_NEG: &str = "ﻻﻭﺃ ﻡﺎﻈﻨﻟﺍ";
+pub const AXIS_3_STATE_MID: &str = "ﺔﻧﺯﺍﻮﻣ";
+pub const AXIS_3_STATE_POS: &str = "ﻻﻭﺃ ﻥﺎﺴﻧﻹﺍ";
 pub static AXIS_LABELS: [&str; 4] = [AXIS_0_LABEL, AXIS_1_LABEL, AXIS_2_LABEL, AXIS_3_LABEL];
-
+pub static AXIS_LABELS_LOGICAL: [&str; 4] = [
+    AXIS_0_LABEL_LOGICAL,
+    AXIS_1_LABEL_LOGICAL,
+    AXIS_2_LABEL_LOGICAL,
+    AXIS_3_LABEL_LOGICAL,
+];
 pub static AXIS_NEG: [&str; 4] = [AXIS_0_NEG, AXIS_1_NEG, AXIS_2_NEG, AXIS_3_NEG];
+pub static AXIS_MID: [&str; 4] = [AXIS_0_MID, AXIS_1_MID, AXIS_2_MID, AXIS_3_MID];
 pub static AXIS_POS: [&str; 4] = [AXIS_0_POS, AXIS_1_POS, AXIS_2_POS, AXIS_3_POS];
+pub static AXIS_STATE_NEG: [&str; 4] = [
+    AXIS_0_STATE_NEG,
+    AXIS_1_STATE_NEG,
+    AXIS_2_STATE_NEG,
+    AXIS_3_STATE_NEG,
+];
+pub static AXIS_STATE_MID: [&str; 4] = [
+    AXIS_0_STATE_MID,
+    AXIS_1_STATE_MID,
+    AXIS_2_STATE_MID,
+    AXIS_3_STATE_MID,
+];
+pub static AXIS_STATE_POS: [&str; 4] = [
+    AXIS_0_STATE_POS,
+    AXIS_1_STATE_POS,
+    AXIS_2_STATE_POS,
+    AXIS_3_STATE_POS,
+];
+
+pub struct AxisReasonDef {
+    pub scene: u8,
+    pub is_alt: bool,
+    pub choice: u8,
+    pub axis: u8,
+    pub delta: i8,
+    pub text: &'static str,
+}
+pub static AXIS_REASONS: [AxisReasonDef; 121] = [
+    AxisReasonDef {
+        scene: 1,
+        is_alt: false,
+        choice: 0,
+        axis: 0,
+        delta: -1,
+        text: "ﺃﻃﻠﻌﺖ ﻛﻤﺎﻝ ﻋﻠﻰ ﺩﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ",
+    },
+    AxisReasonDef {
+        scene: 1,
+        is_alt: false,
+        choice: 1,
+        axis: 0,
+        delta: 2,
+        text: "ﺳﺠﻠﺖ ﺍﻟﻨﻘﺺ ﺭﺳﻤﻴﺎ",
+    },
+    AxisReasonDef {
+        scene: 1,
+        is_alt: false,
+        choice: 2,
+        axis: 0,
+        delta: -2,
+        text: "ﺃﺧﻔﻴﺖ ﺩﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ",
+    },
+    AxisReasonDef {
+        scene: 3,
+        is_alt: false,
+        choice: 1,
+        axis: 0,
+        delta: 2,
+        text: "ﺭﻓﻌﺖ ﻣﺤﻀﺮﺍ ﺭﺳﻤﻴﺎ ﻟﺮﺳﺘﻢ",
+    },
+    AxisReasonDef {
+        scene: 3,
+        is_alt: false,
+        choice: 2,
+        axis: 0,
+        delta: -1,
+        text: "ﻓﺘﺤﺖ ﺍﻟﺨﺰﺍﻧﺔ ﺧﺎﺭﺝ ﺍﻟﻨﻈﺎﻡ",
+    },
+    AxisReasonDef {
+        scene: 5,
+        is_alt: false,
+        choice: 2,
+        axis: 0,
+        delta: 1,
+        text: "ﺃﻋﺪﺕ ﺍﻟﺪﻗﻴﻖ ﻭﻗﺎﺳﻤﺖ ﻓﺮﺝ ﻣﺆﻭﻧﺘﻚ",
+    },
+    AxisReasonDef {
+        scene: 6,
+        is_alt: true,
+        choice: 0,
+        axis: 0,
+        delta: -1,
+        text: "ﺩﺍﻫﻤﺖ ﺍﻟﻤﺨﺰﻥ ﺩﻭﻥ ﺩﻟﻴﻞ",
+    },
+    AxisReasonDef {
+        scene: 6,
+        is_alt: true,
+        choice: 1,
+        axis: 0,
+        delta: 1,
+        text: "ﺗﺘﺒﻌﺖ ﺍﻟﺼﻨﺎﺩﻳﻖ ﺑﻬﺪﻭﺀ",
+    },
+    AxisReasonDef {
+        scene: 6,
+        is_alt: true,
+        choice: 2,
+        axis: 0,
+        delta: 2,
+        text: "ﻭﺛﻘﺖ ﺍﻟﻮﺍﻗﻌﺔ ﺑﺸﺎﻫﺪﻳﻦ",
+    },
+    AxisReasonDef {
+        scene: 7,
+        is_alt: false,
+        choice: 2,
+        axis: 0,
+        delta: 2,
+        text: "ﺍﻗﺘﺮﺣﺖ ﻣﺠﻠﺴﺎ ﻣﺸﺘﺮﻛﺎ",
+    },
+    AxisReasonDef {
+        scene: 8,
+        is_alt: false,
+        choice: 0,
+        axis: 0,
+        delta: -4,
+        text: "ﻗﺒﻠﺖ ﺻﻔﻘﺔ ﺍﻟﻘﺎﻫﺮﺓ",
+    },
+    AxisReasonDef {
+        scene: 8,
+        is_alt: false,
+        choice: 1,
+        axis: 0,
+        delta: 4,
+        text: "ﺭﻓﻀﺖ ﺻﻔﻘﺔ ﺍﻟﻘﺎﻫﺮﺓ",
+    },
+    AxisReasonDef {
+        scene: 8,
+        is_alt: false,
+        choice: 2,
+        axis: 0,
+        delta: -2,
+        text: "ﻟﻮﺣﺖ ﺑﺪﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ ﻟﻠﻀﻐﻂ",
+    },
+    AxisReasonDef {
+        scene: 9,
+        is_alt: false,
+        choice: 0,
+        axis: 0,
+        delta: 1,
+        text: "ﺷﻜﻠﺖ ﻣﺠﻠﺴﺎ ﻳﻀﻢ ﺍﻟﻌﻤﺎﻝ",
+    },
+    AxisReasonDef {
+        scene: 9,
+        is_alt: false,
+        choice: 3,
+        axis: 0,
+        delta: -2,
+        text: "ﺃﺑﻘﻴﺖ ﺭﺳﺘﻢ ﻓﻲ ﻣﻮﻗﻌﻪ",
+    },
+    AxisReasonDef {
+        scene: 10,
+        is_alt: false,
+        choice: 0,
+        axis: 0,
+        delta: 2,
+        text: "ﻃﺎﻟﺒﺖ ﺑﻤﺴﺎﻭﺍﺓ ﺍﻟﺤﺼﺺ",
+    },
+    AxisReasonDef {
+        scene: 11,
+        is_alt: false,
+        choice: 1,
+        axis: 0,
+        delta: -2,
+        text: "ﺃﻭﻗﻔﺖ ﻃﺎﺭﻕ ﻋﻦ ﺍﻟﻤﻜﺘﺐ",
+    },
+    AxisReasonDef {
+        scene: 11,
+        is_alt: false,
+        choice: 2,
+        axis: 0,
+        delta: 2,
+        text: "ﺗﺤﻤﻠﺖ ﺍﻟﻤﺴﺆﻭﻟﻴﺔ ﻣﻊ ﻃﺎﺭﻕ",
+    },
+    AxisReasonDef {
+        scene: 12,
+        is_alt: true,
+        choice: 0,
+        axis: 0,
+        delta: 1,
+        text: "ﻗﺪﻣﺖ ﺍﻟﺪﻭﺍﺀ ﻟﻸﻃﻔﺎﻝ ﻭﻛﺒﺎﺭ ﺍﻟﺴﻦ",
+    },
+    AxisReasonDef {
+        scene: 12,
+        is_alt: true,
+        choice: 1,
+        axis: 0,
+        delta: 2,
+        text: "ﻗﺴﻤﺖ ﺍﻟﺪﻭﺍﺀ ﺑﺎﻟﺘﺴﺎﻭﻱ",
+    },
+    AxisReasonDef {
+        scene: 12,
+        is_alt: true,
+        choice: 2,
+        axis: 0,
+        delta: -1,
+        text: "ﻗﺼﺮﺕ ﺍﻟﺪﻭﺍﺀ ﻋﻠﻰ ﺑﻌﺾ ﺍﻟﻌﻤﺎﻝ",
+    },
+    AxisReasonDef {
+        scene: 13,
+        is_alt: false,
+        choice: 2,
+        axis: 0,
+        delta: -1,
+        text: "ﺃﺑﻌﺪﺕ ﺳﺎﻟﻢ ﻟﺒﻴﺘﻪ ﻟﻠﺘﻬﺪﺋﺔ",
+    },
+    AxisReasonDef {
+        scene: 13,
+        is_alt: true,
+        choice: 0,
+        axis: 0,
+        delta: 2,
+        text: "ﻓﺘﺤﺖ ﺩﻓﺎﺗﺮ ﺍﻟﻮﻗﻮﺩ ﻟﻠﻌﻤﺎﻝ",
+    },
+    AxisReasonDef {
+        scene: 13,
+        is_alt: true,
+        choice: 1,
+        axis: 0,
+        delta: -1,
+        text: "ﺃﻏﻠﻘﺖ ﺑﺎﺏ ﺍﻟﻮﺭﺷﺔ ﺃﻣﺎﻡ ﺍﻟﻌﻤﺎﻝ",
+    },
+    AxisReasonDef {
+        scene: 14,
+        is_alt: false,
+        choice: 0,
+        axis: 0,
+        delta: 1,
+        text: "ﻋﺪﺕ ﺇﻟﻰ ﺍﻟﻤﺤﻄﺔ ﻭﻟﻢ ﺗﻬﺮﺏ",
+    },
+    AxisReasonDef {
+        scene: 15,
+        is_alt: false,
+        choice: 0,
+        axis: 0,
+        delta: -4,
+        text: "ﺍﺧﺘﺮﺕ ﺍﻷﻭﺭﺍﻕ ﻟﻴﻠﺔ ﺍﻟﺤﺮﻳﻖ",
+    },
+    AxisReasonDef {
+        scene: 15,
+        is_alt: false,
+        choice: 1,
+        axis: 0,
+        delta: 3,
+        text: "ﺃﻧﻘﺬﺕ ﻃﺎﺭﻕ ﻭﺍﻟﻤﺮﻳﺾ ﻟﻴﻠﺔ ﺍﻟﺤﺮﻳﻖ",
+    },
+    AxisReasonDef {
+        scene: 15,
+        is_alt: true,
+        choice: 0,
+        axis: 0,
+        delta: 3,
+        text: "ﺭﺣﻤﺖ ﺍﻟﻤﺨﺮﺏ ﻭﻛﺸﻔﺖ ﻣﺤﺮﺿﻪ",
+    },
+    AxisReasonDef {
+        scene: 15,
+        is_alt: true,
+        choice: 2,
+        axis: 0,
+        delta: -2,
+        text: "ﺍﺣﺘﻔﻈﺖ ﺑﺎﻻﻋﺘﺮﺍﻑ ﻭﺭﻗﺔ ﺿﻐﻂ",
+    },
+    AxisReasonDef {
+        scene: 16,
+        is_alt: false,
+        choice: 1,
+        axis: 0,
+        delta: -3,
+        text: "ﻭﺍﻓﻘﺖ ﻋﻠﻰ ﺗﻘﺮﻳﺮ ﻛﻤﺎﻝ ﺍﻟﻤﺸﺘﺮﻙ",
+    },
+    AxisReasonDef {
+        scene: 17,
+        is_alt: false,
+        choice: 0,
+        axis: 0,
+        delta: -2,
+        text: "ﺃﺧﺬﺕ ﻧﺴﺨﺔ ﻣﻨﺼﻮﺭ ﺍﻻﺣﺘﻴﺎﻃﻴﺔ",
+    },
+    AxisReasonDef {
+        scene: 18,
+        is_alt: false,
+        choice: 0,
+        axis: 0,
+        delta: 3,
+        text: "ﺷﻬﺪﺕ ﺑﺎﻟﺤﻖ ﺍﻟﻜﺎﻣﻞ",
+    },
+    AxisReasonDef {
+        scene: 18,
+        is_alt: false,
+        choice: 1,
+        axis: 0,
+        delta: -2,
+        text: "ﻗﺪﻣﺖ ﺷﻬﺎﺩﺓ ﻣﻘﺘﻀﺒﺔ",
+    },
+    AxisReasonDef {
+        scene: 18,
+        is_alt: false,
+        choice: 2,
+        axis: 0,
+        delta: -3,
+        text: "ﺃﺩﻧﺖ ﺍﻟﺠﻤﻴﻊ ﻟﻠﻤﺤﺎﺳﺒﺔ ﺍﻟﻔﻮﺭﻳﺔ",
+    },
+    AxisReasonDef {
+        scene: 0,
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: 1,
+        text: "ﻧﺰﻟﺖ ﻟﺘﻔﻘﺪ ﺑﻴﻮﺕ ﺍﻟﻌﻤﺎﻝ",
+    },
+    AxisReasonDef {
+        scene: 1,
+        is_alt: false,
+        choice: 1,
+        axis: 1,
+        delta: 1,
+        text: "ﺃﺛﺒﺖ ﺍﻟﻨﻘﺺ ﻓﻲ ﺍﻟﺪﻓﺘﺮ ﺭﺳﻤﻴﺎ",
+    },
+    AxisReasonDef {
+        scene: 4,
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: 1,
+        text: "ﺍﺧﺘﺮﺕ ﺗﺮﻙ ﺍﻟﻤﺤﻄﺔ ﺑﺤﺎﻝ ﺃﻓﻀﻞ",
+    },
+    AxisReasonDef {
+        scene: 4,
+        is_alt: false,
+        choice: 1,
+        axis: 1,
+        delta: -2,
+        text: "ﻃﻠﺒﺖ ﺍﺳﺘﺮﺩﺍﺩ ﺍﺳﻤﻚ ﺑﺎﻟﻘﺎﻫﺮﺓ",
+    },
+    AxisReasonDef {
+        scene: 4,
+        is_alt: false,
+        choice: 2,
+        axis: 1,
+        delta: 2,
+        text: "ﺍﻋﺘﺮﻓﺖ ﺑﺨﻮﻓﻚ ﻣﻦ ﺍﻟﻬﺮﻭﺏ",
+    },
+    AxisReasonDef {
+        scene: 6,
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: 2,
+        text: "ﺃﻏﻠﻘﺖ ﺑﺎﺏ ﻣﻠﻔﺎﺕ ﺍﻟﻤﺤﻄﺔ",
+    },
+    AxisReasonDef {
+        scene: 6,
+        is_alt: false,
+        choice: 1,
+        axis: 1,
+        delta: -2,
+        text: "ﻭﺍﺟﻬﺖ ﻛﻤﺎﻝ ﺑﺤﺪﻳﺚ ﻣﻨﺼﻮﺭ",
+    },
+    AxisReasonDef {
+        scene: 6,
+        is_alt: true,
+        choice: 1,
+        axis: 1,
+        delta: 2,
+        text: "ﺗﺘﺒﻌﺖ ﺍﻟﺼﻨﺎﺩﻳﻖ ﻟﻜﺸﻒ ﺍﻟﺤﻘﻴﻘﺔ",
+    },
+    AxisReasonDef {
+        scene: 6,
+        is_alt: true,
+        choice: 2,
+        axis: 1,
+        delta: 1,
+        text: "ﻭﺛﻘﺖ ﺍﻟﻮﺍﻗﻌﺔ ﻭﺍﻧﺘﻈﺮﺕ ﺍﻟﺪﻟﻴﻞ",
+    },
+    AxisReasonDef {
+        scene: 7,
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: -1,
+        text: "ﺍﻛﺘﻔﻴﺖ ﺑﺘﻬﺪﺋﺔ ﺍﻟﺴﺎﺣﺔ",
+    },
+    AxisReasonDef {
+        scene: 8,
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: -3,
+        text: "ﻗﺒﻠﺖ ﻋﺮﺽ ﺍﻟﻘﺎﻫﺮﺓ ﻟﻠﻬﺮﻭﺏ",
+    },
+    AxisReasonDef {
+        scene: 8,
+        is_alt: false,
+        choice: 1,
+        axis: 1,
+        delta: 2,
+        text: "ﺗﺮﻛﺖ ﻋﺮﺽ ﺍﻟﻘﺎﻫﺮﺓ ﻭﺃﻛﻤﻠﺖ ﺍﻟﺘﻘﺮﻳﺮ",
+    },
+    AxisReasonDef {
+        scene: 10,
+        is_alt: false,
+        choice: 1,
+        axis: 1,
+        delta: -2,
+        text: "ﺗﺠﻨﺒﺖ ﺍﻟﺘﺪﺧﻞ ﻓﻲ ﻗﺴﻤﺔ ﺍﻟﺤﺼﺺ",
+    },
+    AxisReasonDef {
+        scene: 10,
+        is_alt: false,
+        choice: 2,
+        axis: 1,
+        delta: -2,
+        text: "ﻭﻗﻌﺖ ﺍﻟﻼﺋﺤﺔ ﻃﻠﺒﺎ ﻟﻼﺳﺘﻘﺮﺍﺭ",
+    },
+    AxisReasonDef {
+        scene: 11,
+        is_alt: false,
+        choice: 2,
+        axis: 1,
+        delta: 3,
+        text: "ﻭﻗﻔﺖ ﻣﻊ ﻃﺎﺭﻕ ﻭﺗﺤﻤﻠﺖ ﺍﻟﻤﺴﺆﻭﻟﻴﺔ",
+    },
+    AxisReasonDef {
+        scene: 12,
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: -1,
+        text: "ﺃﺗﻠﻔﺖ ﺭﺳﺎﻟﺔ ﺁﻣﻨﺔ ﺳﺮﻳﻌﺎ",
+    },
+    AxisReasonDef {
+        scene: 12,
+        is_alt: true,
+        choice: 0,
+        axis: 1,
+        delta: 1,
+        text: "ﻗﺪﻣﺖ ﺍﻷﻃﻔﺎﻝ ﻭﻛﺒﺎﺭ ﺍﻟﺴﻦ ﺑﺎﻟﺪﻭﺍﺀ",
+    },
+    AxisReasonDef {
+        scene: 13,
+        is_alt: true,
+        choice: 0,
+        axis: 1,
+        delta: 2,
+        text: "ﺗﺤﺎﻭﺭﺕ ﻣﻊ ﺍﻟﻌﻤﺎﻝ ﺑﺎﻟﺪﻓﺎﺗﺮ",
+    },
+    AxisReasonDef {
+        scene: 13,
+        is_alt: true,
+        choice: 2,
+        axis: 1,
+        delta: -1,
+        text: "ﺗﺮﻛﺖ ﻏﻴﺮﻙ ﻳﻮﺍﺟﻪ ﺍﻟﻌﻤﺎﻝ",
+    },
+    AxisReasonDef {
+        scene: 14,
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: 4,
+        text: "ﻋﺪﺕ ﻟﻠﻤﺤﻄﺔ ﻭﺭﻓﻀﺖ ﺍﻟﻘﺎﺭﺏ",
+    },
+    AxisReasonDef {
+        scene: 14,
+        is_alt: false,
+        choice: 1,
+        axis: 1,
+        delta: -4,
+        text: "ﻗﺮﺭﺕ ﺍﻟﻬﺮﻭﺏ ﺑﺎﻟﻘﺎﺭﺏ ﺍﻟﻠﻴﻠﻲ",
+    },
+    AxisReasonDef {
+        scene: 15,
+        is_alt: true,
+        choice: 0,
+        axis: 1,
+        delta: 2,
+        text: "ﺍﺳﺘﺠﻮﺑﺖ ﺍﻟﻤﺨﺮﺏ ﺑﻬﺪﻭﺀ",
+    },
+    AxisReasonDef {
+        scene: 16,
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: 2,
+        text: "ﺭﻓﻀﺖ ﻣﺬﻛﺮﺓ ﻛﻤﺎﻝ",
+    },
+    AxisReasonDef {
+        scene: 17,
+        is_alt: false,
+        choice: 1,
+        axis: 1,
+        delta: 3,
+        text: "ﺗﺮﻛﺖ ﻧﺴﺨﺔ ﻣﻨﺼﻮﺭ ﺍﻻﺣﺘﻴﺎﻃﻴﺔ",
+    },
+    AxisReasonDef {
+        scene: 18,
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: 2,
+        text: "ﺷﻬﺪﺕ ﺑﺎﻟﺤﻖ ﻭﻗﺪﻣﺖ ﺍﺳﺘﻘﺎﻟﺘﻚ",
+    },
+    AxisReasonDef {
+        scene: 18,
+        is_alt: false,
+        choice: 1,
+        axis: 1,
+        delta: -1,
+        text: "ﻗﺪﻣﺖ ﺷﻬﺎﺩﺓ ﻣﻘﺘﻀﺒﺔ",
+    },
+    AxisReasonDef {
+        scene: 0,
+        is_alt: false,
+        choice: 2,
+        axis: 2,
+        delta: 1,
+        text: "ﺭﺍﺟﻌﺖ ﺍﻟﻠﻮﺍﺋﺢ ﻣﻊ ﻣﻨﺼﻮﺭ",
+    },
+    AxisReasonDef {
+        scene: 2,
+        is_alt: false,
+        choice: 0,
+        axis: 2,
+        delta: 3,
+        text: "ﺃﻋﺪﺕ ﺧﺘﻢ ﺍﻟﺒﺮﻳﺪ ﺩﻭﻥ ﻗﺮﺍﺀﺗﻪ",
+    },
+    AxisReasonDef {
+        scene: 2,
+        is_alt: false,
+        choice: 1,
+        axis: 2,
+        delta: -3,
+        text: "ﻗﺮﺃﺕ ﺍﻟﺮﺳﺎﻟﺘﻴﻦ ﺍﻟﺴﺮﻳﺘﻴﻦ",
+    },
+    AxisReasonDef {
+        scene: 2,
+        is_alt: false,
+        choice: 2,
+        axis: 2,
+        delta: -1,
+        text: "ﻓﺘﺤﺖ ﺭﺳﺎﻟﺔ ﺍﻟﺘﺎﺟﺮ",
+    },
+    AxisReasonDef {
+        scene: 3,
+        is_alt: false,
+        choice: 0,
+        axis: 2,
+        delta: -2,
+        text: "ﻗﺒﻠﺖ ﺗﺴﻮﻳﺔ ﻣﻨﺼﻮﺭ ﻟﻠﺪﻭﺍﺀ",
+    },
+    AxisReasonDef {
+        scene: 5,
+        is_alt: false,
+        choice: 0,
+        axis: 2,
+        delta: -1,
+        text: "ﺃﺧﺬﺕ ﺇﻗﺮﺍﺭﺍ ﻋﻠﻰ ﻓﺮﺝ",
+    },
+    AxisReasonDef {
+        scene: 5,
+        is_alt: false,
+        choice: 2,
+        axis: 2,
+        delta: 1,
+        text: "ﻗﺎﺳﻤﺖ ﻓﺮﺝ ﻣﺆﻭﻧﺘﻚ ﺩﻭﻥ ﺇﻗﺮﺍﺭ",
+    },
+    AxisReasonDef {
+        scene: 6,
+        is_alt: false,
+        choice: 0,
+        axis: 2,
+        delta: 1,
+        text: "ﺃﻏﻠﻘﺖ ﺑﺎﺏ ﻣﻠﻔﺎﺕ ﺍﻟﻤﺤﻄﺔ",
+    },
+    AxisReasonDef {
+        scene: 6,
+        is_alt: false,
+        choice: 2,
+        axis: 2,
+        delta: -3,
+        text: "ﻃﻠﺒﺖ ﻣﻠﻔﺎﺕ ﺍﻟﻤﺤﻄﺔ ﺍﻟﺨﺎﺻﺔ",
+    },
+    AxisReasonDef {
+        scene: 6,
+        is_alt: true,
+        choice: 1,
+        axis: 2,
+        delta: 1,
+        text: "ﺍﻟﺘﺰﻣﺖ ﺑﺘﺘﺒﻊ ﺍﻟﺼﻨﺎﺩﻳﻖ ﺩﻭﻥ ﺍﻗﺘﺤﺎﻡ",
+    },
+    AxisReasonDef {
+        scene: 6,
+        is_alt: true,
+        choice: 2,
+        axis: 2,
+        delta: 1,
+        text: "ﺍﻧﺘﻈﺮﺕ ﺍﻟﺪﻟﻴﻞ ﺑﺸﺎﻫﺪﻳﻦ",
+    },
+    AxisReasonDef {
+        scene: 8,
+        is_alt: false,
+        choice: 2,
+        axis: 2,
+        delta: -1,
+        text: "ﻫﺪﺩﺕ ﺑﺪﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ",
+    },
+    AxisReasonDef {
+        scene: 11,
+        is_alt: false,
+        choice: 0,
+        axis: 2,
+        delta: -3,
+        text: "ﻃﻠﺒﺖ ﻣﻦ ﻃﺎﺭﻕ ﺍﻟﺘﺮﻭﻱ ﺍﻟﺤﺬﺭ",
+    },
+    AxisReasonDef {
+        scene: 12,
+        is_alt: false,
+        choice: 0,
+        axis: 2,
+        delta: 1,
+        text: "ﺃﺗﻠﻔﺖ ﺭﺳﺎﻟﺔ ﺁﻣﻨﺔ ﺩﻭﻥ ﻗﺮﺍﺀﺗﻬﺎ",
+    },
+    AxisReasonDef {
+        scene: 12,
+        is_alt: false,
+        choice: 1,
+        axis: 2,
+        delta: -4,
+        text: "ﻗﺮﺃﺕ ﺭﺳﺎﻟﺔ ﺁﻣﻨﺔ ﺍﻟﺨﺎﺻﺔ",
+    },
+    AxisReasonDef {
+        scene: 12,
+        is_alt: false,
+        choice: 2,
+        axis: 2,
+        delta: 4,
+        text: "ﺃﻋﺪﺕ ﺭﺳﺎﻟﺔ ﺁﻣﻨﺔ ﻣﻐﻠﻘﺔ",
+    },
+    AxisReasonDef {
+        scene: 12,
+        is_alt: true,
+        choice: 0,
+        axis: 2,
+        delta: 2,
+        text: "ﻭﺯﻋﺖ ﺍﻟﺪﻭﺍﺀ ﻭﻓﻖ ﺍﻷﻭﻟﻮﻳﺔ ﺍﻹﻧﺴﺎﻧﻴﺔ",
+    },
+    AxisReasonDef {
+        scene: 12,
+        is_alt: true,
+        choice: 1,
+        axis: 2,
+        delta: 1,
+        text: "ﻗﺴﻤﺖ ﺍﻟﺠﺮﻋﺎﺕ ﺑﺎﻟﺘﺴﺎﻭﻱ",
+    },
+    AxisReasonDef {
+        scene: 13,
+        is_alt: true,
+        choice: 0,
+        axis: 2,
+        delta: 1,
+        text: "ﻛﺸﻔﺖ ﺍﻟﺪﻓﺎﺗﺮ ﻓﻲ ﺣﻮﺍﺭ ﻣﻔﺘﻮﺡ",
+    },
+    AxisReasonDef {
+        scene: 15,
+        is_alt: true,
+        choice: 0,
+        axis: 2,
+        delta: 2,
+        text: "ﺍﺣﺘﺮﻣﺖ ﺣﺪﻭﺩ ﺍﻟﺘﺤﻘﻴﻖ ﺩﻭﻥ ﺍﺑﺘﺰﺍﺯ",
+    },
+    AxisReasonDef {
+        scene: 15,
+        is_alt: true,
+        choice: 2,
+        axis: 2,
+        delta: -2,
+        text: "ﺧﺒﺄﺕ ﺍﻻﻋﺘﺮﺍﻑ ﻟﻠﻀﻐﻂ ﻋﻠﻰ ﺭﺳﺘﻢ",
+    },
+    AxisReasonDef {
+        scene: 17,
+        is_alt: false,
+        choice: 0,
+        axis: 2,
+        delta: -4,
+        text: "ﺃﺧﺬﺕ ﻧﺴﺨﺔ ﻣﻨﺼﻮﺭ ﺍﻻﺣﺘﻴﺎﻃﻴﺔ",
+    },
+    AxisReasonDef {
+        scene: 17,
+        is_alt: false,
+        choice: 1,
+        axis: 2,
+        delta: 3,
+        text: "ﺗﺮﻛﺖ ﻧﺴﺨﺔ ﻣﻨﺼﻮﺭ ﻣﻜﺎﻧﻬﺎ",
+    },
+    AxisReasonDef {
+        scene: 18,
+        is_alt: false,
+        choice: 0,
+        axis: 2,
+        delta: 1,
+        text: "ﺷﻬﺪﺕ ﺑﺤﺪﻭﺩ ﺍﻟﺤﻖ ﺍﻟﻮﺍﺿﺢ",
+    },
+    AxisReasonDef {
+        scene: 0,
+        is_alt: false,
+        choice: 0,
+        axis: 3,
+        delta: 2,
+        text: "ﺗﻔﻘﺪﺕ ﺑﻴﻮﺕ ﺍﻟﻌﻤﺎﻝ ﻣﻊ ﺳﺎﻟﻢ",
+    },
+    AxisReasonDef {
+        scene: 0,
+        is_alt: false,
+        choice: 1,
+        axis: 3,
+        delta: 1,
+        text: "ﺭﺍﻓﻘﺖ ﻛﻤﺎﻝ ﻟﻠﻤﺨﺰﻥ",
+    },
+    AxisReasonDef {
+        scene: 3,
+        is_alt: false,
+        choice: 1,
+        axis: 3,
+        delta: 2,
+        text: "ﺣﻤﻠﺖ ﻣﺤﻀﺮ ﺍﻟﺪﻭﺍﺀ ﺭﺳﻤﻴﺎ",
+    },
+    AxisReasonDef {
+        scene: 3,
+        is_alt: false,
+        choice: 2,
+        axis: 3,
+        delta: 1,
+        text: "ﺃﻧﻘﺬﺕ ﺍﻟﻄﻔﻞ ﻣﻦ ﻧﻘﺺ ﺍﻟﺪﻭﺍﺀ",
+    },
+    AxisReasonDef {
+        scene: 4,
+        is_alt: false,
+        choice: 0,
+        axis: 3,
+        delta: 1,
+        text: "ﺃﺭﺩﺕ ﺗﺮﻙ ﺍﻟﻤﺤﻄﺔ ﺑﺤﺎﻝ ﺃﻓﻀﻞ",
+    },
+    AxisReasonDef {
+        scene: 5,
+        is_alt: false,
+        choice: 0,
+        axis: 3,
+        delta: -1,
+        text: "ﺃﺧﺬﺕ ﺇﻗﺮﺍﺭﺍ ﻋﻠﻰ ﻓﺮﺝ",
+    },
+    AxisReasonDef {
+        scene: 5,
+        is_alt: false,
+        choice: 1,
+        axis: 3,
+        delta: -2,
+        text: "ﺃﺣﻠﺖ ﻓﺮﺝ ﻟﻠﺘﺤﻘﻴﻖ",
+    },
+    AxisReasonDef {
+        scene: 5,
+        is_alt: false,
+        choice: 2,
+        axis: 3,
+        delta: 2,
+        text: "ﻗﺎﺳﻤﺖ ﻓﺮﺝ ﻣﺆﻭﻧﺘﻚ",
+    },
+    AxisReasonDef {
+        scene: 6,
+        is_alt: true,
+        choice: 0,
+        axis: 3,
+        delta: 1,
+        text: "ﻭﺍﺟﻬﺖ ﺭﺳﺘﻢ ﻓﻲ ﺍﻟﻤﺨﺰﻥ",
+    },
+    AxisReasonDef {
+        scene: 7,
+        is_alt: false,
+        choice: 1,
+        axis: 3,
+        delta: -1,
+        text: "ﺃﻳﺪﺕ ﻟﺠﻨﺔ ﺍﻹﺩﺍﺭﺓ",
+    },
+    AxisReasonDef {
+        scene: 7,
+        is_alt: false,
+        choice: 2,
+        axis: 3,
+        delta: 3,
+        text: "ﺍﻗﺘﺮﺣﺖ ﻣﺠﻠﺴﺎ ﻣﺸﺘﺮﻛﺎ ﻣﻊ ﺍﻟﻌﻤﺎﻝ",
+    },
+    AxisReasonDef {
+        scene: 9,
+        is_alt: false,
+        choice: 0,
+        axis: 3,
+        delta: 1,
+        text: "ﺿﻤﻤﺖ ﺳﺎﻟﻢ ﻭﺁﻣﻨﺔ ﻟﻤﺠﻠﺲ ﺍﻹﺩﺍﺭﺓ",
+    },
+    AxisReasonDef {
+        scene: 10,
+        is_alt: false,
+        choice: 0,
+        axis: 3,
+        delta: 3,
+        text: "ﺭﻓﻀﺖ ﻣﻀﺎﻋﻔﺔ ﺍﻟﺤﺼﺺ ﻭﻃﺎﻟﺒﺖ ﺑﺎﻟﻤﺴﺎﻭﺍﺓ",
+    },
+    AxisReasonDef {
+        scene: 10,
+        is_alt: false,
+        choice: 1,
+        axis: 3,
+        delta: -1,
+        text: "ﺍﻛﺘﻔﻴﺖ ﺑﺎﻟﺠﺮﺩ ﺩﻭﻥ ﻧﺼﺮﺓ ﺍﻟﻌﻤﺎﻝ",
+    },
+    AxisReasonDef {
+        scene: 10,
+        is_alt: false,
+        choice: 2,
+        axis: 3,
+        delta: -3,
+        text: "ﻭﻗﻌﺖ ﻻﺋﺤﺔ ﺍﻟﺤﺼﺺ ﻟﻠﻨﻈﺎﻡ",
+    },
+    AxisReasonDef {
+        scene: 11,
+        is_alt: false,
+        choice: 0,
+        axis: 3,
+        delta: -2,
+        text: "ﺛﻨﻴﺖ ﻃﺎﺭﻕ ﻋﻦ ﻣﻮﻗﻔﻪ",
+    },
+    AxisReasonDef {
+        scene: 12,
+        is_alt: false,
+        choice: 1,
+        axis: 3,
+        delta: -3,
+        text: "ﻟﻮﺣﺖ ﺑﺮﺳﺎﻟﺔ ﺁﻣﻨﺔ ﻹﺳﻜﺎﺗﻬﺎ",
+    },
+    AxisReasonDef {
+        scene: 12,
+        is_alt: false,
+        choice: 2,
+        axis: 3,
+        delta: 2,
+        text: "ﺃﻋﺪﺕ ﺭﺳﺎﻟﺔ ﺁﻣﻨﺔ ﻣﻐﻠﻘﺔ",
+    },
+    AxisReasonDef {
+        scene: 12,
+        is_alt: true,
+        choice: 0,
+        axis: 3,
+        delta: 3,
+        text: "ﺃﻋﻄﻴﺖ ﺍﻟﺪﻭﺍﺀ ﻟﻸﻃﻔﺎﻝ ﻭﻛﺒﺎﺭ ﺍﻟﺴﻦ",
+    },
+    AxisReasonDef {
+        scene: 12,
+        is_alt: true,
+        choice: 1,
+        axis: 3,
+        delta: 1,
+        text: "ﻗﺴﻤﺖ ﺍﻟﺪﻭﺍﺀ ﺑﺎﻟﺘﺴﺎﻭﻱ",
+    },
+    AxisReasonDef {
+        scene: 12,
+        is_alt: true,
+        choice: 2,
+        axis: 3,
+        delta: -2,
+        text: "ﺣﺮﻣﺖ ﺍﻟﻀﻌﻔﺎﺀ ﻣﻦ ﺍﻟﺪﻭﺍﺀ",
+    },
+    AxisReasonDef {
+        scene: 13,
+        is_alt: false,
+        choice: 0,
+        axis: 3,
+        delta: -4,
+        text: "ﻭﻗﻌﺖ ﻣﺤﻀﺮ ﺍﻋﺘﻘﺎﻝ ﺳﺎﻟﻢ",
+    },
+    AxisReasonDef {
+        scene: 13,
+        is_alt: false,
+        choice: 1,
+        axis: 3,
+        delta: 4,
+        text: "ﺭﻓﻀﺖ ﻣﺤﻀﺮ ﺳﺎﻟﻢ ﻭﻭﻗﻔﺖ ﻣﻌﻪ",
+    },
+    AxisReasonDef {
+        scene: 13,
+        is_alt: false,
+        choice: 2,
+        axis: 3,
+        delta: -2,
+        text: "ﺃﺑﻌﺪﺕ ﺳﺎﻟﻢ ﻟﺒﻴﺘﻪ ﻣﺆﻗﺘﺎ",
+    },
+    AxisReasonDef {
+        scene: 13,
+        is_alt: true,
+        choice: 0,
+        axis: 3,
+        delta: 3,
+        text: "ﻓﺘﺤﺖ ﺍﻟﺪﻓﺎﺗﺮ ﻟﻠﻌﻤﺎﻝ ﻭﺗﺤﺎﻭﺭﺕ ﻣﻌﻬﻢ",
+    },
+    AxisReasonDef {
+        scene: 13,
+        is_alt: true,
+        choice: 1,
+        axis: 3,
+        delta: -2,
+        text: "ﺃﻏﻠﻘﺖ ﺍﻟﻮﺭﺷﺔ ﺿﺪ ﺍﻟﻌﻤﺎﻝ",
+    },
+    AxisReasonDef {
+        scene: 13,
+        is_alt: true,
+        choice: 2,
+        axis: 3,
+        delta: -1,
+        text: "ﺗﺮﻛﺖ ﺍﻟﻌﻤﺎﻝ ﺑﻼ ﺳﻨﺪ",
+    },
+    AxisReasonDef {
+        scene: 14,
+        is_alt: false,
+        choice: 1,
+        axis: 3,
+        delta: -2,
+        text: "ﻗﺮﺭﺕ ﺍﻟﻤﻐﺎﺩﺭﺓ ﺑﺎﻟﻘﺎﺭﺏ ﺍﻟﻠﻴﻠﻲ",
+    },
+    AxisReasonDef {
+        scene: 15,
+        is_alt: false,
+        choice: 0,
+        axis: 3,
+        delta: -4,
+        text: "ﺃﻧﻘﺬﺕ ﺍﻷﻭﺭﺍﻕ ﻭﺗﺮﻛﺖ ﺍﻟﻤﺮﺿﻰ",
+    },
+    AxisReasonDef {
+        scene: 15,
+        is_alt: false,
+        choice: 1,
+        axis: 3,
+        delta: 4,
+        text: "ﺃﻧﻘﺬﺕ ﻃﺎﺭﻕ ﻭﺍﻟﻤﺮﻳﺾ ﻟﻴﻠﺔ ﺍﻟﺤﺮﻳﻖ",
+    },
+    AxisReasonDef {
+        scene: 15,
+        is_alt: true,
+        choice: 0,
+        axis: 3,
+        delta: 3,
+        text: "ﺭﺣﻤﺖ ﺍﻟﻤﺨﺮﺏ ﻭﺍﺳﺘﺠﻮﺑﺘﻪ",
+    },
+    AxisReasonDef {
+        scene: 15,
+        is_alt: true,
+        choice: 1,
+        axis: 3,
+        delta: -2,
+        text: "ﺣﺒﺴﺖ ﺍﻟﻤﺨﺮﺏ ﻋﻠﻨﺎ ﻟﻠﺮﺩﻉ",
+    },
+    AxisReasonDef {
+        scene: 16,
+        is_alt: false,
+        choice: 0,
+        axis: 3,
+        delta: 3,
+        text: "ﺗﻤﺴﻜﺖ ﺑﺮﻭﺍﻳﺘﻚ ﺿﺪ ﻣﺬﻛﺮﺓ ﻛﻤﺎﻝ",
+    },
+    AxisReasonDef {
+        scene: 16,
+        is_alt: false,
+        choice: 1,
+        axis: 3,
+        delta: -4,
+        text: "ﻭﺍﻓﻘﺖ ﻋﻠﻰ ﺗﻘﺮﻳﺮ ﻛﻤﺎﻝ ﺍﻟﻤﺸﺘﺮﻙ",
+    },
+    AxisReasonDef {
+        scene: 18,
+        is_alt: false,
+        choice: 0,
+        axis: 3,
+        delta: 3,
+        text: "ﺷﻬﺪﺕ ﺑﺎﻟﺤﻖ ﺍﻟﻜﺎﻣﻞ ﻟﻠﻌﻤﺎﻝ",
+    },
+    AxisReasonDef {
+        scene: 18,
+        is_alt: false,
+        choice: 1,
+        axis: 3,
+        delta: -3,
+        text: "ﺃﻏﻠﻘﺖ ﺍﻟﻤﻠﻒ ﺑﺸﻬﺎﺩﺓ ﻣﻘﺘﻀﺒﺔ",
+    },
+    AxisReasonDef {
+        scene: 18,
+        is_alt: false,
+        choice: 2,
+        axis: 3,
+        delta: -2,
+        text: "ﺃﺩﻧﺖ ﺍﻟﺠﻤﻴﻊ ﻟﻠﻤﺤﺎﺳﺒﺔ ﺍﻟﻔﻮﺭﻳﺔ",
+    },
+];
 
 pub const CHAR_YUSUF: &str = "ﻱﻭﺎﻴﻨﻤﻟﺍ ﻒﺳﻮﻳ";
 pub const CHAR_KAMAL: &str = "ﻲﻗﻮﺳﺪﻟﺍ ﻝﺎﻤﻛ .ﺩ";
@@ -449,138 +1583,129 @@ pub const DOSSIER_COUNT: usize = 7;
 pub struct CharacterDossierDef {
     pub id: &'static str,
     pub header: &'static str,
-    pub bio: &'static [&'static str],
-    pub initial: &'static [&'static str],
+    pub bio: &'static str,
+    pub initial: &'static str,
 }
 pub static CHARACTER_DOSSIER: [CharacterDossierDef; 7] = [
     CharacterDossierDef {
         id: "kamal",
         header: "ﺓﺩﺎﻴﻌﻟﺍ ﺐﻴﺒﻃ : ﻲﻗﻮﺳﺪﻟﺍ ﻝﺎﻤﻛ .ﺩ",
-        bio: &[".ﺎﻫﺮﻳﻮﻄﺗﻭ ﺔﻄﺤﻤﻟﺍ ﻞﻫﺃ ﺔﻣﺪﺨﻟ ﺱﺎﻤﺤﻟﺍ ﺪﻳﺪﺷ ؛ﺔﻴﻔﻳﺮﻟﺍ ﺓﺩﺎﻴﻌﻟﺍ ﺐﻴﺒﻃ"],
-        initial: &[".ﺪﻌﺑ ﻪﺑ ﻖﺘﻠﺗ ﻢﻟ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],
+        bio: "ﻃﺒﻴﺐ ﺍﻟﻌﻴﺎﺩﺓ ﺍﻟﺮﻳﻔﻴﺔ؛ ﺷﺪﻳﺪ ﺍﻟﺤﻤﺎﺱ ﻟﺨﺪﻣﺔ ﺃﻫﻞ ﺍﻟﻤﺤﻄﺔ ﻭﺗﻄﻮﻳﺮﻫﺎ.",
+        initial: "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻟﻢ ﺗﻠﺘﻖ ﺑﻪ ﺑﻌﺪ.",
     },
     CharacterDossierDef {
         id: "mansour",
         header: "ﺢﺋﺍﻮﻠﻟﺍﻭ ﺪﻳﺮﺒﻟﺍ ﻦﻴﻣﺃ : ﻲﻧﺍﻮﻠﺤﻟﺍ ﺭﻮﺼﻨﻣ .ﺃ",
-        bio: &[".ﺕﺍﻮﻨﺳ ﺬﻨﻣ ﻑﺍﺮﻐﻠﺘﻟﺍﻭ ﺪﻳﺮﺒﻟﺍ ﺐﺘﻜﻣ ﺮﻳﺪﻳ ﻉﺎﺒﻄﻟﺍ ﺉﺩﺎﻫ ﻢﻳﺪﻗ ﻒﻇﻮﻣ"],
-        initial: &[".ﺪﻌﺑ ﻪﺑ ﻖﺘﻠﺗ ﻢﻟ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],
+        bio: "ﻣﻮﻇﻒ ﻗﺪﻳﻢ ﻫﺎﺩﺉ ﺍﻟﻄﺒﺎﻉ ﻳﺪﻳﺮ ﻣﻜﺘﺐ ﺍﻟﺒﺮﻳﺪ ﻭﺍﻟﺘﻠﻐﺮﺍﻑ ﻣﻨﺬ ﺳﻨﻮﺍﺕ.",
+        initial: "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻟﻢ ﺗﻠﺘﻖ ﺑﻪ ﺑﻌﺪ.",
     },
     CharacterDossierDef {
         id: "rustum",
         header: "ﺔﻄﺤﻤﻟﺍ ﺮﻳﺪﻣ : ﻚﺑ ﻢﺘﺳﺭ ﺭﻮﻣﺄﻤﻟﺍ",
-        bio: &[".ﺎﻴﻤﺳﺭ ﺢﺋﺍﻮﻠﻟﺍ ﻖﻴﺒﻄﺗﻭ ﻥﺯﺎﺨﻤﻟﺍﻭ ﺎﻬﻧﻭﺆﺷ ﻦﻋ ﻝﻭﺆﺴﻤﻟﺍ ﺔﻄﺤﻤﻟﺍ ﺮﻳﺪﻣ"],
-        initial: &[".ﺪﻌﺑ ﻪﺑ ﻖﺘﻠﺗ ﻢﻟ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],
+        bio: "ﻣﺪﻳﺮ ﺍﻟﻤﺤﻄﺔ ﺍﻟﻤﺴﺆﻭﻝ ﻋﻦ ﺷﺆﻭﻧﻬﺎ ﻭﺍﻟﻤﺨﺎﺯﻥ ﻭﺗﻄﺒﻴﻖ ﺍﻟﻠﻮﺍﺋﺢ ﺭﺳﻤﻴﺎ.",
+        initial: "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻟﻢ ﺗﻠﺘﻖ ﺑﻪ ﺑﻌﺪ.",
     },
     CharacterDossierDef {
         id: "salem",
         header: "ﺔﺷﺭﻮﻟﺍﻭ ﻝﺎﻤﻌﻟﺍ ﺦﻴﺷ : ﻢﻟﺎﺳ ﻰﻄﺳﻷﺍ",
-        bio: &[".ﺔﻄﺤﻤﻟﺍ ﻑﺮﻌﻳ ﻡﻼﻜﻟﺍ ﻞﻴﻠﻗ ﻲﻠﻤﻋ ﻞﺟﺭ ؛ﺪﻳﺪﺤﻟﺍ ﺔﻜﺴﻟﺍ ﺔﻴﻜﻴﻧﺎﻜﻴﻣ ﺮﻴﺒﻛ"],
-        initial: &[".ﺪﻌﺑ ﻪﺑ ﻖﺘﻠﺗ ﻢﻟ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],
+        bio: "ﻛﺒﻴﺮ ﻣﻴﻜﺎﻧﻴﻜﻴﺔ ﺍﻟﺴﻜﺔ ﺍﻟﺤﺪﻳﺪ؛ ﺭﺟﻞ ﻋﻤﻠﻲ ﻗﻠﻴﻞ ﺍﻟﻜﻼﻡ ﻳﻌﺮﻑ ﺍﻟﻤﺤﻄﺔ.",
+        initial: "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻟﻢ ﺗﻠﺘﻖ ﺑﻪ ﺑﻌﺪ.",
     },
     CharacterDossierDef {
         id: "hassan",
         header: "ﺝﺮﺒﻟﺍ ﻢﻴﻜﺣﻭ ﻲﺗﺎﻋﺎﺴﻟﺍ : ﻱﻭﺎﺸﻨﻤﻟﺍ ﻦﺴﺣ ﺦﻴﺸﻟﺍ",
-        bio: &[".ﺔﻤﻳﺪﻘﻟﺍ ﺕﺎﻋﺎﺴﻟﺍ ﺢﻠﺼﻳﻭ ﻩﺎﻴﻤﻟﺍ ﺝﺮﺑ ﺏﺮﻗ ﻦﻜﺴﻳ ﺉﺩﺎﻫ ﻦﺴﻣ ﻞﺟﺭ"],
-        initial: &[".ﺪﻌﺑ ﻪﺑ ﻖﺘﻠﺗ ﻢﻟ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],
+        bio: "ﺭﺟﻞ ﻣﺴﻦ ﻫﺎﺩﺉ ﻳﺴﻜﻦ ﻗﺮﺏ ﺑﺮﺝ ﺍﻟﻤﻴﺎﻩ ﻭﻳﺼﻠﺢ ﺍﻟﺴﺎﻋﺎﺕ ﺍﻟﻘﺪﻳﻤﺔ.",
+        initial: "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻟﻢ ﺗﻠﺘﻖ ﺑﻪ ﺑﻌﺪ.",
     },
     CharacterDossierDef {
         id: "amina",
         header: "ﺓﺩﺎﻴﻌﻟﺍ ﺔﺿﺮﻤﻣ : ﺔﻨﻣﺁ",
-        bio: &[".ﺔﺼﻠﺨﻣﻭ ﺔﺋﺩﺎﻫ ؛ﻞﺣﺍﺮﻟﺍ ﻑﺍﺮﻐﻠﺘﻟﺍ ﺲﻴﺋﺭ ﺔﻨﺑﺍﻭ ﺔﻴﻔﻳﺮﻟﺍ ﺓﺩﺎﻴﻌﻟﺍ ﺔﺿﺮﻤﻣ"],
-        initial: &[".ﺪﻌﺑ ﻪﺑ ﻖﺘﻠﺗ ﻢﻟ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],
+        bio: "ﻣﻤﺮﺿﺔ ﺍﻟﻌﻴﺎﺩﺓ ﺍﻟﺮﻳﻔﻴﺔ ﻭﺍﺑﻨﺔ ﺭﺋﻴﺲ ﺍﻟﺘﻠﻐﺮﺍﻑ ﺍﻟﺮﺍﺣﻞ؛ ﻫﺎﺩﺋﺔ ﻭﻣﺨﻠﺼﺔ.",
+        initial: "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻟﻢ ﺗﻠﺘﻖ ﺑﻪ ﺑﻌﺪ.",
     },
     CharacterDossierDef {
         id: "tariq",
         header: "ﺏﺎﺸﻟﺍ ﺪﻳﺮﺒﻟﺍ ﺪﻋﺎﺴﻣ : ﻕﺭﺎﻃ",
-        bio: &[".ﻲﻣﻮﻴﻟﺍ ﻞﻤﻌﻟﺍ ﺔﻌﺑﺎﺘﻣﻭ ﻢﻠﻌﺘﻠﻟ ﺲﻤﺤﺘﻣ ؛ﺪﻳﺮﺒﻟﺍ ﺐﺘﻜﻣ ﻲﻓ ﺪﻳﺪﺟ ﺏﺎﺷ"],
-        initial: &[".ﺪﻌﺑ ﻪﺑ ﻖﺘﻠﺗ ﻢﻟ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],
+        bio: "ﺷﺎﺏ ﺟﺪﻳﺪ ﻓﻲ ﻣﻜﺘﺐ ﺍﻟﺒﺮﻳﺪ؛ ﻣﺘﺤﻤﺲ ﻟﻠﺘﻌﻠﻢ ﻭﻣﺘﺎﺑﻌﺔ ﺍﻟﻌﻤﻞ ﺍﻟﻴﻮﻣﻲ.",
+        initial: "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻟﻢ ﺗﻠﺘﻖ ﺑﻪ ﺑﻌﺪ.",
     },
 ];
 
-pub static CHARACTER_NOTES: [&[&str]; 72] = [
-    &[".ﻪﻌﻣ ﻚﻓﻮﻗﻮﻟ ﻥﺄﻤﻃﺎﻓ ،ﺔﻠﻴﻟ ﻝﻭﺃ ﻲﻓ ﻥﺰﺨﻤﻠﻟ ﻪﺘﻘﻓﺍﺭ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"], // cn_kamal_s1_side
-    &[".ﺭﻮﺼﻨﻣ ﺐﺘﻜﻣ ﻲﻓ ﻚﺗﺮﻬﺳ ﺪﻌﺑ ﺩﻭﺮﺒﺑ ﻚﺑ ﺮﻣ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],          // cn_kamal_s1_cold
-    &[".ﺱﺎﻤﺤﺑ ﻙﺪﻳﺄﻓ ،ﻱﺮﺴﻟﺍ ﻥﺰﺨﻤﻟﺍ ﺮﺘﻓﺩ ﻪﻴﻠﻋ ﺖﺿﺮﻋ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],     // cn_kamal_s2_show
-    &[".ﻚﺑ ﻪﺘﻘﺛ ﺕﺩﺍﺯﻭ ،ﻞﻔﻄﻟﺍ ﺫﺎﻘﻧﻹ ﻥﺰﺨﻤﻟﺍ ﻞﻔﻗ ﻚﻌﻣ ﺮﺴﻛ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"], // cn_kamal_s4_break
-    &[".ﻚﺘﻣﺍﺮﺼﺑ ﺩﺎﺷﺄﻓ ،ﻪﻣﺎﻣﺃ ﻖﻴﻘﺤﺘﻠﻟ ﺝﺮﻓ ﺖﻠﺣﺃ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],        // cn_kamal_s6_strict
-    &[".ﻪﺒﻀﻏ ﻞﻌﺘﺷﺎﻓ ،ﻪﻨﻋ ﺭﻮﺼﻨﻣ ﻪﻟﺎﻗ ﺎﻤﺑ ﻪﺘﻐﻠﺑﺃ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],       // cn_kamal_s7_warn
-    &[".ﻪﻟ ﻚﺗﺮﻈﻧ ﺖﻟﺪﺒﺗﻭ ﺭﻮﺼﻨﻣ ﺪﻨﻋ ﻢﻳﺪﻘﻟﺍ ﻪﻔﻠﻣ ﺕﺃﺮﻗ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],   // cn_kamal_s7_read
-    &[".ﻢﺘﺳﺭ ﺕﺎﻛﺮﺤﺗ ﺪﺻﺭ ﺪﻌﺑ ﻼﻴﻟ ﺔﺷﺭﻮﻠﻟ ﻙﺎﻋﺪﺘﺳﺍ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],       // cn_kamal_s7_work
-    &[".ﺓﺭﺍﺩﻹﺍ ﺔﻨﺠﻠﻟ ﺎﻤﺘﻔﺘﻫﻭ ﺀﺎﻨﻔﻟﺍ ﻲﻓ ﻪﺒﻧﺎﺠﺑ ﺖﻔﻗﻭ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],   // cn_kamal_s8_ally
-    &[".ﻩﺫﻮﻔﻧ ﻦﻣ ﺪﺤﻳ ﺎﻛﺮﺘﺸﻣ ﺎﺴﻠﺠﻣ ﺖﺣﺮﺘﻗﺍ ﻦﻴﺣ ﺐﻀﻏ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],     // cn_kamal_s8_clash
-    &[".ﺺﺼﺤﻟﺍ ﻲﻓ ﻢﻜﺤﺘﻳ ﺭﺎﺻﻭ ﻥﺰﺨﻤﻟﺍ ﺡﺎﺘﻔﻣ ﻢﻠﺴﺗ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],        // cn_kamal_s10_ruler
-    &[".ﺀﺎﺑﻮﻟﺍ ﺀﺎﻨﺛﺃ ﺀﺍﻭﺪﻟﺍ ﻊﻳﺯﻮﺗ ﺔﻳﻮﻟﻭﺃ ﻝﻮﺣ ﻚﻌﻣ ﻒﻠﺘﺧﺍ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"], // cn_kamal_s13_triage
-    &[
-        "ﺔﻣﺯﺃ ﺀﺎﻨﺛﺃ ﺲﻠﺠﻤﻟﺍ ﺀﻂﺑ ﺪﺿ ﺍﺮﺳ ﻝﺎﻤﻌﻟﺍ ﺽﺮﺣ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ",
-        ".ﺩﻮﻗﻮﻟﺍ",
-    ], // cn_kamal_s14_strike
-    &[".ﺔﻄﺤﻤﻟﺍ ﺓﺭﻮﺻ ﻞﻤﺠﻳ ﺎﻛﺮﺘﺸﻣ ﺍﺮﻳﺮﻘﺗ ﻪﻌﻣ ﺖﻌﻗﻭ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],      // cn_kamal_s17_deal
-    &[".ﻚﻣﺎﻣﺃ ﻪﻋﺎﻨﻗ ﻂﻘﺴﻓ ،ﺔﻛﺮﺘﺸﻤﻟﺍ ﻪﺗﺮﻛﺬﻣ ﺖﻀﻓﺭ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],       // cn_kamal_s17_refuse
-    &[".ﺀﻭﺪﻬﺑ ﺢﺋﺍﻮﻠﻟﺍ ﺔﻌﺟﺍﺮﻤﻟ ﺎﻌﻣ ﻱﺎﺸﻟﺍ ﺎﻤﺘﺑﺮﺷ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],       // cn_mansour_s1_tea
-    &[".ﻩﺭﺍﺮﺳﺃ ﻲﻓ ﺎﻜﻳﺮﺷ ﻙﺮﺒﺘﻋﺎﻓ ،ﻪﻌﻣ ﺪﻳﺮﺒﻟﺍ ﺕﺃﺮﻗ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],     // cn_mansour_s3_open
-    &[".ﺪﻌﺘﺑﺍﻭ ﺔﻳﺮﺨﺴﺑ ﻢﺴﺘﺑﺎﻓ ،ﻪﻣﺎﻣﺃ ﻞﺋﺎﺳﺮﻟﺍ ﻢﺘﺧ ﺕﺪﻋﺃ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"], // cn_mansour_s3_seal
-    &[".ﻪﻟ ﺎﻨﻳﺪﻣ ﺕﺮﺻﻭ ،ﺩﺮﺠﻟﺍ ﻞﻴﺟﺄﺗ ﻞﺑﺎﻘﻣ ﺀﺍﻭﺪﻟﺍ ﺮﻀﺣﺃ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"], // cn_mansour_s4_deal
-    &[".ﺎﻘﺣﻻ ﻪﻛﺎﺴﻣﻹ ﺝﺮﻓ ﻦﻣ ﺏﻮﺘﻜﻣ ﺭﺍﺮﻗﺇ ﺬﺧﺄﺑ ﻚﺤﺼﻧ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],     // cn_mansour_s6_note
-    &[".ﺞﻧﺮﻄﺸﻟﺍ ﺔﻟﻮﺟ ﺪﻌﺑ ﺔﻄﺤﻤﻟﺍ ﻞﻫﺃ ﺕﺎﻔﻠﻣ ﻚﻟ ﺢﺘﻓ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],     // cn_mansour_s7_read
-    &[".ﺩﻭﺮﺒﺑ ﺝﺭﺪﻟﺍ ﻖﻠﻏﺄﻓ ،ﻪﺗﺎﻔﻠﻣ ﺢﺘﻓ ﺖﻀﻓﺭ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],           // cn_mansour_s7_refuse
-    &[".ﺎﻣﺎﻤﺗ ﻚﺑ ﻪﺘﻘﺛ ﺖﻌﻄﻘﻧﺎﻓ ،ﻝﺎﻤﻜﻟ ﻪﻣﻼﻛ ﺖﻠﻘﻧ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],       // cn_mansour_s7_leak
-    &[".ﻞﺋﺎﺳﺮﻟﺍ ﺢﺘﻓ ﻚﻀﻓﺭ ﺪﻌﺑ ﻪﺘﻓﺮﻏ ﺎﻘﻠﻐﻣﻭ ﺍﺪﻴﻌﺑ ﻞﻇ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],   // cn_mansour_s7_cold
-    &[".ﺮﺗﺎﻓﺪﻟﺍ ﺔﻌﺟﺍﺮﻣﻭ ﺀﺎﻨﻔﻟﺍ ﺔﺋﺪﻬﺘﻟ ﻚﺗﻮﻋﺪﺑ ﺐﺠﻋﺃ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],    // cn_mansour_s8_calm
-    &[".ﺎﺘﻣﺎﺻ ﺍﺀﻭﺪﻫ ﺽﺮﻓﻭ ﻞﻈﻟﺍ ﻦﻣ ﻥﺰﺨﻤﻟﺍ ﺭﺍﺩﺃ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],         // cn_mansour_s10_ruler
-    &[".ﺎﻫﺪﺿ ﺔﻨﻣﺁ ﺪﻟﺍﻭ ﺔﻟﺎﺳﺭ ﻞﻤﻌﺘﺴﺘﻟ ﻚﻴﻠﻋ ﻂﻐﺿ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],        // cn_mansour_s13_press
-    &[".ﺩﻮﻗﻮﻟﺍ ﺺﻘﻧ ﺀﺎﻨﺛﺃ ﺲﻠﺠﻤﻟﺍ ﺪﺿ ﺍﺮﺳ ﻝﺎﻤﻌﻟﺍ ﺐﻀﻏ ﺭﺎﺛﺃ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"], // cn_mansour_s14_strike
-    &[".ﻥﺰﺨﻤﻟﺍ ﺮﺘﻓﺪﻟ ﺔﻴﻃﺎﻴﺘﺣﻻﺍ ﺔﺨﺴﻨﻟﺍ ﻪﻨﻣ ﺕﺬﺧﺃ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],       // cn_mansour_s18_take
-    &[".ﺖﻓﺮﺼﻧﺍﻭ ﺞﻧﺮﻄﺸﻟﺍ ﺔﻌﻗﺭ ﻰﻠﻋ ﻪﻗﺍﺭﻭﺃ ﺖﻛﺮﺗ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],         // cn_mansour_s18_leave
-    &[".ﺭﺬﺤﺑ ﻪﺘﺳﺍﺮﺣ ﻒﻋﺎﻀﻓ ،ﺎﻴﻤﺳﺭ ﻥﺰﺨﻤﻟﺍ ﺺﻘﻧ ﺖﻠﺠﺳ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],     // cn_rustum_s2_audit
-    &[".ﻩﺪﺿ ﻞﻴﻟﺪﻛ ﻚﺘﺒﻴﻘﺣ ﻲﻓ ﻱﺮﺴﻟﺍ ﻩﺮﺘﻓﺩ ﺖﻴﻔﺧﺃ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],        // cn_rustum_s2_hide
-    &[".ﺱﺎﻨﻟﺍ ﻡﺎﻣﺃ ﻪﻧﺰﺨﻣ ﻞﻔﻗ ﺮﺴﻛ ﻦﻴﺣ ﻪﺘﺒﻴﻫ ﺕﺮﺴﻜﻧﺍ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],    // cn_rustum_s4_break
-    &[".ﺀﺍﻭﺪﻟﺍ ﻦﻋ ﺝﺍﺮﻓﻹﺍ ﻊﻗﻭﻭ ﻲﻤﺳﺮﻟﺍ ﻙﺮﻀﺤﻣ ﻡﺎﻣﺃ ﻚﺒﺗﺭﺍ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"], // cn_rustum_s4_form
-    &[".ﺔﺷﺭﻮﻟﺎﺑ ﻥﺰﺨﻤﻟﺍ ﻖﻳﺩﺎﻨﺻ ﻪﻠﻘﻧ ﺀﺎﻨﺛﺃ ﻼﻴﻟ ﻩﻮﻤﺘﻬﺟﺍﻭ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"], // cn_rustum_s7_raid
-    &[".ﻪﻌﻣ ﺊﻃﺍﻮﺘﻤﻟﺍ ﺮﺟﺎﺘﻟﺍ ﻒﺸﻜﻟ ﺍﺮﺳ ﻪﻘﻳﺩﺎﻨﺻ ﻢﺘﻌﺒﺘﺗ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],  // cn_rustum_s7_track
-    &[".ﻪﻠﺟﻷ ﺺﻘﻨﻟﺍ ﺮﻀﺤﻣ ﺖﻴﻔﺧﺄﻓ ،ﺓﺮﻫﺎﻘﻟﺍ ﺔﻘﻔﺻ ﺖﻠﺒﻗ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],    // cn_rustum_s9_deal
-    &[".ﺀﺍﺪﻋﻭ ﺍﺭﺬﺣ ﺩﺍﺩﺯﺎﻓ ،ﻱﺮﺴﻟﺍ ﻩﺮﺘﻓﺪﺑ ﻪﺗﺩﺪﻫ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],        // cn_rustum_s9_threat
-    &[".ﻪﺒﺘﻜﻣ ﻰﻠﻋ ﻞﻘﻨﻟﺍ ﺔﻗﺭﻭ ﺖﻛﺮﺗﻭ ﺔﻴﻗﺮﺘﻟﺍ ﺔﻘﻔﺻ ﺖﻀﻓﺭ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"], // cn_rustum_s9_refuse
-    &[".ﺶﻴﺘﻔﺘﻟﺍ ﺭﺎﻄﻗ ﻞﺼﻳ ﻰﺘﺣ ﻪﻌﻗﻮﻣ ﻲﻓ ﻪﺘﻴﻘﺑﺃ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],         // cn_rustum_s10_stay
-    &[".ﺐﺘﻜﻤﻟﺍ ﻕﺍﺮﺣﺇ ﺔﻟﻭﺎﺤﻤﺑ ﺎﺴﺒﻠﺘﻣ ﻪﻠﺟﺭ ﻢﺘﻔﻗﻭﺃ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],      // cn_rustum_s16_caught
-    &[".ﻚﻗﺪﺻ ﻡﺮﺘﺣﺎﻓ ،ﻝﺎﻤﻌﻟﺍ ﺕﻮﻴﺑ ﺪﻘﻔﺘﻟ ﻪﻌﻣ ﺖﻟﺰﻧ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],      // cn_salem_s1_homes
-    &[".ﻚﺑ ﻪﺘﻘﺛ ﺕﺩﺍﺩﺯﺎﻓ ،ﻚﻘﻴﻗﺩ ﻪﺘﻤﺳﺎﻗﻭ ﺝﺮﻓ ﻰﻠﻋ ﺕﺮﺘﺳ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],  // cn_salem_s6_mercy
-    &[".ﻪﺗﺪﻋﺎﺴﻣ ﻦﻣ ﻻﺪﺑ ﻖﻴﻘﺤﺘﻠﻟ ﺝﺮﻓ ﺖﻠﺣﺃ ﻦﻴﺣ ﻥﺰﺣ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],      // cn_salem_s6_strict
-    &[".ﻥﺰﺨﻤﻟﺍ ﻲﻓ ﺔﺒﻳﺮﻏ ﺔﻛﺮﺣ ﺪﺻﺭ ﺪﻌﺑ ﻼﻴﻟ ﺔﺷﺭﻮﻠﻟ ﻙﺍﺩﺎﻧ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"], // cn_salem_s7_work
-    &[".ﺪﺣﺍﻭ ﺪﺋﺎﻗ ﻼﺑ ﻙﺮﺘﺸﻣ ﺲﻠﺠﻤﻟ ﻚﺣﺍﺮﺘﻗﺍ ﺪﻳﺃ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],         // cn_salem_s8_council
-    &[".ﺡﻮﺘﻔﻤﻟﺍ ﺲﻠﺠﻤﻟﺍ ﺓﺭﺍﺩﺇ ﻲﻓ ﺔﻨﻣﺁ ﻊﻣ ﻚﻛﺭﺎﺷ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],        // cn_salem_s10_council
-    &[".ﻪﺴﺒﺣﻭ ﻪﺋﺎﺼﻗﺇ ﺮﻀﺤﻣ ﺖﻀﻓﺭﻭ ﻪﻌﻣ ﺖﻔﻗﻭ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],             // cn_salem_s14_defend
-    &[".ﺎﻫﺪﻌﺑ ﻙﻮﺤﻧ ﻪﻴﻨﻴﻋ ﻊﻓﺮﻳ ﻢﻠﻓ ،ﻩﺀﺎﺼﻗﺇ ﺖﻌﻗﻭ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],       // cn_salem_s14_arrest
-    &[".ﺩﻮﻗﻮﻟﺍ ﺔﻣﺯﺃ ﻝﻼﺧ ﻦﻴﺒﺿﺎﻐﻟﺍ ﻝﺎﻤﻌﻟﺍ ﺔﺋﺪﻬﺗ ﻲﻓ ﻙﺪﻋﺎﺳ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"], // cn_salem_s14_strike
-    &[".ﻕﺍﺮﺣﻹﺍ ﺔﻟﻭﺎﺤﻣ ﻁﺎﺒﺣﺇ ﺪﻌﺑ ﺐﺘﻜﻤﻟﺍ ﻦﻴﻣﺄﺗ ﻲﻓ ﻙﺪﻧﺎﺳ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"], // cn_salem_s16_guard
-    &[".ﻲﻠﺧﺍﺪﻟﺍ ﻚﻋﺍﺮﺻ ﻞﺤﺗ ﻦﻟ ﺓﺮﻫﺎﻘﻠﻟ ﺓﺩﻮﻌﻟﺍ ﻥﺃ ﻙﺭﺬﺣ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],  // cn_hassan_s5_escape
-    &[".ﻚﻔﺘﻛ ﻰﻠﻋ ﺖﺑﺮﻓ ﺏﻭﺮﻬﻟﺍ ﻦﻣ ﻑﻮﺨﻟﺎﺑ ﻚﻓﺍﺮﺘﻋﺍ ﻊﻤﺳ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],   // cn_hassan_s5_honest
-    &[".ﺱﺎﻨﻟﺍ ﺪﻋﺎﺴﺗ ﺖﻧﺃﻭ ﺓﺮﻄﻴﺴﻟﺍ ﺐﺣ ﻲﻓ ﻊﻘﺗ ﻻﺄﺑ ﻚﺤﺼﻧ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],  // cn_hassan_s5_serve
-    &[".ﺏﺎﺴﺤﻟﺍ ﺔﻬﺟﺍﻮﻣﻭ ﺀﺎﻘﺒﻟﺍ ﺕﺮﺘﺧﺍ ﻦﻴﺣ ﺀﻭﺪﻬﺑ ﻢﺴﺘﺑﺍ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],  // cn_hassan_s15_stay
-    &[".ﻲﻠﻴﻠﻟﺍ ﺏﺭﺎﻘﻟﺍ ﻲﻓ ﺮﻜﻔﺗ ﺖﻧﺃﻭ ﻥﺰﺤﺑ ﻚﺒﻗﺍﺭ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],        // cn_hassan_s15_boat
-    &[".ﺓﺩﺎﻴﻌﻠﻟ ﺀﺍﻭﺪﻟﺍ ﺮﻴﻓﻮﺗﻭ ﻞﻔﻄﻟﺍ ﺫﺎﻘﻧﻹ ﺖﻧﺄﻤﻃﺍ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],     // cn_amina_s4_saved
-    &[".ﻞﻔﻄﻟﺍ ﺓﺎﺠﻧ ﻢﻏﺭ ﺭﻮﺼﻨﻣ ﺔﻳﻮﺴﺗ ﻦﻣ ﺖﻘﻳﺎﻀﺗ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],         // cn_amina_s4_deal
-    &[
-        "ﺓﺩﺎﻴﻌﻟﺍ ﺔﻌﺑﺎﺘﻤﻟ ﻙﺮﺘﺸﻤﻟﺍ ﺲﻠﺠﻤﻟﺍ ﻰﻟﺇ ﺖﻤﻀﻧﺍ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ",
-        ".ﺔﻧﻭﺆﻤﻟﺍﻭ",
-    ], // cn_amina_s10_council
-    &[".ﺎﻣﺎﻤﺗ ﻚﺑ ﺖﻘﺛﻭﻭ ﺎﻘﻠﻐﻣ ﺎﻬﺑﺎﻄﺧ ﺖﻤﻠﺘﺳﺍ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],           // cn_amina_s13_trust
-    &[".ﺮﺴﻟﺍ ﻒﺸﻛ ﺪﻌﺑ ﺓﺩﺎﻴﻌﻟﺍ ﺏﺎﺑ ﺖﻘﻠﻏﺃﻭ ﺎﻬﻴﻓ ﺀﻲﺷ ﺮﺴﻜﻧﺍ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"], // cn_amina_s13_hurt
-    &[".ﻪﻈﻔﺤﻟ ﺎﻫﺪﻟﺍﻭ ﺏﺎﻄﺧ ﺖﻔﻠﺗﺃ ﻚﻧﺃ ﻢﻠﻌﺗ ﻢﻟ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],          // cn_amina_s13_burn
-    &[".ﺓﺩﺎﻴﻌﻟﺍ ﻲﻓ ﺔﻴﺳﺎﻘﻟﺍ ﺀﺍﻭﺪﻟﺍ ﻊﻳﺯﻮﺗ ﺔﻣﺯﺃ ﻚﻌﻣ ﺖﺿﺎﺧ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"], // cn_amina_s13_triage
-    &[".ﺔﻧﺎﻣﻷﺍ ﻆﻔﺣ ﻚﻨﻣ ﻢﻠﻌﺗﻭ ،ﺪﻳﺮﺒﻟﺍ ﻢﺘﺧ ﺪﻴﻌﺗ ﻚﺒﻗﺍﺭ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],  // cn_tariq_s3_seal
-    &[".ﻙﺪﻠﻘﻳ ﺃﺪﺑﻭ ﺭﻮﺼﻨﻣ ﻊﻣ ﻞﺋﺎﺳﺮﻟﺍ ﺃﺮﻘﺗ ﻙﺪﻫﺎﺷ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],       // cn_tariq_s3_open
-    &[".ﺱﺎﻨﻟﺍ ﻊﻣ ﺩﺪﺸﺘﻳ ﺃﺪﺑﻭ ﻝﺎﻤﻛ ﺔﻨﺠﻠﻟ ﺱﺎﻤﺤﺑ ﻒﺘﻫ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],     // cn_tariq_s8_zeal
-    &[".ﺔﻴﻟﻭﺆﺴﻤﻟﺍ ﻚﻠﻤﺤﺗﻭ ﻙﺭﺍﺬﺘﻋﺍ ﺪﻌﺑ ﺎﺣﺎﺗﺮﻣ ﺍﺪﺑ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],      // cn_tariq_s12_sorry
-    &[".ﺖﻤﺼﻟﺍﻭ ﺭﺬﺤﻟﺍ ﻪﻨﻣ ﺖﺒﻠﻃ ﻦﻴﺣ ﻪﺗﺀﺍﺮﺑ ﺕﺄﻔﻄﻧﺍ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],      // cn_tariq_s12_hush
-    &[".ﻞﻤﻌﻟﺍ ﻦﻋ ﻪﻓﺎﻘﻳﺇ ﺪﻌﺑ ﺍﺭﻮﺴﻜﻣﻭ ﺎﺘﻣﺎﺻ ﺝﺮﺧ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],        // cn_tariq_s12_stop
-    &[".ﺮﻤﻌﻟﺍ ﻝﺍﻮﻃ ﻚﻟ ﺎﻨﺘﻤﻣ ﻞﻈﻓ ﻥﺎﺧﺪﻟﺍ ﻦﻣ ﻪﺗﺬﻘﻧﺃ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],     // cn_tariq_s16_saved
-    &[
-        "ﻂﺳﻭ ﺥﺮﺼﻳ ﻮﻫﻭ ﻕﺍﺭﻭﻷﺍ ﺕﺮﺘﺧﺍ ﻚﻧﺃ ﻰﺴﻨﻳ ﻦﻟ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ",
-        ".ﻥﺎﺧﺪﻟﺍ",
-    ], // cn_tariq_s16_left
-    &[".ﺐﺘﻜﻤﻟﺍ ﻲﻓ ﺭﺎﻨﻟﺍ ﻝﺎﻌﺷﺇ ﻞﺒﻗ ﻞﻋﺎﻔﻟﺍ ﻚﻌﻣ ﻂﺒﺿ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],     // cn_tariq_s16_guard
+pub static CHARACTER_NOTES: [&str; 72] = [
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺭﺍﻓﻘﺘﻪ ﻟﻠﻤﺨﺰﻥ ﻓﻲ ﺃﻭﻝ ﻟﻴﻠﺔ، ﻓﺎﻃﻤﺄﻥ ﻟﻮﻗﻮﻓﻚ ﻣﻌﻪ.", // cn_kamal_s1_side
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻣﺮ ﺑﻚ ﺑﺒﺮﻭﺩ ﺑﻌﺪ ﺳﻬﺮﺗﻚ ﻓﻲ ﻣﻜﺘﺐ ﻣﻨﺼﻮﺭ.",          // cn_kamal_s1_cold
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻋﺮﺿﺖ ﻋﻠﻴﻪ ﺩﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ ﺍﻟﺴﺮﻱ، ﻓﺄﻳﺪﻙ ﺑﺤﻤﺎﺱ.",     // cn_kamal_s2_show
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻛﺴﺮ ﻣﻌﻚ ﻗﻔﻞ ﺍﻟﻤﺨﺰﻥ ﻹﻧﻘﺎﺫ ﺍﻟﻄﻔﻞ، ﻭﺯﺍﺩﺕ ﺛﻘﺘﻪ ﺑﻚ.", // cn_kamal_s4_break
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺃﺣﻠﺖ ﻓﺮﺝ ﻟﻠﺘﺤﻘﻴﻖ ﺃﻣﺎﻣﻪ، ﻓﺄﺷﺎﺩ ﺑﺼﺮﺍﻣﺘﻚ.",        // cn_kamal_s6_strict
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺃﺑﻠﻐﺘﻪ ﺑﻤﺎ ﻗﺎﻟﻪ ﻣﻨﺼﻮﺭ ﻋﻨﻪ، ﻓﺎﺷﺘﻌﻞ ﻏﻀﺒﻪ.",       // cn_kamal_s7_warn
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻗﺮﺃﺕ ﻣﻠﻔﻪ ﺍﻟﻘﺪﻳﻢ ﻋﻨﺪ ﻣﻨﺼﻮﺭ ﻭﺗﺒﺪﻟﺖ ﻧﻈﺮﺗﻚ ﻟﻪ.",   // cn_kamal_s7_read
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺍﺳﺘﺪﻋﺎﻙ ﻟﻠﻮﺭﺷﺔ ﻟﻴﻼ ﺑﻌﺪ ﺭﺻﺪ ﺗﺤﺮﻛﺎﺕ ﺭﺳﺘﻢ.",       // cn_kamal_s7_work
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻭﻗﻔﺖ ﺑﺠﺎﻧﺒﻪ ﻓﻲ ﺍﻟﻔﻨﺎﺀ ﻭﻫﺘﻔﺘﻤﺎ ﻟﻠﺠﻨﺔ ﺍﻹﺩﺍﺭﺓ.",   // cn_kamal_s8_ally
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻏﻀﺐ ﺣﻴﻦ ﺍﻗﺘﺮﺣﺖ ﻣﺠﻠﺴﺎ ﻣﺸﺘﺮﻛﺎ ﻳﺤﺪ ﻣﻦ ﻧﻔﻮﺫﻩ.",     // cn_kamal_s8_clash
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺗﺴﻠﻢ ﻣﻔﺘﺎﺡ ﺍﻟﻤﺨﺰﻥ ﻭﺻﺎﺭ ﻳﺘﺤﻜﻢ ﻓﻲ ﺍﻟﺤﺼﺺ.",        // cn_kamal_s10_ruler
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺍﺧﺘﻠﻒ ﻣﻌﻚ ﺣﻮﻝ ﺃﻭﻟﻮﻳﺔ ﺗﻮﺯﻳﻊ ﺍﻟﺪﻭﺍﺀ ﺃﺛﻨﺎﺀ ﺍﻟﻮﺑﺎﺀ.", // cn_kamal_s13_triage
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺣﺮﺽ ﺍﻟﻌﻤﺎﻝ ﺳﺮﺍ ﺿﺪ ﺑﻂﺀ ﺍﻟﻤﺠﻠﺲ ﺃﺛﻨﺎﺀ ﺃﺯﻣﺔ ﺍﻟﻮﻗﻮﺩ.", // cn_kamal_s14_strike
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻭﻗﻌﺖ ﻣﻌﻪ ﺗﻘﺮﻳﺮﺍ ﻣﺸﺘﺮﻛﺎ ﻳﺠﻤﻞ ﺻﻮﺭﺓ ﺍﻟﻤﺤﻄﺔ.",      // cn_kamal_s17_deal
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺭﻓﻀﺖ ﻣﺬﻛﺮﺗﻪ ﺍﻟﻤﺸﺘﺮﻛﺔ، ﻓﺴﻘﻂ ﻗﻨﺎﻋﻪ ﺃﻣﺎﻣﻚ.",       // cn_kamal_s17_refuse
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺷﺮﺑﺘﻤﺎ ﺍﻟﺸﺎﻱ ﻣﻌﺎ ﻟﻤﺮﺍﺟﻌﺔ ﺍﻟﻠﻮﺍﺋﺢ ﺑﻬﺪﻭﺀ.",       // cn_mansour_s1_tea
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻗﺮﺃﺕ ﺍﻟﺒﺮﻳﺪ ﻣﻌﻪ، ﻓﺎﻋﺘﺒﺮﻙ ﺷﺮﻳﻜﺎ ﻓﻲ ﺃﺳﺮﺍﺭﻩ.",     // cn_mansour_s3_open
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺃﻋﺪﺕ ﺧﺘﻢ ﺍﻟﺮﺳﺎﺋﻞ ﺃﻣﺎﻣﻪ، ﻓﺎﺑﺘﺴﻢ ﺑﺴﺨﺮﻳﺔ ﻭﺍﺑﺘﻌﺪ.", // cn_mansour_s3_seal
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺃﺣﻀﺮ ﺍﻟﺪﻭﺍﺀ ﻣﻘﺎﺑﻞ ﺗﺄﺟﻴﻞ ﺍﻟﺠﺮﺩ، ﻭﺻﺮﺕ ﻣﺪﻳﻨﺎ ﻟﻪ.", // cn_mansour_s4_deal
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻧﺼﺤﻚ ﺑﺄﺧﺬ ﺇﻗﺮﺍﺭ ﻣﻜﺘﻮﺏ ﻣﻦ ﻓﺮﺝ ﻹﻣﺴﺎﻛﻪ ﻻﺣﻘﺎ.",     // cn_mansour_s6_note
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻓﺘﺢ ﻟﻚ ﻣﻠﻔﺎﺕ ﺃﻫﻞ ﺍﻟﻤﺤﻄﺔ ﺑﻌﺪ ﺟﻮﻟﺔ ﺍﻟﺸﻄﺮﻧﺞ.",     // cn_mansour_s7_read
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺭﻓﻀﺖ ﻓﺘﺢ ﻣﻠﻔﺎﺗﻪ، ﻓﺄﻏﻠﻖ ﺍﻟﺪﺭﺝ ﺑﺒﺮﻭﺩ.",           // cn_mansour_s7_refuse
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻧﻘﻠﺖ ﻛﻼﻣﻪ ﻟﻜﻤﺎﻝ، ﻓﺎﻧﻘﻄﻌﺖ ﺛﻘﺘﻪ ﺑﻚ ﺗﻤﺎﻣﺎ.",       // cn_mansour_s7_leak
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻇﻞ ﺑﻌﻴﺪﺍ ﻭﻣﻐﻠﻘﺎ ﻏﺮﻓﺘﻪ ﺑﻌﺪ ﺭﻓﻀﻚ ﻓﺘﺢ ﺍﻟﺮﺳﺎﺋﻞ.",   // cn_mansour_s7_cold
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺃﻋﺠﺐ ﺑﺪﻋﻮﺗﻚ ﻟﺘﻬﺪﺋﺔ ﺍﻟﻔﻨﺎﺀ ﻭﻣﺮﺍﺟﻌﺔ ﺍﻟﺪﻓﺎﺗﺮ.",    // cn_mansour_s8_calm
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺃﺩﺍﺭ ﺍﻟﻤﺨﺰﻥ ﻣﻦ ﺍﻟﻈﻞ ﻭﻓﺮﺽ ﻫﺪﻭﺀﺍ ﺻﺎﻣﺘﺎ.",         // cn_mansour_s10_ruler
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺿﻐﻂ ﻋﻠﻴﻚ ﻟﺘﺴﺘﻌﻤﻞ ﺭﺳﺎﻟﺔ ﻭﺍﻟﺪ ﺁﻣﻨﺔ ﺿﺪﻫﺎ.",        // cn_mansour_s13_press
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺃﺛﺎﺭ ﻏﻀﺐ ﺍﻟﻌﻤﺎﻝ ﺳﺮﺍ ﺿﺪ ﺍﻟﻤﺠﻠﺲ ﺃﺛﻨﺎﺀ ﻧﻘﺺ ﺍﻟﻮﻗﻮﺩ.", // cn_mansour_s14_strike
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺃﺧﺬﺕ ﻣﻨﻪ ﺍﻟﻨﺴﺨﺔ ﺍﻻﺣﺘﻴﺎﻃﻴﺔ ﻟﺪﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ.",       // cn_mansour_s18_take
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺗﺮﻛﺖ ﺃﻭﺭﺍﻗﻪ ﻋﻠﻰ ﺭﻗﻌﺔ ﺍﻟﺸﻄﺮﻧﺞ ﻭﺍﻧﺼﺮﻓﺖ.",         // cn_mansour_s18_leave
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺳﺠﻠﺖ ﻧﻘﺺ ﺍﻟﻤﺨﺰﻥ ﺭﺳﻤﻴﺎ، ﻓﻀﺎﻋﻒ ﺣﺮﺍﺳﺘﻪ ﺑﺤﺬﺭ.",     // cn_rustum_s2_audit
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺃﺧﻔﻴﺖ ﺩﻓﺘﺮﻩ ﺍﻟﺴﺮﻱ ﻓﻲ ﺣﻘﻴﺒﺘﻚ ﻛﺪﻟﻴﻞ ﺿﺪﻩ.",        // cn_rustum_s2_hide
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺍﻧﻜﺴﺮﺕ ﻫﻴﺒﺘﻪ ﺣﻴﻦ ﻛﺴﺮ ﻗﻔﻞ ﻣﺨﺰﻧﻪ ﺃﻣﺎﻡ ﺍﻟﻨﺎﺱ.",    // cn_rustum_s4_break
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺍﺭﺗﺒﻚ ﺃﻣﺎﻡ ﻣﺤﻀﺮﻙ ﺍﻟﺮﺳﻤﻲ ﻭﻭﻗﻊ ﺍﻹﻓﺮﺍﺝ ﻋﻦ ﺍﻟﺪﻭﺍﺀ.", // cn_rustum_s4_form
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻭﺍﺟﻬﺘﻤﻮﻩ ﻟﻴﻼ ﺃﺛﻨﺎﺀ ﻧﻘﻠﻪ ﺻﻨﺎﺩﻳﻖ ﺍﻟﻤﺨﺰﻥ ﺑﺎﻟﻮﺭﺷﺔ.", // cn_rustum_s7_raid
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺗﺘﺒﻌﺘﻢ ﺻﻨﺎﺩﻳﻘﻪ ﺳﺮﺍ ﻟﻜﺸﻒ ﺍﻟﺘﺎﺟﺮ ﺍﻟﻤﺘﻮﺍﻃﺊ ﻣﻌﻪ.",  // cn_rustum_s7_track
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻗﺒﻠﺖ ﺻﻔﻘﺔ ﺍﻟﻘﺎﻫﺮﺓ، ﻓﺄﺧﻔﻴﺖ ﻣﺤﻀﺮ ﺍﻟﻨﻘﺺ ﻷﺟﻠﻪ.",    // cn_rustum_s9_deal
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻫﺪﺩﺗﻪ ﺑﺪﻓﺘﺮﻩ ﺍﻟﺴﺮﻱ، ﻓﺎﺯﺩﺍﺩ ﺣﺬﺭﺍ ﻭﻋﺪﺍﺀ.",        // cn_rustum_s9_threat
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺭﻓﻀﺖ ﺻﻔﻘﺔ ﺍﻟﺘﺮﻗﻴﺔ ﻭﺗﺮﻛﺖ ﻭﺭﻗﺔ ﺍﻟﻨﻘﻞ ﻋﻠﻰ ﻣﻜﺘﺒﻪ.", // cn_rustum_s9_refuse
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺃﺑﻘﻴﺘﻪ ﻓﻲ ﻣﻮﻗﻌﻪ ﺣﺘﻰ ﻳﺼﻞ ﻗﻄﺎﺭ ﺍﻟﺘﻔﺘﻴﺶ.",         // cn_rustum_s10_stay
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺃﻭﻗﻔﺘﻢ ﺭﺟﻠﻪ ﻣﺘﻠﺒﺴﺎ ﺑﻤﺤﺎﻭﻟﺔ ﺇﺣﺮﺍﻕ ﺍﻟﻤﻜﺘﺐ.",      // cn_rustum_s16_caught
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻧﺰﻟﺖ ﻣﻌﻪ ﻟﺘﻔﻘﺪ ﺑﻴﻮﺕ ﺍﻟﻌﻤﺎﻝ، ﻓﺎﺣﺘﺮﻡ ﺻﺪﻗﻚ.",      // cn_salem_s1_homes
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺳﺘﺮﺕ ﻋﻠﻰ ﻓﺮﺝ ﻭﻗﺎﺳﻤﺘﻪ ﺩﻗﻴﻘﻚ، ﻓﺎﺯﺩﺍﺩﺕ ﺛﻘﺘﻪ ﺑﻚ.",  // cn_salem_s6_mercy
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺣﺰﻥ ﺣﻴﻦ ﺃﺣﻠﺖ ﻓﺮﺝ ﻟﻠﺘﺤﻘﻴﻖ ﺑﺪﻻ ﻣﻦ ﻣﺴﺎﻋﺪﺗﻪ.",      // cn_salem_s6_strict
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻧﺎﺩﺍﻙ ﻟﻠﻮﺭﺷﺔ ﻟﻴﻼ ﺑﻌﺪ ﺭﺻﺪ ﺣﺮﻛﺔ ﻏﺮﻳﺒﺔ ﻓﻲ ﺍﻟﻤﺨﺰﻥ.", // cn_salem_s7_work
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺃﻳﺪ ﺍﻗﺘﺮﺍﺣﻚ ﻟﻤﺠﻠﺲ ﻣﺸﺘﺮﻙ ﺑﻼ ﻗﺎﺋﺪ ﻭﺍﺣﺪ.",         // cn_salem_s8_council
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺷﺎﺭﻛﻚ ﻣﻊ ﺁﻣﻨﺔ ﻓﻲ ﺇﺩﺍﺭﺓ ﺍﻟﻤﺠﻠﺲ ﺍﻟﻤﻔﺘﻮﺡ.",        // cn_salem_s10_council
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻭﻗﻔﺖ ﻣﻌﻪ ﻭﺭﻓﻀﺖ ﻣﺤﻀﺮ ﺇﻗﺼﺎﺋﻪ ﻭﺣﺒﺴﻪ.",             // cn_salem_s14_defend
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻭﻗﻌﺖ ﺇﻗﺼﺎﺀﻩ، ﻓﻠﻢ ﻳﺮﻓﻊ ﻋﻴﻨﻴﻪ ﻧﺤﻮﻙ ﺑﻌﺪﻫﺎ.",       // cn_salem_s14_arrest
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺳﺎﻋﺪﻙ ﻓﻲ ﺗﻬﺪﺋﺔ ﺍﻟﻌﻤﺎﻝ ﺍﻟﻐﺎﺿﺒﻴﻦ ﺧﻼﻝ ﺃﺯﻣﺔ ﺍﻟﻮﻗﻮﺩ.", // cn_salem_s14_strike
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺳﺎﻧﺪﻙ ﻓﻲ ﺗﺄﻣﻴﻦ ﺍﻟﻤﻜﺘﺐ ﺑﻌﺪ ﺇﺣﺒﺎﻁ ﻣﺤﺎﻭﻟﺔ ﺍﻹﺣﺮﺍﻕ.", // cn_salem_s16_guard
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺣﺬﺭﻙ ﺃﻥ ﺍﻟﻌﻮﺩﺓ ﻟﻠﻘﺎﻫﺮﺓ ﻟﻦ ﺗﺤﻞ ﺻﺮﺍﻋﻚ ﺍﻟﺪﺍﺧﻠﻲ.",  // cn_hassan_s5_escape
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺳﻤﻊ ﺍﻋﺘﺮﺍﻓﻚ ﺑﺎﻟﺨﻮﻑ ﻣﻦ ﺍﻟﻬﺮﻭﺏ ﻓﺮﺑﺖ ﻋﻠﻰ ﻛﺘﻔﻚ.",   // cn_hassan_s5_honest
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻧﺼﺤﻚ ﺑﺄﻻ ﺗﻘﻊ ﻓﻲ ﺣﺐ ﺍﻟﺴﻴﻄﺮﺓ ﻭﺃﻧﺖ ﺗﺴﺎﻋﺪ ﺍﻟﻨﺎﺱ.",  // cn_hassan_s5_serve
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺍﺑﺘﺴﻢ ﺑﻬﺪﻭﺀ ﺣﻴﻦ ﺍﺧﺘﺮﺕ ﺍﻟﺒﻘﺎﺀ ﻭﻣﻮﺍﺟﻬﺔ ﺍﻟﺤﺴﺎﺏ.",  // cn_hassan_s15_stay
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺭﺍﻗﺒﻚ ﺑﺤﺰﻥ ﻭﺃﻧﺖ ﺗﻔﻜﺮ ﻓﻲ ﺍﻟﻘﺎﺭﺏ ﺍﻟﻠﻴﻠﻲ.",        // cn_hassan_s15_boat
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺍﻃﻤﺄﻧﺖ ﻹﻧﻘﺎﺫ ﺍﻟﻄﻔﻞ ﻭﺗﻮﻓﻴﺮ ﺍﻟﺪﻭﺍﺀ ﻟﻠﻌﻴﺎﺩﺓ.",     // cn_amina_s4_saved
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺗﻀﺎﻳﻘﺖ ﻣﻦ ﺗﺴﻮﻳﺔ ﻣﻨﺼﻮﺭ ﺭﻏﻢ ﻧﺠﺎﺓ ﺍﻟﻄﻔﻞ.",         // cn_amina_s4_deal
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺍﻧﻀﻤﺖ ﺇﻟﻰ ﺍﻟﻤﺠﻠﺲ ﺍﻟﻤﺸﺘﺮﻙ ﻟﻤﺘﺎﺑﻌﺔ ﺍﻟﻌﻴﺎﺩﺓ ﻭﺍﻟﻤﺆﻭﻧﺔ.", // cn_amina_s10_council
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺍﺳﺘﻠﻤﺖ ﺧﻄﺎﺑﻬﺎ ﻣﻐﻠﻘﺎ ﻭﻭﺛﻘﺖ ﺑﻚ ﺗﻤﺎﻣﺎ.",           // cn_amina_s13_trust
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺍﻧﻜﺴﺮ ﺷﻲﺀ ﻓﻴﻬﺎ ﻭﺃﻏﻠﻘﺖ ﺑﺎﺏ ﺍﻟﻌﻴﺎﺩﺓ ﺑﻌﺪ ﻛﺸﻒ ﺍﻟﺴﺮ.", // cn_amina_s13_hurt
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻟﻢ ﺗﻌﻠﻢ ﺃﻧﻚ ﺃﺗﻠﻔﺖ ﺧﻄﺎﺏ ﻭﺍﻟﺪﻫﺎ ﻟﺤﻔﻈﻪ.",          // cn_amina_s13_burn
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺧﺎﺿﺖ ﻣﻌﻚ ﺃﺯﻣﺔ ﺗﻮﺯﻳﻊ ﺍﻟﺪﻭﺍﺀ ﺍﻟﻘﺎﺳﻴﺔ ﻓﻲ ﺍﻟﻌﻴﺎﺩﺓ.", // cn_amina_s13_triage
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺭﺍﻗﺒﻚ ﺗﻌﻴﺪ ﺧﺘﻢ ﺍﻟﺒﺮﻳﺪ، ﻭﺗﻌﻠﻢ ﻣﻨﻚ ﺣﻔﻆ ﺍﻷﻣﺎﻧﺔ.",  // cn_tariq_s3_seal
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺷﺎﻫﺪﻙ ﺗﻘﺮﺃ ﺍﻟﺮﺳﺎﺋﻞ ﻣﻊ ﻣﻨﺼﻮﺭ ﻭﺑﺪﺃ ﻳﻘﻠﺪﻙ.",       // cn_tariq_s3_open
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻫﺘﻒ ﺑﺤﻤﺎﺱ ﻟﻠﺠﻨﺔ ﻛﻤﺎﻝ ﻭﺑﺪﺃ ﻳﺘﺸﺪﺩ ﻣﻊ ﺍﻟﻨﺎﺱ.",     // cn_tariq_s8_zeal
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺑﺪﺍ ﻣﺮﺗﺎﺣﺎ ﺑﻌﺪ ﺍﻋﺘﺬﺍﺭﻙ ﻭﺗﺤﻤﻠﻚ ﺍﻟﻤﺴﺆﻭﻟﻴﺔ.",      // cn_tariq_s12_sorry
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺍﻧﻄﻔﺄﺕ ﺑﺮﺍﺀﺗﻪ ﺣﻴﻦ ﻃﻠﺒﺖ ﻣﻨﻪ ﺍﻟﺤﺬﺭ ﻭﺍﻟﺼﻤﺖ.",      // cn_tariq_s12_hush
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺧﺮﺝ ﺻﺎﻣﺘﺎ ﻭﻣﻜﺴﻮﺭﺍ ﺑﻌﺪ ﺇﻳﻘﺎﻓﻪ ﻋﻦ ﺍﻟﻌﻤﻞ.",        // cn_tariq_s12_stop
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺃﻧﻘﺬﺗﻪ ﻣﻦ ﺍﻟﺪﺧﺎﻥ ﻓﻈﻞ ﻣﻤﺘﻨﺎ ﻟﻚ ﻃﻮﺍﻝ ﺍﻟﻌﻤﺮ.",     // cn_tariq_s16_saved
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻟﻦ ﻳﻨﺴﻰ ﺃﻧﻚ ﺍﺧﺘﺮﺕ ﺍﻷﻭﺭﺍﻕ ﻭﻫﻮ ﻳﺼﺮﺥ ﻭﺳﻂ ﺍﻟﺪﺧﺎﻥ.", // cn_tariq_s16_left
+    "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺿﺒﻂ ﻣﻌﻚ ﺍﻟﻔﺎﻋﻞ ﻗﺒﻞ ﺇﺷﻌﺎﻝ ﺍﻟﻨﺎﺭ ﻓﻲ ﺍﻟﻤﻜﺘﺐ.",     // cn_tariq_s16_guard
 ];
-pub fn character_status_lines(npc_idx: usize, note_id: u8) -> &'static [&'static str] {
+pub fn character_status_text(npc_idx: usize, note_id: u8) -> &'static str {
     if note_id > 0 && (note_id as usize) <= CHARACTER_NOTES.len() {
         CHARACTER_NOTES[(note_id - 1) as usize]
     } else {
@@ -682,523 +1807,304 @@ pub fn journal_page_label(page: usize, total: usize) -> &'static str {
 pub const JOURNAL_COUNT: usize = 74;
 pub struct JournalDef {
     pub header: &'static str,
-    pub lines: &'static [&'static str],
+    pub text: &'static str,
 }
 pub static JOURNALS: [JournalDef; 74] = [
     JournalDef {
         header: "ﺲﻔﻨﻟﺍ ﻊﻣ ﺔﻔﻗﻭ : ﺓﺮﻃﺎﺧ",
-        lines: &[
-            "ﻖﺣ ﻦﻋ ﺚﺤﺑﺃ ﺎﻤﻣ ﺮﺜﻛﺃ ﻲﻣﻮﺼﺧ ﻰﻠﻋ ﺭﺎﺼﺘﻧﻻﺍ ﻦﻋ ﺚﺤﺑﺃ ﺕﺮﺻ",
-            ".ﺎﻨﻫ ﺱﺎﻨﻟﺍ",
-        ],
+        text: "ﺻﺮﺕ ﺃﺑﺤﺚ ﻋﻦ ﺍﻻﻧﺘﺼﺎﺭ ﻋﻠﻰ ﺧﺼﻮﻣﻲ ﺃﻛﺜﺮ ﻣﻤﺎ ﺃﺑﺤﺚ ﻋﻦ ﺣﻖ ﺍﻟﻨﺎﺱ ﻫﻨﺎ.",
     }, // j_th_justice_low
     JournalDef {
         header: "ﺲﻔﻨﻟﺍ ﻊﻣ ﺔﻔﻗﻭ : ﺓﺮﻃﺎﺧ",
-        lines: &[
-            "ﺮﻌﺷﺃ .ﺎﻨﻫ ﻝﺩﺎﻋ ﻮﻫ ﺎﻣ ﻰﻠﻋ ﺕﺰﻛﺭﻭ ﻢﻳﺪﻘﻟﺍ ﺏﺎﺴﺤﻟﺍ ﺮﺘﻓﺩ ﺖﻘﻠﻏﺃ",
-            ".ﺓﺮﻫﺎﻘﻟﺍ ﺕﺭﺩﺎﻏ ﺬﻨﻣ ﺎﻬﻓﺮﻋﺃ ﻢﻟ ﺔﺣﺍﺮﺑ",
-        ],
+        text: "ﺃﻏﻠﻘﺖ ﺩﻓﺘﺮ ﺍﻟﺤﺴﺎﺏ ﺍﻟﻘﺪﻳﻢ ﻭﺭﻛﺰﺕ ﻋﻠﻰ ﻣﺎ ﻫﻮ ﻋﺎﺩﻝ ﻫﻨﺎ. ﺃﺷﻌﺮ ﺑﺮﺍﺣﺔ ﻟﻢ ﺃﻋﺮﻓﻬﺎ ﻣﻨﺬ ﻏﺎﺩﺭﺕ ﺍﻟﻘﺎﻫﺮﺓ.",
     }, // j_th_justice_high
     JournalDef {
         header: "ﺲﻔﻨﻟﺍ ﻊﻣ ﺔﻔﻗﻭ : ﺓﺮﻃﺎﺧ",
-        lines: &[
-            "ﻲﻨﻧﺃ ﻢﻠﻋﺃ ﺎﻧﺃﻭ ،ﺀﻲﺷ ﻞﻛ ﻞﺤﺘﺳ ﺓﺮﻫﺎﻘﻟﺍ ﻰﻟﺇ ﺓﺩﻮﻌﻟﺍ ﻥﺃ ﻲﺴﻔﻧ ﻊﻨﻗﺃ",
-            ".ﺎﻨﻫ ﻩﺍﺭﺃ ﺎﻤﻣ ﺏﺮﻫﺃ",
-        ],
+        text: "ﺃﻗﻨﻊ ﻧﻔﺴﻲ ﺃﻥ ﺍﻟﻌﻮﺩﺓ ﺇﻟﻰ ﺍﻟﻘﺎﻫﺮﺓ ﺳﺘﺤﻞ ﻛﻞ ﺷﻲﺀ، ﻭﺃﻧﺎ ﺃﻋﻠﻢ ﺃﻧﻨﻲ ﺃﻫﺮﺏ ﻣﻤﺎ ﺃﺭﺍﻩ ﻫﻨﺎ.",
     }, // j_th_insight_low
     JournalDef {
         header: "ﺲﻔﻨﻟﺍ ﻊﻣ ﺔﻔﻗﻭ : ﺓﺮﻃﺎﺧ",
-        lines: &[
-            "ﻱﺬﻟﺍ ﻥﺎﻜﻤﻟﺍ ﻞﺑ ،ﺎﻨﺠﺳ ﺖﺴﻴﻟ ﺓﺮﻴﻐﺼﻟﺍ ﺔﻄﺤﻤﻟﺍ ﻩﺬﻫ ﻥﺃ ﻡﻮﻴﻟﺍ ﺖﻛﺭﺩﺃ",
-            ".ﻲﺘﻘﻴﻘﺣ ﻪﻴﻓ ﺮﻬﻈﺗ",
-        ],
+        text: "ﺃﺩﺭﻛﺖ ﺍﻟﻴﻮﻡ ﺃﻥ ﻫﺬﻩ ﺍﻟﻤﺤﻄﺔ ﺍﻟﺼﻐﻴﺮﺓ ﻟﻴﺴﺖ ﺳﺠﻨﺎ، ﺑﻞ ﺍﻟﻤﻜﺎﻥ ﺍﻟﺬﻱ ﺗﻈﻬﺮ ﻓﻴﻪ ﺣﻘﻴﻘﺘﻲ.",
     }, // j_th_insight_high
     JournalDef {
         header: "ﺲﻔﻨﻟﺍ ﻊﻣ ﺔﻔﻗﻭ : ﺓﺮﻃﺎﺧ",
-        lines: &[
-            "ﺕﺰﺠﻋ ﻢﺛ ،ﺔﻈﺤﻟ ﺓﻮﻘﻟﺎﺑ ﺕﺮﻌﺷ .ﻪﺘﻓﺮﻌﻣ ﻲﻟ ﻖﺤﻳ ﻻ ﺎﻣ ﻡﻮﻴﻟﺍ ﺖﻓﺮﻋ",
-            ".ﺱﺎﻨﻟﺍ ﻥﻮﻴﻋ ﻲﻓ ﺮﻈﻨﻟﺍ ﻦﻋ",
-        ],
+        text: "ﻋﺮﻓﺖ ﺍﻟﻴﻮﻡ ﻣﺎ ﻻ ﻳﺤﻖ ﻟﻲ ﻣﻌﺮﻓﺘﻪ. ﺷﻌﺮﺕ ﺑﺎﻟﻘﻮﺓ ﻟﺤﻈﺔ، ﺛﻢ ﻋﺠﺰﺕ ﻋﻦ ﺍﻟﻨﻈﺮ ﻓﻲ ﻋﻴﻮﻥ ﺍﻟﻨﺎﺱ.",
     }, // j_th_boundaries_low
     JournalDef {
         header: "ﺲﻔﻨﻟﺍ ﻊﻣ ﺔﻔﻗﻭ : ﺓﺮﻃﺎﺧ",
-        lines: &[
-            "ﻻ ﺭﺍﺮﺳﻷﺍ ﻙﺎﻬﺘﻧﺎﺑ ﺬﺧﺆﻳ ﺎﻣ .ﻱﺭﻭﺩ ﺩﻭﺪﺣﻭ ﺱﺎﻨﻟﺍ ﺔﻣﺮﺤﺑ ﺖﻜﺴﻤﺗ",
-            ".ﺎﻴﻘﻴﻘﺣ ﻻﺪﻋ ﻊﻨﺼﻳ",
-        ],
+        text: "ﺗﻤﺴﻜﺖ ﺑﺤﺮﻣﺔ ﺍﻟﻨﺎﺱ ﻭﺣﺪﻭﺩ ﺩﻭﺭﻱ. ﻣﺎ ﻳﺆﺧﺬ ﺑﺎﻧﺘﻬﺎﻙ ﺍﻷﺳﺮﺍﺭ ﻻ ﻳﺼﻨﻊ ﻋﺪﻻ ﺣﻘﻴﻘﻴﺎ.",
     }, // j_th_boundaries_high
     JournalDef {
         header: "ﺲﻔﻨﻟﺍ ﻊﻣ ﺔﻔﻗﻭ : ﺓﺮﻃﺎﺧ",
-        lines: &[
-            "ﺕﺮﺻ .ﺪﻋﺍﻮﻗﻭ ﺞﺠﺣ ﺩﺮﺠﻣ ﻰﻟﺇ ﻲﻣﻼﻛ ﻲﻓ ﺱﺎﻨﻟﺍ ﺔﺟﺎﺣ ﺖﻟﻮﺤﺗ",
-            ".ﺔﻄﺤﻤﻟﺍ ﻞﻫﺃ ﻦﻣ ﺮﺜﻛﺃ ﻲﺗﺭﻮﺻ ﻦﻋ ﻊﻓﺍﺩﺃ",
-        ],
+        text: "ﺗﺤﻮﻟﺖ ﺣﺎﺟﺔ ﺍﻟﻨﺎﺱ ﻓﻲ ﻛﻼﻣﻲ ﺇﻟﻰ ﻣﺠﺮﺩ ﺣﺠﺞ ﻭﻗﻮﺍﻋﺪ. ﺻﺮﺕ ﺃﺩﺍﻓﻊ ﻋﻦ ﺻﻮﺭﺗﻲ ﺃﻛﺜﺮ ﻣﻦ ﺃﻫﻞ ﺍﻟﻤﺤﻄﺔ.",
     }, // j_th_human_low
     JournalDef {
         header: "ﺲﻔﻨﻟﺍ ﻊﻣ ﺔﻔﻗﻭ : ﺓﺮﻃﺎﺧ",
-        lines: &[
-            "ﻻ ﺕﺍﺭﺍﺮﻗ ؛ﺕﺍﺭﺎﻌﺸﻟﺍ ﻊﻣ ﻻ ﺀﺎﻄﺴﺒﻟﺍ ﺱﺎﻨﻟﺍ ﻊﻣ ﻑﻮﻗﻮﻟﺍ ﺕﺮﺘﺧﺍ",
-            ".ﺔﻗﺩﺎﺻ ﺔﻨﻴﻧﺄﻤﻃ ﻲﻨﺤﻨﻤﺗ ﺎﻬﻨﻜﻟ ،ﺮﺗﺎﻓﺪﻟﺍ ﻲﻓ ﻞﺠﺴﺗ",
-        ],
+        text: "ﺍﺧﺘﺮﺕ ﺍﻟﻮﻗﻮﻑ ﻣﻊ ﺍﻟﻨﺎﺱ ﺍﻟﺒﺴﻄﺎﺀ ﻻ ﻣﻊ ﺍﻟﺸﻌﺎﺭﺍﺕ؛ ﻗﺮﺍﺭﺍﺕ ﻻ ﺗﺴﺠﻞ ﻓﻲ ﺍﻟﺪﻓﺎﺗﺮ، ﻟﻜﻨﻬﺎ ﺗﻤﻨﺤﻨﻲ ﻃﻤﺄﻧﻴﻨﺔ ﺻﺎﺩﻗﺔ.",
     }, // j_th_human_high
     JournalDef {
         header: "ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﺔﻄﺤﻣ ﻒﻴﺻﺭ : 01 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺎﻨﺒﻗﺍﺮﻳ ﻢﺘﺳﺭ ﺎﻨﻛﺮﺗ .ﺔﻠﻴﻟ ﻝﻭﺃ ﻲﻓ ﻥﺰﺨﻤﻟﺍ ﻰﻟﺇ ﻝﺎﻤﻛ ﺭﻮﺘﻛﺪﻟﺍ ﺖﻘﻓﺍﺭ",
-            ".ﺪﻐﻟﺍ ﻡﺎﻌﻃ ﻥﻭﺮﻈﺘﻨﻳ ﻝﺎﻤﻌﻟﺍﻭ ،ﺭﺬﺤﺑ",
-        ],
+        text: "ﺭﺍﻓﻘﺖ ﺍﻟﺪﻛﺘﻮﺭ ﻛﻤﺎﻝ ﺇﻟﻰ ﺍﻟﻤﺨﺰﻥ ﻓﻲ ﺃﻭﻝ ﻟﻴﻠﺔ. ﺗﺮﻛﻨﺎ ﺭﺳﺘﻢ ﻳﺮﺍﻗﺒﻨﺎ ﺑﺤﺬﺭ، ﻭﺍﻟﻌﻤﺎﻝ ﻳﻨﺘﻈﺮﻭﻥ ﻃﻌﺎﻡ ﺍﻟﻐﺪ.",
     }, // j_s1_1
     JournalDef {
         header: "ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﺔﻄﺤﻣ ﻒﻴﺻﺭ : 01 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻩﻮﺟﻭ ﻦﻜﻟ ،ﺀﻭﺪﻬﺑ ﺢﺋﺍﻮﻠﻟﺍ ﺔﻌﺟﺍﺮﻤﻟ ﺊﻓﺍﺪﻟﺍ ﺭﻮﺼﻨﻣ ﺐﺘﻜﻣ ﺖﻠﺧﺩ",
-            ".ﻲﻟﺎﺑ ﻲﻓ ﺖﻠﻇ ﺮﻄﻤﻟﺍ ﺖﺤﺗ ﻝﺎﻤﻌﻟﺍ",
-        ],
+        text: "ﺩﺧﻠﺖ ﻣﻜﺘﺐ ﻣﻨﺼﻮﺭ ﺍﻟﺪﺍﻓﺊ ﻟﻤﺮﺍﺟﻌﺔ ﺍﻟﻠﻮﺍﺋﺢ ﺑﻬﺪﻭﺀ، ﻟﻜﻦ ﻭﺟﻮﻩ ﺍﻟﻌﻤﺎﻝ ﺗﺤﺖ ﺍﻟﻤﻄﺮ ﻇﻠﺖ ﻓﻲ ﺑﺎﻟﻲ.",
     }, // j_s1_2
     JournalDef {
         header: "ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﺔﻄﺤﻣ ﻒﻴﺻﺭ : 01 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "،ﻦﻴﻄﻟﺎﺑ ﻲﺋﺍﺬﺣ ﻞﺘﺑﺍ .ﻝﺎﻤﻌﻟﺍ ﺕﻮﻴﺑ ﻰﻟﺇ ﻢﻟﺎﺳ ﻰﻄﺳﻷﺍ ﻊﻣ ﺖﻟﺰﻧ",
-            ".ﺮﺗﺎﻓﺩ ﻥﻮﻜﺗ ﻥﺃ ﻞﺒﻗ ﺕﻮﻴﺑﻭ ﺮﺳﺃ ﺔﻄﺤﻤﻟﺍ ﻥﺃ ﺖﻓﺮﻋﻭ",
-        ],
+        text: "ﻧﺰﻟﺖ ﻣﻊ ﺍﻷﺳﻄﻰ ﺳﺎﻟﻢ ﺇﻟﻰ ﺑﻴﻮﺕ ﺍﻟﻌﻤﺎﻝ. ﺍﺑﺘﻞ ﺣﺬﺍﺋﻲ ﺑﺎﻟﻄﻴﻦ، ﻭﻋﺮﻓﺖ ﺃﻥ ﺍﻟﻤﺤﻄﺔ ﺃﺳﺮ ﻭﺑﻴﻮﺕ ﻗﺒﻞ ﺃﻥ ﺗﻜﻮﻥ ﺩﻓﺎﺗﺮ.",
     }, // j_s1_3
     JournalDef {
         header: "ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ : 02 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "،ﺓﺪﺸﺑ ﻲﺒﻠﻗ ﻖﻔﺧ .ﻲﺘﺒﻴﻘﺣ ﻲﻓ ﻱﺮﺴﻟﺍ ﻥﺰﺨﻤﻟﺍ ﺮﺘﻓﺩ ﺖﻴﻔﺧﺃ",
-            ".ﻢﺘﺳﺭ ﺪﺿ ﺔﻳﻮﻗ ﺔﻗﺭﻮﺑ ﻚﺴﻣﺃ ﻲﻨﻧﺃ ﺖﺴﺴﺣﺃﻭ",
-        ],
+        text: "ﺃﺧﻔﻴﺖ ﺩﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ ﺍﻟﺴﺮﻱ ﻓﻲ ﺣﻘﻴﺒﺘﻲ. ﺧﻔﻖ ﻗﻠﺒﻲ ﺑﺸﺪﺓ، ﻭﺃﺣﺴﺴﺖ ﺃﻧﻨﻲ ﺃﻣﺴﻚ ﺑﻮﺭﻗﺔ ﻗﻮﻳﺔ ﺿﺪ ﺭﺳﺘﻢ.",
     }, // j_s2_1
     JournalDef {
         header: "ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ : 02 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺍﺭﻮﻓ ﻩﺎﻨﻴﻋ ﺖﻌﻤﻟ .ﻱﺮﺴﻟﺍ ﻥﺰﺨﻤﻟﺍ ﺮﺘﻓﺩ ﻰﻠﻋ ﻝﺎﻤﻛ ﺭﻮﺘﻛﺪﻟﺍ ﺖﻌﻠﻃﺃ",
-            ".ﻡﺎﻗﺭﻷﺍ ﺔﻌﺟﺍﺮﻣ ﻞﺒﻗ ﻝﺎﻤﻌﻟﺍ ﺭﺎﺒﺧﺇ ﻲﻓ ﺮﻜﻓﻭ",
-        ],
+        text: "ﺃﻃﻠﻌﺖ ﺍﻟﺪﻛﺘﻮﺭ ﻛﻤﺎﻝ ﻋﻠﻰ ﺩﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ ﺍﻟﺴﺮﻱ. ﻟﻤﻌﺖ ﻋﻴﻨﺎﻩ ﻓﻮﺭﺍ ﻭﻓﻜﺮ ﻓﻲ ﺇﺧﺒﺎﺭ ﺍﻟﻌﻤﺎﻝ ﻗﺒﻞ ﻣﺮﺍﺟﻌﺔ ﺍﻷﺭﻗﺎﻡ.",
     }, // j_s2_2
     JournalDef {
         header: "ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ : 02 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺍﺭﺍﺮﻗ ﻥﺎﻛ .ﺔﻧﺍﺰﺨﻟﺍ ﻰﻟﺇ ﺮﺘﻓﺪﻟﺍ ﺕﺪﻋﺃﻭ ﺎﻴﻤﺳﺭ ﻥﺰﺨﻤﻟﺍ ﺺﻘﻧ ﺖﻠﺠﺳ",
-            ".ﺔﺘﺑﺎﺛ ﺖﻧﺎﻛ ﻱﺪﻳ ﻦﻜﻟ ،ﺎﺒﻌﺻ",
-        ],
+        text: "ﺳﺠﻠﺖ ﻧﻘﺺ ﺍﻟﻤﺨﺰﻥ ﺭﺳﻤﻴﺎ ﻭﺃﻋﺪﺕ ﺍﻟﺪﻓﺘﺮ ﺇﻟﻰ ﺍﻟﺨﺰﺍﻧﺔ. ﻛﺎﻥ ﻗﺮﺍﺭﺍ ﺻﻌﺒﺎ، ﻟﻜﻦ ﻳﺪﻱ ﻛﺎﻧﺖ ﺛﺎﺑﺘﺔ.",
     }, // j_s2_3
     JournalDef {
         header: "ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ : 03 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "،ﺡﺎﺒﺼﻤﻟﺎﺑ ﺍﺪﻴﻌﺑ ﻒﻘﻳ ﻕﺭﺎﻃ ﻥﺎﻛ .ﺭﻮﺼﻨﻣ ﻊﻣ ﻦﻴﺘﻟﺎﺳﺮﻟﺍ ﺕﺃﺮﻗ",
-            ".ﻱﺪﻳ ﻖﺣﻼﺗ ﻪﺗﺮﻈﻨﺑ ﺕﺮﻌﺷﻭ",
-        ],
+        text: "ﻗﺮﺃﺕ ﺍﻟﺮﺳﺎﻟﺘﻴﻦ ﻣﻊ ﻣﻨﺼﻮﺭ. ﻛﺎﻥ ﻃﺎﺭﻕ ﻳﻘﻒ ﺑﻌﻴﺪﺍ ﺑﺎﻟﻤﺼﺒﺎﺡ، ﻭﺷﻌﺮﺕ ﺑﻨﻈﺮﺗﻪ ﺗﻼﺣﻖ ﻳﺪﻱ.",
     }, // j_s3_1
     JournalDef {
         header: "ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ : 03 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺍﺮﻴﻐﺻ ﺎﺑﺎﺑ ﺖﺤﺘﻓ .ﺔﻘﻠﻐﻣ ﻯﺮﺧﻷﺍ ﺕﺪﻋﺃﻭ ﻂﻘﻓ ﺮﺟﺎﺘﻟﺍ ﺔﻟﺎﺳﺭ ﺕﺃﺮﻗ",
-            ".ﻪﺘﻘﻠﻏﺃ ﺪﻗ ﺖﻨﻛ ﻥﺇ ﻑﺮﻋﺃ ﻻﻭ ﻝﻮﻀﻔﻠﻟ",
-        ],
+        text: "ﻗﺮﺃﺕ ﺭﺳﺎﻟﺔ ﺍﻟﺘﺎﺟﺮ ﻓﻘﻂ ﻭﺃﻋﺪﺕ ﺍﻷﺧﺮﻯ ﻣﻐﻠﻘﺔ. ﻓﺘﺤﺖ ﺑﺎﺑﺎ ﺻﻐﻴﺮﺍ ﻟﻠﻔﻀﻮﻝ ﻭﻻ ﺃﻋﺮﻑ ﺇﻥ ﻛﻨﺖ ﻗﺪ ﺃﻏﻠﻘﺘﻪ.",
     }, // j_s3_2
     JournalDef {
         header: "ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ : 03 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻢﺴﺘﺑﺍ .ﻕﺭﺎﻃ ﻡﺎﻣﺃ ﻦﻴﺘﻟﺎﺳﺮﻟﺍ ﻢﺘﺧ ﺕﺪﻋﺃﻭ ﺭﻮﺼﻨﻣ ﺽﺮﻋ ﺖﻀﻓﺭ",
-            ".ﻲﻳﺃﺭ ﺮﻴﻐﻴﺳ ﻉﻮﺠﻟﺍ ﻥﺇ ﻝﺎﻗﻭ ﺔﻳﺮﺨﺴﺑ ﺭﻮﺼﻨﻣ",
-        ],
+        text: "ﺭﻓﻀﺖ ﻋﺮﺽ ﻣﻨﺼﻮﺭ ﻭﺃﻋﺪﺕ ﺧﺘﻢ ﺍﻟﺮﺳﺎﻟﺘﻴﻦ ﺃﻣﺎﻡ ﻃﺎﺭﻕ. ﺍﺑﺘﺴﻢ ﻣﻨﺼﻮﺭ ﺑﺴﺨﺮﻳﺔ ﻭﻗﺎﻝ ﺇﻥ ﺍﻟﺠﻮﻉ ﺳﻴﻐﻴﺮ ﺭﺃﻳﻲ.",
     }, // j_s3_3
     JournalDef {
         header: "ﺔﻄﺤﻤﻟﺍ ﺓﺩﺎﻴﻋ : 04 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "،ﺍﺮﻴﺧﺃ ﺮﻴﻐﺼﻟﺍ ﻡﺎﻧ .ﻞﻔﻄﻠﻟ ﺀﺍﻭﺪﻟﺍ ﺎﻧﺮﻀﺣﺃﻭ ﺎﻨﻠﻋ ﻥﺰﺨﻤﻟﺍ ﻞﻔﻗ ﺎﻧﺮﺴﻛ",
-            ".ﻊﻴﻤﺠﻟﺍ ﻡﺎﻣﺃ ﻢﺘﺳﺭ ﺔﺒﻴﻫ ﺕﺮﺴﻜﻧﺍﻭ",
-        ],
+        text: "ﻛﺴﺮﻧﺎ ﻗﻔﻞ ﺍﻟﻤﺨﺰﻥ ﻋﻠﻨﺎ ﻭﺃﺣﻀﺮﻧﺎ ﺍﻟﺪﻭﺍﺀ ﻟﻠﻄﻔﻞ. ﻧﺎﻡ ﺍﻟﺼﻐﻴﺮ ﺃﺧﻴﺮﺍ، ﻭﺍﻧﻜﺴﺮﺕ ﻫﻴﺒﺔ ﺭﺳﺘﻢ ﺃﻣﺎﻡ ﺍﻟﺠﻤﻴﻊ.",
     }, // j_s4_1
     JournalDef {
         header: "ﺔﻄﺤﻤﻟﺍ ﺓﺩﺎﻴﻋ : 04 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺎﻧﺬﻘﻧﺃ .ﺎﻋﻮﺒﺳﺃ ﺩﺮﺠﻟﺍ ﻞﻴﺟﺄﺗ ﻞﺑﺎﻘﻣ ﺀﺍﻭﺪﻟﺍ ﻕﻭﺪﻨﺻ ﺭﻮﺼﻨﻣ ﺮﻀﺣﺃ",
-            ".ﻪﻟ ﺎﻨﻳﺪﻣ ﺕﺮﺻ ﻲﻨﻨﻜﻟ ،ﻞﻔﻄﻟﺍ",
-        ],
+        text: "ﺃﺣﻀﺮ ﻣﻨﺼﻮﺭ ﺻﻨﺪﻭﻕ ﺍﻟﺪﻭﺍﺀ ﻣﻘﺎﺑﻞ ﺗﺄﺟﻴﻞ ﺍﻟﺠﺮﺩ ﺃﺳﺒﻮﻋﺎ. ﺃﻧﻘﺬﻧﺎ ﺍﻟﻄﻔﻞ، ﻟﻜﻨﻨﻲ ﺻﺮﺕ ﻣﺪﻳﻨﺎ ﻟﻪ.",
     }, // j_s4_2
     JournalDef {
         header: "ﺔﻄﺤﻤﻟﺍ ﺓﺩﺎﻴﻋ : 04 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻢﻟ .ﺀﺍﻭﺪﻟﺍ ﻦﻋ ﺝﺍﺮﻓﻹﺍ ﻊﻗﻭﻭ ﻚﺒﺗﺭﺎﻓ ﻲﻤﺳﺭ ﺮﻀﺤﻤﺑ ﻢﺘﺳﺭ ﺖﻬﺟﺍﻭ",
-            ".ﺎﻀﻳﺃ ﻊﺟﺍﺮﺗﺃ ﻢﻟﻭ ،ﻲﺗﻮﺻ ﻊﻓﺭﺃ",
-        ],
+        text: "ﻭﺍﺟﻬﺖ ﺭﺳﺘﻢ ﺑﻤﺤﻀﺮ ﺭﺳﻤﻲ ﻓﺎﺭﺗﺒﻚ ﻭﻭﻗﻊ ﺍﻹﻓﺮﺍﺝ ﻋﻦ ﺍﻟﺪﻭﺍﺀ. ﻟﻢ ﺃﺭﻓﻊ ﺻﻮﺗﻲ، ﻭﻟﻢ ﺃﺗﺮﺍﺟﻊ ﺃﻳﻀﺎ.",
     }, // j_s4_3
     JournalDef {
         header: "ﻦﺴﺣ ﺦﻴﺸﻟﺍ ﺔﻓﺮﻏ : 05 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺰﻫ .ﺓﺮﻫﺎﻘﻟﺍ ﻰﻟﺇ ﺩﻮﻋﺃ ﻦﻴﺣ ﺃﺪﺒﺘﺳ ﻲﺗﺎﻴﺣ ﻥﺇ ﻦﺴﺣ ﺦﻴﺸﻠﻟ ﺖﻠﻗ",
-            ".ﻙﺎﻨﻫ ﺎﻬﺴﻔﻧ ﺔﻠﻜﺸﻤﻟﺍ ﺪﺟﺄﺳ ﻲﻨﻧﺇ ﻝﺎﻗﻭ ﻪﺳﺃﺭ",
-        ],
+        text: "ﻗﻠﺖ ﻟﻠﺸﻴﺦ ﺣﺴﻦ ﺇﻥ ﺣﻴﺎﺗﻲ ﺳﺘﺒﺪﺃ ﺣﻴﻦ ﺃﻋﻮﺩ ﺇﻟﻰ ﺍﻟﻘﺎﻫﺮﺓ. ﻫﺰ ﺭﺃﺳﻪ ﻭﻗﺎﻝ ﺇﻧﻨﻲ ﺳﺄﺟﺪ ﺍﻟﻤﺸﻜﻠﺔ ﻧﻔﺴﻬﺎ ﻫﻨﺎﻙ.",
     }, // j_s5_1
     JournalDef {
         header: "ﻦﺴﺣ ﺦﻴﺸﻟﺍ ﺔﻓﺮﻏ : 05 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            ".ﺮﺧﺁ ﻰﻟﺇ ﻥﺎﻜﻣ ﻦﻣ ﺏﺮﻫﺃ ﻲﻨﻧﺃ ﻰﺸﺧﺃ ﻲﻨﻧﺃ ﻦﺴﺣ ﺦﻴﺸﻠﻟ ﺖﻓﺮﺘﻋﺍ",
-            ".ﺔﻤﻠﻛ ﺩﺰﻳ ﻢﻟﻭ ﻲﻔﺘﻛ ﻰﻠﻋ ﻩﺪﻳ ﻊﺿﻭ",
-        ],
+        text: "ﺍﻋﺘﺮﻓﺖ ﻟﻠﺸﻴﺦ ﺣﺴﻦ ﺃﻧﻨﻲ ﺃﺧﺸﻰ ﺃﻧﻨﻲ ﺃﻫﺮﺏ ﻣﻦ ﻣﻜﺎﻥ ﺇﻟﻰ ﺁﺧﺮ. ﻭﺿﻊ ﻳﺪﻩ ﻋﻠﻰ ﻛﺘﻔﻲ ﻭﻟﻢ ﻳﺰﺩ ﻛﻠﻤﺔ.",
     }, // j_s5_2
     JournalDef {
         header: "ﻦﺴﺣ ﺦﻴﺸﻟﺍ ﺔﻓﺮﻏ : 05 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻢﺴﺘﺑﺍ .ﺔﻄﺤﻤﻟﺍ ﻞﻫﺃ ﺓﺪﻋﺎﺴﻣ ﺪﻳﺭﺃ ﻲﻨﻧﺃ ﻦﺴﺣ ﺦﻴﺸﻟﺍ ﺕﺮﺒﺧﺃ",
-            ".ﺓﺮﻄﻴﺴﻟﺍ ﺐﺣ ﻲﻓ ﻊﻗﺃ ﻻﺃ ﻲﻨﻬﺒﻧﻭ",
-        ],
+        text: "ﺃﺧﺒﺮﺕ ﺍﻟﺸﻴﺦ ﺣﺴﻦ ﺃﻧﻨﻲ ﺃﺭﻳﺪ ﻣﺴﺎﻋﺪﺓ ﺃﻫﻞ ﺍﻟﻤﺤﻄﺔ. ﺍﺑﺘﺴﻢ ﻭﻧﺒﻬﻨﻲ ﺃﻻ ﺃﻗﻊ ﻓﻲ ﺣﺐ ﺍﻟﺴﻴﻄﺮﺓ.",
     }, // j_s5_3
     JournalDef {
         header: "ﺔﻧﻭﺆﻤﻟﺍ ﻥﺰﺨﻣ : 06 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻝﺎﻤﻛ ﻥﺎﻛ ﺎﻤﻨﻴﺑ ﻞﺟﺮﻟﺍ ﻰﻜﺑ .ﻊﻴﻤﺠﻟﺍ ﻡﺎﻣﺃ ﻖﻴﻘﺤﺘﻟﺍ ﻰﻟﺇ ﺝﺮﻓ ﺖﻠﺣﺃ",
-            ".ﻪﻬﺟﻭ ﺲﻧﺃ ﻢﻟﻭ ،ﻡﺎﻈﻨﻟﺍ ﻦﻋ ﺐﻄﺨﻳ",
-        ],
+        text: "ﺃﺣﻠﺖ ﻓﺮﺝ ﺇﻟﻰ ﺍﻟﺘﺤﻘﻴﻖ ﺃﻣﺎﻡ ﺍﻟﺠﻤﻴﻊ. ﺑﻜﻰ ﺍﻟﺮﺟﻞ ﺑﻴﻨﻤﺎ ﻛﺎﻥ ﻛﻤﺎﻝ ﻳﺨﻄﺐ ﻋﻦ ﺍﻟﻨﻈﺎﻡ، ﻭﻟﻢ ﺃﻧﺲ ﻭﺟﻬﻪ.",
     }, // j_s6_1
     JournalDef {
         header: "ﺔﻧﻭﺆﻤﻟﺍ ﻥﺰﺨﻣ : 06 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻪﻧﺄﻛ ﺔﺸﻫﺪﺑ ﻲﻟﺇ ﺮﻈﻧ .ﻖﻴﻗﺪﻟﺍ ﻦﻣ ﻲﺘﺼﺣ ﻪﺘﻤﺳﺎﻗﻭ ﺝﺮﻓ ﻰﻠﻋ ﺕﺮﺘﺳ",
-            ".ﻥﺎﻜﻤﻟﺍ ﺍﺬﻫ ﻲﻓ ﺔﻤﺣﺮﻟﺍ ﺪﺘﻌﻳ ﻢﻟ",
-        ],
+        text: "ﺳﺘﺮﺕ ﻋﻠﻰ ﻓﺮﺝ ﻭﻗﺎﺳﻤﺘﻪ ﺣﺼﺘﻲ ﻣﻦ ﺍﻟﺪﻗﻴﻖ. ﻧﻈﺮ ﺇﻟﻲ ﺑﺪﻫﺸﺔ ﻛﺄﻧﻪ ﻟﻢ ﻳﻌﺘﺪ ﺍﻟﺮﺣﻤﺔ ﻓﻲ ﻫﺬﺍ ﺍﻟﻤﻜﺎﻥ.",
     }, // j_s6_2
     JournalDef {
         header: "ﺔﻧﻭﺆﻤﻟﺍ ﻥﺰﺨﻣ : 06 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻲﺟﺭﺩ ﻲﻓ ﺕﺭﺎﺻ .ﺭﻮﺼﻨﻣ ﺔﺤﻴﺼﻨﺑ ﺎﺑﻮﺘﻜﻣ ﺍﺭﺍﺮﻗﺇ ﺝﺮﻓ ﻦﻣ ﺕﺬﺧﺃ",
-            ".ﻲﻨﻴﻤﺤﺗ ﺎﻤﻣ ﺮﺜﻛﺃ ﻲﻨﻘﻠﻘﺗ ﺔﻗﺭﻭ",
-        ],
+        text: "ﺃﺧﺬﺕ ﻣﻦ ﻓﺮﺝ ﺇﻗﺮﺍﺭﺍ ﻣﻜﺘﻮﺑﺎ ﺑﻨﺼﻴﺤﺔ ﻣﻨﺼﻮﺭ. ﺻﺎﺭﺕ ﻓﻲ ﺩﺭﺟﻲ ﻭﺭﻗﺔ ﺗﻘﻠﻘﻨﻲ ﺃﻛﺜﺮ ﻣﻤﺎ ﺗﺤﻤﻴﻨﻲ.",
     }, // j_s6_3
     JournalDef {
         header: "ﺭﻮﺼﻨﻣ ﺔﻓﺮﻏ : 08 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺕﺮﺻﻭ ،ﺔﻤﻳﺪﻗ ﺍﺭﺍﺮﺳﺃ ﺕﺃﺮﻗ .ﺔﻄﺤﻤﻟﺍ ﻞﻫﺃ ﺕﺎﻔﻠﻣ ﺭﻮﺼﻨﻣ ﻲﻧﺎﻄﻋﺃ",
-            ".ﺔﻔﻠﺘﺨﻣ ﺓﺮﻈﻨﺑ ﻪﺟﻭ ﻞﻛ ﻯﺭﺃ",
-        ],
+        text: "ﺃﻋﻄﺎﻧﻲ ﻣﻨﺼﻮﺭ ﻣﻠﻔﺎﺕ ﺃﻫﻞ ﺍﻟﻤﺤﻄﺔ. ﻗﺮﺃﺕ ﺃﺳﺮﺍﺭﺍ ﻗﺪﻳﻤﺔ، ﻭﺻﺮﺕ ﺃﺭﻯ ﻛﻞ ﻭﺟﻪ ﺑﻨﻈﺮﺓ ﻣﺨﺘﻠﻔﺔ.",
     }, // j_s7_1
     JournalDef {
         header: "ﺭﻮﺼﻨﻣ ﺔﻓﺮﻏ : 08 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻢﻜﺣﺃ ﻥﺃ ﺪﻳﺭﺃ ﻻ .ﺮﺧﺁ ﻒﻠﻣ ﻱﺃ ﺢﺘﻓ ﺖﻀﻓﺭﻭ ﺭﻮﺼﻨﻣ ﺮﻳﺬﺤﺗ ﺖﻌﻤﺳ",
-            ".ﺔﻤﻳﺪﻗ ﻕﺍﺭﻭﺃ ﻦﻣ ﺱﺎﻨﻟﺍ ﻰﻠﻋ",
-        ],
+        text: "ﺳﻤﻌﺖ ﺗﺤﺬﻳﺮ ﻣﻨﺼﻮﺭ ﻭﺭﻓﻀﺖ ﻓﺘﺢ ﺃﻱ ﻣﻠﻒ ﺁﺧﺮ. ﻻ ﺃﺭﻳﺪ ﺃﻥ ﺃﺣﻜﻢ ﻋﻠﻰ ﺍﻟﻨﺎﺱ ﻣﻦ ﺃﻭﺭﺍﻕ ﻗﺪﻳﻤﺔ.",
     }, // j_s7_2
     JournalDef {
         header: "ﺭﻮﺼﻨﻣ ﺔﻓﺮﻏ : 08 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺎﻤﻬﻨﻴﺑ ﻞﻌﺘﺸﺗ ﺓﻭﺍﺪﻌﻟﺍ ﺖﻳﺃﺮﻓ ،ﻝﺎﻤﻛ ﻰﻟﺇ ﺭﻮﺼﻨﻣ ﻡﻼﻛ ﺖﻠﻘﻧﻭ ﺖﺒﻀﻏ",
-            ".ﺍﺭﻮﻓ",
-        ],
+        text: "ﻏﻀﺒﺖ ﻭﻧﻘﻠﺖ ﻛﻼﻡ ﻣﻨﺼﻮﺭ ﺇﻟﻰ ﻛﻤﺎﻝ، ﻓﺮﺃﻳﺖ ﺍﻟﻌﺪﺍﻭﺓ ﺗﺸﺘﻌﻞ ﺑﻴﻨﻬﻤﺎ ﻓﻮﺭﺍ.",
     }, // j_s7_3
     JournalDef {
         header: "ﺔﻄﺤﻤﻟﺍ ﺀﺎﻨﻓ : 09 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺮﻌﺷ .ﺱﺎﻤﺤﺑ ﻕﺭﺎﻃﻭ ﻝﺎﻤﻌﻟﺍ ﻒﺘﻫﻭ ﺀﺎﻨﻔﻟﺍ ﻲﻓ ﻝﺎﻤﻛ ﻊﻣ ﺖﻔﻗﻭ",
-            ".ﻼﻌﻓ ﺃﺪﺑ ﺮﻴﻴﻐﺘﻟﺍ ﻥﺃ ﻊﻴﻤﺠﻟﺍ",
-        ],
+        text: "ﻭﻗﻔﺖ ﻣﻊ ﻛﻤﺎﻝ ﻓﻲ ﺍﻟﻔﻨﺎﺀ ﻭﻫﺘﻒ ﺍﻟﻌﻤﺎﻝ ﻭﻃﺎﺭﻕ ﺑﺤﻤﺎﺱ. ﺷﻌﺮ ﺍﻟﺠﻤﻴﻊ ﺃﻥ ﺍﻟﺘﻐﻴﻴﺮ ﺑﺪﺃ ﻓﻌﻼ.",
     }, // j_s8_1
     JournalDef {
         header: "ﺔﻄﺤﻤﻟﺍ ﺀﺎﻨﻓ : 09 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺾﻌﺑ ﺲﻤﻫﻭ ،ﻝﺎﻤﻛ ﺐﻀﻏ .ﺪﺣﺍﻭ ﺪﺋﺎﻗ ﻼﺑ ﺎﻛﺮﺘﺸﻣ ﺎﺴﻠﺠﻣ ﺖﺣﺮﺘﻗﺍ",
-            ".ﻢﻬﺘﻛﺮﺣ ﺊﻄﺑﺃ ﻲﻨﻧﺃ ﻝﺎﻤﻌﻟﺍ",
-        ],
+        text: "ﺍﻗﺘﺮﺣﺖ ﻣﺠﻠﺴﺎ ﻣﺸﺘﺮﻛﺎ ﺑﻼ ﻗﺎﺋﺪ ﻭﺍﺣﺪ. ﻏﻀﺐ ﻛﻤﺎﻝ، ﻭﻫﻤﺲ ﺑﻌﺾ ﺍﻟﻌﻤﺎﻝ ﺃﻧﻨﻲ ﺃﺑﻄﺊ ﺣﺮﻛﺘﻬﻢ.",
     }, // j_s8_2
     JournalDef {
         header: "ﺔﻄﺤﻤﻟﺍ ﺀﺎﻨﻓ : 09 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻢﻟﻭ ﺀﻂﺒﺑ ﺱﺎﻨﻟﺍ ﻕﺮﻔﺗ .ﻂﻘﻓ ﺮﺗﺎﻓﺪﻟﺍ ﺔﻌﺟﺍﺮﻣﻭ ﺀﻭﺪﻬﻟﺍ ﻰﻟﺇ ﺕﻮﻋﺩ",
-            ".ﻲﻤﺳﺎﺑ ﺪﺣﺃ ﻒﺘﻬﻳ",
-        ],
+        text: "ﺩﻋﻮﺕ ﺇﻟﻰ ﺍﻟﻬﺪﻭﺀ ﻭﻣﺮﺍﺟﻌﺔ ﺍﻟﺪﻓﺎﺗﺮ ﻓﻘﻂ. ﺗﻔﺮﻕ ﺍﻟﻨﺎﺱ ﺑﺒﻂﺀ ﻭﻟﻢ ﻳﻬﺘﻒ ﺃﺣﺪ ﺑﺎﺳﻤﻲ.",
     }, // j_s8_3
     JournalDef {
         header: "ﺭﻮﻣﺄﻤﻟﺍ ﺐﺘﻜﻣ : 10 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻲﺴﻔﻧ ﺖﻌﻨﻗﺃ .ﺔﻔﻴﻈﻧ ﺔﻴﻗﺮﺗﻭ ﺓﺮﻫﺎﻘﻟﺍ ﻰﻟﺇ ﺓﺩﻮﻌﻟﺎﺑ ﻢﺘﺳﺭ ﺽﺮﻋ ﺖﻠﺒﻗ",
-            ".ﻦﻤﺜﻟﺍ ﻑﺮﻋﺃ ﺎﻧﺃﻭ ،ﻙﺎﻨﻫ ﻦﻣ ﺭﻮﻣﻷﺍ ﺢﻠﺻﺄﺳ ﻲﻨﻧﺃ",
-        ],
+        text: "ﻗﺒﻠﺖ ﻋﺮﺽ ﺭﺳﺘﻢ ﺑﺎﻟﻌﻮﺩﺓ ﺇﻟﻰ ﺍﻟﻘﺎﻫﺮﺓ ﻭﺗﺮﻗﻴﺔ ﻧﻈﻴﻔﺔ. ﺃﻗﻨﻌﺖ ﻧﻔﺴﻲ ﺃﻧﻨﻲ ﺳﺄﺻﻠﺢ ﺍﻷﻣﻮﺭ ﻣﻦ ﻫﻨﺎﻙ، ﻭﺃﻧﺎ ﺃﻋﺮﻑ ﺍﻟﺜﻤﻦ.",
     }, // j_s9_1
     JournalDef {
         header: "ﺭﻮﻣﺄﻤﻟﺍ ﺐﺘﻜﻣ : 10 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺖﻠﻤﻌﺘﺳﺍ .ﻱﺮﺴﻟﺍ ﻥﺰﺨﻤﻟﺍ ﺮﺘﻓﺪﺑ ﻪﺗﺩﺪﻫﻭ ﻢﺘﺳﺭ ﺔﻘﻔﺻ ﺖﻀﻓﺭ",
-            ".ﺕﺮﺼﺘﻧﺍ ﻲﻨﻧﺄﻛ ﺖﻴﺸﻣﻭ ﻪﺴﻔﻧ ﻪﺑﻮﻠﺳﺃ",
-        ],
+        text: "ﺭﻓﻀﺖ ﺻﻔﻘﺔ ﺭﺳﺘﻢ ﻭﻫﺪﺩﺗﻪ ﺑﺪﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ ﺍﻟﺴﺮﻱ. ﺍﺳﺘﻌﻤﻠﺖ ﺃﺳﻠﻮﺑﻪ ﻧﻔﺴﻪ ﻭﻣﺸﻴﺖ ﻛﺄﻧﻨﻲ ﺍﻧﺘﺼﺮﺕ.",
     }, // j_s9_2
     JournalDef {
         header: "ﺭﻮﻣﺄﻤﻟﺍ ﺐﺘﻜﻣ : 10 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻰﻟﺇ ﻲﺗﺩﻮﻋ ﻱﺮﺘﺷﺃ ﻦﻟ .ﺖﺟﺮﺧﻭ ﻪﺒﺘﻜﻣ ﻰﻠﻋ ﻞﻘﻨﻟﺍ ﺔﻗﺭﻭ ﺖﻛﺮﺗ",
-            ".ﺎﻨﻫ ﺱﺎﻨﻟﺍ ﻖﺤﺑ ﺓﺮﻫﺎﻘﻟﺍ",
-        ],
+        text: "ﺗﺮﻛﺖ ﻭﺭﻗﺔ ﺍﻟﻨﻘﻞ ﻋﻠﻰ ﻣﻜﺘﺒﻪ ﻭﺧﺮﺟﺖ. ﻟﻦ ﺃﺷﺘﺮﻱ ﻋﻮﺩﺗﻲ ﺇﻟﻰ ﺍﻟﻘﺎﻫﺮﺓ ﺑﺤﻖ ﺍﻟﻨﺎﺱ ﻫﻨﺎ.",
     }, // j_s9_3
     JournalDef {
         header: "ﻲﺴﻴﺋﺮﻟﺍ ﻰﻨﺒﻤﻟﺍ : 12 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺾﻌﺑ ﻦﻜﻟ ،ﺎﺣﺮﻓ ﻝﺎﻤﻌﻟﺍ ﻒﺘﻫ .ﻝﺎﻤﻛ ﺔﻨﺠﻠﻟ ﻥﺰﺨﻤﻟﺍ ﺡﺎﺘﻔﻣ ﺖﻤﻠﺳ",
-            ".ﺖﻤﺼﺑ ﺔﻘﻠﻗ ﺕﺪﺑ ﻩﻮﺟﻮﻟﺍ",
-        ],
+        text: "ﺳﻠﻤﺖ ﻣﻔﺘﺎﺡ ﺍﻟﻤﺨﺰﻥ ﻟﻠﺠﻨﺔ ﻛﻤﺎﻝ. ﻫﺘﻒ ﺍﻟﻌﻤﺎﻝ ﻓﺮﺣﺎ، ﻟﻜﻦ ﺑﻌﺾ ﺍﻟﻮﺟﻮﻩ ﺑﺪﺕ ﻗﻠﻘﺔ ﺑﺼﻤﺖ.",
     }, // j_s10_1
     JournalDef {
         header: "ﻲﺴﻴﺋﺮﻟﺍ ﻰﻨﺒﻤﻟﺍ : 12 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺔﻄﺤﻤﻟﺍ ﻁﻮﻴﺧﻭ ﻥﺰﺨﻤﻟﺍ ﺡﺎﺘﻔﻣ ﻞﻘﺘﻧﺎﻓ ﺭﻮﺼﻨﻤﻟ ﻑﺍﺮﺷﻹﺍ ﺖﻤﻠﺳ",
-            ".ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ ﻰﻟﺇ ﺎﻬﻠﻛ",
-        ],
+        text: "ﺳﻠﻤﺖ ﺍﻹﺷﺮﺍﻑ ﻟﻤﻨﺼﻮﺭ ﻓﺎﻧﺘﻘﻞ ﻣﻔﺘﺎﺡ ﺍﻟﻤﺨﺰﻥ ﻭﺧﻴﻮﻁ ﺍﻟﻤﺤﻄﺔ ﻛﻠﻬﺎ ﺇﻟﻰ ﻏﺮﻓﺔ ﺍﻟﺒﺮﻳﺪ.",
     }, // j_s10_2
     JournalDef {
         header: "ﻲﺴﻴﺋﺮﻟﺍ ﻰﻨﺒﻤﻟﺍ : 12 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻞﻤﻋ ﻞﺑ ،ﺔﻴﻟﺎﻋ ﺕﺍﺭﺎﻌﺷ ﻻ .ﺔﻨﻣﺁﻭ ﻢﻟﺎﺳ ﻊﻣ ﺎﻛﺮﺘﺸﻣ ﺎﺴﻠﺠﻣ ﺎﻨﻠﻜﺷ",
-            ".ﺔﺣﻮﺘﻔﻣ ﺮﺗﺎﻓﺩﻭ ﺐﻌﺻ",
-        ],
+        text: "ﺷﻜﻠﻨﺎ ﻣﺠﻠﺴﺎ ﻣﺸﺘﺮﻛﺎ ﻣﻊ ﺳﺎﻟﻢ ﻭﺁﻣﻨﺔ. ﻻ ﺷﻌﺎﺭﺍﺕ ﻋﺎﻟﻴﺔ، ﺑﻞ ﻋﻤﻞ ﺻﻌﺐ ﻭﺩﻓﺎﺗﺮ ﻣﻔﺘﻮﺣﺔ.",
     }, // j_s10_3
     JournalDef {
         header: "ﻲﺴﻴﺋﺮﻟﺍ ﻰﻨﺒﻤﻟﺍ : 12 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺪﻳ ﻲﻓ ﺡﺎﺘﻔﻤﻟﺍ ﻞﻈﻓ ،ﺭﺎﻄﻘﻟﺍ ﻞﺼﻳ ﻰﺘﺣ ﻪﻧﺎﻜﻣ ﻲﻓ ﻢﺘﺳﺭ ﺖﻴﻘﺑﺃ",
-            ".ﺖﻤﺼﻟﺍ ﺀﺍﺮﺷ ﻦﻘﺘﻳ ﻞﺟﺭ",
-        ],
+        text: "ﺃﺑﻘﻴﺖ ﺭﺳﺘﻢ ﻓﻲ ﻣﻜﺎﻧﻪ ﺣﺘﻰ ﻳﺼﻞ ﺍﻟﻘﻄﺎﺭ، ﻓﻈﻞ ﺍﻟﻤﻔﺘﺎﺡ ﻓﻲ ﻳﺪ ﺭﺟﻞ ﻳﺘﻘﻦ ﺷﺮﺍﺀ ﺍﻟﺼﻤﺖ.",
     }, // j_s10_4
     JournalDef {
         header: "ﺓﺭﺍﺩﻹﺍ ﺐﺘﻜﻣ : 13 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺐﻴﺼﻧ ﻒﻌﺿ ﺓﺭﺍﺩﻹﺍ ﺢﻨﻤﺗ ﻲﺘﻟﺍ ﺓﺪﻳﺪﺠﻟﺍ ﺺﺼﺤﻟﺍ ﺔﺤﺋﻻ ﺖﻌﻗﻭ",
-            ".ﺀﻭﺪﻬﻟﺍ ﻆﻔﺤﻟ ﻚﻟﺫ ﻥﺃ ﻲﺴﻔﻧ ﺖﻌﻨﻗﺃﻭ ،ﻝﺎﻤﻌﻟﺍ",
-        ],
+        text: "ﻭﻗﻌﺖ ﻻﺋﺤﺔ ﺍﻟﺤﺼﺺ ﺍﻟﺠﺪﻳﺪﺓ ﺍﻟﺘﻲ ﺗﻤﻨﺢ ﺍﻹﺩﺍﺭﺓ ﺿﻌﻒ ﻧﺼﻴﺐ ﺍﻟﻌﻤﺎﻝ، ﻭﺃﻗﻨﻌﺖ ﻧﻔﺴﻲ ﺃﻥ ﺫﻟﻚ ﻟﺤﻔﻆ ﺍﻟﻬﺪﻭﺀ.",
     }, // j_s11_1
     JournalDef {
         header: "ﺓﺭﺍﺩﻹﺍ ﺐﺘﻜﻣ : 13 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "،ﺀﺍﻭﺪﻟﺍﻭ ﻖﻴﻗﺪﻟﺍ ﻲﻓ ﺓﺍﻭﺎﺴﻤﻟﺎﺑ ﺖﺒﻟﺎﻃﻭ ﺓﺪﻳﺪﺠﻟﺍ ﺕﺍﺯﺎﻴﺘﻣﻻﺍ ﺖﻀﻓﺭ",
-            ".ﺎﻨﻨﻴﺑ ﻲﻘﻴﻘﺤﻟﺍ ﻑﻼﺨﻟﺍ ﺃﺪﺒﻓ",
-        ],
+        text: "ﺭﻓﻀﺖ ﺍﻻﻣﺘﻴﺎﺯﺍﺕ ﺍﻟﺠﺪﻳﺪﺓ ﻭﻃﺎﻟﺒﺖ ﺑﺎﻟﻤﺴﺎﻭﺍﺓ ﻓﻲ ﺍﻟﺪﻗﻴﻖ ﻭﺍﻟﺪﻭﺍﺀ، ﻓﺒﺪﺃ ﺍﻟﺨﻼﻑ ﺍﻟﺤﻘﻴﻘﻲ ﺑﻴﻨﻨﺎ.",
     }, // j_s11_2
     JournalDef {
         header: "ﺓﺭﺍﺩﻹﺍ ﺐﺘﻜﻣ : 13 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻦﻤﻟ ﺔﺣﻮﺘﻔﻣ ﺔﺣﺎﺴﻟﺍ ﻲﺘﻤﺻ ﻙﺮﺘﻓ ،ﺮﺗﺎﻓﺪﻟﺍ ﻊﻣ ﻲﺒﺘﻜﻣ ﻲﻓ ﺖﻟﺰﻌﻧﺍ",
-            ".ﺡﺎﺘﻔﻤﻟﺎﺑ ﺩﺍﺮﻔﻧﻻﺍ ﺪﻳﺮﻳ",
-        ],
+        text: "ﺍﻧﻌﺰﻟﺖ ﻓﻲ ﻣﻜﺘﺒﻲ ﻣﻊ ﺍﻟﺪﻓﺎﺗﺮ، ﻓﺘﺮﻙ ﺻﻤﺘﻲ ﺍﻟﺴﺎﺣﺔ ﻣﻔﺘﻮﺣﺔ ﻟﻤﻦ ﻳﺮﻳﺪ ﺍﻻﻧﻔﺮﺍﺩ ﺑﺎﻟﻤﻔﺘﺎﺡ.",
     }, // j_s11_3
     JournalDef {
         header: "ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ : 14 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺃﺪﻬﻓ ،ﻪﻣﺎﻣﺃ ﻲﺘﻴﻟﻭﺆﺴﻣ ﺖﻠﻤﺤﺗﻭ ﻕﺪﺼﺑ ﻕﺭﺎﻃ ﻊﻣ ﻒﻗﻮﻤﻟﺍ ﺖﻬﺟﺍﻭ",
-            ".ﻪﺘﻘﺛ ﺩﺎﻌﺘﺳﺍﻭ ﺏﺎﺸﻟﺍ",
-        ],
+        text: "ﻭﺍﺟﻬﺖ ﺍﻟﻤﻮﻗﻒ ﻣﻊ ﻃﺎﺭﻕ ﺑﺼﺪﻕ ﻭﺗﺤﻤﻠﺖ ﻣﺴﺆﻭﻟﻴﺘﻲ ﺃﻣﺎﻣﻪ، ﻓﻬﺪﺃ ﺍﻟﺸﺎﺏ ﻭﺍﺳﺘﻌﺎﺩ ﺛﻘﺘﻪ.",
     }, // j_s12_1
     JournalDef {
         header: "ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ : 14 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺊﻔﻄﻨﺗ ﻪﺗﺀﺍﺮﺑ ﺖﻳﺃﺮﻓ ،ﻂﻘﻓ ﺭﺬﺤﻟﺍ ﻪﻨﻣ ﺖﺒﻠﻃﻭ ﻕﺭﺎﻃ ﻪﻠﻌﻓ ﺎﻣ ﺕﺭﺮﺑ",
-            ".ﻲﻨﻴﻋ ﻡﺎﻣﺃ",
-        ],
+        text: "ﺑﺮﺭﺕ ﻣﺎ ﻓﻌﻠﻪ ﻃﺎﺭﻕ ﻭﻃﻠﺒﺖ ﻣﻨﻪ ﺍﻟﺤﺬﺭ ﻓﻘﻂ، ﻓﺮﺃﻳﺖ ﺑﺮﺍﺀﺗﻪ ﺗﻨﻄﻔﺊ ﺃﻣﺎﻡ ﻋﻴﻨﻲ.",
     }, // j_s12_2
     JournalDef {
         header: "ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ : 14 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻪﺘﻤﺻ ﻥﺎﻛﻭ ،ﺎﺘﻣﺎﺻ ﺝﺮﺧ .ﻲﺗﺭﻮﺻ ﻲﻤﺣﻷ ﻞﻤﻌﻟﺍ ﻦﻋ ﻕﺭﺎﻃ ﺖﻔﻗﻭﺃ",
-            ".ﻡﻮﻟ ﻱﺃ ﻦﻣ ﻞﻘﺛﺃ",
-        ],
+        text: "ﺃﻭﻗﻔﺖ ﻃﺎﺭﻕ ﻋﻦ ﺍﻟﻌﻤﻞ ﻷﺣﻤﻲ ﺻﻮﺭﺗﻲ. ﺧﺮﺝ ﺻﺎﻣﺘﺎ، ﻭﻛﺎﻥ ﺻﻤﺘﻪ ﺃﺛﻘﻞ ﻣﻦ ﺃﻱ ﻟﻮﻡ.",
     }, // j_s12_3
     JournalDef {
         header: "ﺪﻳﺮﺒﻟﺍ ﺐﺘﻜﻣ : 15 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺀﻲﺷ ﺮﺴﻜﻧﺎﻓ ،ﺎﻬﻴﻠﻋ ﻂﻐﻀﻠﻟ ﺎﻬﺘﻣﺪﺨﺘﺳﺍﻭ ﺔﻨﻣﺁ ﺪﻟﺍﻭ ﺔﻟﺎﺳﺭ ﺖﺤﺘﻓ",
-            ".ﺓﺩﺎﻴﻌﻟﺍ ﺏﺎﺑ ﺖﻘﻠﻏﺃﻭ ﺎﻬﻴﻓ",
-        ],
+        text: "ﻓﺘﺤﺖ ﺭﺳﺎﻟﺔ ﻭﺍﻟﺪ ﺁﻣﻨﺔ ﻭﺍﺳﺘﺨﺪﻣﺘﻬﺎ ﻟﻠﻀﻐﻂ ﻋﻠﻴﻬﺎ، ﻓﺎﻧﻜﺴﺮ ﺷﻲﺀ ﻓﻴﻬﺎ ﻭﺃﻏﻠﻘﺖ ﺑﺎﺏ ﺍﻟﻌﻴﺎﺩﺓ.",
     }, // j_s13_1
     JournalDef {
         header: "ﺪﻳﺮﺒﻟﺍ ﺐﺘﻜﻣ : 15 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻥﺃ ﻢﻠﻌﺗ ﻲﻫﻭ ﺖﻓﺎﺧ ﺕﻮﺼﺑ ﻲﻨﺗﺮﻜﺷ .ﺔﻨﻣﺁ ﻰﻟﺇ ﺔﻘﻠﻐﻣ ﺔﻟﺎﺳﺮﻟﺍ ﺕﺪﻋﺃ",
-            ".ﺓﺭﺍﺩﻹﺍ ﺐﻀﻐﻴﺳ ﺍﺬﻫ",
-        ],
+        text: "ﺃﻋﺪﺕ ﺍﻟﺮﺳﺎﻟﺔ ﻣﻐﻠﻘﺔ ﺇﻟﻰ ﺁﻣﻨﺔ. ﺷﻜﺮﺗﻨﻲ ﺑﺼﻮﺕ ﺧﺎﻓﺖ ﻭﻫﻲ ﺗﻌﻠﻢ ﺃﻥ ﻫﺬﺍ ﺳﻴﻐﻀﺐ ﺍﻹﺩﺍﺭﺓ.",
     }, // j_s13_2
     JournalDef {
         header: "ﺪﻳﺮﺒﻟﺍ ﺐﺘﻜﻣ : 15 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻲﻨﻧﺄﻛ ﺖﻓﺮﺼﺗﻭ ﻪﻜﻠﻣﺃ ﻻ ﺍﺮﺳ ﺖﻴﻔﺧﺃ .ﺖﻤﺻ ﻲﻓ ﺔﻟﺎﺳﺮﻟﺍ ﺖﻗﺮﺣﺃ",
-            ".ﺱﺎﻨﻟﺍ ﻰﻠﻋ ﻲﺻﻭ",
-        ],
+        text: "ﺃﺣﺮﻗﺖ ﺍﻟﺮﺳﺎﻟﺔ ﻓﻲ ﺻﻤﺖ. ﺃﺧﻔﻴﺖ ﺳﺮﺍ ﻻ ﺃﻣﻠﻜﻪ ﻭﺗﺼﺮﻓﺖ ﻛﺄﻧﻨﻲ ﻭﺻﻲ ﻋﻠﻰ ﺍﻟﻨﺎﺱ.",
     }, // j_s13_3
     JournalDef {
         header: "ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ : 16 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺍﻮﻌﺟﺍﺮﺘﻓ ،ﻪﺋﺎﺼﻗﺇ ﺮﻀﺤﻣ ﺖﻀﻓﺭﻭ ﻊﻴﻤﺠﻟﺍ ﻡﺎﻣﺃ ﻢﻟﺎﺳ ﻊﻣ ﺖﻔﻗﻭ",
-            ".ﻝﺎﻤﻌﻟﺍ ﺐﻀﻏ ﻡﺎﻣﺃ",
-        ],
+        text: "ﻭﻗﻔﺖ ﻣﻊ ﺳﺎﻟﻢ ﺃﻣﺎﻡ ﺍﻟﺠﻤﻴﻊ ﻭﺭﻓﻀﺖ ﻣﺤﻀﺮ ﺇﻗﺼﺎﺋﻪ، ﻓﺘﺮﺍﺟﻌﻮﺍ ﺃﻣﺎﻡ ﻏﻀﺐ ﺍﻟﻌﻤﺎﻝ.",
     }, // j_s14_1
     JournalDef {
         header: "ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ : 16 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻥﺇ ﻝﺎﻗﻭ ﺓﺭﺍﺮﻤﺑ ﻢﺴﺘﺑﺍ .ﻂﺳﻭ ﻞﺤﻛ ﺎﺘﻗﺆﻣ ﻪﺘﻴﺑ ﻰﻟﺇ ﻩﺩﺎﻌﺑﺇ ﺖﺣﺮﺘﻗﺍ",
-            ".ﻝﻮﻠﺤﻟﺍ ﻑﺎﺼﻧﺃ ﻞﺒﻘﻳ ﻻ ﻢﻠﻈﻟﺍ",
-        ],
+        text: "ﺍﻗﺘﺮﺣﺖ ﺇﺑﻌﺎﺩﻩ ﺇﻟﻰ ﺑﻴﺘﻪ ﻣﺆﻗﺘﺎ ﻛﺤﻞ ﻭﺳﻂ. ﺍﺑﺘﺴﻢ ﺑﻤﺮﺍﺭﺓ ﻭﻗﺎﻝ ﺇﻥ ﺍﻟﻈﻠﻢ ﻻ ﻳﻘﺒﻞ ﺃﻧﺼﺎﻑ ﺍﻟﺤﻠﻮﻝ.",
     }, // j_s14_2
     JournalDef {
         header: "ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ : 16 ﻡﻮﻴﻟﺍ",
-        lines: &["ﺮﻈﻨﻳ ﻥﺃ ﻥﻭﺩ ﺔﺷﺭﻮﻟﺍ ﻦﻣ ﻢﻟﺎﺳ ﺝﺮﺧ .ﺮﻀﺤﻤﻟﺍ ﺖﻌﻗﻭﻭ ﺖﻤﺻ", ".ﻱﻮﺤﻧ"],
+        text: "ﺻﻤﺖ ﻭﻭﻗﻌﺖ ﺍﻟﻤﺤﻀﺮ. ﺧﺮﺝ ﺳﺎﻟﻢ ﻣﻦ ﺍﻟﻮﺭﺷﺔ ﺩﻭﻥ ﺃﻥ ﻳﻨﻈﺮ ﻧﺤﻮﻱ.",
     }, // j_s14_3
     JournalDef {
         header: "ﺔﻋﺮﺘﻟﺍ ﺊﻃﺎﺷ : 18 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻞﺑ ،ﺪﺣﺃ ﻦﻣ ﺎﻓﻮﺧ ﺲﻴﻟ ؛ﻲﻠﻴﻠﻟﺍ ﺏﺭﺎﻘﻟﺍ ﻲﻓ ﺮﻜﻓﺃ ﺔﻋﺮﺘﻟﺍ ﺪﻨﻋ ﺖﻔﻗﻭ",
-            ".ﻲﺴﻔﻧ ﺔﻬﺟﺍﻮﻣ ﻦﻣ ﺖﺒﻌﺗ ﻲﻨﻧﻷ",
-        ],
+        text: "ﻭﻗﻔﺖ ﻋﻨﺪ ﺍﻟﺘﺮﻋﺔ ﺃﻓﻜﺮ ﻓﻲ ﺍﻟﻘﺎﺭﺏ ﺍﻟﻠﻴﻠﻲ؛ ﻟﻴﺲ ﺧﻮﻓﺎ ﻣﻦ ﺃﺣﺪ، ﺑﻞ ﻷﻧﻨﻲ ﺗﻌﺒﺖ ﻣﻦ ﻣﻮﺍﺟﻬﺔ ﻧﻔﺴﻲ.",
     }, // j_s15_1
     JournalDef {
         header: "ﺔﻋﺮﺘﻟﺍ ﺊﻃﺎﺷ : 18 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻲﻧﺎﺤﺘﻣﺍ ﻥﺃ ﻙﺭﺩﺃ ﺓﺮﻣ ﻝﻭﻷ .ﺔﻄﺤﻤﻟﺍ ﻰﻟﺇ ﺕﺪﻋﻭ ﻲﺘﺒﻴﻘﺣ ﺖﻠﻤﺣ",
-            ".ﺓﺮﻫﺎﻘﻟﺍ ﻲﻓ ﺲﻴﻟﻭ ﺎﻨﻫ ﻲﻘﻴﻘﺤﻟﺍ",
-        ],
+        text: "ﺣﻤﻠﺖ ﺣﻘﻴﺒﺘﻲ ﻭﻋﺪﺕ ﺇﻟﻰ ﺍﻟﻤﺤﻄﺔ. ﻷﻭﻝ ﻣﺮﺓ ﺃﺩﺭﻙ ﺃﻥ ﺍﻣﺘﺤﺎﻧﻲ ﺍﻟﺤﻘﻴﻘﻲ ﻫﻨﺎ ﻭﻟﻴﺲ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ.",
     }, // j_s15_2
     JournalDef {
         header: "ﺓﺩﺎﻴﻌﻟﺍﻭ ﺐﺘﻜﻤﻟﺍ : 19 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺩﺮﺠﻟﺍ ﺮﺘﻓﺩ ﻕﺮﺘﺣﺍ .ﻕﺭﺎﻃﻭ ﺾﻳﺮﻤﻟﺍ ﺕﺬﻘﻧﺃﻭ ﺓﺩﺎﻴﻌﻟﺍ ﻰﻟﺇ ﺖﻌﻓﺪﻧﺍ",
-            ".ﺔﻴﻘﻴﻘﺣ ﺔﻳﺮﺤﺑ ﺕﺮﻌﺷ ﻲﻨﻨﻜﻟ ،ﺔﻴﻤﺳﺮﻟﺍ ﻱﺮﻳﺭﺎﻘﺗﻭ",
-        ],
+        text: "ﺍﻧﺪﻓﻌﺖ ﺇﻟﻰ ﺍﻟﻌﻴﺎﺩﺓ ﻭﺃﻧﻘﺬﺕ ﺍﻟﻤﺮﻳﺾ ﻭﻃﺎﺭﻕ. ﺍﺣﺘﺮﻕ ﺩﻓﺘﺮ ﺍﻟﺠﺮﺩ ﻭﺗﻘﺎﺭﻳﺮﻱ ﺍﻟﺮﺳﻤﻴﺔ، ﻟﻜﻨﻨﻲ ﺷﻌﺮﺕ ﺑﺤﺮﻳﺔ ﺣﻘﻴﻘﻴﺔ.",
     }, // j_s16_1
     JournalDef {
         header: "ﺓﺩﺎﻴﻌﻟﺍﻭ ﺐﺘﻜﻤﻟﺍ : 19 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻂﺳﻭ ﻕﺭﺎﻃ ﺓﺮﻈﻧ ﺖﻳﺃﺭ .ﻻﻭﺃ ﻱﺮﻳﺮﻘﺗﻭ ﻥﺰﺨﻤﻟﺍ ﺕﺎﻔﻠﻣ ﺕﺬﻘﻧﺃ",
-            ".ﺎﻫﺪﻌﺑ ﻡﻮﻨﻟﺍ ﻊﻄﺘﺳﺃ ﻢﻟﻭ ،ﻥﺎﺧﺪﻟﺍ",
-        ],
+        text: "ﺃﻧﻘﺬﺕ ﻣﻠﻔﺎﺕ ﺍﻟﻤﺨﺰﻥ ﻭﺗﻘﺮﻳﺮﻱ ﺃﻭﻻ. ﺭﺃﻳﺖ ﻧﻈﺮﺓ ﻃﺎﺭﻕ ﻭﺳﻂ ﺍﻟﺪﺧﺎﻥ، ﻭﻟﻢ ﺃﺳﺘﻄﻊ ﺍﻟﻨﻮﻡ ﺑﻌﺪﻫﺎ.",
     }, // j_s16_2
     JournalDef {
         header: "ﺔﻄﺤﻤﻟﺍ ﺔﺣﺎﺳ : 20 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻪﻧﺄﻛ ﺔﻔﻴﻈﻨﻟﺍ ﻪﺘﻟﺪﺑ ﻲﻓ ﺍﺪﺑ .ﺔﻨﺠﻠﻟ ﻙﺮﺘﺸﻤﻟﺍ ﻝﺎﻤﻛ ﺮﻳﺮﻘﺗ ﻰﻠﻋ ﺖﻘﻓﺍﻭ",
-            ".ﺍﺪﻳﺪﺟ ﺎﻋﺎﻨﻗ ﻱﺪﺗﺮﻳ",
-        ],
+        text: "ﻭﺍﻓﻘﺖ ﻋﻠﻰ ﺗﻘﺮﻳﺮ ﻛﻤﺎﻝ ﺍﻟﻤﺸﺘﺮﻙ ﻟﻠﺠﻨﺔ. ﺑﺪﺍ ﻓﻲ ﺑﺪﻟﺘﻪ ﺍﻟﻨﻈﻴﻔﺔ ﻛﺄﻧﻪ ﻳﺮﺗﺪﻱ ﻗﻨﺎﻋﺎ ﺟﺪﻳﺪﺍ.",
     }, // j_s17_1
     JournalDef {
         header: "ﺔﻄﺤﻤﻟﺍ ﺔﺣﺎﺳ : 20 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺖﻳﺃﺮﻓ ،ﻢﺘﺳﺭ ﻦﻋ ﻒﻠﺘﺨﻳ ﻢﻟ ﻪﻧﺇ ﻪﻟ ﺖﻠﻗﻭ ﻝﺎﻤﻛ ﺓﺮﻛﺬﻣ ﺖﻀﻓﺭ",
-            ".ﻂﻘﺴﻳ ﻪﻋﺎﻨﻗ",
-        ],
+        text: "ﺭﻓﻀﺖ ﻣﺬﻛﺮﺓ ﻛﻤﺎﻝ ﻭﻗﻠﺖ ﻟﻪ ﺇﻧﻪ ﻟﻢ ﻳﺨﺘﻠﻒ ﻋﻦ ﺭﺳﺘﻢ، ﻓﺮﺃﻳﺖ ﻗﻨﺎﻋﻪ ﻳﺴﻘﻂ.",
     }, // j_s17_2
     JournalDef {
         header: "ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ : 20 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻕﺍﺭﻭﻷﺍ ﻥﺃ ﻲﺴﻔﻧ ﺖﻌﻨﻗﺃ .ﺭﻮﺼﻨﻣ ﻦﻣ ﺔﻴﻃﺎﻴﺘﺣﻻﺍ ﺔﺨﺴﻨﻟﺍ ﺕﺬﺧﺃ",
-            ".ﺪﻴﻘﺗ ﺎﻬﻧﺃ ﻢﻠﻋﺃ ﺎﻧﺃﻭ ،ﻲﻤﺤﺗ",
-        ],
+        text: "ﺃﺧﺬﺕ ﺍﻟﻨﺴﺨﺔ ﺍﻻﺣﺘﻴﺎﻃﻴﺔ ﻣﻦ ﻣﻨﺼﻮﺭ. ﺃﻗﻨﻌﺖ ﻧﻔﺴﻲ ﺃﻥ ﺍﻷﻭﺭﺍﻕ ﺗﺤﻤﻲ، ﻭﺃﻧﺎ ﺃﻋﻠﻢ ﺃﻧﻬﺎ ﺗﻘﻴﺪ.",
     }, // j_s18_1
     JournalDef {
         header: "ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ : 20 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺖﻨﺠﺳ ﻲﺘﻟﺍ ﻲﻫ ﻕﺍﺭﻭﻷﺍ .ﺞﻧﺮﻄﺸﻟﺍ ﺔﻌﻗﺭ ﻰﻠﻋ ﺔﺨﺴﻨﻟﺍ ﺖﻛﺮﺗ",
-            ".ﺎﻬﺑ ﻲﺴﻔﻧ ﻦﺠﺳﺃ ﻦﻟﻭ ،ﺎﻨﻫ ﺭﻮﺼﻨﻣ",
-        ],
+        text: "ﺗﺮﻛﺖ ﺍﻟﻨﺴﺨﺔ ﻋﻠﻰ ﺭﻗﻌﺔ ﺍﻟﺸﻄﺮﻧﺞ. ﺍﻷﻭﺭﺍﻕ ﻫﻲ ﺍﻟﺘﻲ ﺳﺠﻨﺖ ﻣﻨﺼﻮﺭ ﻫﻨﺎ، ﻭﻟﻦ ﺃﺳﺠﻦ ﻧﻔﺴﻲ ﺑﻬﺎ.",
     }, // j_s18_2
     JournalDef {
         header: "ﺔﻄﺤﻤﻟﺍ ﻒﻴﺻﺭ : 21 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "،ﺔﻨﺠﻠﻟﺍ ﻝﺎﺟﺭ ﻢﺴﺘﺑﺍ .ﺔﻋﺮﺴﺑ ﻒﻠﻤﻟﺍ ﺖﻘﻠﻏﺃ ﺔﺒﻀﺘﻘﻣ ﺓﺩﺎﻬﺷ ﺖﻣﺪﻗ",
-            ".ﺔﻄﺤﻤﻟﺍ ﻞﻫﺃ ﻰﻟﺇ ﺮﻈﻨﻟﺍ ﻊﻄﺘﺳﺃ ﻢﻟﻭ",
-        ],
+        text: "ﻗﺪﻣﺖ ﺷﻬﺎﺩﺓ ﻣﻘﺘﻀﺒﺔ ﺃﻏﻠﻘﺖ ﺍﻟﻤﻠﻒ ﺑﺴﺮﻋﺔ. ﺍﺑﺘﺴﻢ ﺭﺟﺎﻝ ﺍﻟﻠﺠﻨﺔ، ﻭﻟﻢ ﺃﺳﺘﻄﻊ ﺍﻟﻨﻈﺮ ﺇﻟﻰ ﺃﻫﻞ ﺍﻟﻤﺤﻄﺔ.",
     }, // j_s19_1
     JournalDef {
         header: "ﺔﻄﺤﻤﻟﺍ ﻒﻴﺻﺭ : 21 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻥﻮﻴﻋ ﻲﻓ ﻑﻮﺨﻟﺍ ﺖﻳﺃﺮﻓ ،ﺔﻨﺠﻠﻟﺍ ﻡﺎﻣﺃ ﺰﻴﻴﻤﺗ ﻼﺑ ﻊﻴﻤﺠﻟﺍ ﺖﻤﺟﺎﻫ",
-            ".ﻢﻬﺴﻔﻧﺃ ﻝﺎﻤﻌﻟﺍ",
-        ],
+        text: "ﻫﺎﺟﻤﺖ ﺍﻟﺠﻤﻴﻊ ﺑﻼ ﺗﻤﻴﻴﺰ ﺃﻣﺎﻡ ﺍﻟﻠﺠﻨﺔ، ﻓﺮﺃﻳﺖ ﺍﻟﺨﻮﻑ ﻓﻲ ﻋﻴﻮﻥ ﺍﻟﻌﻤﺎﻝ ﺃﻧﻔﺴﻬﻢ.",
     }, // j_s19_2
     JournalDef {
         header: "ﺔﻄﺤﻤﻟﺍ ﻒﻴﺻﺭ : 21 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺕﺮﺴﺧ .ﺔﻟﻭﺎﻄﻟﺍ ﻰﻠﻋ ﻲﺘﻟﺎﻘﺘﺳﺍ ﺖﻌﺿﻭﻭ ﺔﻠﻣﺎﻛ ﺔﻘﻴﻘﺤﻟﺍ ﺖﻠﻗ",
-            ".ﻱﺮﻴﻤﺿ ﺔﺣﺍﺭ ﺖﺒﺴﻛﻭ ،ﺔﻴﻗﺮﺘﻟﺍ",
-        ],
+        text: "ﻗﻠﺖ ﺍﻟﺤﻘﻴﻘﺔ ﻛﺎﻣﻠﺔ ﻭﻭﺿﻌﺖ ﺍﺳﺘﻘﺎﻟﺘﻲ ﻋﻠﻰ ﺍﻟﻄﺎﻭﻟﺔ. ﺧﺴﺮﺕ ﺍﻟﺘﺮﻗﻴﺔ، ﻭﻛﺴﺒﺖ ﺭﺍﺣﺔ ﺿﻤﻴﺮﻱ.",
     }, // j_s19_3
     JournalDef {
         header: "ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ : 08 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺭﺎﺻﻭ ،ﻝﺎﻤﻌﻟﺍ ﻡﺎﻣﺃ ﻢﺘﺳﺭ ﻚﺒﺗﺭﺍ .ﻝﺎﻤﻛﻭ ﻢﻟﺎﺳ ﻊﻣ ﻼﻴﻟ ﻥﺰﺨﻤﻟﺍ ﺎﻨﻤﻫﺍﺩ",
-            ".ﻪﻴﻓ ﺔﻌﺟﺭ ﻻ ﺎﻴﻨﻠﻋ ﻡﺍﺪﺼﻟﺍ",
-        ],
+        text: "ﺩﺍﻫﻤﻨﺎ ﺍﻟﻤﺨﺰﻥ ﻟﻴﻼ ﻣﻊ ﺳﺎﻟﻢ ﻭﻛﻤﺎﻝ. ﺍﺭﺗﺒﻚ ﺭﺳﺘﻢ ﺃﻣﺎﻡ ﺍﻟﻌﻤﺎﻝ، ﻭﺻﺎﺭ ﺍﻟﺼﺪﺍﻡ ﻋﻠﻨﻴﺎ ﻻ ﺭﺟﻌﺔ ﻓﻴﻪ.",
     }, // j_s7b_1
     JournalDef {
         header: "ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ : 08 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻑﺮﻌﻧ .ﺊﻃﺍﻮﺘﻤﻟﺍ ﺮﺟﺎﺘﻟﺍ ﺎﻨﻓﺮﻋ ﻰﺘﺣ ﺖﻤﺼﺑ ﻖﻳﺩﺎﻨﺼﻟﺍ ﺎﻨﻌﺒﺘﺗ",
-            ".ﻼﻳﻮﻃ ﺮﻈﺘﻨﻳ ﻻ ﻉﻮﺠﻟﺍ ﻦﻜﻟ ،ﻥﻵﺍ ﺔﻘﻴﻘﺤﻟﺍ",
-        ],
+        text: "ﺗﺘﺒﻌﻨﺎ ﺍﻟﺼﻨﺎﺩﻳﻖ ﺑﺼﻤﺖ ﺣﺘﻰ ﻋﺮﻓﻨﺎ ﺍﻟﺘﺎﺟﺮ ﺍﻟﻤﺘﻮﺍﻃﺊ. ﻧﻌﺮﻑ ﺍﻟﺤﻘﻴﻘﺔ ﺍﻵﻥ، ﻟﻜﻦ ﺍﻟﺠﻮﻉ ﻻ ﻳﻨﺘﻈﺮ ﻃﻮﻳﻼ.",
     }, // j_s7b_2
     JournalDef {
         header: "ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ : 08 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺐﻀﻏ .ﻊﻃﺎﻘﻟﺍ ﻞﻴﻟﺪﻟﺍ ﺎﻧﺮﻈﺘﻧﺍﻭ ﻦﻳﺪﻫﺎﺷ ﺭﻮﻀﺤﺑ ﺔﻛﺮﺣ ﻞﻛ ﺎﻧﻭﺩ",
-            ".ﺔﻜﺳﺎﻤﺘﻣ ﺎﻨﻗﺍﺭﻭﺃ ﻦﻜﻟ ،ﺀﻂﺒﻟﺍ ﻦﻣ ﻝﺎﻤﻛ",
-        ],
+        text: "ﺩﻭﻧﺎ ﻛﻞ ﺣﺮﻛﺔ ﺑﺤﻀﻮﺭ ﺷﺎﻫﺪﻳﻦ ﻭﺍﻧﺘﻈﺮﻧﺎ ﺍﻟﺪﻟﻴﻞ ﺍﻟﻘﺎﻃﻊ. ﻏﻀﺐ ﻛﻤﺎﻝ ﻣﻦ ﺍﻟﺒﻂﺀ، ﻟﻜﻦ ﺃﻭﺭﺍﻗﻨﺎ ﻣﺘﻤﺎﺳﻜﺔ.",
     }, // j_s7b_3
     JournalDef {
         header: "ﺔﻄﺤﻤﻟﺍ ﺓﺩﺎﻴﻋ : 15 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻯﺮﺧﺃ ﺮﺳﺃ ﺖﻜﺑ .ﻻﻭﺃ ﻦﺴﻟﺍ ﺭﺎﺒﻛﻭ ﻝﺎﻔﻃﻸﻟ ﻲﻗﺎﺒﻟﺍ ﺀﺍﻭﺪﻟﺍ ﺎﻨﺤﻨﻣ",
-            ".ﺓﺩﺎﻴﻌﻟﺍ ﻲﻓ ﺔﻠﻴﻟ ﺐﻌﺻﺃ ﺖﻧﺎﻛﻭ ،ﺖﻤﺼﺑ",
-        ],
+        text: "ﻣﻨﺤﻨﺎ ﺍﻟﺪﻭﺍﺀ ﺍﻟﺒﺎﻗﻲ ﻟﻸﻃﻔﺎﻝ ﻭﻛﺒﺎﺭ ﺍﻟﺴﻦ ﺃﻭﻻ. ﺑﻜﺖ ﺃﺳﺮ ﺃﺧﺮﻯ ﺑﺼﻤﺖ، ﻭﻛﺎﻧﺖ ﺃﺻﻌﺐ ﻟﻴﻠﺔ ﻓﻲ ﺍﻟﻌﻴﺎﺩﺓ.",
     }, // j_s13b_1
     JournalDef {
         header: "ﺔﻄﺤﻤﻟﺍ ﺓﺩﺎﻴﻋ : 15 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻦﻜﻟ ﻊﻴﻤﺠﻟﺍ ﺎﻨﻔﺼﻧﺃ .ﻰﺿﺮﻤﻟﺍ ﻊﻴﻤﺟ ﻦﻴﺑ ﻱﻭﺎﺴﺘﻟﺎﺑ ﺕﺎﻋﺮﺠﻟﺍ ﺎﻨﻤﺴﻗ",
-            ".ﺮﻄﺧﺃﻭ ﺄﻄﺑﺃ ﺕﺎﺑ ﺀﺎﻔﺸﻟﺍ",
-        ],
+        text: "ﻗﺴﻤﻨﺎ ﺍﻟﺠﺮﻋﺎﺕ ﺑﺎﻟﺘﺴﺎﻭﻱ ﺑﻴﻦ ﺟﻤﻴﻊ ﺍﻟﻤﺮﺿﻰ. ﺃﻧﺼﻔﻨﺎ ﺍﻟﺠﻤﻴﻊ ﻟﻜﻦ ﺍﻟﺸﻔﺎﺀ ﺑﺎﺕ ﺃﺑﻄﺄ ﻭﺃﺧﻄﺮ.",
     }, // j_s13b_2
     JournalDef {
         header: "ﺔﻄﺤﻤﻟﺍ ﺓﺩﺎﻴﻋ : 15 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺎﻧﺬﻘﻧﺃ .ﺔﻄﺤﻤﻟﺍ ﻒﻗﻮﺘﺗ ﻻ ﻲﻛ ﻞﻴﻐﺸﺘﻟﺍ ﻝﺎﻤﻌﻟ ﻞﻣﺎﻜﻟﺍ ﺀﺍﻭﺪﻟﺍ ﺎﻨﺼﺼﺧ",
-            ".ﺔﻴﻘﺒﻟﺍ ﻰﻠﻋ ﺎﻨﺑﻮﻠﻗ ﺖﻤﻟﺄﺗﻭ ،ﻞﻤﻌﻟﺍ",
-        ],
+        text: "ﺧﺼﺼﻨﺎ ﺍﻟﺪﻭﺍﺀ ﺍﻟﻜﺎﻣﻞ ﻟﻌﻤﺎﻝ ﺍﻟﺘﺸﻐﻴﻞ ﻛﻲ ﻻ ﺗﺘﻮﻗﻒ ﺍﻟﻤﺤﻄﺔ. ﺃﻧﻘﺬﻧﺎ ﺍﻟﻌﻤﻞ، ﻭﺗﺄﻟﻤﺖ ﻗﻠﻮﺑﻨﺎ ﻋﻠﻰ ﺍﻟﺒﻘﻴﺔ.",
     }, // j_s13b_3
     JournalDef {
         header: "ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ : 16 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "،ﺥﺍﺮﺼﻟﺍ ﺾﻔﺨﻧﺍ .ﻢﻬﻌﻣ ﺎﻧﺭﻭﺎﺤﺗﻭ ﻝﺎﻤﻌﻟﺍ ﻡﺎﻣﺃ ﺩﻮﻗﻮﻟﺍ ﺮﺗﺎﻓﺩ ﺎﻨﺤﺘﻓ",
-            ".ﺾﻳﺮﺤﺘﻟﺍ ﺔﻗﺭﻭ ﺭﻮﺼﻨﻣﻭ ﻝﺎﻤﻛ ﺪﻘﻓﻭ",
-        ],
+        text: "ﻓﺘﺤﻨﺎ ﺩﻓﺎﺗﺮ ﺍﻟﻮﻗﻮﺩ ﺃﻣﺎﻡ ﺍﻟﻌﻤﺎﻝ ﻭﺗﺤﺎﻭﺭﻧﺎ ﻣﻌﻬﻢ. ﺍﻧﺨﻔﺾ ﺍﻟﺼﺮﺍﺥ، ﻭﻓﻘﺪ ﻛﻤﺎﻝ ﻭﻣﻨﺼﻮﺭ ﻭﺭﻗﺔ ﺍﻟﺘﺤﺮﻳﺾ.",
     }, // j_s14b_1
     JournalDef {
         header: "ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ : 16 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "،ﺔﺣﺎﺴﻟﺍ ﺕﺃﺪﻫ .ﻡﺎﻈﻨﻟﺍ ﻆﻔﺤﻟ ﺔﺷﺭﻮﻟﺍ ﺏﺎﺑ ﺎﻨﻘﻠﻏﺃﻭ ﺎﺘﻗﺆﻣ ﺍﺮﻈﺣ ﺎﻨﻠﻋﺃ",
-            ".ﻱﺪﻳ ﻲﻓ ﻞﻔﻘﻟﺍ ﻞﻘﺜﺑ ﺕﺮﻌﺷ ﻲﻨﻨﻜﻟ",
-        ],
+        text: "ﺃﻋﻠﻨﺎ ﺣﻈﺮﺍ ﻣﺆﻗﺘﺎ ﻭﺃﻏﻠﻘﻨﺎ ﺑﺎﺏ ﺍﻟﻮﺭﺷﺔ ﻟﺤﻔﻆ ﺍﻟﻨﻈﺎﻡ. ﻫﺪﺃﺕ ﺍﻟﺴﺎﺣﺔ، ﻟﻜﻨﻨﻲ ﺷﻌﺮﺕ ﺑﺜﻘﻞ ﺍﻟﻘﻔﻞ ﻓﻲ ﻳﺪﻱ.",
     }, // j_s14b_2
     JournalDef {
         header: "ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ : 16 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻡﺎﻣﺃ ﺎﻜﺒﺗﺭﺍ .ﺎﻤﻫﺪﺣﻭ ﻝﺎﻤﻌﻟﺍ ﺐﻀﻏ ﻥﺎﻬﺟﺍﻮﻳ ﺭﻮﺼﻨﻣﻭ ﻝﺎﻤﻛ ﺖﻛﺮﺗ",
-            ".ﺮﺠﻔﻨﺗ ﺕﺩﺎﻛ ﻰﺿﻮﻔﻟﺍ ﻦﻜﻟ ،ﺔﻠﺌﺳﻷﺍ",
-        ],
+        text: "ﺗﺮﻛﺖ ﻛﻤﺎﻝ ﻭﻣﻨﺼﻮﺭ ﻳﻮﺍﺟﻬﺎﻥ ﻏﻀﺐ ﺍﻟﻌﻤﺎﻝ ﻭﺣﺪﻫﻤﺎ. ﺍﺭﺗﺒﻜﺎ ﺃﻣﺎﻡ ﺍﻷﺳﺌﻠﺔ، ﻟﻜﻦ ﺍﻟﻔﻮﺿﻰ ﻛﺎﺩﺕ ﺗﻨﻔﺠﺮ.",
     }, // j_s14b_3
     JournalDef {
         header: "ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ : 19 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﺖﻴﻘﺑ .ﺀﻲﺷ ﻞﻜﺑ ﻑﺮﺘﻋﺎﻓ ﻪﻔﻴﻗﻮﺗ ﺪﻌﺑ ﻖﻓﺮﺑ ﻞﻋﺎﻔﻟﺍ ﺎﻨﺑﻮﺠﺘﺳﺍ",
-            ".ﻯﺫﺄﺑ ﺪﺣﺃ ﺐﺼﻳ ﻢﻟﻭ ﺔﻤﻴﻠﺳ ﻕﺍﺭﻭﻷﺍ",
-        ],
+        text: "ﺍﺳﺘﺠﻮﺑﻨﺎ ﺍﻟﻔﺎﻋﻞ ﺑﺮﻓﻖ ﺑﻌﺪ ﺗﻮﻗﻴﻔﻪ ﻓﺎﻋﺘﺮﻑ ﺑﻜﻞ ﺷﻲﺀ. ﺑﻘﻴﺖ ﺍﻷﻭﺭﺍﻕ ﺳﻠﻴﻤﺔ ﻭﻟﻢ ﻳﺼﺐ ﺃﺣﺪ ﺑﺄﺫﻯ.",
     }, // j_s16b_1
     JournalDef {
         header: "ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ : 19 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻦﻜﻟ ،ﻦﻣﻷﺍ ﺎﻨﻤﻜﺣﺃ .ﺮﺧﺁ ﺐﻳﺮﺨﺗ ﻱﺃ ﻉﺩﺮﻟ ﻝﺎﻤﻌﻟﺍ ﻡﺎﻣﺃ ﺎﻨﻠﻋ ﻩﺎﻨﻔﻗﻭﺃ",
-            ".ﺔﻘﺜﻟﺍ ﻞﺤﻣ ﻞﺣ ﻑﻮﺨﻟﺍ",
-        ],
+        text: "ﺃﻭﻗﻔﻨﺎﻩ ﻋﻠﻨﺎ ﺃﻣﺎﻡ ﺍﻟﻌﻤﺎﻝ ﻟﺮﺩﻉ ﺃﻱ ﺗﺨﺮﻳﺐ ﺁﺧﺮ. ﺃﺣﻜﻤﻨﺎ ﺍﻷﻣﻦ، ﻟﻜﻦ ﺍﻟﺨﻮﻑ ﺣﻞ ﻣﺤﻞ ﺍﻟﺜﻘﺔ.",
     }, // j_s16b_2
     JournalDef {
         header: "ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ : 19 ﻡﻮﻴﻟﺍ",
-        lines: &[
-            "ﻲﻨﻨﻜﻟ ،ﻖﻳﺮﺤﻟﺍ ﺎﻨﻄﺒﺣﺃ .ﻢﺘﺳﺭ ﻰﻠﻋ ﻂﻐﺿ ﺔﻗﺭﻮﻛ ﻪﻓﺍﺮﺘﻋﺎﺑ ﺎﻨﻈﻔﺘﺣﺍ",
-            ".ﺕﺎﻘﻔﺼﻟﺍ ﺏﻮﻠﺳﻷ ﺕﺪﻋ",
-        ],
+        text: "ﺍﺣﺘﻔﻈﻨﺎ ﺑﺎﻋﺘﺮﺍﻓﻪ ﻛﻮﺭﻗﺔ ﺿﻐﻂ ﻋﻠﻰ ﺭﺳﺘﻢ. ﺃﺣﺒﻄﻨﺎ ﺍﻟﺤﺮﻳﻖ، ﻟﻜﻨﻨﻲ ﻋﺪﺕ ﻷﺳﻠﻮﺏ ﺍﻟﺼﻔﻘﺎﺕ.",
     }, // j_s16b_3
 ];
 
@@ -1292,7 +2198,7 @@ pub struct BeatDef {
     pub portrait: &'static str,
     pub expr: u8,
     pub variant: &'static str,
-    pub lines: &'static [&'static str],
+    pub text: &'static str,
 }
 pub struct SceneAltDef {
     pub title: &'static str,
@@ -1320,88 +2226,56 @@ pub static S01_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻱﺩﺍﻭ ﺔﻄﺤﻣ ﻊﻘﺗ ﺀﺍﺮﺤﺼﻟﺍ ﺐﻠﻗ ﻲﻓ .1966 ﻒﻳﺮﺧ",
-            "ﻯﺮﺠﻣ ﻕﻮﻓ ﺪﻴﺣﻭ ﻱﺪﻳﺪﺣ ﺮﺴﺟ ﻢﻟﺎﻌﻟﺎﺑ ﺎﻬﻄﺑﺮﻳ ،ﺢﻠﻤﻟﺍ",
-            ".ﻞﻴﺴﻟﺍ",
-        ],
+        text: "ﺧﺮﻳﻒ 1966. ﻓﻲ ﻗﻠﺐ ﺍﻟﺼﺤﺮﺍﺀ ﺗﻘﻊ ﻣﺤﻄﺔ ﻭﺍﺩﻱ ﺍﻟﻤﻠﺢ، ﻳﺮﺑﻄﻬﺎ ﺑﺎﻟﻌﺎﻟﻢ ﺟﺴﺮ ﺣﺪﻳﺪﻱ ﻭﺣﻴﺪ ﻓﻮﻕ ﻣﺠﺮﻯ ﺍﻟﺴﻴﻞ.",
     },
     BeatDef {
         speaker: "yusuf",
         portrait: "yusuf",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻲﻣﻮﻜﺣ ﻒﻇﻮﻣ ،ﺎﻣﺎﻋ ﻥﻭﺮﺸﻋﻭ ﺔﻌﺴﺗ ،ﻒﺳﻮﻳ ﻲﻤﺳﺍ",
-            "ﺪﻌﺑ ﻲﻟ ﺎﺑﺎﻘﻋ ﺀﻭﺪﻬﺑ ﺎﻨﻫ ﻰﻟﺇ ﺖﻠﻘﻧ .ﺓﺮﻫﺎﻘﻟﺍ ﻦﻣ ﻱﺩﺎﻋ",
-            ".ﻖﺑﺎﺴﻟﺍ ﻱﺮﻳﺪﻣ ﻊﻣ ﻑﻼﺧ",
-        ],
+        text: "ﺍﺳﻤﻲ ﻳﻮﺳﻒ، ﺗﺴﻌﺔ ﻭﻋﺸﺮﻭﻥ ﻋﺎﻣﺎ، ﻣﻮﻇﻒ ﺣﻜﻮﻣﻲ ﻋﺎﺩﻱ ﻣﻦ ﺍﻟﻘﺎﻫﺮﺓ. ﻧﻘﻠﺖ ﺇﻟﻰ ﻫﻨﺎ ﺑﻬﺪﻭﺀ ﻋﻘﺎﺑﺎ ﻟﻲ ﺑﻌﺪ ﺧﻼﻑ ﻣﻊ ﻣﺪﻳﺮﻱ ﺍﻟﺴﺎﺑﻖ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 2,
         variant: "any",
-        lines: &[
-            "ﻱﺩﺍﻮﻟﺍ ﻒﻴﻨﻋ ﻞﻴﺳ ﺏﺮﻀﻳ ،ﻲﻟﻮﺻﻮﻟ ﺔﻠﻴﻟ ﻝﻭﺃ ﻲﻓ",
-            "ﻙﻼﺳﺃ ﻊﻄﻘﻨﺗﻭ ،ﺪﻴﺣﻮﻟﺍ ﻱﺪﻳﺪﺤﻟﺍ ﺮﺴﺠﻟﺍ ﺮﻣﺪﻳﻭ",
-            ".ﻑﺍﺮﻐﻠﺘﻟﺍ",
-        ],
+        text: "ﻓﻲ ﺃﻭﻝ ﻟﻴﻠﺔ ﻟﻮﺻﻮﻟﻲ، ﻳﻀﺮﺏ ﺳﻴﻞ ﻋﻨﻴﻒ ﺍﻟﻮﺍﺩﻱ ﻭﻳﺪﻣﺮ ﺍﻟﺠﺴﺮ ﺍﻟﺤﺪﻳﺪﻱ ﺍﻟﻮﺣﻴﺪ، ﻭﺗﻨﻘﻄﻊ ﺃﺳﻼﻙ ﺍﻟﺘﻠﻐﺮﺍﻑ.",
     },
     BeatDef {
         speaker: "salem",
         portrait: "salem",
         expr: 2,
         variant: "any",
-        lines: &[
-            "ﺎﻨﻫ ﺎﺼﺨﺷ ﻥﻮﺘﺳ ﻦﺤﻧ !ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﺮﺴﺠﻟﺍ ﺭﺎﻬﻧﺍ",
-            "ﺭﺎﻄﻗ ﻞﺼﻳ ﻦﻟﻭ ،ﺪﻳﺮﺑﻭ ﺓﺩﺎﻴﻋﻭ ﺮﺳﺃﻭ ﻝﺎﻤﻋ ﻦﻴﺑ",
-            ".ﺮﺴﺠﻟﺍ ﻢﻣﺮﻳ ﻰﺘﺣ ﻊﻴﺑﺎﺳﺃ ﻞﺒﻗ ﺡﻼﺻﻹﺍ",
-        ],
+        text: "ﺍﻧﻬﺎﺭ ﺍﻟﺠﺴﺮ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ! ﻧﺤﻦ ﺳﺘﻮﻥ ﺷﺨﺼﺎ ﻫﻨﺎ ﺑﻴﻦ ﻋﻤﺎﻝ ﻭﺃﺳﺮ ﻭﻋﻴﺎﺩﺓ ﻭﺑﺮﻳﺪ، ﻭﻟﻦ ﻳﺼﻞ ﻗﻄﺎﺭ ﺍﻹﺻﻼﺡ ﻗﺒﻞ ﺃﺳﺎﺑﻴﻊ ﺣﺘﻰ ﻳﺮﻣﻢ ﺍﻟﺠﺴﺮ.",
     },
     BeatDef {
         speaker: "rustum",
         portrait: "rustum",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻥﺰﺨﻤﻟﺍ ﻲﻓ ﺔﻧﻭﺆﻤﻟﺍ .ﺱﺎﻨﻟﺍ ﻒﺨﺗ ﻻﻭ ﻢﻟﺎﺳ ﺎﻳ ﺃﺪﻫﺍ",
-            "ﺎﻳ ﺀﻭﺪﻬﺑ ﻞﻤﻌﻟﺍ ﺐﺗﺮﻧ ﺍﺪﻏﻭ ،ﻲﻓﺍﺮﺷﺇ ﺖﺤﺗﻭ ﻱﺪﻨﻋ",
-            ".ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ",
-        ],
+        text: "ﺍﻫﺪﺃ ﻳﺎ ﺳﺎﻟﻢ ﻭﻻ ﺗﺨﻒ ﺍﻟﻨﺎﺱ. ﺍﻟﻤﺆﻭﻧﺔ ﻓﻲ ﺍﻟﻤﺨﺰﻥ ﻋﻨﺪﻱ ﻭﺗﺤﺖ ﺇﺷﺮﺍﻓﻲ، ﻭﻏﺪﺍ ﻧﺮﺗﺐ ﺍﻟﻌﻤﻞ ﺑﻬﺪﻭﺀ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ.",
     },
     BeatDef {
         speaker: "kamal",
         portrait: "kamal",
         expr: 1,
         variant: "any",
-        lines: &[
-            "ﺓﺩﺎﻴﻌﻟﺍﻭ ،ﺭﻮﻣﺄﻣ ﺎﻳ ﻚﺒﻴﺟ ﻲﻓ ﺡﺎﺘﻔﻤﻟﺍﻭ ﻖﻠﻐﻣ ﻥﺰﺨﻤﻟﺍ",
-            "ﻯﺮﻨﻟ ﻒﺳﻮﻳ ﺎﻳ ﻲﻌﻣ ﻝﺎﻌﺗ !ﻊﻴﺑﺎﺳﺃ ﺔﺛﻼﺜﻟ ﻑﺎﻛ ﺀﺍﻭﺩ ﻼﺑ",
-            ".ﺔﻠﻴﻠﻟﺍ ﻥﺰﺨﻤﻟﺍ ﻲﻓ ﺎﻣ",
-        ],
+        text: "ﺍﻟﻤﺨﺰﻥ ﻣﻐﻠﻖ ﻭﺍﻟﻤﻔﺘﺎﺡ ﻓﻲ ﺟﻴﺒﻚ ﻳﺎ ﻣﺄﻣﻮﺭ، ﻭﺍﻟﻌﻴﺎﺩﺓ ﺑﻼ ﺩﻭﺍﺀ ﻛﺎﻑ ﻟﺜﻼﺛﺔ ﺃﺳﺎﺑﻴﻊ! ﺗﻌﺎﻝ ﻣﻌﻲ ﻳﺎ ﻳﻮﺳﻒ ﻟﻨﺮﻯ ﻣﺎ ﻓﻲ ﺍﻟﻤﺨﺰﻥ ﺍﻟﻠﻴﻠﺔ.",
     },
     BeatDef {
         speaker: "mansour",
         portrait: "mansour",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻰﻟﺇ ﻝﺎﻌﺗ .ﻒﺳﻮﻳ ﺎﻳ ﺮﻄﻤﻟﺍ ﺖﺤﺗ ﺥﺍﺮﺼﻟﺍ ﻦﻣ ﻚﻋﺩ",
-            "ﻝﻭﺃ ﻲﻓ ﺀﻭﺪﻬﻟﺍ ؛ﺢﺋﺍﻮﻠﻟﺍ ﺔﻌﺟﺍﺮﻣﻭ ﻱﺎﺷ ﺏﻮﻜﻟ ﻲﺒﺘﻜﻣ",
-            ".ﺀﻲﺷ ﻞﻛ ﻦﻣ ﻢﻫﺃ ﺔﻠﻴﻟ",
-        ],
+        text: "ﺩﻋﻚ ﻣﻦ ﺍﻟﺼﺮﺍﺥ ﺗﺤﺖ ﺍﻟﻤﻄﺮ ﻳﺎ ﻳﻮﺳﻒ. ﺗﻌﺎﻝ ﺇﻟﻰ ﻣﻜﺘﺒﻲ ﻟﻜﻮﺏ ﺷﺎﻱ ﻭﻣﺮﺍﺟﻌﺔ ﺍﻟﻠﻮﺍﺋﺢ؛ ﺍﻟﻬﺪﻭﺀ ﻓﻲ ﺃﻭﻝ ﻟﻴﻠﺔ ﺃﻫﻢ ﻣﻦ ﻛﻞ ﺷﻲﺀ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺪﻨﻋ ﺮﻈﺘﻨﻳ ﻝﺎﻤﻛ .ﻢﻠﻈﻤﻟﺍ ﻒﻴﺻﺮﻟﺍ ﻕﻮﻓ ﺮﻄﻤﻟﺍ ﺪﺘﺸﻳ",
-            "ﻊﻓﺮﻳ ﻢﻟﺎﺳﻭ ،ﻪﺒﺘﻜﻣ ﻰﻟﺇ ﺮﻴﺸﻳ ﺭﻮﺼﻨﻣﻭ ،ﻥﺰﺨﻤﻟﺍ ﺏﺎﺑ",
-            ".ﻝﺎﻤﻌﻟﺍ ﺕﻮﻴﺑ ﻮﺤﻧ ﻪﺳﻮﻧﺎﻓ",
-        ],
+        text: "ﻳﺸﺘﺪ ﺍﻟﻤﻄﺮ ﻓﻮﻕ ﺍﻟﺮﺻﻴﻒ ﺍﻟﻤﻈﻠﻢ. ﻛﻤﺎﻝ ﻳﻨﺘﻈﺮ ﻋﻨﺪ ﺑﺎﺏ ﺍﻟﻤﺨﺰﻥ، ﻭﻣﻨﺼﻮﺭ ﻳﺸﻴﺮ ﺇﻟﻰ ﻣﻜﺘﺒﻪ، ﻭﺳﺎﻟﻢ ﻳﺮﻓﻊ ﻓﺎﻧﻮﺳﻪ ﻧﺤﻮ ﺑﻴﻮﺕ ﺍﻟﻌﻤﺎﻝ.",
     },
 ];
 pub static S01_CHOICES: &[ChoiceDef] = &[
@@ -1467,77 +2341,49 @@ pub static S02_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "prev_1",
-        lines: &[
-            ".ﻝﺎﻤﻛ ﻊﻣ ﺲﻣﺃ ﻲﻓﻮﻗﻭ ﺪﻌﺑ ﺎﺣﺎﺒﺻ ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ ﻞﺧﺩﺃ",
-            "ﻦﻣ ﻲﺑﺎﺑ ﺐﻗﺍﺮﻳ ﻪﺳﺭﺎﺣﻭ ،ﺔﻴﺤﺘﻟﺍ ﻲﻠﻋ ﻢﺘﺳﺭ ﻖﻠﻳ ﻢﻟ",
-            ".ﺀﺎﻨﻔﻟﺍ",
-        ],
+        text: "ﺃﺩﺧﻞ ﻣﻜﺘﺐ ﺍﻟﺠﺮﺩ ﺻﺒﺎﺣﺎ ﺑﻌﺪ ﻭﻗﻮﻓﻲ ﺃﻣﺲ ﻣﻊ ﻛﻤﺎﻝ. ﻟﻢ ﻳﻠﻖ ﺭﺳﺘﻢ ﻋﻠﻲ ﺍﻟﺘﺤﻴﺔ، ﻭﺣﺎﺭﺳﻪ ﻳﺮﺍﻗﺐ ﺑﺎﺑﻲ ﻣﻦ ﺍﻟﻔﻨﺎﺀ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_2",
-        lines: &[
-            "ﻲﺑ ﺮﻣ .ﺭﻮﺼﻨﻣ ﻊﻣ ﻱﺎﺸﻟﺍ ﺓﺮﻬﺳ ﺪﻌﺑ ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ ﻞﺧﺩﺃ",
-            "ﻒﺻ ﻲﻓ ﻲﻨﺒﺴﺣ ﻪﻧﺄﻛ ﺓﺩﺭﺎﺑ ﺓﺮﻈﻨﺑ ﺮﻤﻤﻟﺍ ﻲﻓ ﻝﺎﻤﻛ",
-            ".ﺐﺗﺎﻜﻤﻟﺍ",
-        ],
+        text: "ﺃﺩﺧﻞ ﻣﻜﺘﺐ ﺍﻟﺠﺮﺩ ﺑﻌﺪ ﺳﻬﺮﺓ ﺍﻟﺸﺎﻱ ﻣﻊ ﻣﻨﺼﻮﺭ. ﻣﺮ ﺑﻲ ﻛﻤﺎﻝ ﻓﻲ ﺍﻟﻤﻤﺮ ﺑﻨﻈﺮﺓ ﺑﺎﺭﺩﺓ ﻛﺄﻧﻪ ﺣﺴﺒﻨﻲ ﻓﻲ ﺻﻒ ﺍﻟﻤﻜﺎﺗﺐ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_0",
-        lines: &[
-            ".ﻢﻟﺎﺳ ﻊﻣ ﺲﻣﺃ ﺬﻨﻣ ﻲﺋﺍﺬﺣ ﻰﻠﻋ ﺕﻮﻴﺒﻟﺍ ﻦﻴﻃ ﻝﺍﺯ ﺎﻣ",
-            "ﻢﻫﺪﻨﻋ ﺰﺒﺨﻟﺍﻭ ﺔﻠﻠﺒﻣ ﺽﺭﺃ ﻰﻠﻋ ﻡﺎﻨﺗ ﻝﺎﻤﻌﻟﺍ ﺮﺳﺃ ﺖﻳﺃﺭ",
-            ".ﻞﻴﻠﻗ",
-        ],
+        text: "ﻣﺎ ﺯﺍﻝ ﻃﻴﻦ ﺍﻟﺒﻴﻮﺕ ﻋﻠﻰ ﺣﺬﺍﺋﻲ ﻣﻨﺬ ﺃﻣﺲ ﻣﻊ ﺳﺎﻟﻢ. ﺭﺃﻳﺖ ﺃﺳﺮ ﺍﻟﻌﻤﺎﻝ ﺗﻨﺎﻡ ﻋﻠﻰ ﺃﺭﺽ ﻣﺒﻠﻠﺔ ﻭﺍﻟﺨﺒﺰ ﻋﻨﺪﻫﻢ ﻗﻠﻴﻞ.",
     },
     BeatDef {
         speaker: "salem",
         portrait: "salem",
         expr: 2,
         variant: "any",
-        lines: &[
-            "ﺮﺴﺠﻟﺍ .ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﻱﺩﺍﻮﻟﺍ ﻦﻳﺎﻌﻳ ﻼﻣﺎﻋ ﺖﻠﺳﺭﺃ",
-            ".ﺭﺎﻄﻘﻟﺍ ﺩﻮﻌﻳ ﻰﺘﺣ ﺎﻣﻮﻳ ﻦﻳﺮﺸﻋﻭ ﺪﺣﺍﻭ ﻮﺤﻧ ﺝﺎﺘﺤﻳ",
-        ],
+        text: "ﺃﺭﺳﻠﺖ ﻋﺎﻣﻼ ﻳﻌﺎﻳﻦ ﺍﻟﻮﺍﺩﻱ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ. ﺍﻟﺠﺴﺮ ﻳﺤﺘﺎﺝ ﻧﺤﻮ ﻭﺍﺣﺪ ﻭﻋﺸﺮﻳﻦ ﻳﻮﻣﺎ ﺣﺘﻰ ﻳﻌﻮﺩ ﺍﻟﻘﻄﺎﺭ.",
     },
     BeatDef {
         speaker: "yusuf",
         portrait: "yusuf",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻲﻠﻌﻔﻟﺍ ﺩﺮﺠﻟﺍ ﻊﻣ ﺔﻴﻤﺳﺮﻟﺍ ﺪﻳﺭﻮﺘﻟﺍ ﺕﻻﺎﺼﻳﺇ ﻊﺟﺍﺭﺃ",
-            ".ﻕﺭﺎﻔﻟﺍ ﻲﻔﺨﻴﻟ ﻢﺘﺳﺭ ﻞﻬﻤﻳ ﻢﻟ ﺊﺟﺎﻔﻤﻟﺍ ﻞﻴﺴﻟﺍ ؛ﻥﺰﺨﻤﻠﻟ",
-            "ﺔﻋﺮﺴﻣ ﺏﺎﺴﺣ ﺔﻗﺭﻭ ﺪﺟﺃ ﻲﻤﺳﺮﻟﺍ ﺮﺘﻓﺪﻟﺍ ﻒﻠﺧﻭ",
-            ".ﻪﻄﺨﺑ",
-        ],
+        text: "ﺃﺭﺍﺟﻊ ﺇﻳﺼﺎﻻﺕ ﺍﻟﺘﻮﺭﻳﺪ ﺍﻟﺮﺳﻤﻴﺔ ﻣﻊ ﺍﻟﺠﺮﺩ ﺍﻟﻔﻌﻠﻲ ﻟﻠﻤﺨﺰﻥ؛ ﺍﻟﺴﻴﻞ ﺍﻟﻤﻔﺎﺟﺊ ﻟﻢ ﻳﻤﻬﻞ ﺭﺳﺘﻢ ﻟﻴﺨﻔﻲ ﺍﻟﻔﺎﺭﻕ. ﻭﺧﻠﻒ ﺍﻟﺪﻓﺘﺮ ﺍﻟﺮﺳﻤﻲ ﺃﺟﺪ ﻭﺭﻗﺔ ﺣﺴﺎﺏ ﻣﺴﺮﻋﺔ ﺑﺨﻄﻪ.",
     },
     BeatDef {
         speaker: "yusuf",
         portrait: "yusuf",
         expr: 1,
         variant: "any",
-        lines: &[
-            "ﻖﻳﺩﺎﻨﺻﻭ ﻖﻴﻗﺪﻟﺍ ﺔﻟﻮﺟﺃ ﺕﺍﺮﺸﻋ :ﺎﻣﺎﻤﺗ ﺔﺤﺿﺍﻭ ﻡﺎﻗﺭﻷﺍ",
-            "ﺓﺪﻬﻌﺑ ﺓﺩﻮﺟﻮﻣ ﺮﻴﻏﻭ ﻕﺭﻮﻟﺎﺑ ﺔﺘﺒﺜﻣ ﻰﻤﺤﻟﺍ ﺀﺍﻭﺩ",
-            ".ﻉﻮﺒﺳﺃ ﻞﻛ ﻝﺎﻤﻌﻟﺍ ﺺﺼﺣ ﺺﻘﻨﺗ ﺎﻤﻨﻴﺑ ،ﻊﻳﺯﻮﺘﻟﺍ",
-        ],
+        text: "ﺍﻷﺭﻗﺎﻡ ﻭﺍﺿﺤﺔ ﺗﻤﺎﻣﺎ: ﻋﺸﺮﺍﺕ ﺃﺟﻮﻟﺔ ﺍﻟﺪﻗﻴﻖ ﻭﺻﻨﺎﺩﻳﻖ ﺩﻭﺍﺀ ﺍﻟﺤﻤﻰ ﻣﺜﺒﺘﺔ ﺑﺎﻟﻮﺭﻕ ﻭﻏﻴﺮ ﻣﻮﺟﻮﺩﺓ ﺑﻌﻬﺪﺓ ﺍﻟﺘﻮﺯﻳﻊ، ﺑﻴﻨﻤﺎ ﺗﻨﻘﺺ ﺣﺼﺺ ﺍﻟﻌﻤﺎﻝ ﻛﻞ ﺃﺳﺒﻮﻉ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺏﺎﺑ .ﻲﺟﺭﺎﺨﻟﺍ ﺮﻤﻤﻟﺍ ﻲﻓ ﻢﺘﺳﺭ ﺱﺭﺎﺣ ﺕﺍﻮﻄﺧ ﻮﻠﻌﺗ",
-            "ﺎﻣ ﻲﻤﺳﺮﻟﺍ ﺮﺘﻓﺪﻟﺍﻭ ﺏﺎﺴﺤﻟﺍ ﺔﻗﺭﻭﻭ ،ﻞﻔﻗ ﻼﺑ ﺐﺘﻜﻤﻟﺍ",
-            ".ﻲﻣﺎﻣﺃ ﻦﻴﺣﻮﺘﻔﻣ ﻻﺍﺯ",
-        ],
+        text: "ﺗﻌﻠﻮ ﺧﻄﻮﺍﺕ ﺣﺎﺭﺱ ﺭﺳﺘﻢ ﻓﻲ ﺍﻟﻤﻤﺮ ﺍﻟﺨﺎﺭﺟﻲ. ﺑﺎﺏ ﺍﻟﻤﻜﺘﺐ ﺑﻼ ﻗﻔﻞ، ﻭﻭﺭﻗﺔ ﺍﻟﺤﺴﺎﺏ ﻭﺍﻟﺪﻓﺘﺮ ﺍﻟﺮﺳﻤﻲ ﻣﺎ ﺯﺍﻻ ﻣﻔﺘﻮﺣﻴﻦ ﺃﻣﺎﻣﻲ.",
     },
 ];
 pub static S02_CHOICES: &[ChoiceDef] = &[
@@ -1603,68 +2449,42 @@ pub static S03_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "prev_2",
-        lines: &[
-            ".ﻲﺘﺒﻴﻘﺣ ﻉﺎﻗ ﻲﻓ ﺄﺒﺨﻣ ﻝﺍﺯ ﺎﻣ ﻱﺮﺴﻟﺍ ﻥﺰﺨﻤﻟﺍ ﺮﺘﻓﺩ",
-            "ﻢﻟ ﻪﻧﺃ ﺪﻛﺄﺗﻷ ﺎﻬﻠﻔﻗ ﺖﺴﺴﺤﺗ ﺮﻤﻤﻟﺍ ﻲﻓ ﺖﻴﺸﻣ ﺎﻤﻠﻛ",
-            ".ﺲﻤﻳ",
-        ],
+        text: "ﺩﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ ﺍﻟﺴﺮﻱ ﻣﺎ ﺯﺍﻝ ﻣﺨﺒﺄ ﻓﻲ ﻗﺎﻉ ﺣﻘﻴﺒﺘﻲ. ﻛﻠﻤﺎ ﻣﺸﻴﺖ ﻓﻲ ﺍﻟﻤﻤﺮ ﺗﺤﺴﺴﺖ ﻗﻔﻠﻬﺎ ﻷﺗﺄﻛﺪ ﺃﻧﻪ ﻟﻢ ﻳﻤﺲ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_0",
-        lines: &[
-            "ﻮﻠﻌﻳ ﺲﻤﻬﻟﺍﻭ ،ﺲﻣﺃ ﻝﺎﻤﻛ ﺭﻮﺘﻛﺪﻠﻟ ﺮﺘﻓﺪﻟﺍ ﺖﻳﺭﺃ ﺬﻨﻣ",
-            "ﻥﺃ ﺮﻌﺷ ﻪﻧﺄﻛ ﺓﺭﺬﺣ ﻢﺘﺳﺭ ﺕﺍﺮﻈﻧ ﺕﺭﺎﺻ .ﺀﺎﻨﻔﻟﺍ ﻲﻓ",
-            ".ﻒﺸﻜﻧﺍ ﻩﺮﺳ",
-        ],
+        text: "ﻣﻨﺬ ﺃﺭﻳﺖ ﺍﻟﺪﻓﺘﺮ ﻟﻠﺪﻛﺘﻮﺭ ﻛﻤﺎﻝ ﺃﻣﺲ، ﻭﺍﻟﻬﻤﺲ ﻳﻌﻠﻮ ﻓﻲ ﺍﻟﻔﻨﺎﺀ. ﺻﺎﺭﺕ ﻧﻈﺮﺍﺕ ﺭﺳﺘﻢ ﺣﺬﺭﺓ ﻛﺄﻧﻪ ﺷﻌﺮ ﺃﻥ ﺳﺮﻩ ﺍﻧﻜﺸﻒ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_1",
-        lines: &[
-            "ﻒﻋﺎﺿ ،ﺲﻣﺃ ﺎﻴﻤﺳﺭ ﻥﺰﺨﻤﻟﺍ ﺺﻘﻧ ﺖﻠﺠﺳ ﻥﺃ ﺪﻌﺑ",
-            "ﻊﻗﻭﺃ ﻻ ﻲﻨﻧﺃ ﻙﺭﺩﺃ .ﺔﻧﻭﺆﻤﻟﺍ ﺏﺎﺑ ﻰﻠﻋ ﺔﺳﺍﺮﺤﻟﺍ ﻢﺘﺳﺭ",
-            ".ﺔﻌﺟﺍﺮﻣ ﻥﻭﺩ",
-        ],
+        text: "ﺑﻌﺪ ﺃﻥ ﺳﺠﻠﺖ ﻧﻘﺺ ﺍﻟﻤﺨﺰﻥ ﺭﺳﻤﻴﺎ ﺃﻣﺲ، ﺿﺎﻋﻒ ﺭﺳﺘﻢ ﺍﻟﺤﺮﺍﺳﺔ ﻋﻠﻰ ﺑﺎﺏ ﺍﻟﻤﺆﻭﻧﺔ. ﺃﺩﺭﻙ ﺃﻧﻨﻲ ﻻ ﺃﻭﻗﻊ ﺩﻭﻥ ﻣﺮﺍﺟﻌﺔ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻖﻠﻏﺃ ﻱﺬﻟﺍ ﺭﺩﺎﺼﻟﺍ ﺪﻳﺮﺒﻟﺍ ﺲﻴﻛ ؛ﻼﻴﻟ ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ ﻞﺧﺩﺃ",
-            "ﻡﺎﻣﺃ ﻒﻘﻳ ﺭﻮﺼﻨﻣ .ﺓﺪﻀﻨﻤﻟﺍ ﻰﻠﻋ ﻝﺍﺯ ﺎﻣ ﻞﻴﺴﻟﺍ ﻞﺒﻗ",
-            "ﻕﺭﺎﻃ ﻩﺭﺍﻮﺠﺑﻭ ،ﺎﻤﻬﻐﻤﺻ ﺔﺑﻮﻃﺮﻟﺍ ﺖﻜﻓ ﻦﻴﻓﻭﺮﻈﻣ",
-            ".ﺡﺎﺒﺼﻤﻟﺍ ﻞﻤﺤﻳ",
-        ],
+        text: "ﺃﺩﺧﻞ ﻏﺮﻓﺔ ﺍﻟﺒﺮﻳﺪ ﻟﻴﻼ؛ ﻛﻴﺲ ﺍﻟﺒﺮﻳﺪ ﺍﻟﺼﺎﺩﺭ ﺍﻟﺬﻱ ﺃﻏﻠﻖ ﻗﺒﻞ ﺍﻟﺴﻴﻞ ﻣﺎ ﺯﺍﻝ ﻋﻠﻰ ﺍﻟﻤﻨﻀﺪﺓ. ﻣﻨﺼﻮﺭ ﻳﻘﻒ ﺃﻣﺎﻡ ﻣﻈﺮﻭﻓﻴﻦ ﻓﻜﺖ ﺍﻟﺮﻃﻮﺑﺔ ﺻﻤﻐﻬﻤﺎ، ﻭﺑﺠﻮﺍﺭﻩ ﻃﺎﺭﻕ ﻳﺤﻤﻞ ﺍﻟﻤﺼﺒﺎﺡ.",
     },
     BeatDef {
         speaker: "mansour",
         portrait: "mansour",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺎﻳ ﻦﺤﻧ ﻻ ﻦﻴﻓﺮﻈﻟﺍ ﻎﻤﺻ ﺖﻜﻓ ﻲﺘﻟﺍ ﻲﻫ ﺔﺑﻮﻃﺮﻟﺍ",
-            "ﻲﻓ ﺏﻮﺒﺣ ﺮﺟﺎﺗ ﻰﻟﺇ ﻪﺟﻮﻣﻭ ﻢﺘﺳﺭ ﻂﺨﺑ ﻝﻭﻷﺍ .ﻒﺳﻮﻳ",
-            "ﻲﺼﺨﺷ ﻑﺮﻇ ﻲﻧﺎﺜﻟﺍﻭ ؛ﻖﻴﻗﺪﻟﺍ ﺮﺳ ﻪﻴﻓ ﺎﻤﺑﺭﻭ ،ﺔﻨﻳﺪﻤﻟﺍ",
-            ".ﺔﻄﺤﻤﻟﺍ ﺀﺎﺴﻧ ﻯﺪﺣﺇ ﻢﺳﺎﺑ",
-        ],
+        text: "ﺍﻟﺮﻃﻮﺑﺔ ﻫﻲ ﺍﻟﺘﻲ ﻓﻜﺖ ﺻﻤﻎ ﺍﻟﻈﺮﻓﻴﻦ ﻻ ﻧﺤﻦ ﻳﺎ ﻳﻮﺳﻒ. ﺍﻷﻭﻝ ﺑﺨﻂ ﺭﺳﺘﻢ ﻭﻣﻮﺟﻪ ﺇﻟﻰ ﺗﺎﺟﺮ ﺣﺒﻮﺏ ﻓﻲ ﺍﻟﻤﺪﻳﻨﺔ، ﻭﺭﺑﻤﺎ ﻓﻴﻪ ﺳﺮ ﺍﻟﺪﻗﻴﻖ؛ ﻭﺍﻟﺜﺎﻧﻲ ﻇﺮﻑ ﺷﺨﺼﻲ ﺑﺎﺳﻢ ﺇﺣﺪﻯ ﻧﺴﺎﺀ ﺍﻟﻤﺤﻄﺔ.",
     },
     BeatDef {
         speaker: "mansour",
         portrait: "mansour",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺎﻳ ﻪﺑ ﺭﺪﻐﻳ ﺮﺻﺎﺤﻣ ﻥﺎﻜﻣ ﻲﻓ ﺭﻭﺪﻳ ﺎﻣ ﻑﺮﻌﻳ ﻻ ﻦﻣ",
-            "ﻊﻤﺸﻟﺍﻭ ،ﻚﻣﺎﻣﺃ ﻎﻤﺼﻟﺍ ﺎﻛﻮﻜﻔﻣ ﻥﺎﻓﻭﺮﻈﻤﻟﺍ .ﻒﺳﻮﻳ",
-            ".ﺐﻗﺍﺮﻳ ﺖﻤﺼﺑ ﻒﻘﻳ ﻕﺭﺎﻃﻭ ،ﺰﻫﺎﺟ",
-        ],
+        text: "ﻣﻦ ﻻ ﻳﻌﺮﻑ ﻣﺎ ﻳﺪﻭﺭ ﻓﻲ ﻣﻜﺎﻥ ﻣﺤﺎﺻﺮ ﻳﻐﺪﺭ ﺑﻪ ﻳﺎ ﻳﻮﺳﻒ. ﺍﻟﻤﻈﺮﻭﻓﺎﻥ ﻣﻔﻜﻮﻛﺎ ﺍﻟﺼﻤﻎ ﺃﻣﺎﻣﻚ، ﻭﺍﻟﺸﻤﻊ ﺟﺎﻫﺰ، ﻭﻃﺎﺭﻕ ﻳﻘﻒ ﺑﺼﻤﺖ ﻳﺮﺍﻗﺐ.",
     },
 ];
 pub static S03_CHOICES: &[ChoiceDef] = &[
@@ -1730,76 +2550,49 @@ pub static S04_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "prev_1",
-        lines: &[
-            "ﺃﺮﻗﺃ ﺎﻧﺃﻭ ﺲﻣﺃ ﺔﺘﻣﺎﺼﻟﺍ ﻕﺭﺎﻃ ﺓﺮﻈﻧ ﺮﻛﺫﺃ ﺖﻟﺯ ﺎﻣ",
-            "ﺮﻤﻤﻟﺍ ﻦﻜﻟ ،ﺮﺟﺎﺘﻟﺍ ﻢﺳﺍ ﺖﻓﺮﻋ .ﺭﻮﺼﻨﻣ ﻊﻣ ﻦﻴﺘﻟﺎﺳﺮﻟﺍ",
-            ".ﺡﺎﺒﺼﻟﺍ ﺍﺬﻫ ﻖﻴﺿﺃ ﺍﺪﺑ",
-        ],
+        text: "ﻣﺎ ﺯﻟﺖ ﺃﺫﻛﺮ ﻧﻈﺮﺓ ﻃﺎﺭﻕ ﺍﻟﺼﺎﻣﺘﺔ ﺃﻣﺲ ﻭﺃﻧﺎ ﺃﻗﺮﺃ ﺍﻟﺮﺳﺎﻟﺘﻴﻦ ﻣﻊ ﻣﻨﺼﻮﺭ. ﻋﺮﻓﺖ ﺍﺳﻢ ﺍﻟﺘﺎﺟﺮ، ﻟﻜﻦ ﺍﻟﻤﻤﺮ ﺑﺪﺍ ﺃﺿﻴﻖ ﻫﺬﺍ ﺍﻟﺼﺒﺎﺡ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_2",
-        lines: &[
-            "ﻊﻴﺒﻳ ﻢﺘﺳﺭ ﻥﺃ ﺪﻛﺆﻳ ﺲﻣﺃ ﻪﺗﺃﺮﻗ ﻱﺬﻟﺍ ﺮﺟﺎﺘﻟﺍ ﻢﺳﺍ",
-            "ﺔﻟﺎﺳﺮﻟﺍ ﺪﻴﻋﺃ ﺎﻧﺃﻭ ﻱﺪﻳ ﺐﻗﺍﺮﻳ ﻕﺭﺎﻃ ﻞﻇﻭ ،ﺍﺮﺳ ﻖﻴﻗﺪﻟﺍ",
-            ".ﻯﺮﺧﻷﺍ",
-        ],
+        text: "ﺍﺳﻢ ﺍﻟﺘﺎﺟﺮ ﺍﻟﺬﻱ ﻗﺮﺃﺗﻪ ﺃﻣﺲ ﻳﺆﻛﺪ ﺃﻥ ﺭﺳﺘﻢ ﻳﺒﻴﻊ ﺍﻟﺪﻗﻴﻖ ﺳﺮﺍ، ﻭﻇﻞ ﻃﺎﺭﻕ ﻳﺮﺍﻗﺐ ﻳﺪﻱ ﻭﺃﻧﺎ ﺃﻋﻴﺪ ﺍﻟﺮﺳﺎﻟﺔ ﺍﻷﺧﺮﻯ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_0",
-        lines: &[
-            "ﺪﻳﺮﺒﻟﺍ ﻆﻔﺣ ﻪﻧﺃ ﺉﺩﺎﻫ ﺮﺨﻔﺑ ﺡﺎﺒﺼﻟﺍ ﺍﺬﻫ ﻕﺭﺎﻃ ﻲﻧﺮﺒﺧﺃ",
-            ".ﺓﺮﺧﺎﺳ ﺔﻣﺎﺴﺘﺑﺎﺑ ﺭﻮﺼﻨﻣ ﻰﻔﺘﻛﺍ ﺎﻤﻨﻴﺑ ،ﻪﺘﻤﻠﻋ ﺎﻤﻛ ﻪﻠﻛ",
-        ],
+        text: "ﺃﺧﺒﺮﻧﻲ ﻃﺎﺭﻕ ﻫﺬﺍ ﺍﻟﺼﺒﺎﺡ ﺑﻔﺨﺮ ﻫﺎﺩﺉ ﺃﻧﻪ ﺣﻔﻆ ﺍﻟﺒﺮﻳﺪ ﻛﻠﻪ ﻛﻤﺎ ﻋﻠﻤﺘﻪ، ﺑﻴﻨﻤﺎ ﺍﻛﺘﻔﻰ ﻣﻨﺼﻮﺭ ﺑﺎﺑﺘﺴﺎﻣﺔ ﺳﺎﺧﺮﺓ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺮﻴﻐﺼﻟﺍ ﺎﻬﻠﻔﻃ .ﻡﺃ ﺀﺎﻜﺑ ﺕﻮﺻ ﻰﻠﻋ ﺓﺩﺎﻴﻌﻟﺍ ﻰﻟﺇ ﻉﺮﺳﺃ",
-            "ﻰﻠﻋ ﺔﻠﻠﺒﻣ ﺔﻔﺸﻨﻣ ﻊﻀﺗ ﺔﻨﻣﺁﻭ ،ﻰﻤﺤﻟﺍ ﻦﻣ ﻒﺠﺗﺮﻳ",
-            ".ﺔﻔﺠﺗﺮﻣ ﺪﻴﺑ ﻪﻨﻴﺒﺟ",
-        ],
+        text: "ﺃﺳﺮﻉ ﺇﻟﻰ ﺍﻟﻌﻴﺎﺩﺓ ﻋﻠﻰ ﺻﻮﺕ ﺑﻜﺎﺀ ﺃﻡ. ﻃﻔﻠﻬﺎ ﺍﻟﺼﻐﻴﺮ ﻳﺮﺗﺠﻒ ﻣﻦ ﺍﻟﺤﻤﻰ، ﻭﺁﻣﻨﺔ ﺗﻀﻊ ﻣﻨﺸﻔﺔ ﻣﺒﻠﻠﺔ ﻋﻠﻰ ﺟﺒﻴﻨﻪ ﺑﻴﺪ ﻣﺮﺗﺠﻔﺔ.",
     },
     BeatDef {
         speaker: "amina",
         portrait: "amina",
         expr: 2,
         variant: "any",
-        lines: &[
-            "!ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﺓﺩﺎﻴﻌﻟﺍ ﻦﻣ ﻰﻤﺤﻟﺍ ﻦﻘﺣ ﺕﺪﻔﻧ",
-            "ﻢﺘﺳﺭ ﻪﻠﻔﻗﺃﻭ ﺭﺎﻄﻗ ﺮﺧﺁ ﻲﻓ ﻞﺻﻭ ﺪﻳﺪﺠﻟﺍ ﻕﻭﺪﻨﺼﻟﺍ",
-            ".ﻕﺍﺭﻭﻷﺍ ﺭﺎﻈﺘﻧﺍ ﺔﺠﺤﺑ ﺓﺪﻬﻌﻟﺍ ﺔﻧﺍﺰﺧ ﻞﺧﺍﺩ",
-        ],
+        text: "ﻧﻔﺪﺕ ﺣﻘﻦ ﺍﻟﺤﻤﻰ ﻣﻦ ﺍﻟﻌﻴﺎﺩﺓ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ! ﺍﻟﺼﻨﺪﻭﻕ ﺍﻟﺠﺪﻳﺪ ﻭﺻﻞ ﻓﻲ ﺁﺧﺮ ﻗﻄﺎﺭ ﻭﺃﻗﻔﻠﻪ ﺭﺳﺘﻢ ﺩﺍﺧﻞ ﺧﺰﺍﻧﺔ ﺍﻟﻌﻬﺪﺓ ﺑﺤﺠﺔ ﺍﻧﺘﻈﺎﺭ ﺍﻷﻭﺭﺍﻕ.",
     },
     BeatDef {
         speaker: "kamal",
         portrait: "kamal",
         expr: 1,
         variant: "any",
-        lines: &[
-            "ﻝﺎﻤﻌﻟﺍ ﺕﺎﻫ !ﺀﺍﻭﺪﻟﺍ ﺲﺒﺤﻳ ﺭﻮﻣﺄﻤﻟﺍﻭ ﺮﻄﺧ ﻲﻓ ﻞﻔﻄﻟﺍ",
-            "ﻕﻭﺪﻨﺼﻟﺍ ﺬﺧﺄﻧﻭ ﺔﻧﺍﺰﺨﻟﺍ ﻞﻔﻗ ﺮﺴﻜﻨﻟ ﻒﺳﻮﻳ ﺎﻳ ﻥﻵﺍ",
-            ".ﻊﻴﻤﺠﻟﺍ ﻡﺎﻣﺃ",
-        ],
+        text: "ﺍﻟﻄﻔﻞ ﻓﻲ ﺧﻄﺮ ﻭﺍﻟﻤﺄﻣﻮﺭ ﻳﺤﺒﺲ ﺍﻟﺪﻭﺍﺀ! ﻫﺎﺕ ﺍﻟﻌﻤﺎﻝ ﺍﻵﻥ ﻳﺎ ﻳﻮﺳﻒ ﻟﻨﻜﺴﺮ ﻗﻔﻞ ﺍﻟﺨﺰﺍﻧﺔ ﻭﻧﺄﺧﺬ ﺍﻟﺼﻨﺪﻭﻕ ﺃﻣﺎﻡ ﺍﻟﺠﻤﻴﻊ.",
     },
     BeatDef {
         speaker: "mansour",
         portrait: "mansour",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺭﺎﻄﻘﻟﺍ ﻝﻮﺻﻭ ﺭﻮﻓ ﻢﺘﺳﺭ ﻢﻜﻴﻜﺘﺸﻴﺳ ﻞﻔﻘﻟﺍ ﻢﺗﺮﺴﻛ ﻥﺇ",
-            "ﻖﺋﺎﻗﺩ ﻲﻓ ﺀﺍﻭﺪﻟﺍ ﻚﻟ ﺮﻀﺣﺃﻭ ﻪﻴﻟﺇ ﻞﺧﺩﺄﺳ .ﻒﺳﻮﻳ ﺎﻳ",
-            ".ﺎﻋﻮﺒﺳﺃ ﺩﺮﺠﻟﺍ ﻞﻴﺟﺄﺗ ﻞﺑﺎﻘﻣ",
-        ],
+        text: "ﺇﻥ ﻛﺴﺮﺗﻢ ﺍﻟﻘﻔﻞ ﺳﻴﺸﺘﻜﻴﻜﻢ ﺭﺳﺘﻢ ﻓﻮﺭ ﻭﺻﻮﻝ ﺍﻟﻘﻄﺎﺭ ﻳﺎ ﻳﻮﺳﻒ. ﺳﺄﺩﺧﻞ ﺇﻟﻴﻪ ﻭﺃﺣﻀﺮ ﻟﻚ ﺍﻟﺪﻭﺍﺀ ﻓﻲ ﺩﻗﺎﺋﻖ ﻣﻘﺎﺑﻞ ﺗﺄﺟﻴﻞ ﺍﻟﺠﺮﺩ ﺃﺳﺒﻮﻋﺎ.",
     },
 ];
 pub static S04_CHOICES: &[ChoiceDef] = &[
@@ -1865,63 +2658,42 @@ pub static S05_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "prev_2",
-        lines: &[
-            "ﺔﻄﺤﻤﻟﺍﻭ ،ﻞﻔﻄﻟﺍ ﺫﺎﻘﻧﻹ ﺲﻣﺃ ﻥﺰﺨﻤﻟﺍ ﻞﻔﻗ ﺎﻧﺮﺴﻛ ﺬﻨﻣ",
-            "ﻖﻠﻏﺃ ﻢﺘﺳﺭﻭ ،ﻝﺎﻤﻛ ﻊﻣ ﻲﻤﺳﺍ ﻥﻭﺩﺩﺮﻳ ﻝﺎﻤﻌﻟﺍ .ﺮﺗﻮﺗ ﻲﻓ",
-            ".ﺔﺳﺍﺮﺤﻟﺍ ﺩﺪﺷﻭ ﻪﺒﺘﻜﻣ",
-        ],
+        text: "ﻣﻨﺬ ﻛﺴﺮﻧﺎ ﻗﻔﻞ ﺍﻟﻤﺨﺰﻥ ﺃﻣﺲ ﻹﻧﻘﺎﺫ ﺍﻟﻄﻔﻞ، ﻭﺍﻟﻤﺤﻄﺔ ﻓﻲ ﺗﻮﺗﺮ. ﺍﻟﻌﻤﺎﻝ ﻳﺮﺩﺩﻭﻥ ﺍﺳﻤﻲ ﻣﻊ ﻛﻤﺎﻝ، ﻭﺭﺳﺘﻢ ﺃﻏﻠﻖ ﻣﻜﺘﺒﻪ ﻭﺷﺪﺩ ﺍﻟﺤﺮﺍﺳﺔ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_0",
-        lines: &[
-            "ﻦﻜﻟ ،ﺭﻮﺼﻨﻣ ﻩﺮﻀﺣﺃ ﻱﺬﻟﺍ ﺀﺍﻭﺪﻟﺍ ﺪﻌﺑ ﺍﺮﻴﺧﺃ ﻞﻔﻄﻟﺍ ﻡﺎﻧ",
-            ".ﻲﺟﺭﺩ ﻞﻘﺜﺗ ﺖﻟﺍﺯ ﺎﻣ ﺎﻬﺘﻌﻗﻭ ﻲﺘﻟﺍ ﺩﺮﺠﻟﺍ ﻞﻴﺟﺄﺗ ﺔﻗﺭﻭ",
-        ],
+        text: "ﻧﺎﻡ ﺍﻟﻄﻔﻞ ﺃﺧﻴﺮﺍ ﺑﻌﺪ ﺍﻟﺪﻭﺍﺀ ﺍﻟﺬﻱ ﺃﺣﻀﺮﻩ ﻣﻨﺼﻮﺭ، ﻟﻜﻦ ﻭﺭﻗﺔ ﺗﺄﺟﻴﻞ ﺍﻟﺠﺮﺩ ﺍﻟﺘﻲ ﻭﻗﻌﺘﻬﺎ ﻣﺎ ﺯﺍﻟﺖ ﺗﺜﻘﻞ ﺩﺭﺟﻲ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_1",
-        lines: &[
-            "ﺝﺍﺮﻓﻹﺍ ﻊﻗﻭﻭ ﻲﻤﺳﺮﻟﺍ ﺮﻀﺤﻤﻟﺍ ﻡﺎﻣﺃ ﺲﻣﺃ ﻢﺘﺳﺭ ﻚﺒﺗﺭﺍ",
-            "ﺭﻮﻣﺄﻤﻟﺍ ﻥﺃ ﻑﺮﻋﺃ ﻲﻨﻨﻜﻟ ،ﺀﻭﺪﻬﺑ ﻞﻔﻄﻟﺍ ﺎﺠﻧ .ﺀﺍﻭﺪﻟﺍ ﻦﻋ",
-            ".ﻚﻟﺫ ﻰﺴﻨﻳ ﻦﻟ",
-        ],
+        text: "ﺍﺭﺗﺒﻚ ﺭﺳﺘﻢ ﺃﻣﺲ ﺃﻣﺎﻡ ﺍﻟﻤﺤﻀﺮ ﺍﻟﺮﺳﻤﻲ ﻭﻭﻗﻊ ﺍﻹﻓﺮﺍﺝ ﻋﻦ ﺍﻟﺪﻭﺍﺀ. ﻧﺠﺎ ﺍﻟﻄﻔﻞ ﺑﻬﺪﻭﺀ، ﻟﻜﻨﻨﻲ ﺃﻋﺮﻑ ﺃﻥ ﺍﻟﻤﺄﻣﻮﺭ ﻟﻦ ﻳﻨﺴﻰ ﺫﻟﻚ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺝﺮﺑ ﻞﻔﺳﺃ ﻦﺴﺣ ﺦﻴﺸﻟﺍ ﺔﻓﺮﻏ ﻰﻟﺇ ﺏﻭﺮﻐﻟﺍ ﺪﻨﻋ ﺪﻌﺻﺃ",
-            "ﻪﺗﺎﻋﺎﺳ .ﻞﻴﺴﻟﺍ ﺔﻠﻴﻟ ﺖﻔﻗﻮﺗ ﻲﺘﻟﺍ ﻲﺘﻋﺎﺳ ﺢﻠﺻﻷ ﻩﺎﻴﻤﻟﺍ",
-            ".ﺀﻭﺪﻬﺑ ﻕﺪﺗ ﺔﻤﻳﺪﻘﻟﺍ",
-        ],
+        text: "ﺃﺻﻌﺪ ﻋﻨﺪ ﺍﻟﻐﺮﻭﺏ ﺇﻟﻰ ﻏﺮﻓﺔ ﺍﻟﺸﻴﺦ ﺣﺴﻦ ﺃﺳﻔﻞ ﺑﺮﺝ ﺍﻟﻤﻴﺎﻩ ﻷﺻﻠﺢ ﺳﺎﻋﺘﻲ ﺍﻟﺘﻲ ﺗﻮﻗﻔﺖ ﻟﻴﻠﺔ ﺍﻟﺴﻴﻞ. ﺳﺎﻋﺎﺗﻪ ﺍﻟﻘﺪﻳﻤﺔ ﺗﺪﻕ ﺑﻬﺪﻭﺀ.",
     },
     BeatDef {
         speaker: "hassan",
         portrait: "hassan",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻦﻣ ﺐﻀﻐﻟﺍ .ﻲﻨﺑ ﺎﻳ ﻂﻘﻓ ﺮﻄﻤﻟﺍ ﺐﺒﺴﺑ ﻒﻘﺗ ﻢﻟ ﻚﺘﻋﺎﺳ",
-            ".ﻢﻠﻜﺘﺗ ﻥﺃ ﻞﺒﻗ ﻚﻴﻨﻴﻋ ﻲﻓ ﻝﺍﺯ ﺎﻣ ﺓﺮﻫﺎﻘﻟﺍ ﻦﻣ ﻚﻠﻘﻧ",
-        ],
+        text: "ﺳﺎﻋﺘﻚ ﻟﻢ ﺗﻘﻒ ﺑﺴﺒﺐ ﺍﻟﻤﻄﺮ ﻓﻘﻂ ﻳﺎ ﺑﻨﻲ. ﺍﻟﻐﻀﺐ ﻣﻦ ﻧﻘﻠﻚ ﻣﻦ ﺍﻟﻘﺎﻫﺮﺓ ﻣﺎ ﺯﺍﻝ ﻓﻲ ﻋﻴﻨﻴﻚ ﻗﺒﻞ ﺃﻥ ﺗﺘﻜﻠﻢ.",
     },
     BeatDef {
         speaker: "hassan",
         portrait: "hassan",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻦﻴﺣ .ﻒﺳﻮﻳ ﺎﻳ ﺭﺎﻄﻘﻟﺍ ﺩﻮﻌﻳﻭ ﻡﺎﻳﺃ ﺪﻌﺑ ﺮﺴﺠﻟﺍ ﺢﻠﺼﻴﺳ",
-            "؟ﺔﻠﺣﺮﻟﺍ ﻩﺬﻫ ﻦﻣ ﺎﻘﺣ ﻩﺮﻈﺘﻨﺗ ﻱﺬﻟﺍ ﺎﻣ ،ﻪﻴﻟﺇ ﺪﻌﺼﺗ",
-        ],
+        text: "ﺳﻴﺼﻠﺢ ﺍﻟﺠﺴﺮ ﺑﻌﺪ ﺃﻳﺎﻡ ﻭﻳﻌﻮﺩ ﺍﻟﻘﻄﺎﺭ ﻳﺎ ﻳﻮﺳﻒ. ﺣﻴﻦ ﺗﺼﻌﺪ ﺇﻟﻴﻪ، ﻣﺎ ﺍﻟﺬﻱ ﺗﻨﺘﻈﺮﻩ ﺣﻘﺎ ﻣﻦ ﻫﺬﻩ ﺍﻟﺮﺣﻠﺔ؟",
     },
 ];
 pub static S05_CHOICES: &[ChoiceDef] = &[
@@ -1987,64 +2759,42 @@ pub static S06_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "prev_1",
-        lines: &[
-            "ﻪﻟ ﺖﻠﻗ ﻦﻴﺣ ﺲﻣﺃ ﻦﺴﺣ ﺦﻴﺸﻟﺍ ﻥﺰﺣ ﺮﻛﺫﺃ ﺖﻟﺯ ﺎﻣ",
-            ".ﺓﺮﻫﺎﻘﻟﺍ ﻰﻟﺇ ﺩﻮﻋﺃ ﻰﺘﺣ ﺡﺎﺗﺭﺃ ﻦﻟ ﻲﻨﻧﺇ",
-        ],
+        text: "ﻣﺎ ﺯﻟﺖ ﺃﺫﻛﺮ ﺣﺰﻥ ﺍﻟﺸﻴﺦ ﺣﺴﻦ ﺃﻣﺲ ﺣﻴﻦ ﻗﻠﺖ ﻟﻪ ﺇﻧﻨﻲ ﻟﻦ ﺃﺭﺗﺎﺡ ﺣﺘﻰ ﺃﻋﻮﺩ ﺇﻟﻰ ﺍﻟﻘﺎﻫﺮﺓ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_2",
-        lines: &[
-            "ﻥﺃ ﺪﻌﺑ ﻱﺭﺪﺻ ﻲﻓ ﺎﺌﻴﺷ ﺃﺪﻫ ﺲﻣﺃ ﻦﺴﺣ ﺦﻴﺸﻟﺍ ﺚﻳﺪﺣ",
-            ".ﺮﻤﺘﺴﻤﻟﺍ ﺏﻭﺮﻬﻟﺍ ﻰﺸﺧﺃ ﻲﻨﻧﺃ ﻪﻟ ﺖﻓﺮﺘﻋﺍ",
-        ],
+        text: "ﺣﺪﻳﺚ ﺍﻟﺸﻴﺦ ﺣﺴﻦ ﺃﻣﺲ ﻫﺪﺃ ﺷﻴﺌﺎ ﻓﻲ ﺻﺪﺭﻱ ﺑﻌﺪ ﺃﻥ ﺍﻋﺘﺮﻓﺖ ﻟﻪ ﺃﻧﻨﻲ ﺃﺧﺸﻰ ﺍﻟﻬﺮﻭﺏ ﺍﻟﻤﺴﺘﻤﺮ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_0",
-        lines: &[
-            "ﻞﻫﺃ ﺓﺪﻋﺎﺴﻣ ﻰﻠﻋ ﻲﻣﺰﻋﻭ ﺲﻣﺃ ﻩﺎﻴﻤﻟﺍ ﺝﺮﺑ ﻦﻣ ﺖﻟﺰﻧ",
-            "ﺓﺮﻄﻴﺴﻟﺍ ﺐﺣ ﻦﻣ ﻦﺴﺣ ﺦﻴﺸﻟﺍ ﺮﻳﺬﺤﺗﻭ ،ﻯﻮﻗﺃ ﺔﻄﺤﻤﻟﺍ",
-            ".ﻲﻟﺎﺑ ﻲﻓ ﻝﺍﺯ ﺎﻣ",
-        ],
+        text: "ﻧﺰﻟﺖ ﻣﻦ ﺑﺮﺝ ﺍﻟﻤﻴﺎﻩ ﺃﻣﺲ ﻭﻋﺰﻣﻲ ﻋﻠﻰ ﻣﺴﺎﻋﺪﺓ ﺃﻫﻞ ﺍﻟﻤﺤﻄﺔ ﺃﻗﻮﻯ، ﻭﺗﺤﺬﻳﺮ ﺍﻟﺸﻴﺦ ﺣﺴﻦ ﻣﻦ ﺣﺐ ﺍﻟﺴﻴﻄﺮﺓ ﻣﺎ ﺯﺍﻝ ﻓﻲ ﺑﺎﻟﻲ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻒﻠﺧ ﺔﻛﺮﺣ ﻊﻤﺳﺃ ،ﺔﻧﻭﺆﻤﻟﺍ ﻥﺰﺨﻣ ﺪﻨﻋ ﺔﻴﻠﻴﻟ ﺔﻟﻮﺟ ﻲﻓ",
-            "ﺔﻌﺑﺭﻷ ﺏﺃ ﻮﻫﻭ ،ﺝﺮﻓ ﺪﺟﺄﻓ ﺡﺎﺒﺼﻤﻟﺍ ﻊﻓﺭﺃ .ﺔﻟﻮﺟﻷﺍ",
-            ".ﻲﻜﺒﻳﻭ ﺍﺮﻴﻐﺻ ﻖﻴﻗﺩ ﻝﺍﻮﺟ ﻞﻤﺤﻳ ،ﻝﺎﻔﻃﺃ",
-        ],
+        text: "ﻓﻲ ﺟﻮﻟﺔ ﻟﻴﻠﻴﺔ ﻋﻨﺪ ﻣﺨﺰﻥ ﺍﻟﻤﺆﻭﻧﺔ، ﺃﺳﻤﻊ ﺣﺮﻛﺔ ﺧﻠﻒ ﺍﻷﺟﻮﻟﺔ. ﺃﺭﻓﻊ ﺍﻟﻤﺼﺒﺎﺡ ﻓﺄﺟﺪ ﻓﺮﺝ، ﻭﻫﻮ ﺃﺏ ﻷﺭﺑﻌﺔ ﺃﻃﻔﺎﻝ، ﻳﺤﻤﻞ ﺟﻮﺍﻝ ﺩﻗﻴﻖ ﺻﻐﻴﺮﺍ ﻭﻳﺒﻜﻲ.",
     },
     BeatDef {
         speaker: "salem",
         portrait: "salem",
         expr: 2,
         variant: "any",
-        lines: &[
-            "ﺺﺼﺣ ﻢﺘﺳﺭ ﺺﻠﻗ .ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﺮﺟﺎﺘﻴﻟ ﻕﺮﺴﻳ ﻢﻟ",
-            "،ﻥﻮﻧﺎﻗ ﻥﻮﻧﺎﻘﻟﺍ ﻦﻜﻟ .ﺰﺒﺧ ﻼﺑ ﺲﻣﺃ ﺬﻨﻣ ﻪﻟﺎﻔﻃﺃﻭ ،ﻝﺎﻤﻌﻟﺍ",
-            ".ﻙﺪﻴﺑ ﺭﺍﺮﻘﻟﺍﻭ",
-        ],
+        text: "ﻟﻢ ﻳﺴﺮﻕ ﻟﻴﺘﺎﺟﺮ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ. ﻗﻠﺺ ﺭﺳﺘﻢ ﺣﺼﺺ ﺍﻟﻌﻤﺎﻝ، ﻭﺃﻃﻔﺎﻟﻪ ﻣﻨﺬ ﺃﻣﺲ ﺑﻼ ﺧﺒﺰ. ﻟﻜﻦ ﺍﻟﻘﺎﻧﻮﻥ ﻗﺎﻧﻮﻥ، ﻭﺍﻟﻘﺮﺍﺭ ﺑﻴﺪﻙ.",
     },
     BeatDef {
         speaker: "yusuf",
         portrait: "yusuf",
         expr: 2,
         variant: "any",
-        lines: &[
-            "ﻝﺍﻮﺠﻟﺍﻭ ،ﻪﻳﺪﻴﺑ ﻪﻬﺟﻭ ﻲﻄﻐﻳ ﺽﺭﻷﺍ ﻰﻠﻋ ﺝﺮﻓ ﺲﻠﺠﻳ",
-            "،ﺀﺎﻨﻔﻟﺍ ﻦﻣ ﺏﺮﺘﻘﺗ ﺱﺮﺤﻟﺍ ﺕﺍﻮﻄﺧ .ﻪﻴﻣﺪﻗ ﺪﻨﻋ ﺡﻮﺘﻔﻣ",
-            ".ﺕﺎﻈﺤﻟ ﻻﺇ ﻖﺒﻳ ﻢﻟﻭ",
-        ],
+        text: "ﻳﺠﻠﺲ ﻓﺮﺝ ﻋﻠﻰ ﺍﻷﺭﺽ ﻳﻐﻄﻲ ﻭﺟﻬﻪ ﺑﻴﺪﻳﻪ، ﻭﺍﻟﺠﻮﺍﻝ ﻣﻔﺘﻮﺡ ﻋﻨﺪ ﻗﺪﻣﻴﻪ. ﺧﻄﻮﺍﺕ ﺍﻟﺤﺮﺱ ﺗﻘﺘﺮﺏ ﻣﻦ ﺍﻟﻔﻨﺎﺀ، ﻭﻟﻢ ﻳﺒﻖ ﺇﻻ ﻟﺤﻈﺎﺕ.",
     },
 ];
 pub static S06_CHOICES: &[ChoiceDef] = &[
@@ -2110,77 +2860,49 @@ pub static S07_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "prev_1",
-        lines: &[
-            "ﻝﺎﻤﻛ ﺐﻄﺧ ،ﻦﻴﻣﻮﻳ ﻞﺒﻗ ﻖﻴﻘﺤﺘﻠﻟ ﺝﺮﻓ ﺖﻠﺣﺃ ﻥﺃ ﺪﻌﺑ",
-            "ﺀﺎﺴﻤﻟﺍ ﻲﻓﻭ .ﻲﻧﺫﺃ ﻲﻓ ﺝﺮﻓ ﺀﺎﻜﺑ ﻞﻇﻭ ،ﻡﺎﻈﻨﻟﺍ ﻦﻋ",
-            ".ﻪﺘﻓﺮﻏ ﻰﻟﺇ ﺭﻮﺼﻨﻣ ﻲﻧﺎﻋﺩ",
-        ],
+        text: "ﺑﻌﺪ ﺃﻥ ﺃﺣﻠﺖ ﻓﺮﺝ ﻟﻠﺘﺤﻘﻴﻖ ﻗﺒﻞ ﻳﻮﻣﻴﻦ، ﺧﻄﺐ ﻛﻤﺎﻝ ﻋﻦ ﺍﻟﻨﻈﺎﻡ، ﻭﻇﻞ ﺑﻜﺎﺀ ﻓﺮﺝ ﻓﻲ ﺃﺫﻧﻲ. ﻭﻓﻲ ﺍﻟﻤﺴﺎﺀ ﺩﻋﺎﻧﻲ ﻣﻨﺼﻮﺭ ﺇﻟﻰ ﻏﺮﻓﺘﻪ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_2",
-        lines: &[
-            "،ﻦﻴﻣﻮﻳ ﻞﺒﻗ ﻲﺘﻧﻭﺆﻣ ﻪﺘﻤﺳﺎﻗﻭ ﺝﺮﻓ ﻰﻠﻋ ﺕﺮﺘﺳ ﺬﻨﻣ",
-            "ﻲﻧﺎﻋﺪﻓ ﺮﻣﻷﺎﺑ ﺭﻮﺼﻨﻣ ﻢﻠﻋ .ﻲﻟﺇ ﻝﺎﻤﻌﻟﺍ ﺓﺮﻈﻧ ﺕﺮﻴﻐﺗ",
-            ".ﺞﻧﺮﻄﺷﻭ ﻱﺎﺷ ﻰﻟﺇ ﺔﻠﻴﻠﻟﺍ",
-        ],
+        text: "ﻣﻨﺬ ﺳﺘﺮﺕ ﻋﻠﻰ ﻓﺮﺝ ﻭﻗﺎﺳﻤﺘﻪ ﻣﺆﻭﻧﺘﻲ ﻗﺒﻞ ﻳﻮﻣﻴﻦ، ﺗﻐﻴﺮﺕ ﻧﻈﺮﺓ ﺍﻟﻌﻤﺎﻝ ﺇﻟﻲ. ﻋﻠﻢ ﻣﻨﺼﻮﺭ ﺑﺎﻷﻣﺮ ﻓﺪﻋﺎﻧﻲ ﺍﻟﻠﻴﻠﺔ ﺇﻟﻰ ﺷﺎﻱ ﻭﺷﻄﺮﻧﺞ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_0",
-        lines: &[
-            "ﺍﺬﻫﻭ .ﻦﻴﻣﻮﻳ ﺬﻨﻣ ﻲﺟﺭﺩ ﻲﻓ ﻝﺍﺯ ﺎﻣ ﻊﻗﻮﻤﻟﺍ ﺝﺮﻓ ﺭﺍﺮﻗﺇ",
-            "ﺞﻧﺮﻄﺷ ﺭﻭﺩﻭ ﻱﺎﺷ ﺏﻮﻛ ﻰﻟﺇ ﺭﻮﺼﻨﻣ ﻲﻧﻮﻋﺪﻳ ﺀﺎﺴﻤﻟﺍ",
-            ".ﺀﻭﺪﻬﺑ",
-        ],
+        text: "ﺇﻗﺮﺍﺭ ﻓﺮﺝ ﺍﻟﻤﻮﻗﻊ ﻣﺎ ﺯﺍﻝ ﻓﻲ ﺩﺭﺟﻲ ﻣﻨﺬ ﻳﻮﻣﻴﻦ. ﻭﻫﺬﺍ ﺍﻟﻤﺴﺎﺀ ﻳﺪﻋﻮﻧﻲ ﻣﻨﺼﻮﺭ ﺇﻟﻰ ﻛﻮﺏ ﺷﺎﻱ ﻭﺩﻭﺭ ﺷﻄﺮﻧﺞ ﺑﻬﺪﻭﺀ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺪﻤﻳ .ﺔﻤﻳﺪﻗ ﺞﻧﺮﻄﺷ ﺔﻌﻗﺭ ﺎﻨﻨﻴﺑﻭ ﺭﻮﺼﻨﻣ ﻡﺎﻣﺃ ﺲﻠﺟﺃ",
-            "ﺐﻗﺍﺮﻳﻭ ،ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ ﻲﻓ ﺔﻇﻮﻔﺤﻣ ﺔﻴﻤﺳﺭ ﺔﻗﺭﻭ ﻲﻟﺇ",
-            ".ﻡﺎﻤﺘﻫﺎﺑ ﻲﻬﺟﻭ",
-        ],
+        text: "ﺃﺟﻠﺲ ﺃﻣﺎﻡ ﻣﻨﺼﻮﺭ ﻭﺑﻴﻨﻨﺎ ﺭﻗﻌﺔ ﺷﻄﺮﻧﺞ ﻗﺪﻳﻤﺔ. ﻳﻤﺪ ﺇﻟﻲ ﻭﺭﻗﺔ ﺭﺳﻤﻴﺔ ﻣﺤﻔﻮﻇﺔ ﻓﻲ ﻏﺮﻓﺔ ﺍﻟﺒﺮﻳﺪ، ﻭﻳﺮﺍﻗﺐ ﻭﺟﻬﻲ ﺑﺎﻫﺘﻤﺎﻡ.",
     },
     BeatDef {
         speaker: "mansour",
         portrait: "mansour",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻑﺮﻋﺃ .ﻒﺳﻮﻳ ﺎﻳ ﻲﺒﺘﻜﻣ ﻰﻠﻋ ﺮﻤﻳ ﺏﺎﻄﺧﻭ ﺔﻴﻗﺮﺑ ﻞﻛ",
-            "ﺔﻗﺭﻭ ﺎﻀﻳﺃ ﻱﺪﻨﻋﻭ ،ﻢﺘﺳﺭ ﻥﺰﺨﻣ ﺀﺍﺭﻭ ﺚﺤﺒﺗ ﻚﻧﺃ",
-            ".ﻝﺎﻤﻛ ﺭﻮﺘﻛﺪﻟﺍ ﻚﺒﺣﺎﺻ ﺺﺨﺗ",
-        ],
+        text: "ﻛﻞ ﺑﺮﻗﻴﺔ ﻭﺧﻄﺎﺏ ﻳﻤﺮ ﻋﻠﻰ ﻣﻜﺘﺒﻲ ﻳﺎ ﻳﻮﺳﻒ. ﺃﻋﺮﻑ ﺃﻧﻚ ﺗﺒﺤﺚ ﻭﺭﺍﺀ ﻣﺨﺰﻥ ﺭﺳﺘﻢ، ﻭﻋﻨﺪﻱ ﺃﻳﻀﺎ ﻭﺭﻗﺔ ﺗﺨﺺ ﺻﺎﺣﺒﻚ ﺍﻟﺪﻛﺘﻮﺭ ﻛﻤﺎﻝ.",
     },
     BeatDef {
         speaker: "mansour",
         portrait: "mansour",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺪﻌﺑ ﺎﺑﺎﻘﻋ ﻞﻘﻧ ﻞﺑ ،ﻝﻮﻘﻳ ﺎﻤﻛ ﺎﻋﻮﻄﺘﻣ ﺎﻨﻫ ﻝﺎﻤﻛ ﺕﺄﻳ ﻢﻟ",
-            "ﺎﻤﻠﺳ ﺔﻄﺤﻤﻟﺍ ﻩﺬﻫ ﻯﺮﻳ ﻮﻫ .ﻩﺎﻔﺸﺘﺴﻣ ﺮﻳﺪﻣ ﻊﻣ ﻑﻼﺧ",
-            ".ﻼﻄﺑ ﺓﺮﻫﺎﻘﻟﺍ ﻰﻟﺇ ﻪﺑ ﺩﻮﻌﻳ",
-        ],
+        text: "ﻟﻢ ﻳﺄﺕ ﻛﻤﺎﻝ ﻫﻨﺎ ﻣﺘﻄﻮﻋﺎ ﻛﻤﺎ ﻳﻘﻮﻝ، ﺑﻞ ﻧﻘﻞ ﻋﻘﺎﺑﺎ ﺑﻌﺪ ﺧﻼﻑ ﻣﻊ ﻣﺪﻳﺮ ﻣﺴﺘﺸﻔﺎﻩ. ﻫﻮ ﻳﺮﻯ ﻫﺬﻩ ﺍﻟﻤﺤﻄﺔ ﺳﻠﻤﺎ ﻳﻌﻮﺩ ﺑﻪ ﺇﻟﻰ ﺍﻟﻘﺎﻫﺮﺓ ﺑﻄﻼ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺔﻧﺍﺰﺨﻟﺍ ﺝﺭﺩ ﻙﺮﺘﻳﻭ ﺔﻌﻗﺮﻟﺍ ﻰﻠﻋ ﺔﻌﻄﻗ ﺭﻮﺼﻨﻣ ﻙﺮﺤﻳ",
-            ".ﺔﻄﺤﻤﻟﺍ ﻞﻫﺃ ﺀﺎﻤﺳﺄﺑ ﺕﺎﻔﻠﻣ ﺮﻬﻈﺗ ﺚﻴﺣ ،ﻼﻴﻠﻗ ﺎﺣﻮﺘﻔﻣ",
-            ".ﻱﺭﺍﺮﻗ ﺮﻈﺘﻨﻳ",
-        ],
+        text: "ﻳﺤﺮﻙ ﻣﻨﺼﻮﺭ ﻗﻄﻌﺔ ﻋﻠﻰ ﺍﻟﺮﻗﻌﺔ ﻭﻳﺘﺮﻙ ﺩﺭﺝ ﺍﻟﺨﺰﺍﻧﺔ ﻣﻔﺘﻮﺣﺎ ﻗﻠﻴﻼ، ﺣﻴﺚ ﺗﻈﻬﺮ ﻣﻠﻔﺎﺕ ﺑﺄﺳﻤﺎﺀ ﺃﻫﻞ ﺍﻟﻤﺤﻄﺔ. ﻳﻨﺘﻈﺮ ﻗﺮﺍﺭﻱ.",
     },
 ];
 pub static S07_CHOICES: &[ChoiceDef] = &[
@@ -2246,44 +2968,28 @@ pub static S07_ALT_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻪﺘﻓﺮﻏ ﺏﺎﺑ ﻖﻠﻏﺃ ،ﺭﻮﺼﻨﻣ ﻊﻣ ﻞﺋﺎﺳﺮﻟﺍ ﺢﺘﻓ ﺖﻀﻓﺭ ﺬﻨﻣ",
-            "ﺀﻭﺪﻬﺑ ﻲﺑﺎﺑ ﻢﻟﺎﺳ ﻕﺮﻄﻳ ﺔﻠﻴﻠﻟﺍ .ﻱﺎﺸﻠﻟ ﻲﻧﻮﻋﺪﻳ ﺪﻌﻳ ﻢﻟﻭ",
-            ".ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ ﻰﻟﺇ ﻲﻨﺒﺤﺴﻳﻭ",
-        ],
+        text: "ﻣﻨﺬ ﺭﻓﻀﺖ ﻓﺘﺢ ﺍﻟﺮﺳﺎﺋﻞ ﻣﻊ ﻣﻨﺼﻮﺭ، ﺃﻏﻠﻖ ﺑﺎﺏ ﻏﺮﻓﺘﻪ ﻭﻟﻢ ﻳﻌﺪ ﻳﺪﻋﻮﻧﻲ ﻟﻠﺸﺎﻱ. ﺍﻟﻠﻴﻠﺔ ﻳﻄﺮﻕ ﺳﺎﻟﻢ ﺑﺎﺑﻲ ﺑﻬﺪﻭﺀ ﻭﻳﺴﺤﺒﻨﻲ ﺇﻟﻰ ﻭﺭﺷﺔ ﺍﻟﻘﺎﻃﺮﺍﺕ.",
     },
     BeatDef {
         speaker: "salem",
         portrait: "salem",
         expr: 1,
         variant: "any",
-        lines: &[
-            "ﻥﺰﺨﻤﻟﺍ ﺏﺎﺑ ﻦﻣ ﻖﻳﺩﺎﻨﺻ ﻥﻮﻠﻘﻨﻳ ﻢﺘﺳﺭ ﻝﺎﺟﺭ ﺎﻨﻳﺃﺭ",
-            "؛ﺔﻌﺋﺎﺷ ﺖﺴﻴﻟ ﻩﺬﻫ .ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﻞﻴﻠﻗ ﻞﺒﻗ ﻲﻔﻠﺨﻟﺍ",
-            ".ﻡﻼﻈﻟﺍ ﻲﻓ ﻼﻌﻓ ﻲﻔﺘﺨﺗ ﺔﻟﻮﺟﻷﺍ",
-        ],
+        text: "ﺭﺃﻳﻨﺎ ﺭﺟﺎﻝ ﺭﺳﺘﻢ ﻳﻨﻘﻠﻮﻥ ﺻﻨﺎﺩﻳﻖ ﻣﻦ ﺑﺎﺏ ﺍﻟﻤﺨﺰﻥ ﺍﻟﺨﻠﻔﻲ ﻗﺒﻞ ﻗﻠﻴﻞ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ. ﻫﺬﻩ ﻟﻴﺴﺖ ﺷﺎﺋﻌﺔ؛ ﺍﻷﺟﻮﻟﺔ ﺗﺨﺘﻔﻲ ﻓﻌﻼ ﻓﻲ ﺍﻟﻈﻼﻡ.",
     },
     BeatDef {
         speaker: "kamal",
         portrait: "kamal",
         expr: 1,
         variant: "any",
-        lines: &[
-            "ﻥﺃ ﺎﻣﺇ .ﺄﺒﺨﻤﻟﺍ ﻕﺭﻮﻟﺍ ﻭﺃ ﺞﻧﺮﻄﺸﻟﺍ ﺲﻟﺎﺠﻤﻟ ﺖﻗﻭ ﻻ",
-            "ﻊﺒﺘﻧ ﻭﺃ ،ﻝﺎﻤﻌﻟﺍ ﻡﺎﻣﺃ ﻪﻔﻗﻮﻧﻭ ﺔﻠﻴﻠﻟﺍ ﻥﺰﺨﻤﻟﺍ ﻢﻫﺍﺪﻧ",
-            ".ﻪﻌﻣ ﺮﺟﺎﺘﻟﺍ ﻚﺴﻤﻧ ﻰﺘﺣ ﺀﻭﺪﻬﺑ ﻖﻳﺩﺎﻨﺼﻟﺍ",
-        ],
+        text: "ﻻ ﻭﻗﺖ ﻟﻤﺠﺎﻟﺲ ﺍﻟﺸﻄﺮﻧﺞ ﺃﻭ ﺍﻟﻮﺭﻕ ﺍﻟﻤﺨﺒﺄ. ﺇﻣﺎ ﺃﻥ ﻧﺪﺍﻫﻢ ﺍﻟﻤﺨﺰﻥ ﺍﻟﻠﻴﻠﺔ ﻭﻧﻮﻗﻔﻪ ﺃﻣﺎﻡ ﺍﻟﻌﻤﺎﻝ، ﺃﻭ ﻧﺘﺒﻊ ﺍﻟﺼﻨﺎﺩﻳﻖ ﺑﻬﺪﻭﺀ ﺣﺘﻰ ﻧﻤﺴﻚ ﺍﻟﺘﺎﺟﺮ ﻣﻌﻪ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻕﻮﻓ ﺩﺩﺮﺘﻳ ﺕﺍﻮﻄﺨﻟﺍ ﻯﺪﺻﻭ ﺔﻤﻠﻈﻣ ﻪﺒﺷ ﺔﺷﺭﻮﻟﺍ",
-            "ﻚﺴﻤﻳ ﻢﻟﺎﺳﻭ ،ﺔﻬﺟﺍﻮﻤﻟﺍ ﺓﺭﺎﺷﺇ ﺮﻈﺘﻨﻳ ﻝﺎﻤﻛ .ﻒﻴﺻﺮﻟﺍ",
-            ".ﺭﺍﺮﻗ ﻱﻷ ﺍﺪﻌﺘﺴﻣ ﻪﺳﻮﻧﺎﻓ",
-        ],
+        text: "ﺍﻟﻮﺭﺷﺔ ﺷﺒﻪ ﻣﻈﻠﻤﺔ ﻭﺻﺪﻯ ﺍﻟﺨﻄﻮﺍﺕ ﻳﺘﺮﺩﺩ ﻓﻮﻕ ﺍﻟﺮﺻﻴﻒ. ﻛﻤﺎﻝ ﻳﻨﺘﻈﺮ ﺇﺷﺎﺭﺓ ﺍﻟﻤﻮﺍﺟﻬﺔ، ﻭﺳﺎﻟﻢ ﻳﻤﺴﻚ ﻓﺎﻧﻮﺳﻪ ﻣﺴﺘﻌﺪﺍ ﻷﻱ ﻗﺮﺍﺭ.",
     },
 ];
 pub static S07_ALT_CHOICES: &[ChoiceDef] = &[
@@ -2357,76 +3063,49 @@ pub static S08_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "flag_s07_workshop",
-        lines: &[
-            "ﺩﻮﻟﺍ ﻊﻄﻘﻧﺍ ،ﻝﺎﻤﻛﻭ ﻢﻟﺎﺳ ﻊﻣ ﻲﻠﻴﻠﻟﺍ ﺔﺷﺭﻮﻟﺍ ﻉﺎﻤﺘﺟﺍ ﺪﻌﺑ",
-            "ﺐﻀﻐﻟﺍ ﺕﺍﻮﺻﺃ ﻮﻠﻌﺗ ﺡﺎﺒﺼﻟﺍ ﻲﻓﻭ .ﺭﻮﺼﻨﻣ ﻦﻴﺑﻭ ﻲﻨﻴﺑ",
-            ".ﺀﺎﻨﻔﻟﺍ ﻲﻓ",
-        ],
+        text: "ﺑﻌﺪ ﺍﺟﺘﻤﺎﻉ ﺍﻟﻮﺭﺷﺔ ﺍﻟﻠﻴﻠﻲ ﻣﻊ ﺳﺎﻟﻢ ﻭﻛﻤﺎﻝ، ﺍﻧﻘﻄﻊ ﺍﻟﻮﺩ ﺑﻴﻨﻲ ﻭﺑﻴﻦ ﻣﻨﺼﻮﺭ. ﻭﻓﻲ ﺍﻟﺼﺒﺎﺡ ﺗﻌﻠﻮ ﺃﺻﻮﺍﺕ ﺍﻟﻐﻀﺐ ﻓﻲ ﺍﻟﻔﻨﺎﺀ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_2",
-        lines: &[
-            "ﺎﻫﺎﻳﺇ ﻲﻧﺎﻄﻋﺃ ﻲﺘﻟﺍ ﺕﺎﻔﻠﻤﻟﺍ ﺃﺮﻗﺃ ﺔﻴﺿﺎﻤﻟﺍ ﺔﻠﻴﻠﻟﺍ ﺖﻴﻀﻗ",
-            "ﻲﻓ ﻲﻣﺎﻣﺃ ﺮﻤﻳ ﻪﺟﻭ ﻞﻛ ﻲﺿﺎﻣ ﻑﺮﻋﺃ ﺕﺮﺻ .ﺭﻮﺼﻨﻣ",
-            ".ﺀﺎﻨﻔﻟﺍ",
-        ],
+        text: "ﻗﻀﻴﺖ ﺍﻟﻠﻴﻠﺔ ﺍﻟﻤﺎﺿﻴﺔ ﺃﻗﺮﺃ ﺍﻟﻤﻠﻔﺎﺕ ﺍﻟﺘﻲ ﺃﻋﻄﺎﻧﻲ ﺇﻳﺎﻫﺎ ﻣﻨﺼﻮﺭ. ﺻﺮﺕ ﺃﻋﺮﻑ ﻣﺎﺿﻲ ﻛﻞ ﻭﺟﻪ ﻳﻤﺮ ﺃﻣﺎﻣﻲ ﻓﻲ ﺍﻟﻔﻨﺎﺀ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_0",
-        lines: &[
-            "ﺝﺮﺧﺃ .ﺭﻮﺼﻨﻣ ﺪﻨﻋ ﺮﺧﺁ ﻒﻠﻣ ﻱﺃ ﺢﺘﻓ ﺲﻣﺃ ﺖﻀﻓﺭ",
-            "ﻮﻠﻌﺗ ﺐﻀﻐﻟﺍ ﺕﺍﻮﺻﺃ ﻊﻤﺳﺄﻓ ﺀﺎﻨﻔﻟﺍ ﻰﻟﺇ ﻡﻮﻴﻟﺍ ﺡﺎﺒﺻ",
-            ".ﺮﺌﺒﻟﺍ ﻝﻮﺣ",
-        ],
+        text: "ﺭﻓﻀﺖ ﺃﻣﺲ ﻓﺘﺢ ﺃﻱ ﻣﻠﻒ ﺁﺧﺮ ﻋﻨﺪ ﻣﻨﺼﻮﺭ. ﺃﺧﺮﺝ ﺻﺒﺎﺡ ﺍﻟﻴﻮﻡ ﺇﻟﻰ ﺍﻟﻔﻨﺎﺀ ﻓﺄﺳﻤﻊ ﺃﺻﻮﺍﺕ ﺍﻟﻐﻀﺐ ﺗﻌﻠﻮ ﺣﻮﻝ ﺍﻟﺒﺌﺮ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_1",
-        lines: &[
-            "ﻑﻼﺨﻟﺍ ﻞﻌﺘﺷﺍ ،ﺲﻣﺃ ﻝﺎﻤﻛ ﻰﻟﺇ ﺭﻮﺼﻨﻣ ﻡﻼﻛ ﺖﻠﻘﻧ ﺬﻨﻣ",
-            "ﻲﻔﻜﺗ ﺓﺪﺣﺍﻭ ﺔﻤﻠﻛ ﻥﺄﻛ ﻥﻮﺤﺸﻣ ﻡﻮﻴﻟﺍ ﺀﺎﻨﻔﻟﺍ .ﺎﻤﻬﻨﻴﺑ",
-            ".ﻩﺭﺎﺠﻔﻧﻻ",
-        ],
+        text: "ﻣﻨﺬ ﻧﻘﻠﺖ ﻛﻼﻡ ﻣﻨﺼﻮﺭ ﺇﻟﻰ ﻛﻤﺎﻝ ﺃﻣﺲ، ﺍﺷﺘﻌﻞ ﺍﻟﺨﻼﻑ ﺑﻴﻨﻬﻤﺎ. ﺍﻟﻔﻨﺎﺀ ﺍﻟﻴﻮﻡ ﻣﺸﺤﻮﻥ ﻛﺄﻥ ﻛﻠﻤﺔ ﻭﺍﺣﺪﺓ ﺗﻜﻔﻲ ﻻﻧﻔﺠﺎﺭﻩ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺰﺒﺨﻟﺍ ﺔﺼﺣ ﻢﺘﺳﺭ ﺺﻠﻗ ﻥﺃ ﺪﻌﺑ ﻦﻴﺒﺿﺎﻏ ﻝﺎﻤﻌﻟﺍ ﻊﻤﺠﺘﻳ",
-            "ﻕﻮﻓ ﻝﺎﻤﻛ ﺪﻌﺼﻳ .ﺔﻧﻭﺆﻤﻟﺍ ﻥﺰﺨﻣ ﺀﻼﺘﻣﺍ ﻢﻏﺭ ﺍﺩﺪﺠﻣ",
-            ".ﻪﺗﻮﺻ ﻮﻠﻌﻳﻭ ﻲﺒﺸﺧ ﻕﻭﺪﻨﺻ",
-        ],
+        text: "ﻳﺘﺠﻤﻊ ﺍﻟﻌﻤﺎﻝ ﻏﺎﺿﺒﻴﻦ ﺑﻌﺪ ﺃﻥ ﻗﻠﺺ ﺭﺳﺘﻢ ﺣﺼﺔ ﺍﻟﺨﺒﺰ ﻣﺠﺪﺩﺍ ﺭﻏﻢ ﺍﻣﺘﻼﺀ ﻣﺨﺰﻥ ﺍﻟﻤﺆﻭﻧﺔ. ﻳﺼﻌﺪ ﻛﻤﺎﻝ ﻓﻮﻕ ﺻﻨﺪﻭﻕ ﺧﺸﺒﻲ ﻭﻳﻌﻠﻮ ﺻﻮﺗﻪ.",
     },
     BeatDef {
         speaker: "kamal",
         portrait: "kamal",
         expr: 1,
         variant: "any",
-        lines: &[
-            "ﺀﺍﻭﺪﻟﺍﻭ ﻖﻴﻗﺪﻟﺍ !ﺭﻮﻣﺄﻤﻟﺍ ﺏﺎﺑ ﻰﻠﻋ ﻦﻴﻟﻮﺴﺘﻣ ﺎﻨﺴﻟ",
-            "ﻥﺃ ﺪﺑ ﻻ !ﻥﻮﻋﻮﺠﻳ ﺎﻨﻟﺎﻔﻃﺃﻭ ﻥﺰﺨﻤﻟﺍ ﻲﻓ ﻥﺎﺳﻮﺒﺤﻣ",
-            "!ﻒﺳﻮﻳ ﺎﻳ ﺎﻨﻌﻣ ﻒﻘﺗﻭ ﺔﻄﺤﻤﻟﺍ ﺮﻳﺪﺗ ﺔﻨﺠﻟ ﻞﻜﺸﻧ",
-        ],
+        text: "ﻟﺴﻨﺎ ﻣﺘﺴﻮﻟﻴﻦ ﻋﻠﻰ ﺑﺎﺏ ﺍﻟﻤﺄﻣﻮﺭ! ﺍﻟﺪﻗﻴﻖ ﻭﺍﻟﺪﻭﺍﺀ ﻣﺤﺒﻮﺳﺎﻥ ﻓﻲ ﺍﻟﻤﺨﺰﻥ ﻭﺃﻃﻔﺎﻟﻨﺎ ﻳﺠﻮﻋﻮﻥ! ﻻ ﺑﺪ ﺃﻥ ﻧﺸﻜﻞ ﻟﺠﻨﺔ ﺗﺪﻳﺮ ﺍﻟﻤﺤﻄﺔ ﻭﺗﻘﻒ ﻣﻌﻨﺎ ﻳﺎ ﻳﻮﺳﻒ!",
     },
     BeatDef {
         speaker: "salem",
         portrait: "salem",
         expr: 2,
         variant: "any",
-        lines: &[
-            "ﻢﻫﺪﺣﺃ ﻚﺴﻣﺃ ﻥﺇ ﻦﻜﻟ ،ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﻞﻴﻤﺟ ﻡﻼﻜﻟﺍ",
-            ".ﺍﺪﻏ ﻡﺪﻨﻨﺴﻓ ،ﺏﺎﺴﺣ ﻻﻭ ﻂﺑﺎﺿ ﻼﺑ ﺡﺎﺘﻔﻤﻟﺎﺑ",
-        ],
+        text: "ﺍﻟﻜﻼﻡ ﺟﻤﻴﻞ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ، ﻟﻜﻦ ﺇﻥ ﺃﻣﺴﻚ ﺃﺣﺪﻫﻢ ﺑﺎﻟﻤﻔﺘﺎﺡ ﺑﻼ ﺿﺎﺑﻂ ﻭﻻ ﺣﺴﺎﺏ، ﻓﺴﻨﻨﺪﻡ ﻏﺪﺍ.",
     },
 ];
 pub static S08_CHOICES: &[ChoiceDef] = &[
@@ -2492,65 +3171,42 @@ pub static S09_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "prev_1",
-        lines: &[
-            "ﺪﻌﺑ ﻲﻧﺫﺃ ﻲﻓ ﻥﺮﻳ ﺲﻣﺃ ﻕﺭﺎﻃﻭ ﻝﺎﻤﻌﻟﺍ ﻑﺎﺘﻫ ﻝﺍﺯ ﺎﻣ",
-            "ﻰﻟﺇ ﻲﻧﺎﻋﺪﺘﺳﺎﻓ ،ﺮﻄﺨﻟﺎﺑ ﻢﺘﺳﺭ ﺮﻌﺷ .ﻝﺎﻤﻛ ﻊﻣ ﻲﻓﻮﻗﻭ",
-            ".ﻼﻴﻟ ﻪﺒﺘﻜﻣ",
-        ],
+        text: "ﻣﺎ ﺯﺍﻝ ﻫﺘﺎﻑ ﺍﻟﻌﻤﺎﻝ ﻭﻃﺎﺭﻕ ﺃﻣﺲ ﻳﺮﻥ ﻓﻲ ﺃﺫﻧﻲ ﺑﻌﺪ ﻭﻗﻮﻓﻲ ﻣﻊ ﻛﻤﺎﻝ. ﺷﻌﺮ ﺭﺳﺘﻢ ﺑﺎﻟﺨﻄﺮ، ﻓﺎﺳﺘﺪﻋﺎﻧﻲ ﺇﻟﻰ ﻣﻜﺘﺒﻪ ﻟﻴﻼ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_2",
-        lines: &[
-            "ﻝﺎﻤﻛ ﺐﻀﻏ ،ﺎﻛﺮﺘﺸﻣ ﺎﺴﻠﺠﻣ ﺲﻣﺃ ﺖﺣﺮﺘﻗﺍ ﻦﻴﺣ",
-            "ﺎﻧﺎﻇ ﻞﺠﻋ ﻰﻠﻋ ﻢﺘﺳﺭ ﻲﻨﺒﻠﻄﻳ ﺔﻠﻴﻠﻟﺍﻭ .ﻢﻟﺎﺳ ﻢﺴﺘﺑﺍﻭ",
-            ".ﺪﻴﺣﻭ ﻲﻨﻧﺃ",
-        ],
+        text: "ﺣﻴﻦ ﺍﻗﺘﺮﺣﺖ ﺃﻣﺲ ﻣﺠﻠﺴﺎ ﻣﺸﺘﺮﻛﺎ، ﻏﻀﺐ ﻛﻤﺎﻝ ﻭﺍﺑﺘﺴﻢ ﺳﺎﻟﻢ. ﻭﺍﻟﻠﻴﻠﺔ ﻳﻄﻠﺒﻨﻲ ﺭﺳﺘﻢ ﻋﻠﻰ ﻋﺠﻞ ﻇﺎﻧﺎ ﺃﻧﻨﻲ ﻭﺣﻴﺪ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_0",
-        lines: &[
-            ".ﺩﺩﺮﺗﺃ ﻲﻨﻧﺃ ﻢﺘﺳﺭ ﻦﻇ ،ﺲﻣﺃ ﺀﻭﺪﻬﻟﺍ ﻰﻟﺇ ﺕﻮﻋﺩ ﻥﺃ ﺪﻌﺑ",
-            ".ﺉﺩﺎﻬﻟﺍ ﻪﺒﺘﻜﻣ ﻰﻟﺇ ﺔﻠﺟﺎﻋ ﺓﻮﻋﺩ ﻲﻟ ﺚﻌﺑ",
-        ],
+        text: "ﺑﻌﺪ ﺃﻥ ﺩﻋﻮﺕ ﺇﻟﻰ ﺍﻟﻬﺪﻭﺀ ﺃﻣﺲ، ﻇﻦ ﺭﺳﺘﻢ ﺃﻧﻨﻲ ﺃﺗﺮﺩﺩ. ﺑﻌﺚ ﻟﻲ ﺩﻋﻮﺓ ﻋﺎﺟﻠﺔ ﺇﻟﻰ ﻣﻜﺘﺒﻪ ﺍﻟﻬﺎﺩﺉ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻊﻀﻳ .ﺱﺍﺮﺣ ﻼﺑ ﻩﺪﺣﻭ ﻢﺘﺳﺭ ﺪﺟﺄﻓ ﺐﺘﻜﻤﻟﺍ ﻞﺧﺩﺃ",
-            "ﺮﺒﺣ ﻢﻠﻗ ﺎﻫﺭﺍﻮﺠﺑﻭ ﺔﻣﻮﺘﺨﻣ ﺔﻴﻤﺳﺭ ﻞﻘﻧ ﺔﻗﺭﻭ ﻪﻣﺎﻣﺃ",
-            ".ﺡﻮﺘﻔﻣ",
-        ],
+        text: "ﺃﺩﺧﻞ ﺍﻟﻤﻜﺘﺐ ﻓﺄﺟﺪ ﺭﺳﺘﻢ ﻭﺣﺪﻩ ﺑﻼ ﺣﺮﺍﺱ. ﻳﻀﻊ ﺃﻣﺎﻣﻪ ﻭﺭﻗﺔ ﻧﻘﻞ ﺭﺳﻤﻴﺔ ﻣﺨﺘﻮﻣﺔ ﻭﺑﺠﻮﺍﺭﻫﺎ ﻗﻠﻢ ﺣﺒﺮ ﻣﻔﺘﻮﺡ.",
     },
     BeatDef {
         speaker: "rustum",
         portrait: "rustum",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺭﺎﺒﻛ ﻑﺭﺎﻌﻣ ﻲﻟﻭ ،ﻒﺳﻮﻳ ﺎﻳ ﺎﻨﻫ ﻙﺩﻮﺟﻭ ﺐﺒﺳ ﻑﺮﻋﺃ",
-            "ﺭﻮﺼﻨﻣﻭ ﺔﻣﺎﻋﺰﻟﺍ ﻦﻋ ﺚﺤﺒﻳ ﻝﺎﻤﻛ .ﺓﺮﻫﺎﻘﻟﺎﺑ ﺓﺭﺍﺯﻮﻟﺍ ﻲﻓ",
-            ".ﻞﻀﻓﺃ ﺎﻧﺎﻜﻣ ﻖﺤﺘﺴﺗ ﺖﻧﺃﻭ ،ﻊﻴﻤﺠﻟﺍ ﻰﻠﻋ ﺲﺴﺠﺘﻳ",
-        ],
+        text: "ﺃﻋﺮﻑ ﺳﺒﺐ ﻭﺟﻮﺩﻙ ﻫﻨﺎ ﻳﺎ ﻳﻮﺳﻒ، ﻭﻟﻲ ﻣﻌﺎﺭﻑ ﻛﺒﺎﺭ ﻓﻲ ﺍﻟﻮﺯﺍﺭﺓ ﺑﺎﻟﻘﺎﻫﺮﺓ. ﻛﻤﺎﻝ ﻳﺒﺤﺚ ﻋﻦ ﺍﻟﺰﻋﺎﻣﺔ ﻭﻣﻨﺼﻮﺭ ﻳﺘﺠﺴﺲ ﻋﻠﻰ ﺍﻟﺠﻤﻴﻊ، ﻭﺃﻧﺖ ﺗﺴﺘﺤﻖ ﻣﻜﺎﻧﺎ ﺃﻓﻀﻞ.",
     },
     BeatDef {
         speaker: "rustum",
         portrait: "rustum",
         expr: 1,
         variant: "any",
-        lines: &[
-            "ﺎﻣﻭ .ﺺﻘﻨﻟﺍ ﺮﻀﺤﻣ ﻖﻠﻏﺃﻭ ﻱﺮﺴﻟﺍ ﻥﺰﺨﻤﻟﺍ ﺮﺘﻓﺩ ﻒﺧﺃ",
-            "ﻒﻴﻈﻧ ﻞﺠﺴﺑ ﺓﺮﻫﺎﻘﻟﺍ ﻰﻟﺇ ﺍﺭﻮﻓ ﻙﺪﻴﻋﺃ ،ﺭﺎﻄﻘﻟﺍ ﻞﺼﻳ ﻥﺇ",
-            ".ﺔﻧﻮﻤﻀﻣ ﺔﻴﻗﺮﺗﻭ",
-        ],
+        text: "ﺃﺧﻒ ﺩﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ ﺍﻟﺴﺮﻱ ﻭﺃﻏﻠﻖ ﻣﺤﻀﺮ ﺍﻟﻨﻘﺺ. ﻭﻣﺎ ﺇﻥ ﻳﺼﻞ ﺍﻟﻘﻄﺎﺭ، ﺃﻋﻴﺪﻙ ﻓﻮﺭﺍ ﺇﻟﻰ ﺍﻟﻘﺎﻫﺮﺓ ﺑﺴﺠﻞ ﻧﻈﻴﻒ ﻭﺗﺮﻗﻴﺔ ﻣﻀﻤﻮﻧﺔ.",
     },
 ];
 pub static S09_CHOICES: &[ChoiceDef] = &[
@@ -2616,43 +3272,28 @@ pub static S10_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "flag_took_deal",
-        lines: &[
-            "ﺖﻟﺍﺯ ﺎﻣ ﻦﻴﻣﻮﻳ ﻞﺒﻗ ﻢﺘﺳﺭ ﻊﻣ ﺎﻬﺘﻌﻗﻭ ﻲﺘﻟﺍ ﻞﻘﻨﻟﺍ ﺔﻗﺭﻭ",
-            "ﻡﺎﻣﺃ ﻦﻴﺒﺿﺎﻏ ﻝﺎﻤﻌﻟﺍ ﻊﻤﺠﺘﻳ ﺎﻤﻨﻴﺑ ،ﻲﻠﺧﺍﺪﻟﺍ ﻲﺒﻴﺟ ﻲﻓ",
-            ".ﻲﺴﻴﺋﺮﻟﺍ ﻰﻨﺒﻤﻟﺍ",
-        ],
+        text: "ﻭﺭﻗﺔ ﺍﻟﻨﻘﻞ ﺍﻟﺘﻲ ﻭﻗﻌﺘﻬﺎ ﻣﻊ ﺭﺳﺘﻢ ﻗﺒﻞ ﻳﻮﻣﻴﻦ ﻣﺎ ﺯﺍﻟﺖ ﻓﻲ ﺟﻴﺒﻲ ﺍﻟﺪﺍﺧﻠﻲ، ﺑﻴﻨﻤﺎ ﻳﺘﺠﻤﻊ ﺍﻟﻌﻤﺎﻝ ﻏﺎﺿﺒﻴﻦ ﺃﻣﺎﻡ ﺍﻟﻤﺒﻨﻰ ﺍﻟﺮﺋﻴﺴﻲ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "flag_no_deal",
-        lines: &[
-            "ﻖﻠﻏﺃ ﻥﺃ ﻥﻭﺩ ﻦﻴﻣﻮﻳ ﻞﺒﻗ ﻢﺘﺳﺭ ﺐﺘﻜﻣ ﻦﻣ ﺖﺟﺮﺧ",
-            ".ﻝﺎﻤﻌﻟﺍ ﻡﺎﻣﺃ ﺀﻲﺷ ﻞﻛ ﻒﺸﻜﻨﻳ ﻡﻮﻴﻟﺍﻭ .ﻥﺰﺨﻤﻟﺍ ﺮﻳﺮﻘﺗ",
-        ],
+        text: "ﺧﺮﺟﺖ ﻣﻦ ﻣﻜﺘﺐ ﺭﺳﺘﻢ ﻗﺒﻞ ﻳﻮﻣﻴﻦ ﺩﻭﻥ ﺃﻥ ﺃﻏﻠﻖ ﺗﻘﺮﻳﺮ ﺍﻟﻤﺨﺰﻥ. ﻭﺍﻟﻴﻮﻡ ﻳﻨﻜﺸﻒ ﻛﻞ ﺷﻲﺀ ﺃﻣﺎﻡ ﺍﻟﻌﻤﺎﻝ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻖﻠﻐﻤﻟﺍ ﻲﻔﻠﺨﻟﺍ ﻥﺰﺨﻤﻟﺍ ﺏﺎﺑ ﺮﺴﻜﻨﻳ ،ﺔﻴﻠﻣﺭ ﺔﻔﺻﺎﻋ ﺀﺎﻨﺛﺃ",
-            "ﺔﻴﻓﺎﺿﺇ ﻖﻳﺩﺎﻨﺻﻭ ﻖﻴﻗﺪﻟﺍ ﺔﻟﻮﺟﺃ ﺕﺍﺮﺸﻋ ﻒﺸﻜﻨﺘﻓ",
-            ".ﻉﺎﻓﺩ ﻼﺑ ﻢﺘﺳﺭ ﺖﻤﺼﻳﻭ ﺀﺎﻨﻔﻟﺍ ﻲﻠﻐﻳ !ﺓﺄﺒﺨﻣ",
-        ],
+        text: "ﺃﺛﻨﺎﺀ ﻋﺎﺻﻔﺔ ﺭﻣﻠﻴﺔ، ﻳﻨﻜﺴﺮ ﺑﺎﺏ ﺍﻟﻤﺨﺰﻥ ﺍﻟﺨﻠﻔﻲ ﺍﻟﻤﻐﻠﻖ ﻓﺘﻨﻜﺸﻒ ﻋﺸﺮﺍﺕ ﺃﺟﻮﻟﺔ ﺍﻟﺪﻗﻴﻖ ﻭﺻﻨﺎﺩﻳﻖ ﺇﺿﺎﻓﻴﺔ ﻣﺨﺒﺄﺓ! ﻳﻐﻠﻲ ﺍﻟﻔﻨﺎﺀ ﻭﻳﺼﻤﺖ ﺭﺳﺘﻢ ﺑﻼ ﺩﻓﺎﻉ.",
     },
     BeatDef {
         speaker: "salem",
         portrait: "salem",
         expr: 0,
         variant: "any",
-        lines: &[
-            "،ﻥﻵﺍ ﻙﺪﻴﺑ ﺭﺍﺮﻘﻟﺍ .ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﻚﻴﻟﺇ ﺮﻈﻨﻳ ﻊﻴﻤﺠﻟﺍ",
-            "ﺔﻠﻴﻠﻟﺍ ﻥﺰﺨﻤﻟﺍ ﺍﺬﻫ ﺡﺎﺘﻔﻣ ﻚﺴﻤﻳ ﻦﻣ ﻥﺃ ﺮﻛﺬﺗ ﻦﻜﻟ",
-            ".ﺭﺎﻄﻘﻟﺍ ﻞﺼﻳ ﻰﺘﺣ ﺔﻄﺤﻤﻟﺍ ﻢﻜﺤﻴﺳ",
-        ],
+        text: "ﺍﻟﺠﻤﻴﻊ ﻳﻨﻈﺮ ﺇﻟﻴﻚ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ. ﺍﻟﻘﺮﺍﺭ ﺑﻴﺪﻙ ﺍﻵﻥ، ﻟﻜﻦ ﺗﺬﻛﺮ ﺃﻥ ﻣﻦ ﻳﻤﺴﻚ ﻣﻔﺘﺎﺡ ﻫﺬﺍ ﺍﻟﻤﺨﺰﻥ ﺍﻟﻠﻴﻠﺔ ﺳﻴﺤﻜﻢ ﺍﻟﻤﺤﻄﺔ ﺣﺘﻰ ﻳﺼﻞ ﺍﻟﻘﻄﺎﺭ.",
     },
 ];
 pub static S10_CHOICES: &[ChoiceDef] = &[
@@ -2736,119 +3377,77 @@ pub static S11_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺮﻴﻐﺗ .ﻪﺴﻔﻧ ﺓﺭﺍﺩﻹﺍ ﺐﺘﻜﻣ ﻞﺧﺩﺃ ،ﻲﻟﺎﺘﻟﺍ ﻡﻮﻴﻟﺍ ﻲﻓ",
-            "ﺔﻧﻭﺆﻤﻟﺍ ﻥﺰﺨﻣ ﺡﺎﺘﻔﻣ ﻦﻜﻟ ،ﺐﺘﻜﻤﻟﺍ ﻒﻠﺧ ﺲﻟﺎﺠﻟﺍ",
-            ".ﺎﻬﺴﻔﻧ ﺔﻟﻭﺎﻄﻟﺍ ﻰﻠﻋ ﻝﺍﺯ ﺎﻣ ﺀﺍﻭﺪﻟﺍﻭ",
-        ],
+        text: "ﻓﻲ ﺍﻟﻴﻮﻡ ﺍﻟﺘﺎﻟﻲ، ﺃﺩﺧﻞ ﻣﻜﺘﺐ ﺍﻹﺩﺍﺭﺓ ﻧﻔﺴﻪ. ﺗﻐﻴﺮ ﺍﻟﺠﺎﻟﺲ ﺧﻠﻒ ﺍﻟﻤﻜﺘﺐ، ﻟﻜﻦ ﻣﻔﺘﺎﺡ ﻣﺨﺰﻥ ﺍﻟﻤﺆﻭﻧﺔ ﻭﺍﻟﺪﻭﺍﺀ ﻣﺎ ﺯﺍﻝ ﻋﻠﻰ ﺍﻟﻄﺎﻭﻟﺔ ﻧﻔﺴﻬﺎ.",
     },
     BeatDef {
         speaker: "kamal",
         portrait: "kamal",
         expr: 1,
         variant: "ruler_kamal",
-        lines: &[
-            "ﻥﺰﺨﻤﻟﺍ ﻰﻠﻋ ﻦﻴﺳﺭﺎﺣ ﺖﻌﺿﻭﻭ ﺎﻨﻫ ﻰﻟﺇ ﻲﺒﺘﻜﻣ ﺖﻠﻘﻧ",
-            "ﺔﻧﻭﺆﻤﻟﺍ ﺖﻋﺎﺿ ﻻﺇﻭ ﺎﻣﺰﺣ ﻥﻮﺟﺎﺘﺤﻳ ﺱﺎﻨﻟﺍ .ﻒﺳﻮﻳ ﺎﻳ",
-            ".ﻰﺿﻮﻔﻟﺍ ﻲﻓ",
-        ],
+        text: "ﻧﻘﻠﺖ ﻣﻜﺘﺒﻲ ﺇﻟﻰ ﻫﻨﺎ ﻭﻭﺿﻌﺖ ﺣﺎﺭﺳﻴﻦ ﻋﻠﻰ ﺍﻟﻤﺨﺰﻥ ﻳﺎ ﻳﻮﺳﻒ. ﺍﻟﻨﺎﺱ ﻳﺤﺘﺎﺟﻮﻥ ﺣﺰﻣﺎ ﻭﺇﻻ ﺿﺎﻋﺖ ﺍﻟﻤﺆﻭﻧﺔ ﻓﻲ ﺍﻟﻔﻮﺿﻰ.",
     },
     BeatDef {
         speaker: "kamal",
         portrait: "kamal",
         expr: 1,
         variant: "ruler_kamal",
-        lines: &[
-            "ﻥﻭﺮﻬﺴﻳ ﺔﻨﺠﻠﻟﺍ ﺀﺎﻀﻋﺃ :ﺓﺪﻳﺪﺠﻟﺍ ﺺﺼﺤﻟﺍ ﺔﺤﺋﻻ ﻩﺬﻫ",
-            "ﻢﺼﺨﻳ ﺽﺮﺘﻌﻳ ﻦﻣﻭ ،ﺔﻔﻋﺎﻀﻣ ﻢﻬﺘﺼﺤﻓ ﺔﺳﺍﺮﺤﻟﺍ ﻰﻠﻋ",
-            ".ﻡﺎﻈﻨﻟﺍ ﻆﻔﺤﻨﻟ ﻲﻌﻣ ﻊﻗﻭ .ﻪﺘﻴﺑ ﻖﻴﻗﺩ ﻦﻣ",
-        ],
+        text: "ﻫﺬﻩ ﻻﺋﺤﺔ ﺍﻟﺤﺼﺺ ﺍﻟﺠﺪﻳﺪﺓ: ﺃﻋﻀﺎﺀ ﺍﻟﻠﺠﻨﺔ ﻳﺴﻬﺮﻭﻥ ﻋﻠﻰ ﺍﻟﺤﺮﺍﺳﺔ ﻓﺤﺼﺘﻬﻢ ﻣﻀﺎﻋﻔﺔ، ﻭﻣﻦ ﻳﻌﺘﺮﺽ ﻳﺨﺼﻢ ﻣﻦ ﺩﻗﻴﻖ ﺑﻴﺘﻪ. ﻭﻗﻊ ﻣﻌﻲ ﻟﻨﺤﻔﻆ ﺍﻟﻨﻈﺎﻡ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "ruler_mansour",
-        lines: &[
-            "ﻊﻣ ﺡﺎﺘﻔﻤﻟﺍ ﺭﺎﺻ ﺬﻨﻣ ﻖﻠﻘﻣ ﻮﺤﻧ ﻰﻠﻋ ﺔﺋﺩﺎﻫ ﺔﻄﺤﻤﻟﺍ",
-            "ﻰﻠﻋ ﺅﺮﺠﻳ ﺪﺣﺃ ﻻﻭ ،ﺖﻤﺼﺑ ﻥﻮﺸﻤﻳ ﻝﺎﻤﻌﻟﺍ .ﺭﻮﺼﻨﻣ",
-            ".ﻪﺘﺼﺣ ﻦﻋ ﻝﺍﺆﺴﻟﺍ",
-        ],
+        text: "ﺍﻟﻤﺤﻄﺔ ﻫﺎﺩﺋﺔ ﻋﻠﻰ ﻧﺤﻮ ﻣﻘﻠﻖ ﻣﻨﺬ ﺻﺎﺭ ﺍﻟﻤﻔﺘﺎﺡ ﻣﻊ ﻣﻨﺼﻮﺭ. ﺍﻟﻌﻤﺎﻝ ﻳﻤﺸﻮﻥ ﺑﺼﻤﺖ، ﻭﻻ ﺃﺣﺪ ﻳﺠﺮﺅ ﻋﻠﻰ ﺍﻟﺴﺆﺍﻝ ﻋﻦ ﺣﺼﺘﻪ.",
     },
     BeatDef {
         speaker: "mansour",
         portrait: "mansour",
         expr: 0,
         variant: "ruler_mansour",
-        lines: &[
-            "ﺪﻨﻋ ﻡﺎﺣﺯ ﻻﻭ ﺥﺍﺮﺻ ﻻ ؟ﻒﺳﻮﻳ ﺎﻳ ﺀﻭﺪﻬﻟﺍ ﺍﺬﻫ ﺖﻳﺃﺭﺃ",
-            "ﻂﻘﻓ ﻦﻴﻄﺒﻀﻨﻤﻟﺍ ﻰﻠﻋ ﻡﺎﻈﺘﻧﺎﺑ ﻉﺯﻮﻳ ﻖﻴﻗﺪﻟﺍ .ﻥﺰﺨﻤﻟﺍ",
-            ".ﺭﺎﻄﻘﻟﺍ ﻞﺼﻳ ﻰﺘﺣ",
-        ],
+        text: "ﺃﺭﺃﻳﺖ ﻫﺬﺍ ﺍﻟﻬﺪﻭﺀ ﻳﺎ ﻳﻮﺳﻒ؟ ﻻ ﺻﺮﺍﺥ ﻭﻻ ﺯﺣﺎﻡ ﻋﻨﺪ ﺍﻟﻤﺨﺰﻥ. ﺍﻟﺪﻗﻴﻖ ﻳﻮﺯﻉ ﺑﺎﻧﺘﻈﺎﻡ ﻋﻠﻰ ﺍﻟﻤﻨﻀﺒﻄﻴﻦ ﻓﻘﻂ ﺣﺘﻰ ﻳﺼﻞ ﺍﻟﻘﻄﺎﺭ.",
     },
     BeatDef {
         speaker: "mansour",
         portrait: "mansour",
         expr: 0,
         variant: "ruler_mansour",
-        lines: &[
-            "،ﺀﻭﺪﻬﺑ ﺩﺮﺠﻟﺍ ﻊﻗﻭﻭ ﺢﻳﺮﻤﻟﺍ ﺐﺘﻜﻤﻟﺍ ﺍﺬﻫ ﻲﻓ ﺲﻠﺟﺍ",
-            ".ﺐﻌﺗ ﻥﻭﺩ ﺔﻠﻣﺎﻛ ﻚﺘﺼﺣ ﻚﻠﺼﺘﺳﻭ",
-        ],
+        text: "ﺍﺟﻠﺲ ﻓﻲ ﻫﺬﺍ ﺍﻟﻤﻜﺘﺐ ﺍﻟﻤﺮﻳﺢ ﻭﻭﻗﻊ ﺍﻟﺠﺮﺩ ﺑﻬﺪﻭﺀ، ﻭﺳﺘﺼﻠﻚ ﺣﺼﺘﻚ ﻛﺎﻣﻠﺔ ﺩﻭﻥ ﺗﻌﺐ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "ruler_council",
-        lines: &[
-            "ﻝﻭﺎﺤﻧ ﺎﻤﻨﻴﺑﻭ ،ﺔﻴﻘﻴﻘﺣ ﺩﻮﻗﻭ ﺔﻣﺯﺃ ﺔﻄﺤﻤﻟﺍ ﺏﺮﻀﺗ",
-            "ﻝﺎﻤﻛ ﺭﺎﺼﻧﺃ ﻙﺮﺤﺘﻳ ،ﻝﺪﻌﻟﺎﺑ ﺀﺍﻭﺪﻟﺍﻭ ﻖﻴﻗﺪﻟﺍ ﻊﻳﺯﻮﺗ",
-            ".ﺲﻠﺠﻤﻟﺍ ﻰﻠﻋ ﻝﺎﻤﻌﻟﺍ ﺐﻴﻟﺄﺘﻟ ﺍﺮﺳ ﺭﻮﺼﻨﻣﻭ",
-        ],
+        text: "ﺗﻀﺮﺏ ﺍﻟﻤﺤﻄﺔ ﺃﺯﻣﺔ ﻭﻗﻮﺩ ﺣﻘﻴﻘﻴﺔ، ﻭﺑﻴﻨﻤﺎ ﻧﺤﺎﻭﻝ ﺗﻮﺯﻳﻊ ﺍﻟﺪﻗﻴﻖ ﻭﺍﻟﺪﻭﺍﺀ ﺑﺎﻟﻌﺪﻝ، ﻳﺘﺤﺮﻙ ﺃﻧﺼﺎﺭ ﻛﻤﺎﻝ ﻭﻣﻨﺼﻮﺭ ﺳﺮﺍ ﻟﺘﺄﻟﻴﺐ ﺍﻟﻌﻤﺎﻝ ﻋﻠﻰ ﺍﻟﻤﺠﻠﺲ.",
     },
     BeatDef {
         speaker: "salem",
         portrait: "salem",
         expr: 2,
         variant: "ruler_council",
-        lines: &[
-            "ﺢﻨﻤﺗ ﺔﻴﺋﺎﻨﺜﺘﺳﺍ ﺺﺼﺣ ﺔﺤﺋﻻ ﺩﺎﻤﺘﻋﻻ ﺎﻨﻧﻮﻌﻓﺪﻳ ﻢﻬﻧﺇ",
-            "ﺀﻲﻄﺑ ﺲﻠﺠﻤﻟﺍ ﻥﺇ ﻥﻮﻟﻮﻘﻳﻭ ﺔﻔﻋﺎﻀﻣ ﺔﺼﺣ ﺱﺍﺮﺤﻟﺍ",
-            ".ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﺕﻮﻴﺒﻟﺍ ﻸﻤﺗ ﺕﺎﻌﺋﺎﺸﻟﺍ .ﺰﺟﺎﻋﻭ",
-        ],
+        text: "ﺇﻧﻬﻢ ﻳﺪﻓﻌﻮﻧﻨﺎ ﻻﻋﺘﻤﺎﺩ ﻻﺋﺤﺔ ﺣﺼﺺ ﺍﺳﺘﺜﻨﺎﺋﻴﺔ ﺗﻤﻨﺢ ﺍﻟﺤﺮﺍﺱ ﺣﺼﺔ ﻣﻀﺎﻋﻔﺔ ﻭﻳﻘﻮﻟﻮﻥ ﺇﻥ ﺍﻟﻤﺠﻠﺲ ﺑﻄﻲﺀ ﻭﻋﺎﺟﺰ. ﺍﻟﺸﺎﺋﻌﺎﺕ ﺗﻤﻸ ﺍﻟﺒﻴﻮﺕ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "ruler_rustum",
-        lines: &[
-            "ﺓﺩﺭﺎﺑ ﺔﻘﺜﺑ ﻢﺴﺘﺒﻳ ،ﻥﺎﻛ ﺎﻤﻛ ﺐﺘﻜﻤﻟﺍ ﻒﻠﺧ ﻢﺘﺳﺭ ﻲﻘﺑ",
-            "ﺔﺤﺋﻻ ﺔﻟﻭﺎﻄﻟﺍ ﻰﻠﻋ .ﻥﺰﺨﻤﻟﺍ ﺔﺠﺿ ﺕﺃﺪﻫ ﺎﻣﺪﻌﺑ",
-            ".ﻪﻄﺨﺑ ﺓﺪﻳﺪﺟ ﺺﺼﺣ",
-        ],
+        text: "ﺑﻘﻲ ﺭﺳﺘﻢ ﺧﻠﻒ ﺍﻟﻤﻜﺘﺐ ﻛﻤﺎ ﻛﺎﻥ، ﻳﺒﺘﺴﻢ ﺑﺜﻘﺔ ﺑﺎﺭﺩﺓ ﺑﻌﺪﻣﺎ ﻫﺪﺃﺕ ﺿﺠﺔ ﺍﻟﻤﺨﺰﻥ. ﻋﻠﻰ ﺍﻟﻄﺎﻭﻟﺔ ﻻﺋﺤﺔ ﺣﺼﺺ ﺟﺪﻳﺪﺓ ﺑﺨﻄﻪ.",
     },
     BeatDef {
         speaker: "rustum",
         portrait: "rustum",
         expr: 0,
         variant: "ruler_rustum",
-        lines: &[
-            "ﻡﺎﻈﻨﻟﺍ ﺱﺮﺤﻳ ﻦﻣ :ﻒﺳﻮﻳ ﺎﻳ ﻚﻣﺎﻣﺃ ﺺﺼﺤﻟﺍ ﺔﺤﺋﻻ",
-            "ﻦﻣ ﻢﺼﺨﻳ ﻙﻮﻜﺸﻟﺍ ﺮﻴﺜﻳ ﻦﻣﻭ ،ﺔﻔﻋﺎﻀﻣ ﻪﺘﺼﺣ ﺬﺧﺄﻳ",
-            ".ﺭﺎﻄﻘﻟﺍ ﻞﺼﻳ ﻰﺘﺣ ﻪﻘﻴﻗﺩ",
-        ],
+        text: "ﻻﺋﺤﺔ ﺍﻟﺤﺼﺺ ﺃﻣﺎﻣﻚ ﻳﺎ ﻳﻮﺳﻒ: ﻣﻦ ﻳﺤﺮﺱ ﺍﻟﻨﻈﺎﻡ ﻳﺄﺧﺬ ﺣﺼﺘﻪ ﻣﻀﺎﻋﻔﺔ، ﻭﻣﻦ ﻳﺜﻴﺮ ﺍﻟﺸﻜﻮﻙ ﻳﺨﺼﻢ ﻣﻦ ﺩﻗﻴﻘﻪ ﺣﺘﻰ ﻳﺼﻞ ﺍﻟﻘﻄﺎﺭ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺩﺎﻜﻟﺎﺑ ﺩﻮﻗﻮﻟﺍ .ﺎﻬﻗﻮﻓ ﻢﻠﻘﻟﺍﻭ ﻲﻣﺎﻣﺃ ﺓﺩﻭﺮﻔﻣ ﺔﺤﺋﻼﻟﺍ",
-            ".ﺭﺍﺮﻘﻟﺍ ﻥﻭﺮﻈﺘﻨﻳ ﺝﺭﺎﺨﻟﺍ ﻲﻓ ﻝﺎﻤﻌﻟﺍﻭ ،ﻡﺎﻳﺃ ﺔﻌﺑﺭﺃ ﻲﻔﻜﻳ",
-        ],
+        text: "ﺍﻟﻼﺋﺤﺔ ﻣﻔﺮﻭﺩﺓ ﺃﻣﺎﻣﻲ ﻭﺍﻟﻘﻠﻢ ﻓﻮﻗﻬﺎ. ﺍﻟﻮﻗﻮﺩ ﺑﺎﻟﻜﺎﺩ ﻳﻜﻔﻲ ﺃﺭﺑﻌﺔ ﺃﻳﺎﻡ، ﻭﺍﻟﻌﻤﺎﻝ ﻓﻲ ﺍﻟﺨﺎﺭﺝ ﻳﻨﺘﻈﺮﻭﻥ ﺍﻟﻘﺮﺍﺭ.",
     },
 ];
 pub static S11_CHOICES: &[ChoiceDef] = &[
@@ -2914,122 +3513,84 @@ pub static S12_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "prev_2",
-        lines: &[
-            ".ﺲﻣﺃ ﺺﺼﺤﻟﺍ ﺔﺤﺋﻻ ﻊﻴﻗﻮﺗ ﺪﻌﺑ ﺪﻳﺮﺒﻟﺍ ﺮﻤﻣ ﻰﻟﺇ ﺝﺮﺧﺃ",
-            "ﺔﻓﺮﻏ ﻦﻣ ﻊﻔﺗﺮﻳ ﺎﺌﺟﺎﻔﻣ ﺎﺠﻴﺠﺿ ﻦﻜﻟ ،ﺔﺋﺩﺎﻫ ﺔﺣﺎﺴﻟﺍ",
-            ".ﺯﺮﻔﻟﺍ",
-        ],
+        text: "ﺃﺧﺮﺝ ﺇﻟﻰ ﻣﻤﺮ ﺍﻟﺒﺮﻳﺪ ﺑﻌﺪ ﺗﻮﻗﻴﻊ ﻻﺋﺤﺔ ﺍﻟﺤﺼﺺ ﺃﻣﺲ. ﺍﻟﺴﺎﺣﺔ ﻫﺎﺩﺋﺔ، ﻟﻜﻦ ﺿﺠﻴﺠﺎ ﻣﻔﺎﺟﺌﺎ ﻳﺮﺗﻔﻊ ﻣﻦ ﻏﺮﻓﺔ ﺍﻟﻔﺮﺯ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_0",
-        lines: &[
-            "ﺔﻤﻬﺠﺘﻣ ﻩﻮﺟﻮﻟﺍﻭ ،ﺲﻣﺃ ﺓﺭﺍﺩﻹﺍ ﺕﺍﺯﺎﻴﺘﻣﺍ ﺖﻀﻓﺭ ﺬﻨﻣ",
-            ".ﺏﺎﺒﻟﺍ ﺪﻨﻋ ﺎﺧﺍﺮﺻ ﻊﻤﺳﺄﻓ ﺪﻳﺮﺒﻟﺍ ﺮﻤﻣ ﺮﺒﻋﺃ .ﻱﻮﺤﻧ",
-        ],
+        text: "ﻣﻨﺬ ﺭﻓﻀﺖ ﺍﻣﺘﻴﺎﺯﺍﺕ ﺍﻹﺩﺍﺭﺓ ﺃﻣﺲ، ﻭﺍﻟﻮﺟﻮﻩ ﻣﺘﺠﻬﻤﺔ ﻧﺤﻮﻱ. ﺃﻋﺒﺮ ﻣﻤﺮ ﺍﻟﺒﺮﻳﺪ ﻓﺄﺳﻤﻊ ﺻﺮﺍﺧﺎ ﻋﻨﺪ ﺍﻟﺒﺎﺏ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_1",
-        lines: &[
-            "ﺎﻫﺪﺣﻭ ﺮﺗﺎﻓﺪﻟﺎﺑ ﺖﻠﻐﺸﻧﺍ ﻥﺃ ﺪﻌﺑ ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ ﻦﻣ ﺝﺮﺧﺃ",
-            ".ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ ﻲﻓ ﺔﺌﺟﺎﻔﻣ ﺔﺒﻠﺟ ﻊﻤﺳﺄﻓ ،ﺲﻣﺃ",
-        ],
+        text: "ﺃﺧﺮﺝ ﻣﻦ ﻣﻜﺘﺐ ﺍﻟﺠﺮﺩ ﺑﻌﺪ ﺃﻥ ﺍﻧﺸﻐﻠﺖ ﺑﺎﻟﺪﻓﺎﺗﺮ ﻭﺣﺪﻫﺎ ﺃﻣﺲ، ﻓﺄﺳﻤﻊ ﺟﻠﺒﺔ ﻣﻔﺎﺟﺌﺔ ﻓﻲ ﻏﺮﻓﺔ ﺍﻟﺒﺮﻳﺪ.",
     },
     BeatDef {
         speaker: "",
         portrait: "tariq",
         expr: 1,
         variant: "tariq_zealot",
-        lines: &[
-            "ﺥﺮﺼﻳ ،ﻡﻮﻳ ﻝﻭﺃ ﻪﺘﻓﺮﻋ ﻱﺬﻟﺍ ﺉﺩﺎﻬﻟﺍ ﺏﺎﺸﻟﺍ ،ﻕﺭﺎﻃ ﺪﺟﺃ",
-            "ﺪﻘﺘﻧﺍ ﻪﻧﻷ ﻪﻨﻳﻮﻤﺗ ﺔﻗﺎﻄﺑ ﻕﺰﻤﻳﻭ ﺯﻮﺠﻋ ﻞﻣﺎﻋ ﻲﻓ",
-            ".ﺔﻨﺠﻠﻟﺍ",
-        ],
+        text: "ﺃﺟﺪ ﻃﺎﺭﻕ، ﺍﻟﺸﺎﺏ ﺍﻟﻬﺎﺩﺉ ﺍﻟﺬﻱ ﻋﺮﻓﺘﻪ ﺃﻭﻝ ﻳﻮﻡ، ﻳﺼﺮﺥ ﻓﻲ ﻋﺎﻣﻞ ﻋﺠﻮﺯ ﻭﻳﻤﺰﻕ ﺑﻄﺎﻗﺔ ﺗﻤﻮﻳﻨﻪ ﻷﻧﻪ ﺍﻧﺘﻘﺪ ﺍﻟﻠﺠﻨﺔ.",
     },
     BeatDef {
         speaker: "tariq",
         portrait: "tariq",
         expr: 1,
         variant: "tariq_zealot",
-        lines: &[
-            "ﺫﺎﺘﺳﺃ ﺎﻳ ﻝﺎﻤﻛ ﺭﻮﺘﻛﺪﻟﺍﻭ ﺖﻧﺃ ﻲﻧﺎﻤﺘﻤﻠﻋ ﺎﻤﻛ ﻞﻌﻓﺃ ﺎﻧﺃ",
-            "!ﺎﻨﻟ ﻭﺪﻋ ﻥﺰﺨﻤﻟﺍ ﻡﺎﻈﻧ ﻰﻠﻋ ﺽﺮﺘﻌﻳ ﻦﻣ ﻞﻛ !ﻒﺳﻮﻳ",
-        ],
+        text: "ﺃﻧﺎ ﺃﻓﻌﻞ ﻛﻤﺎ ﻋﻠﻤﺘﻤﺎﻧﻲ ﺃﻧﺖ ﻭﺍﻟﺪﻛﺘﻮﺭ ﻛﻤﺎﻝ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ! ﻛﻞ ﻣﻦ ﻳﻌﺘﺮﺽ ﻋﻠﻰ ﻧﻈﺎﻡ ﺍﻟﻤﺨﺰﻥ ﻋﺪﻭ ﻟﻨﺎ!",
     },
     BeatDef {
         speaker: "",
         portrait: "tariq",
         expr: 2,
         variant: "tariq_spy",
-        lines: &[
-            "ﺭﺎﺨﺒﺑ ﺕﻼﺋﺎﻌﻟﺍ ﻞﺋﺎﺳﺭ ﺢﺘﻔﻳ ﻕﺭﺎﻃ ﺪﺟﺄﻓ ﺓﺄﺠﻓ ﻞﺧﺩﺃ",
-            ".ﺔﺘﺑﺎﺛ ﺪﻴﺑ ﺓﺮﻴﻐﺻ ﺔﺳﺍﺮﻛ ﻲﻓ ﻢﻫﺭﺍﺮﺳﺃ ﻞﺠﺴﻳﻭ ،ﻱﺎﺸﻟﺍ",
-        ],
+        text: "ﺃﺩﺧﻞ ﻓﺠﺄﺓ ﻓﺄﺟﺪ ﻃﺎﺭﻕ ﻳﻔﺘﺢ ﺭﺳﺎﺋﻞ ﺍﻟﻌﺎﺋﻼﺕ ﺑﺒﺨﺎﺭ ﺍﻟﺸﺎﻱ، ﻭﻳﺴﺠﻞ ﺃﺳﺮﺍﺭﻫﻢ ﻓﻲ ﻛﺮﺍﺳﺔ ﺻﻐﻴﺮﺓ ﺑﻴﺪ ﺛﺎﺑﺘﺔ.",
     },
     BeatDef {
         speaker: "tariq",
         portrait: "tariq",
         expr: 2,
         variant: "tariq_spy",
-        lines: &[
-            "ﺖﺒﺘﻛ !ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﻥﺎﻣﺃ ﺔﻓﺮﻌﻤﻟﺍ ﻥﺇ ﺖﻠﻗ ﻱﺬﻟﺍ ﺖﻧﺃ",
-            ".ﺪﺣﺃ ﺎﻨﻋﺪﺨﻳ ﻦﻟﻭ ،ﻚﻨﻋﻭ ﻥﺰﺨﻤﻟﺍ ﻦﻋ ﻪﻧﻮﻟﻮﻘﻳ ﺎﻣ ﻞﻛ",
-        ],
+        text: "ﺃﻧﺖ ﺍﻟﺬﻱ ﻗﻠﺖ ﺇﻥ ﺍﻟﻤﻌﺮﻓﺔ ﺃﻣﺎﻥ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ! ﻛﺘﺒﺖ ﻛﻞ ﻣﺎ ﻳﻘﻮﻟﻮﻧﻪ ﻋﻦ ﺍﻟﻤﺨﺰﻥ ﻭﻋﻨﻚ، ﻭﻟﻦ ﻳﺨﺪﻋﻨﺎ ﺃﺣﺪ.",
     },
     BeatDef {
         speaker: "",
         portrait: "tariq",
         expr: 2,
         variant: "tariq_principled",
-        lines: &[
-            "ﺓﺭﺍﺩﻹﺍ ﻝﺎﺟﺭ ﻊﻨﻤﻳ ﻂﺋﺎﺤﻟﺍ ﻰﻟﺇ ﻩﺮﻬﻇﻭ ﺎﻔﻗﺍﻭ ﻕﺭﺎﻃ ﺪﺟﺃ",
-            ".ﺢﻴﺗﺎﻔﻤﻟﺍ ﺬﺧﺃﻭ ﺪﻳﺮﺒﻟﺍ ﺔﻧﺍﺰﺧ ﺢﺘﻓ ﻦﻣ ﺓﺪﻳﺪﺠﻟﺍ",
-        ],
+        text: "ﺃﺟﺪ ﻃﺎﺭﻕ ﻭﺍﻗﻔﺎ ﻭﻇﻬﺮﻩ ﺇﻟﻰ ﺍﻟﺤﺎﺋﻂ ﻳﻤﻨﻊ ﺭﺟﺎﻝ ﺍﻹﺩﺍﺭﺓ ﺍﻟﺠﺪﻳﺪﺓ ﻣﻦ ﻓﺘﺢ ﺧﺰﺍﻧﺔ ﺍﻟﺒﺮﻳﺪ ﻭﺃﺧﺬ ﺍﻟﻤﻔﺎﺗﻴﺢ.",
     },
     BeatDef {
         speaker: "tariq",
         portrait: "tariq",
         expr: 2,
         variant: "tariq_principled",
-        lines: &[
-            "ﺫﺎﺘﺳﺃ ﺎﻳ ﺱﺎﻨﻟﺍ ﻞﺋﺎﺳﺭ ﺢﺘﻔﻧ ﻻﺃ ﻲﻨﺘﻤﻠﻋ ﻱﺬﻟﺍ ﺖﻧﺃ",
-            ".ﺪﻳﺮﺒﻟﺍ ﺢﻴﺗﺎﻔﻣ ﻢﻬﻤﻠﺳﺃ ﻢﻟ ﻥﺇ ﻲﻨﻧﻭﺩﺪﻬﻳ ﻢﻬﻧﺇ !ﻒﺳﻮﻳ",
-        ],
+        text: "ﺃﻧﺖ ﺍﻟﺬﻱ ﻋﻠﻤﺘﻨﻲ ﺃﻻ ﻧﻔﺘﺢ ﺭﺳﺎﺋﻞ ﺍﻟﻨﺎﺱ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ! ﺇﻧﻬﻢ ﻳﻬﺪﺩﻭﻧﻨﻲ ﺇﻥ ﻟﻢ ﺃﺳﻠﻤﻬﻢ ﻣﻔﺎﺗﻴﺢ ﺍﻟﺒﺮﻳﺪ.",
     },
     BeatDef {
         speaker: "",
         portrait: "tariq",
         expr: 2,
         variant: "tariq_other",
-        lines: &[
-            "ﺔﻗﺎﻄﺑ ﺐﻠﻘﻳ ،ﺮﻤﻤﻟﺍ ﺮﺧﺁ ﻲﻓ ﻩﺪﺣﻭ ﺎﺴﻟﺎﺟ ﻕﺭﺎﻃ ﺪﺟﺃ",
-            ".ﻥﺎﺗﺩﺭﺎﺷ ﻩﺎﻨﻴﻋﻭ ﻪﻌﺑﺎﺻﺃ ﻦﻴﺑ ﺔﻏﺭﺎﻓ ﻦﻳﻮﻤﺗ",
-        ],
+        text: "ﺃﺟﺪ ﻃﺎﺭﻕ ﺟﺎﻟﺴﺎ ﻭﺣﺪﻩ ﻓﻲ ﺁﺧﺮ ﺍﻟﻤﻤﺮ، ﻳﻘﻠﺐ ﺑﻄﺎﻗﺔ ﺗﻤﻮﻳﻦ ﻓﺎﺭﻏﺔ ﺑﻴﻦ ﺃﺻﺎﺑﻌﻪ ﻭﻋﻴﻨﺎﻩ ﺷﺎﺭﺩﺗﺎﻥ.",
     },
     BeatDef {
         speaker: "tariq",
         portrait: "tariq",
         expr: 2,
         variant: "tariq_other",
-        lines: &[
-            "ﺎﻨﻫ ﺺﺨﺷ ﻞﻛ .ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﺎﻧﺃ ﻦﻣ ﻑﺮﻋﺃ ﺪﻋﺃ ﻢﻟ",
-            ".ﻑﻮﺨﻟﺍ ﻦﻣ ﺖﺒﻌﺗ ﺪﻗﻭ ،ﻪﻠﺜﻣ ﻥﻮﻛﺃ ﻥﺃ ﻲﻧﺪﻳﺮﻳ",
-        ],
+        text: "ﻟﻢ ﺃﻋﺪ ﺃﻋﺮﻑ ﻣﻦ ﺃﻧﺎ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ. ﻛﻞ ﺷﺨﺺ ﻫﻨﺎ ﻳﺮﻳﺪﻧﻲ ﺃﻥ ﺃﻛﻮﻥ ﻣﺜﻠﻪ، ﻭﻗﺪ ﺗﻌﺒﺖ ﻣﻦ ﺍﻟﺨﻮﻑ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻥﺎﺘﻘﻠﻌﻣ ﻩﺎﻨﻴﻋﻭ ،ﻕﺭﻮﻟﺎﺑ ﺎﻜﺴﻤﻣ ﻲﻣﺎﻣﺃ ﻕﺭﺎﻃ ﻒﻘﻳ",
-            ".ﻪﻴﻠﻋ ﻲﻤﻜﺣ ﺮﻈﺘﻨﻳ ﻲﻬﺟﻮﺑ",
-        ],
+        text: "ﻳﻘﻒ ﻃﺎﺭﻕ ﺃﻣﺎﻣﻲ ﻣﻤﺴﻜﺎ ﺑﺎﻟﻮﺭﻕ، ﻭﻋﻴﻨﺎﻩ ﻣﻌﻠﻘﺘﺎﻥ ﺑﻮﺟﻬﻲ ﻳﻨﺘﻈﺮ ﺣﻜﻤﻲ ﻋﻠﻴﻪ.",
     },
 ];
 pub static S12_CHOICES: &[ChoiceDef] = &[
@@ -3095,87 +3656,56 @@ pub static S13_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "prev_2",
-        lines: &[
-            "ﺪﺟﺃ ﺀﺎﺴﻤﻟﺍ ﺪﻨﻋﻭ .ﺲﻣﺃ ﺎﻨﺜﻳﺪﺣ ﺬﻨﻣ ﺀﻭﺪﻬﺑ ﻕﺭﺎﻃ ﻞﻤﻌﻳ",
-            ".ﻲﺒﺘﻜﻣ ﻕﻮﻓ ﺎﻋﻮﺿﻮﻣ ﻊﻤﺸﻟﺍ ﺭﻮﺴﻜﻣ ﺎﻓﻭﺮﻈﻣ",
-        ],
+        text: "ﻳﻌﻤﻞ ﻃﺎﺭﻕ ﺑﻬﺪﻭﺀ ﻣﻨﺬ ﺣﺪﻳﺜﻨﺎ ﺃﻣﺲ. ﻭﻋﻨﺪ ﺍﻟﻤﺴﺎﺀ ﺃﺟﺪ ﻣﻈﺮﻭﻓﺎ ﻣﻜﺴﻮﺭ ﺍﻟﺸﻤﻊ ﻣﻮﺿﻮﻋﺎ ﻓﻮﻕ ﻣﻜﺘﺒﻲ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_0",
-        lines: &[
-            "ﺮﻈﻨﻟﺍ ﺐﻨﺠﺘﻳ ﺭﺎﺻ ،ﺲﻣﺃ ﺭﺬﺤﻟﺍ ﻕﺭﺎﻃ ﻦﻣ ﺖﺒﻠﻃ ﺬﻨﻣ",
-            ".ﻲﺒﺘﻜﻣ ﻰﻠﻋ ﻊﻤﺸﻟﺍ ﺭﻮﺴﻜﻣ ﺎﻓﻭﺮﻈﻣ ﺪﺟﺃ ﺔﻠﻴﻠﻟﺍﻭ .ﻲﻟﺇ",
-        ],
+        text: "ﻣﻨﺬ ﻃﻠﺒﺖ ﻣﻦ ﻃﺎﺭﻕ ﺍﻟﺤﺬﺭ ﺃﻣﺲ، ﺻﺎﺭ ﻳﺘﺠﻨﺐ ﺍﻟﻨﻈﺮ ﺇﻟﻲ. ﻭﺍﻟﻠﻴﻠﺔ ﺃﺟﺪ ﻣﻈﺮﻭﻓﺎ ﻣﻜﺴﻮﺭ ﺍﻟﺸﻤﻊ ﻋﻠﻰ ﻣﻜﺘﺒﻲ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_1",
-        lines: &[
-            ".ﻪﻓﺎﻘﻳﺇ ﺪﻌﺑ ﺎﺘﻣﺎﺻ ﺲﻣﺃ ﺐﺘﻜﻤﻟﺍ ﻦﻣ ﻕﺭﺎﻃ ﺝﺮﺧ",
-            "ﻪﻛﺮﺗ ﻊﻤﺸﻟﺍ ﺭﻮﺴﻜﻣ ﺎﻓﻭﺮﻈﻣ ﻲﺒﺘﻜﻣ ﻰﻠﻋ ﺪﺟﺃ ﺔﻠﻴﻠﻟﺍﻭ",
-            ".ﻢﻫﺪﺣﺃ",
-        ],
+        text: "ﺧﺮﺝ ﻃﺎﺭﻕ ﻣﻦ ﺍﻟﻤﻜﺘﺐ ﺃﻣﺲ ﺻﺎﻣﺘﺎ ﺑﻌﺪ ﺇﻳﻘﺎﻓﻪ. ﻭﺍﻟﻠﻴﻠﺔ ﺃﺟﺪ ﻋﻠﻰ ﻣﻜﺘﺒﻲ ﻣﻈﺮﻭﻓﺎ ﻣﻜﺴﻮﺭ ﺍﻟﺸﻤﻊ ﺗﺮﻛﻪ ﺃﺣﺪﻫﻢ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺎﻤﺘﺧ ﻞﻤﺤﻳ ﺔﻨﻣﺁ ﻢﺳﺎﺑ ﻑﺮﻇ ﻒﻗﻮﺘﻤﻟﺍ ﺪﻳﺮﺒﻟﺍ ﺲﻴﻛ ﻲﻓ",
-            "،ﻞﺣﺍﺮﻟﺍ ﺎﻫﺪﻟﺍﻭ ﻒﻠﻣ ﻢﻗﺭﻭ ﻱﺪﻳﺮﺒﻟﺍ ﻖﻴﻘﺤﺘﻠﻟ ﺎﻤﻳﺪﻗ",
-            "ﻥﺃ ﻦﻜﻤﻳ ﺎﺳﺎﺴﺣ ﺎﻴﻠﺋﺎﻋ ﺍﺮﻣﺃ ﻲﻔﺨﻳ ﻪﻧﺃ ﺓﺭﺍﺩﻹﺍ ﻪﺒﺘﺸﺗﻭ",
-            ".ﺎﻬﺘﻜﺴﻳ",
-        ],
+        text: "ﻓﻲ ﻛﻴﺲ ﺍﻟﺒﺮﻳﺪ ﺍﻟﻤﺘﻮﻗﻒ ﻇﺮﻑ ﺑﺎﺳﻢ ﺁﻣﻨﺔ ﻳﺤﻤﻞ ﺧﺘﻤﺎ ﻗﺪﻳﻤﺎ ﻟﻠﺘﺤﻘﻴﻖ ﺍﻟﺒﺮﻳﺪﻱ ﻭﺭﻗﻢ ﻣﻠﻒ ﻭﺍﻟﺪﻫﺎ ﺍﻟﺮﺍﺣﻞ، ﻭﺗﺸﺘﺒﻪ ﺍﻹﺩﺍﺭﺓ ﺃﻧﻪ ﻳﺨﻔﻲ ﺃﻣﺮﺍ ﻋﺎﺋﻠﻴﺎ ﺣﺴﺎﺳﺎ ﻳﻤﻜﻦ ﺃﻥ ﻳﺴﻜﺘﻬﺎ.",
     },
     BeatDef {
         speaker: "mansour",
         portrait: "mansour",
         expr: 0,
         variant: "ruler_mansour",
-        lines: &[
-            "ﺎﻳ ﻥﺰﺨﻤﻟﺍ ﻊﻳﺯﻮﺗ ﻰﻠﻋ ﺽﺮﺘﻌﺗﻭ ﻢﻟﺎﺳ ﻊﻣ ﻒﻘﺗ ﺔﻨﻣﺁ",
-            "ﻡﺰﻠﺗ ﺎﻬﻠﻌﺠﺘﺳ ﺎﻬﻴﺑﺃ ﺔﻟﺎﺳﺭ ﻰﻟﺇ ﺓﺮﻴﻐﺻ ﺓﺭﺎﺷﺇ .ﻒﺳﻮﻳ",
-            ".ﺀﻭﺪﻬﺑ ﺎﻬﺗﺩﺎﻴﻋ",
-        ],
+        text: "ﺁﻣﻨﺔ ﺗﻘﻒ ﻣﻊ ﺳﺎﻟﻢ ﻭﺗﻌﺘﺮﺽ ﻋﻠﻰ ﺗﻮﺯﻳﻊ ﺍﻟﻤﺨﺰﻥ ﻳﺎ ﻳﻮﺳﻒ. ﺇﺷﺎﺭﺓ ﺻﻐﻴﺮﺓ ﺇﻟﻰ ﺭﺳﺎﻟﺔ ﺃﺑﻴﻬﺎ ﺳﺘﺠﻌﻠﻬﺎ ﺗﻠﺰﻡ ﻋﻴﺎﺩﺗﻬﺎ ﺑﻬﺪﻭﺀ.",
     },
     BeatDef {
         speaker: "kamal",
         portrait: "kamal",
         expr: 1,
         variant: "ruler_kamal",
-        lines: &[
-            "ﻲﻓ ﺔﻨﺠﻠﻟﺍ ﻞﻤﻋ ﻞﻄﻌﺗ ﺎﻬﻨﻜﻟ ،ﻒﺳﻮﻳ ﺎﻳ ﺎﻬﺘﻳﺫﺃ ﺪﻳﺮﻧ ﻻ",
-            "ﺔﻣﺯﻷﺍ ﻩﺬﻫ ﻲﻬﻨﻧ ﻰﺘﺣ ﺖﻤﺼﺗ ﻥﺃ ﻂﻘﻓ ﺝﺎﺘﺤﻧ .ﺓﺩﺎﻴﻌﻟﺍ",
-            ".ﻡﻼﺴﺑ",
-        ],
+        text: "ﻻ ﻧﺮﻳﺪ ﺃﺫﻳﺘﻬﺎ ﻳﺎ ﻳﻮﺳﻒ، ﻟﻜﻨﻬﺎ ﺗﻌﻄﻞ ﻋﻤﻞ ﺍﻟﻠﺠﻨﺔ ﻓﻲ ﺍﻟﻌﻴﺎﺩﺓ. ﻧﺤﺘﺎﺝ ﻓﻘﻂ ﺃﻥ ﺗﺼﻤﺖ ﺣﺘﻰ ﻧﻨﻬﻲ ﻫﺬﻩ ﺍﻷﺯﻣﺔ ﺑﺴﻼﻡ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "ruler_other",
-        lines: &[
-            "ﻡﺎﻈﻧ ﻞﻗﺮﻌﺗ ﺔﻨﻣﺁ ﻥﺃ ﺓﺭﺍﺩﻹﺍ ﻲﻟﻭﺆﺴﻣ ﺪﺣﺃ ﺲﻤﻬﻳ",
-            "ﻲﻔﻜﻳ ﺔﻟﺎﺳﺮﻟﺍ ﻩﺬﻫ ﻦﻣ ﺍﺪﺣﺍﻭ ﺍﺮﻄﺳ ﻥﺃﻭ ،ﻊﻳﺯﻮﺘﻟﺍ",
-            ".ﺎﻬﺘﺋﺪﻬﺘﻟ",
-        ],
+        text: "ﻳﻬﻤﺲ ﺃﺣﺪ ﻣﺴﺆﻭﻟﻲ ﺍﻹﺩﺍﺭﺓ ﺃﻥ ﺁﻣﻨﺔ ﺗﻌﺮﻗﻞ ﻧﻈﺎﻡ ﺍﻟﺘﻮﺯﻳﻊ، ﻭﺃﻥ ﺳﻄﺮﺍ ﻭﺍﺣﺪﺍ ﻣﻦ ﻫﺬﻩ ﺍﻟﺮﺳﺎﻟﺔ ﻳﻜﻔﻲ ﻟﺘﻬﺪﺋﺘﻬﺎ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺔﻟﺎﺳﺮﻟﺍ .ﺀﺎﻨﻔﻟﺍ ﺮﺒﻋ ﺀﺎﻀﻣ ﻝﺍﺯ ﺎﻣ ﺓﺩﺎﻴﻌﻟﺍ ﺡﺎﺒﺼﻣ",
-            "ﻱﺩﺭ ﺮﻈﺘﻨﻳ ﺓﺭﺍﺩﻹﺍ ﺏﻭﺪﻨﻣﻭ ،ﻲﻣﺎﻣﺃ ﺔﻓﺎﺤﻟﺍ ﺔﺣﻮﺘﻔﻣ",
-            ".ﺮﻤﻤﻟﺍ ﻲﻓ",
-        ],
+        text: "ﻣﺼﺒﺎﺡ ﺍﻟﻌﻴﺎﺩﺓ ﻣﺎ ﺯﺍﻝ ﻣﻀﺎﺀ ﻋﺒﺮ ﺍﻟﻔﻨﺎﺀ. ﺍﻟﺮﺳﺎﻟﺔ ﻣﻔﺘﻮﺣﺔ ﺍﻟﺤﺎﻓﺔ ﺃﻣﺎﻣﻲ، ﻭﻣﻨﺪﻭﺏ ﺍﻹﺩﺍﺭﺓ ﻳﻨﺘﻈﺮ ﺭﺩﻱ ﻓﻲ ﺍﻟﻤﻤﺮ.",
     },
 ];
 pub static S13_CHOICES: &[ChoiceDef] = &[
@@ -3241,44 +3771,28 @@ pub static S13_ALT_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺮﻣﺃ ﺖﻤﺴﺣ ﺬﻨﻣ ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻐﺑ ﺚﺒﻌﻟﺍ ﻰﻠﻋ ﺪﺣﺃ ﺅﺮﺠﻳ ﻢﻟ",
-            ":ﻞﻘﺛﺃ ﺍﺭﺎﺒﺘﺧﺍ ﻞﻤﺤﻳ ﺀﺎﺴﻤﻟﺍ ﻦﻜﻟ .ﺩﻭﺪﺤﻟﺍﻭ ﺔﻣﺮﺤﻟﺍ",
-            ".ﻝﺎﻤﻌﻟﺍ ﺕﻮﻴﺑ ﻲﻓ ﺮﺸﺘﻨﺗ ﻰﻤﺤﻟﺍ",
-        ],
+        text: "ﻟﻢ ﻳﺠﺮﺅ ﺃﺣﺪ ﻋﻠﻰ ﺍﻟﻌﺒﺚ ﺑﻐﺮﻓﺔ ﺍﻟﺒﺮﻳﺪ ﻣﻨﺬ ﺣﺴﻤﺖ ﺃﻣﺮ ﺍﻟﺤﺮﻣﺔ ﻭﺍﻟﺤﺪﻭﺩ. ﻟﻜﻦ ﺍﻟﻤﺴﺎﺀ ﻳﺤﻤﻞ ﺍﺧﺘﺒﺎﺭﺍ ﺃﺛﻘﻞ: ﺍﻟﺤﻤﻰ ﺗﻨﺘﺸﺮ ﻓﻲ ﺑﻴﻮﺕ ﺍﻟﻌﻤﺎﻝ.",
     },
     BeatDef {
         speaker: "amina",
         portrait: "amina",
         expr: 2,
         variant: "any",
-        lines: &[
-            "ﺫﺎﺘﺳﺃ ﺎﻳ ﻰﺿﺮﻤﻟﺍ ﻒﺼﻧ ﻻﺇ ﻲﻔﻜﺗ ﻻ ﺔﻴﻗﺎﺒﻟﺍ ﺕﻻﻮﺒﻣﻷﺍ",
-            "ﻦﻟﻭ ،ﻯﺮﺧﺃ ﻡﺎﻳﺃ ﺔﺘﺳ ﺎﻋﻮﻄﻘﻣ ﻝﺍﺯ ﺎﻣ ﺮﺴﺠﻟﺍ .ﻒﺳﻮﻳ",
-            ".ﺭﺎﻄﻘﻟﺍ ﻞﺒﻗ ﺀﺍﻭﺩ ﻱﺃ ﺎﻨﻠﺼﻳ",
-        ],
+        text: "ﺍﻷﻣﺒﻮﻻﺕ ﺍﻟﺒﺎﻗﻴﺔ ﻻ ﺗﻜﻔﻲ ﺇﻻ ﻧﺼﻒ ﺍﻟﻤﺮﺿﻰ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ. ﺍﻟﺠﺴﺮ ﻣﺎ ﺯﺍﻝ ﻣﻘﻄﻮﻋﺎ ﺳﺘﺔ ﺃﻳﺎﻡ ﺃﺧﺮﻯ، ﻭﻟﻦ ﻳﺼﻠﻨﺎ ﺃﻱ ﺩﻭﺍﺀ ﻗﺒﻞ ﺍﻟﻘﻄﺎﺭ.",
     },
     BeatDef {
         speaker: "kamal",
         portrait: "kamal",
         expr: 1,
         variant: "any",
-        lines: &[
-            "ﻝﺎﻤﻋ ﺽﺮﻣ ﻥﺇ !ﺍﺪﺣﺃ ﻲﻔﺸﺗ ﻻ ﺪﻗ ﻊﻴﻤﺠﻠﻟ ﺔﻋﺮﺟ ﻒﺼﻧ",
-            ".ﻞﻤﻌﻟﺍ ﻦﻋ ﺎﻬﻠﻛ ﺔﻄﺤﻤﻟﺍ ﻒﻗﻮﺘﺘﺳ ﻥﺍﺰﺨﻟﺍﻭ ﺕﺍﺮﻃﺎﻘﻟﺍ",
-            ".ﻥﻵﺍ ﺲﻠﺠﻤﻟﺍ ﺔﻴﻟﻭﺆﺴﻣ ﺭﺍﺮﻘﻟﺍ",
-        ],
+        text: "ﻧﺼﻒ ﺟﺮﻋﺔ ﻟﻠﺠﻤﻴﻊ ﻗﺪ ﻻ ﺗﺸﻔﻲ ﺃﺣﺪﺍ! ﺇﻥ ﻣﺮﺽ ﻋﻤﺎﻝ ﺍﻟﻘﺎﻃﺮﺍﺕ ﻭﺍﻟﺨﺰﺍﻥ ﺳﺘﺘﻮﻗﻒ ﺍﻟﻤﺤﻄﺔ ﻛﻠﻬﺎ ﻋﻦ ﺍﻟﻌﻤﻞ. ﺍﻟﻘﺮﺍﺭ ﻣﺴﺆﻭﻟﻴﺔ ﺍﻟﻤﺠﻠﺲ ﺍﻵﻥ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            ".ﺔﻘﻠﻘﻟﺍ ﺮﺳﻷﺍ ﺕﺎﺴﻤﻫﻭ ﻝﺎﻌﺴﻟﺍ ﺕﻮﺼﺑ ﺮﻤﻤﻟﺍ ﺊﻠﺘﻤﻳ",
-            "ﺔﻨﻣﺁﻭ ،ﺓﺪﻀﻨﻤﻟﺍ ﻰﻠﻋ ﺡﻮﺘﻔﻣ ﺮﻴﻐﺼﻟﺍ ﺀﺍﻭﺪﻟﺍ ﻕﻭﺪﻨﺻ",
-            ".ﺓﺮﻴﺧﻷﺍ ﺔﻤﻠﻜﻟﺍ ﻥﺍﺮﻈﺘﻨﻳ ﻝﺎﻤﻛﻭ",
-        ],
+        text: "ﻳﻤﺘﻠﺊ ﺍﻟﻤﻤﺮ ﺑﺼﻮﺕ ﺍﻟﺴﻌﺎﻝ ﻭﻫﻤﺴﺎﺕ ﺍﻷﺳﺮ ﺍﻟﻘﻠﻘﺔ. ﺻﻨﺪﻭﻕ ﺍﻟﺪﻭﺍﺀ ﺍﻟﺼﻐﻴﺮ ﻣﻔﺘﻮﺡ ﻋﻠﻰ ﺍﻟﻤﻨﻀﺪﺓ، ﻭﺁﻣﻨﺔ ﻭﻛﻤﺎﻝ ﻳﻨﺘﻈﺮﺍﻥ ﺍﻟﻜﻠﻤﺔ ﺍﻷﺧﻴﺮﺓ.",
     },
 ];
 pub static S13_ALT_CHOICES: &[ChoiceDef] = &[
@@ -3352,84 +3866,56 @@ pub static S14_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "flag_s13_clinic",
-        lines: &[
-            "ﺖﻟﺍﺯ ﺎﻣ ،ﺲﻣﺃ ﺓﺩﺎﻴﻌﻟﺍ ﻲﻓ ﺔﻘﻫﺮﻤﻟﺍ ﺀﺍﻭﺪﻟﺍ ﺔﻣﺯﺃ ﺬﻨﻣ",
-            ".ﺩﻮﻗﻮﻟﺍ ﺺﻘﻨﺑ ﻲﻠﻐﺗ ﺡﺎﺒﺼﻟﺍ ﺍﺬﻫ ﺔﺷﺭﻮﻟﺍﻭ ،ﺔﺒﻌﺘﻣ ﺮﺳﻷﺍ",
-        ],
+        text: "ﻣﻨﺬ ﺃﺯﻣﺔ ﺍﻟﺪﻭﺍﺀ ﺍﻟﻤﺮﻫﻘﺔ ﻓﻲ ﺍﻟﻌﻴﺎﺩﺓ ﺃﻣﺲ، ﻣﺎ ﺯﺍﻟﺖ ﺍﻷﺳﺮ ﻣﺘﻌﺒﺔ، ﻭﺍﻟﻮﺭﺷﺔ ﻫﺬﺍ ﺍﻟﺼﺒﺎﺡ ﺗﻐﻠﻲ ﺑﻨﻘﺺ ﺍﻟﻮﻗﻮﺩ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "flag_opened_amina",
-        lines: &[
-            "ﺓﺩﺎﻴﻌﻟﺍ ﺏﺎﺑ ﺖﻘﻠﻏﺃ ،ﺲﻣﺃ ﺔﻨﻣﺁ ﺪﻟﺍﻭ ﺔﻟﺎﺳﺭ ﺕﺮﻴﺛﺃ ﺬﻨﻣ",
-            "ﺔﺷﺭﻭ ﻲﻓ ﺉﺭﺎﻃ ﻉﺎﻤﺘﺟﺍ ﺪﻘﻌﻳ ﺔﻠﻴﻠﻟﺍﻭ .ﺝﺮﺨﺗ ﻢﻟﻭ",
-            ".ﺕﺍﺮﻃﺎﻘﻟﺍ",
-        ],
+        text: "ﻣﻨﺬ ﺃﺛﻴﺮﺕ ﺭﺳﺎﻟﺔ ﻭﺍﻟﺪ ﺁﻣﻨﺔ ﺃﻣﺲ، ﺃﻏﻠﻘﺖ ﺑﺎﺏ ﺍﻟﻌﻴﺎﺩﺓ ﻭﻟﻢ ﺗﺨﺮﺝ. ﻭﺍﻟﻠﻴﻠﺔ ﻳﻌﻘﺪ ﺍﺟﺘﻤﺎﻉ ﻃﺎﺭﺉ ﻓﻲ ﻭﺭﺷﺔ ﺍﻟﻘﺎﻃﺮﺍﺕ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "flag_closed_amina",
-        lines: &[
-            "ﻝﺎﻤﻌﻟﺍ ﻊﻴﻤﺟ ﻲﻋﺪﺘﺳﺍﻭ ،ﺡﺎﺒﺼﻟﺍ ﺍﺬﻫ ﻪﺗﻭﺭﺫ ﺮﺗﻮﺘﻟﺍ ﻎﻠﺑ",
-            ".ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ ﻲﻓ ﺉﺭﺎﻃ ﻉﺎﻤﺘﺟﺍ ﻰﻟﺇ ﺓﺄﺠﻓ",
-        ],
+        text: "ﺑﻠﻎ ﺍﻟﺘﻮﺗﺮ ﺫﺭﻭﺗﻪ ﻫﺬﺍ ﺍﻟﺼﺒﺎﺡ، ﻭﺍﺳﺘﺪﻋﻲ ﺟﻤﻴﻊ ﺍﻟﻌﻤﺎﻝ ﻓﺠﺄﺓ ﺇﻟﻰ ﺍﺟﺘﻤﺎﻉ ﻃﺎﺭﺉ ﻓﻲ ﻭﺭﺷﺔ ﺍﻟﻘﺎﻃﺮﺍﺕ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "ruler_kamal",
-        lines: &[
-            "ﻰﻄﺳﻷﺍ .ﺔﺌﻃﺄﻄﻣ ﺱﻭﺅﺮﺑ ﻝﺎﻤﻌﻟﺍ ﻒﻘﻳ ﺔﺷﺭﻮﻟﺍ ﻲﻓ",
-            "ﻦﻣ ﻞﻣﺎﻋ ﺔﻠﻣﺭﺃ ﺔﺼﺣ ﺐﺤﺳ ﻰﻠﻋ ﺎﻨﻠﻋ ﺽﺮﺘﻋﺍ ﻢﻟﺎﺳ",
-            ".ﺔﻨﺠﻠﻟﺍ ﺢﻟﺎﺼﻟ ﻖﻴﻗﺪﻟﺍ",
-        ],
+        text: "ﻓﻲ ﺍﻟﻮﺭﺷﺔ ﻳﻘﻒ ﺍﻟﻌﻤﺎﻝ ﺑﺮﺅﻭﺱ ﻣﻄﺄﻃﺌﺔ. ﺍﻷﺳﻄﻰ ﺳﺎﻟﻢ ﺍﻋﺘﺮﺽ ﻋﻠﻨﺎ ﻋﻠﻰ ﺳﺤﺐ ﺣﺼﺔ ﺃﺭﻣﻠﺔ ﻋﺎﻣﻞ ﻣﻦ ﺍﻟﺪﻗﻴﻖ ﻟﺼﺎﻟﺢ ﺍﻟﻠﺠﻨﺔ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "ruler_mansour",
-        lines: &[
-            "ﺽﺮﺘﻋﺍ ﻢﻟﺎﺳ ﻰﻄﺳﻷﺍ .ﺖﻤﺼﺑ ﻝﺎﻤﻌﻟﺍ ﻒﻘﻳ ﺔﺷﺭﻮﻟﺍ ﻲﻓ",
-            ".ﻦﻳﻮﻤﺘﻟﺍ ﺕﺎﻗﺎﻄﺑ ﺐﺤﺳﻭ ﻢﻬﺗﻮﻴﺑ ﺶﻴﺘﻔﺗ ﻰﻠﻋ ﺎﻨﻠﻋ",
-        ],
+        text: "ﻓﻲ ﺍﻟﻮﺭﺷﺔ ﻳﻘﻒ ﺍﻟﻌﻤﺎﻝ ﺑﺼﻤﺖ. ﺍﻷﺳﻄﻰ ﺳﺎﻟﻢ ﺍﻋﺘﺮﺽ ﻋﻠﻨﺎ ﻋﻠﻰ ﺗﻔﺘﻴﺶ ﺑﻴﻮﺗﻬﻢ ﻭﺳﺤﺐ ﺑﻄﺎﻗﺎﺕ ﺍﻟﺘﻤﻮﻳﻦ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "ruler_other",
-        lines: &[
-            "ﺽﺮﺘﻋﺍ ﻢﻟﺎﺳ ﻰﻄﺳﻷﺍ .ﺖﻤﺼﺑ ﻝﺎﻤﻌﻟﺍ ﻒﻘﻳ ﺔﺷﺭﻮﻟﺍ ﻲﻓ",
-            "ﻊﻴﻗﻮﺗ ﺾﻓﺭﻭ ﻖﻴﻗﺪﻟﺍ ﺺﺼﺤﺑ ﺐﻋﻼﺘﻟﺍ ﻰﻠﻋ ﺎﻨﻠﻋ",
-            ".ﻥﺰﺨﻤﻟﺍ ﻑﻮﺸﻛ",
-        ],
+        text: "ﻓﻲ ﺍﻟﻮﺭﺷﺔ ﻳﻘﻒ ﺍﻟﻌﻤﺎﻝ ﺑﺼﻤﺖ. ﺍﻷﺳﻄﻰ ﺳﺎﻟﻢ ﺍﻋﺘﺮﺽ ﻋﻠﻨﺎ ﻋﻠﻰ ﺍﻟﺘﻼﻋﺐ ﺑﺤﺼﺺ ﺍﻟﺪﻗﻴﻖ ﻭﺭﻓﺾ ﺗﻮﻗﻴﻊ ﻛﺸﻮﻑ ﺍﻟﻤﺨﺰﻥ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺔﻤﻬﺘﺑ ﻥﺰﺨﻤﻟﺍ ﻲﻓ ﻪﺴﺒﺣﻭ ﻢﻟﺎﺳ ﺔﻟﺎﻗﺇ ﻥﻭﺪﻳﺮﻳ",
-            ".ﻊﻴﻗﻮﺘﻠﻟ ﻲﻣﺎﻣﺃ ﺔﻟﺎﻗﻹﺍ ﺮﻀﺤﻣ ﻥﻮﻌﻀﻳﻭ ،ﺾﻳﺮﺤﺘﻟﺍ",
-            ".ﻱﻮﺤﻧ ﻪﻴﻨﻴﻋ ﻢﻟﺎﺳ ﻊﻓﺮﻳ",
-        ],
+        text: "ﻳﺮﻳﺪﻭﻥ ﺇﻗﺎﻟﺔ ﺳﺎﻟﻢ ﻭﺣﺒﺴﻪ ﻓﻲ ﺍﻟﻤﺨﺰﻥ ﺑﺘﻬﻤﺔ ﺍﻟﺘﺤﺮﻳﺾ، ﻭﻳﻀﻌﻮﻥ ﻣﺤﻀﺮ ﺍﻹﻗﺎﻟﺔ ﺃﻣﺎﻣﻲ ﻟﻠﺘﻮﻗﻴﻊ. ﻳﺮﻓﻊ ﺳﺎﻟﻢ ﻋﻴﻨﻴﻪ ﻧﺤﻮﻱ.",
     },
     BeatDef {
         speaker: "salem",
         portrait: "salem",
         expr: 2,
         variant: "any",
-        lines: &[
-            "ﻰﻠﻋ ﺍﺪﻫﺎﺷ ﺎﻨﻫ ﻰﻟﺇ ﺖﺌﺟ ؟ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﺖﻧﺃ ﻦﻳﺃ",
-            "؟ﻚﻣﺎﻣﺃ ﺔﻗﺭﻮﻟﺍﻭ ﺖﻤﺼﺗ ﻡﻮﻴﻟﺍﻭ ،ﻖﺤﻟﺍ",
-        ],
+        text: "ﺃﻳﻦ ﺃﻧﺖ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ؟ ﺟﺌﺖ ﺇﻟﻰ ﻫﻨﺎ ﺷﺎﻫﺪﺍ ﻋﻠﻰ ﺍﻟﺤﻖ، ﻭﺍﻟﻴﻮﻡ ﺗﺼﻤﺖ ﻭﺍﻟﻮﺭﻗﺔ ﺃﻣﺎﻣﻚ؟",
     },
 ];
 pub static S14_CHOICES: &[ChoiceDef] = &[
@@ -3495,44 +3981,28 @@ pub static S14_ALT_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻂﺳﻭ ﻲﺒﻧﺎﺟ ﻰﻟﺇ ﻒﻘﻳ ﻞﺑ ،ﻡﻮﻴﻟﺍ ﺎﻤﻬﺘﻣ ﺲﻴﻟ ﻢﻟﺎﺳ",
-            "ﻒﻗﻮﺘﻳ ،ﺩﺎﺤﻟﺍ ﺩﻮﻗﻮﻟﺍ ﺺﻘﻧ ﺐﺒﺴﺑ .ﺔﺷﺭﻮﻟﺍ ﺞﻴﺠﺿ",
-            ".ﻦﻴﺒﺿﺎﻏ ﻥﻮﻌﻤﺠﺘﻳﻭ ﻞﻤﻌﻟﺍ ﻦﻋ ﻝﺎﻤﻌﻟﺍ",
-        ],
+        text: "ﺳﺎﻟﻢ ﻟﻴﺲ ﻣﺘﻬﻤﺎ ﺍﻟﻴﻮﻡ، ﺑﻞ ﻳﻘﻒ ﺇﻟﻰ ﺟﺎﻧﺒﻲ ﻭﺳﻂ ﺿﺠﻴﺞ ﺍﻟﻮﺭﺷﺔ. ﺑﺴﺒﺐ ﻧﻘﺺ ﺍﻟﻮﻗﻮﺩ ﺍﻟﺤﺎﺩ، ﻳﺘﻮﻗﻒ ﺍﻟﻌﻤﺎﻝ ﻋﻦ ﺍﻟﻌﻤﻞ ﻭﻳﺘﺠﻤﻌﻮﻥ ﻏﺎﺿﺒﻴﻦ.",
     },
     BeatDef {
         speaker: "salem",
         portrait: "salem",
         expr: 2,
         variant: "any",
-        lines: &[
-            "ﺲﻠﺠﻤﻟﺍ ﻥﺃ ﺱﺎﻨﻟﺍ ﻦﻴﺑ ﻥﺎﺴﻤﻬﻳ ﺭﻮﺼﻨﻣﻭ ﻝﺎﻤﻛ",
-            "ﺏﺎﺒﺸﻟﺍ ﺾﻌﺑ .ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﺀﻲﻄﺑﻭ ﺰﺟﺎﻋ ﻙﺮﺘﺸﻤﻟﺍ",
-            ".ﺀﺎﺴﻤﻟﺍ ﻞﺒﻗ ﺡﺎﺘﻔﻤﻟﺍ ﺎﻤﻬﻤﻴﻠﺴﺗ ﻥﻭﺪﻳﺮﻳ",
-        ],
+        text: "ﻛﻤﺎﻝ ﻭﻣﻨﺼﻮﺭ ﻳﻬﻤﺴﺎﻥ ﺑﻴﻦ ﺍﻟﻨﺎﺱ ﺃﻥ ﺍﻟﻤﺠﻠﺲ ﺍﻟﻤﺸﺘﺮﻙ ﻋﺎﺟﺰ ﻭﺑﻄﻲﺀ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ. ﺑﻌﺾ ﺍﻟﺸﺒﺎﺏ ﻳﺮﻳﺪﻭﻥ ﺗﺴﻠﻴﻤﻬﻤﺎ ﺍﻟﻤﻔﺘﺎﺡ ﻗﺒﻞ ﺍﻟﻤﺴﺎﺀ.",
     },
     BeatDef {
         speaker: "kamal",
         portrait: "kamal",
         expr: 1,
         variant: "any",
-        lines: &[
-            "ﻥﺇ !ﻒﺳﻮﻳ ﺎﻳ ﺔﺣﻮﺘﻔﻣ ﺢﺋﺍﻮﻟﻭ ﺕﺎﻋﺎﻤﺘﺟﺍ ﻞﻛﺄﺗ ﻻ ﺱﺎﻨﻟﺍ",
-            "ﺭﻮﻣﻷﺍ ﺝﺮﺨﺗﻭ ﻊﻴﻤﺠﻟﺍ ﻕﺮﻔﺘﻴﺳ ،ﻡﻮﻴﻟﺍ ﻡﺰﺤﺑ ﻙﺮﺤﺘﺗ ﻢﻟ",
-            ".ﺓﺮﻄﻴﺴﻟﺍ ﻦﻋ",
-        ],
+        text: "ﺍﻟﻨﺎﺱ ﻻ ﺗﺄﻛﻞ ﺍﺟﺘﻤﺎﻋﺎﺕ ﻭﻟﻮﺍﺋﺢ ﻣﻔﺘﻮﺣﺔ ﻳﺎ ﻳﻮﺳﻒ! ﺇﻥ ﻟﻢ ﺗﺘﺤﺮﻙ ﺑﺤﺰﻡ ﺍﻟﻴﻮﻡ، ﺳﻴﺘﻔﺮﻕ ﺍﻟﺠﻤﻴﻊ ﻭﺗﺨﺮﺝ ﺍﻷﻣﻮﺭ ﻋﻦ ﺍﻟﺴﻴﻄﺮﺓ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺏﺎﺑﻭ ،ﺎﺟﺎﺠﺘﺣﺍ ﺪﻳﺪﺤﻟﺍ ﻰﻠﻋ ﺕﺍﻭﺩﻷﺍ ﻥﻮﻗﺮﻄﻳ ﻝﺎﻤﻌﻟﺍ",
-            "ﻱﺭﺍﺮﻗ ﺮﻈﺘﻨﻳ ﻞﻜﻟﺍ .ﺔﺒﺿﺎﻐﻟﺍ ﻩﻮﺟﻮﻟﺎﺑ ﻢﺣﺩﺰﻳ ﺔﺷﺭﻮﻟﺍ",
-            ".ﻥﻵﺍ",
-        ],
+        text: "ﺍﻟﻌﻤﺎﻝ ﻳﻄﺮﻗﻮﻥ ﺍﻷﺩﻭﺍﺕ ﻋﻠﻰ ﺍﻟﺤﺪﻳﺪ ﺍﺣﺘﺠﺎﺟﺎ، ﻭﺑﺎﺏ ﺍﻟﻮﺭﺷﺔ ﻳﺰﺩﺣﻢ ﺑﺎﻟﻮﺟﻮﻩ ﺍﻟﻐﺎﺿﺒﺔ. ﺍﻟﻜﻞ ﻳﻨﺘﻈﺮ ﻗﺮﺍﺭﻱ ﺍﻵﻥ.",
     },
 ];
 pub static S14_ALT_CHOICES: &[ChoiceDef] = &[
@@ -3606,65 +4076,42 @@ pub static S15_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "flag_s14_strike",
-        lines: &[
-            "ﻞﺒﻗ ﻞﻳﻮﻄﻟﺍ ﺏﺍﺮﺿﻹﺍ ﻡﻮﻳ ﺪﻌﺑ ﺎﻴﺒﺴﻧ ﺔﺷﺭﻮﻟﺍ ﺕﺃﺪﻫ",
-            "ﺕﺍﺮﻤﻤﻟﺍ ﻙﺮﺗ ﺭﻮﺼﻨﻣﻭ ﻝﺎﻤﻛ ﻊﻣ ﻑﻼﺨﻟﺍ ﻦﻜﻟ ،ﻦﻴﻣﻮﻳ",
-            ".ﺔﻧﻮﺤﺸﻣ",
-        ],
+        text: "ﻫﺪﺃﺕ ﺍﻟﻮﺭﺷﺔ ﻧﺴﺒﻴﺎ ﺑﻌﺪ ﻳﻮﻡ ﺍﻹﺿﺮﺍﺏ ﺍﻟﻄﻮﻳﻞ ﻗﺒﻞ ﻳﻮﻣﻴﻦ، ﻟﻜﻦ ﺍﻟﺨﻼﻑ ﻣﻊ ﻛﻤﺎﻝ ﻭﻣﻨﺼﻮﺭ ﺗﺮﻙ ﺍﻟﻤﻤﺮﺍﺕ ﻣﺸﺤﻮﻧﺔ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "flag_salem_free",
-        lines: &[
-            "ﻝﺎﻤﻛ ﻦﻜﻟ ،ﻢﻟﺎﺳ ﺩﺎﻌﺑﺇ ﻦﻴﻣﻮﻳ ﻞﺒﻗ ﻲﺿﺍﺮﺘﻋﺍ ﻒﻗﻭﺃ",
-            "ﺕﺭﺎﺻ ﺕﺍﺮﻤﻤﻟﺍﻭ ،ﺡﺎﺒﺼﻟﺍ ﺬﻨﻣ ﻲﻧﺎﻌﻃﺎﻗ ﺭﻮﺼﻨﻣﻭ",
-            ".ﺮﺗﻮﺘﻟﺍ ﺓﺪﻳﺪﺷ",
-        ],
+        text: "ﺃﻭﻗﻒ ﺍﻋﺘﺮﺍﺿﻲ ﻗﺒﻞ ﻳﻮﻣﻴﻦ ﺇﺑﻌﺎﺩ ﺳﺎﻟﻢ، ﻟﻜﻦ ﻛﻤﺎﻝ ﻭﻣﻨﺼﻮﺭ ﻗﺎﻃﻌﺎﻧﻲ ﻣﻨﺬ ﺍﻟﺼﺒﺎﺡ، ﻭﺍﻟﻤﻤﺮﺍﺕ ﺻﺎﺭﺕ ﺷﺪﻳﺪﺓ ﺍﻟﺘﻮﺗﺮ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "flag_salem_arrested",
-        lines: &[
-            "ﻪﻴﻨﻴﻋ ﺪﺣﺍﻭ ﻞﻣﺎﻋ ﻊﻓﺮﻳ ﻢﻟ ،ﻦﻴﻣﻮﻳ ﻞﺒﻗ ﻢﻟﺎﺳ ﺪﻌﺑﺃ ﺬﻨﻣ",
-            ".ﺎﻣﺎﻤﺗ ﺎﻴﻟﺎﺧ ﻲﺒﺘﻜﻣ ﻰﻟﺇ ﻖﻳﺮﻄﻟﺍ ﺭﺎﺻﻭ ،ﻱﻮﺤﻧ",
-        ],
+        text: "ﻣﻨﺬ ﺃﺑﻌﺪ ﺳﺎﻟﻢ ﻗﺒﻞ ﻳﻮﻣﻴﻦ، ﻟﻢ ﻳﺮﻓﻊ ﻋﺎﻣﻞ ﻭﺍﺣﺪ ﻋﻴﻨﻴﻪ ﻧﺤﻮﻱ، ﻭﺻﺎﺭ ﺍﻟﻄﺮﻳﻖ ﺇﻟﻰ ﻣﻜﺘﺒﻲ ﺧﺎﻟﻴﺎ ﺗﻤﺎﻣﺎ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻞﻴﺴﻟﺍ ﺭﺎﻴﺗ ﺃﺪﻫ ﺎﻣﺪﻌﺑﻭ ،ﺔﻋﺮﺘﻟﺍ ﺪﻨﻋ ﺓﺩﺭﺎﺑ ﺔﻠﻴﻟ ﻲﻓ",
-            "ﻥﺃ ﺽﺮﻌﻳﻭ ﺮﻴﻐﺻ ﺏﺭﺎﻘﺑ ﺩﺎﻴﺻ ﺏﺮﺘﻘﻳ ،ﺓﺮﻣ ﻝﻭﻷ ﺔﻠﻴﻠﻟﺍ",
-            "ﻙﺮﺗﻷ ،ﻦﻴﻣﻮﻳ ﺪﻌﺑ ﺭﺎﻄﻘﻟﺍ ﻝﻮﺻﻭ ﻞﺒﻗ ﺍﺮﺳ ﻲﻧﺬﺧﺄﻳ",
-            ".ﻲﺋﺍﺭﻭ ﺎﻬﻠﻛ ﺔﻄﺤﻤﻟﺍ",
-        ],
+        text: "ﻓﻲ ﻟﻴﻠﺔ ﺑﺎﺭﺩﺓ ﻋﻨﺪ ﺍﻟﺘﺮﻋﺔ، ﻭﺑﻌﺪﻣﺎ ﻫﺪﺃ ﺗﻴﺎﺭ ﺍﻟﺴﻴﻞ ﺍﻟﻠﻴﻠﺔ ﻷﻭﻝ ﻣﺮﺓ، ﻳﻘﺘﺮﺏ ﺻﻴﺎﺩ ﺑﻘﺎﺭﺏ ﺻﻐﻴﺮ ﻭﻳﻌﺮﺽ ﺃﻥ ﻳﺄﺧﺬﻧﻲ ﺳﺮﺍ ﻗﺒﻞ ﻭﺻﻮﻝ ﺍﻟﻘﻄﺎﺭ ﺑﻌﺪ ﻳﻮﻣﻴﻦ، ﻷﺗﺮﻙ ﺍﻟﻤﺤﻄﺔ ﻛﻠﻬﺎ ﻭﺭﺍﺋﻲ.",
     },
     BeatDef {
         speaker: "hassan",
         portrait: "hassan",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺀﺍﻮﺿﺃ ﻮﺤﻧ ﺮﻴﺸﻳﻭ ﺭﻮﺴﻟﺍ ﺪﻨﻋ ﻦﺴﺣ ﺦﻴﺸﻟﺍ ﻒﻘﻳ",
-            "ﺀﺎﻤﻟﺍﻭ ،ﻒﺳﻮﻳ ﺎﻳ ﻦﻴﻣﻮﻳ ﺪﻌﺑ ﻞﺼﻳ ﺭﺎﻄﻘﻟﺍ» :ﺔﻄﺤﻤﻟﺍ",
-            "«.ﻼﻳﻮﻃ ﺮﻈﺘﻨﻳ ﻦﻟ ﺩﺎﻴﺼﻟﺍ .ﺔﻠﻴﻠﻟﺍ ﺩﺭﺎﺑ",
-        ],
+        text: "ﻳﻘﻒ ﺍﻟﺸﻴﺦ ﺣﺴﻦ ﻋﻨﺪ ﺍﻟﺴﻮﺭ ﻭﻳﺸﻴﺮ ﻧﺤﻮ ﺃﺿﻮﺍﺀ ﺍﻟﻤﺤﻄﺔ: «ﺍﻟﻘﻄﺎﺭ ﻳﺼﻞ ﺑﻌﺪ ﻳﻮﻣﻴﻦ ﻳﺎ ﻳﻮﺳﻒ، ﻭﺍﻟﻤﺎﺀ ﺑﺎﺭﺩ ﺍﻟﻠﻴﻠﺔ. ﺍﻟﺼﻴﺎﺩ ﻟﻦ ﻳﻨﺘﻈﺮ ﻃﻮﻳﻼ.»",
     },
     BeatDef {
         speaker: "yusuf",
         portrait: "yusuf",
         expr: 2,
         variant: "any",
-        lines: &[
-            "ﻲﺘﺒﻴﻘﺣ .ﺪﺘﺸﻳ ﺏﺎﺒﻀﻟﺍ ﻥﺃ ﺮﻴﺸﻳﻭ ﻞﺒﺤﻟﺍ ﻂﺑﺮﻳ ﺩﺎﻴﺼﻟﺍ",
-            ".ﺪﻌﺑ ﻢﺴﺤﺗ ﻢﻟ ﻕﺍﺭﻭﺃ ﺐﺘﻜﻤﻟﺍ ﻲﻓﻭ ،ﻲﻣﺪﻗ ﺪﻨﻋ",
-        ],
+        text: "ﺍﻟﺼﻴﺎﺩ ﻳﺮﺑﻂ ﺍﻟﺤﺒﻞ ﻭﻳﺸﻴﺮ ﺃﻥ ﺍﻟﻀﺒﺎﺏ ﻳﺸﺘﺪ. ﺣﻘﻴﺒﺘﻲ ﻋﻨﺪ ﻗﺪﻣﻲ، ﻭﻓﻲ ﺍﻟﻤﻜﺘﺐ ﺃﻭﺭﺍﻕ ﻟﻢ ﺗﺤﺴﻢ ﺑﻌﺪ.",
     },
 ];
 pub static S15_CHOICES: &[ChoiceDef] = &[
@@ -3712,53 +4159,35 @@ pub static S16_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "prev_1",
-        lines: &[
-            "ﻖﺸﺗ ،ﺩﺎﻴﺼﻟﺍ ﻊﻣ ﺓﺭﺩﺎﻐﻤﻠﻟ ﻲﺿﺍﺮﻏﺃ ﻊﻤﺟﺃ ﺖﻨﻛ ﺎﻤﻨﻴﺑ",
-            ".ﺔﻄﺤﻤﻟﺍ ﻲﻓ ﻞﻴﻠﻟﺍ ﻥﻮﻜﺳ ﻖﻳﺮﺤﻟﺍ ﺕﺎﺧﺮﺻ",
-        ],
+        text: "ﺑﻴﻨﻤﺎ ﻛﻨﺖ ﺃﺟﻤﻊ ﺃﻏﺮﺍﺿﻲ ﻟﻠﻤﻐﺎﺩﺭﺓ ﻣﻊ ﺍﻟﺼﻴﺎﺩ، ﺗﺸﻖ ﺻﺮﺧﺎﺕ ﺍﻟﺤﺮﻳﻖ ﺳﻜﻮﻥ ﺍﻟﻠﻴﻞ ﻓﻲ ﺍﻟﻤﺤﻄﺔ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_0",
-        lines: &[
-            "ﺭﺎﻨﻟﺍ ﺖﻌﻟﺪﻧﺍ ﻰﺘﺣ ﺔﻄﺤﻤﻟﺍ ﻲﻓ ﻲﺘﻓﺮﻏ ﻰﻟﺇ ﺕﺪﻋ ﻥﺇ ﺎﻣ",
-            ".ﻲﺴﻴﺋﺮﻟﺍ ﻰﻨﺒﻤﻟﺍ ﺐﻠﻗ ﻲﻓ ﺓﺄﺠﻓ",
-        ],
+        text: "ﻣﺎ ﺇﻥ ﻋﺪﺕ ﺇﻟﻰ ﻏﺮﻓﺘﻲ ﻓﻲ ﺍﻟﻤﺤﻄﺔ ﺣﺘﻰ ﺍﻧﺪﻟﻌﺖ ﺍﻟﻨﺎﺭ ﻓﺠﺄﺓ ﻓﻲ ﻗﻠﺐ ﺍﻟﻤﺒﻨﻰ ﺍﻟﺮﺋﻴﺴﻲ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻞﻌﺘﺸﺗ ،ﺶﻴﺘﻔﺘﻟﺍ ﺭﺎﻄﻗ ﻝﻮﺻﻭ ﻖﺒﺴﺗ ﻲﺘﻟﺍ ﺔﻠﻴﻠﻟﺍ ﻲﻓ",
-            "،ﺉﺭﺍﻮﻄﻟﺍ ﺓﺩﺎﻴﻌﺑ ﻞﺼﺘﻤﻟﺍ ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ ﻲﻓ ﺭﺎﻨﻟﺍ",
-            ".ﺮﻤﻤﻟﺍ ﻸﻤﻳ ﻥﺎﺧﺪﻟﺍﻭ",
-        ],
+        text: "ﻓﻲ ﺍﻟﻠﻴﻠﺔ ﺍﻟﺘﻲ ﺗﺴﺒﻖ ﻭﺻﻮﻝ ﻗﻄﺎﺭ ﺍﻟﺘﻔﺘﻴﺶ، ﺗﺸﺘﻌﻞ ﺍﻟﻨﺎﺭ ﻓﻲ ﻣﻜﺘﺐ ﺍﻟﺠﺮﺩ ﺍﻟﻤﺘﺼﻞ ﺑﻌﻴﺎﺩﺓ ﺍﻟﻄﻮﺍﺭﺉ، ﻭﺍﻟﺪﺧﺎﻥ ﻳﻤﻸ ﺍﻟﻤﻤﺮ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﻲﻓ .ﻲﺒﺸﺨﻟﺍ ﻒﻘﺴﻟﺍ ﺭﺎﻬﻨﻳ ﻥﺃ ﻞﺒﻗ ﻂﻘﻓ ﻥﺎﺘﻘﻴﻗﺩ",
-            "ﺓﺩﺎﻴﻌﻟﺍ ﻲﻓﻭ ؛ﺔﻴﻤﺳﺮﻟﺍ ﻱﺮﻳﺭﺎﻘﺗﻭ ﺩﺮﺠﻟﺍ ﺮﺘﻓﺩ ﺐﺘﻜﻤﻟﺍ",
-            "!ﻥﺎﺧﺪﻟﺎﺑ ﻥﺍﺮﺻﺎﺤﻣ ﻕﺭﺎﻃﻭ ﻦﺴﻣ ﺾﻳﺮﻣ",
-        ],
+        text: "ﺩﻗﻴﻘﺘﺎﻥ ﻓﻘﻂ ﻗﺒﻞ ﺃﻥ ﻳﻨﻬﺎﺭ ﺍﻟﺴﻘﻒ ﺍﻟﺨﺸﺒﻲ. ﻓﻲ ﺍﻟﻤﻜﺘﺐ ﺩﻓﺘﺮ ﺍﻟﺠﺮﺩ ﻭﺗﻘﺎﺭﻳﺮﻱ ﺍﻟﺮﺳﻤﻴﺔ؛ ﻭﻓﻲ ﺍﻟﻌﻴﺎﺩﺓ ﻣﺮﻳﺾ ﻣﺴﻦ ﻭﻃﺎﺭﻕ ﻣﺤﺎﺻﺮﺍﻥ ﺑﺎﻟﺪﺧﺎﻥ!",
     },
     BeatDef {
         speaker: "yusuf",
         portrait: "yusuf",
         expr: 1,
         variant: "any",
-        lines: &[
-            "ﻕﻭﺪﻨﺼﻟﺍ ﻞﺧﺍﺩ ﻱﺮﻳﺭﺎﻘﺗﻭ ﺔﻘﻴﻘﺤﻟﺍ ﺖﺒﺜﻳ ﺎﻣ ﻞﻛ",
-            "ﺎﻳ ﻲﻧﺬﻘﻧﺃ :ﺓﺩﺎﻴﻌﻟﺍ ﻦﻣ ﺥﺮﺼﻳ ﻕﺭﺎﻃ ﺕﻮﺻﻭ ،ﻱﺪﻳﺪﺤﻟﺍ",
-            "!ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ",
-        ],
+        text: "ﻛﻞ ﻣﺎ ﻳﺜﺒﺖ ﺍﻟﺤﻘﻴﻘﺔ ﻭﺗﻘﺎﺭﻳﺮﻱ ﺩﺍﺧﻞ ﺍﻟﺼﻨﺪﻭﻕ ﺍﻟﺤﺪﻳﺪﻱ، ﻭﺻﻮﺕ ﻃﺎﺭﻕ ﻳﺼﺮﺥ ﻣﻦ ﺍﻟﻌﻴﺎﺩﺓ: ﺃﻧﻘﺬﻧﻲ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ!",
     },
 ];
 pub static S16_CHOICES: &[ChoiceDef] = &[
@@ -3806,43 +4235,28 @@ pub static S16_ALT_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺔﺳﺍﺮﺣ ؛ﻖﻳﺮﺣ ﻼﺑ ﺮﻤﺗ ﺭﺎﻄﻘﻟﺍ ﻝﻮﺻﻭ ﻖﺒﺴﺗ ﻲﺘﻟﺍ ﺔﻠﻴﻠﻟﺍ",
-            "ﺕﺍﻮﻄﺧ ﻦﻜﻟ .ﺐﺘﻜﻤﻟﺍ ﺎﻈﻔﺣ ﺮﺗﺎﻓﺪﻟﺍ ﺡﻮﺿﻭﻭ ﻝﺎﻤﻌﻟﺍ",
-            ".ﺏﺎﺒﻟﺍ ﻒﻠﺧ ﻊﻤﺴﺗ ﺔﻠﻠﺴﺘﻣ",
-        ],
+        text: "ﺍﻟﻠﻴﻠﺔ ﺍﻟﺘﻲ ﺗﺴﺒﻖ ﻭﺻﻮﻝ ﺍﻟﻘﻄﺎﺭ ﺗﻤﺮ ﺑﻼ ﺣﺮﻳﻖ؛ ﺣﺮﺍﺳﺔ ﺍﻟﻌﻤﺎﻝ ﻭﻭﺿﻮﺡ ﺍﻟﺪﻓﺎﺗﺮ ﺣﻔﻈﺎ ﺍﻟﻤﻜﺘﺐ. ﻟﻜﻦ ﺧﻄﻮﺍﺕ ﻣﺘﺴﻠﻠﺔ ﺗﺴﻤﻊ ﺧﻠﻒ ﺍﻟﺒﺎﺏ.",
     },
     BeatDef {
         speaker: "tariq",
         portrait: "tariq",
         expr: 1,
         variant: "any",
-        lines: &[
-            "ﻦﻴﺳﻭﺮﻴﻛ ﺡﺎﺒﺼﻣ ﻞﻤﺤﻳ ﻥﺎﻛ !ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﻩﺎﻨﻜﺴﻣﺃ",
-            "!ﺍﺪﺣﺍﻭ ﺍﺩﻮﻋ ﻞﻌﺸﻳ ﻥﺃ ﻞﺒﻗ ﺮﺗﺎﻓﺪﻟﺍ ﺔﻧﺍﺰﺧ ﺪﻨﻋ ﺔﻗﺮﺧﻭ",
-        ],
+        text: "ﺃﻣﺴﻜﻨﺎﻩ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ! ﻛﺎﻥ ﻳﺤﻤﻞ ﻣﺼﺒﺎﺡ ﻛﻴﺮﻭﺳﻴﻦ ﻭﺧﺮﻗﺔ ﻋﻨﺪ ﺧﺰﺍﻧﺔ ﺍﻟﺪﻓﺎﺗﺮ ﻗﺒﻞ ﺃﻥ ﻳﺸﻌﻞ ﻋﻮﺩﺍ ﻭﺍﺣﺪﺍ!",
     },
     BeatDef {
         speaker: "yusuf",
         portrait: "yusuf",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺱﺍﺮﺣ ﺪﺣﺃ ﻪﻧﺇ ؛ﺔﻳﻭﺍﺰﻟﺍ ﻲﻓ ﻒﺠﺗﺮﻳ ﻞﺟﺮﻟﺍ ﺲﻠﺠﻳ",
-            "ﻑﻮﺨﻟﺍ ﻥﺃ ﺖﻓﺎﺧ ﺕﻮﺼﺑ ﻑﺮﺘﻌﻳ .ﻰﻣﺍﺪﻘﻟﺍ ﻢﺘﺳﺭ",
-            ".ﺮﻣﻷﺍ ﺬﻴﻔﻨﺘﻟ ﻩﺎﻌﻓﺩ ﺔﺟﺎﺤﻟﺍﻭ",
-        ],
+        text: "ﻳﺠﻠﺲ ﺍﻟﺮﺟﻞ ﻳﺮﺗﺠﻒ ﻓﻲ ﺍﻟﺰﺍﻭﻳﺔ؛ ﺇﻧﻪ ﺃﺣﺪ ﺣﺮﺍﺱ ﺭﺳﺘﻢ ﺍﻟﻘﺪﺍﻣﻰ. ﻳﻌﺘﺮﻑ ﺑﺼﻮﺕ ﺧﺎﻓﺖ ﺃﻥ ﺍﻟﺨﻮﻑ ﻭﺍﻟﺤﺎﺟﺔ ﺩﻓﻌﺎﻩ ﻟﺘﻨﻔﻴﺬ ﺍﻷﻣﺮ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            ".ﺔﺋﺩﺎﻫ ﺓﺩﺎﻴﻌﻟﺍﻭ ﺔﻇﻮﻔﺤﻣ ﺎﻬﻠﻛ ﻕﺍﺭﻭﻷﺍﻭ ﻢﻴﻠﺳ ﺐﺘﻜﻤﻟﺍ",
-            "ﻦﻣ ﻊﻣﻭ ﻞﻋﺎﻔﻟﺍ ﻊﻣ ﻞﻣﺎﻌﺗﺃ ﻒﻴﻛ :ﻥﻵﺍ ﻲﻣﺎﻣﺃ ﺭﺍﺮﻘﻟﺍ ﻦﻜﻟ",
-            "؟ﻪﻠﺳﺭﺃ",
-        ],
+        text: "ﺍﻟﻤﻜﺘﺐ ﺳﻠﻴﻢ ﻭﺍﻷﻭﺭﺍﻕ ﻛﻠﻬﺎ ﻣﺤﻔﻮﻇﺔ ﻭﺍﻟﻌﻴﺎﺩﺓ ﻫﺎﺩﺋﺔ. ﻟﻜﻦ ﺍﻟﻘﺮﺍﺭ ﺃﻣﺎﻣﻲ ﺍﻵﻥ: ﻛﻴﻒ ﺃﺗﻌﺎﻣﻞ ﻣﻊ ﺍﻟﻔﺎﻋﻞ ﻭﻣﻊ ﻣﻦ ﺃﺭﺳﻠﻪ؟",
     },
 ];
 pub static S16_ALT_CHOICES: &[ChoiceDef] = &[
@@ -3916,86 +4330,56 @@ pub static S17_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "flag_s16_prevented",
-        lines: &[
-            "ﻲﻘﺑ ،ﺔﻴﺿﺎﻤﻟﺍ ﺔﻠﻴﻠﻟﺍ ﻝﺎﻤﻌﻟﺍﻭ ﻕﺭﺎﻃ ﺔﻈﻘﻳ ﻞﻀﻔﺑ",
-            ".ﺓﺪﺣﺍﻭ ﺓﺭﺍﺮﺸﺑ ﺲﻤﺗ ﻥﺃ ﻥﻭﺩ ﺔﻤﻟﺎﺳ ﺮﺗﺎﻓﺪﻟﺍﻭ ﺐﺘﻜﻤﻟﺍ",
-        ],
+        text: "ﺑﻔﻀﻞ ﻳﻘﻈﺔ ﻃﺎﺭﻕ ﻭﺍﻟﻌﻤﺎﻝ ﺍﻟﻠﻴﻠﺔ ﺍﻟﻤﺎﺿﻴﺔ، ﺑﻘﻲ ﺍﻟﻤﻜﺘﺐ ﻭﺍﻟﺪﻓﺎﺗﺮ ﺳﺎﻟﻤﺔ ﺩﻭﻥ ﺃﻥ ﺗﻤﺲ ﺑﺸﺮﺍﺭﺓ ﻭﺍﺣﺪﺓ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "flag_saved_actual_fire",
-        lines: &[
-            "ﻦﻣ ﺾﻳﺮﻤﻟﺍﻭ ﻕﺭﺎﻃ ﺝﺍﺮﺧﺇ ﻦﻣ ﻥﺎﺘﻗﻭﺮﺤﻣ ﻱﺍﺪﻳ",
-            "ﻰﻟﺇ ﻱﺮﻳﺮﻘﺗﻭ ﻥﺰﺨﻤﻟﺍ ﺕﺎﻔﻠﻣ ﺖﻟﻮﺤﺗ ﺎﻤﻨﻴﺑ ،ﻥﺎﺧﺪﻟﺍ",
-            ".ﺩﺭﺎﺑ ﺩﺎﻣﺭ",
-        ],
+        text: "ﻳﺪﺍﻱ ﻣﺤﺮﻭﻗﺘﺎﻥ ﻣﻦ ﺇﺧﺮﺍﺝ ﻃﺎﺭﻕ ﻭﺍﻟﻤﺮﻳﺾ ﻣﻦ ﺍﻟﺪﺧﺎﻥ، ﺑﻴﻨﻤﺎ ﺗﺤﻮﻟﺖ ﻣﻠﻔﺎﺕ ﺍﻟﻤﺨﺰﻥ ﻭﺗﻘﺮﻳﺮﻱ ﺇﻟﻰ ﺭﻣﺎﺩ ﺑﺎﺭﺩ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "flag_files_fire",
-        lines: &[
-            ".ﻒﺠﺗﺮﺗ ﻱﺪﻳﻭ ﻥﺎﺧﺪﻟﺎﺑ ﺩﻮﺴﻤﻟﺍ ﻕﺍﺭﻭﻷﺍ ﻕﻭﺪﻨﺻ ﻞﻤﺣﺃ",
-            "ﺎﻣ ﻕﺭﺎﻃ ﺔﺧﺮﺻ ﻦﻜﻟ ،ﻱﺮﻳﺮﻘﺗﻭ ﺩﺮﺠﻟﺍ ﺮﺘﻓﺩ ﺕﺬﻘﻧﺃ",
-            ".ﻲﻧﺫﺃ ﻲﻓ ﺖﻟﺍﺯ",
-        ],
+        text: "ﺃﺣﻤﻞ ﺻﻨﺪﻭﻕ ﺍﻷﻭﺭﺍﻕ ﺍﻟﻤﺴﻮﺩ ﺑﺎﻟﺪﺧﺎﻥ ﻭﻳﺪﻱ ﺗﺮﺗﺠﻒ. ﺃﻧﻘﺬﺕ ﺩﻓﺘﺮ ﺍﻟﺠﺮﺩ ﻭﺗﻘﺮﻳﺮﻱ، ﻟﻜﻦ ﺻﺮﺧﺔ ﻃﺎﺭﻕ ﻣﺎ ﺯﺍﻟﺖ ﻓﻲ ﺃﺫﻧﻲ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺓﺮﻣ ﻝﻭﻷ ﺔﻳﻮﻜﻣ ﺔﻔﻴﻈﻧ ﺔﻟﺪﺑ ﻲﻓ ﻝﺎﻤﻛ ﺭﻮﺘﻛﺪﻟﺍ ﺝﺮﺨﻳ",
-            ".ﺶﻴﺘﻔﺘﻟﺍ ﺔﻨﺠﻠﻟ ﺎﺒﺗﺮﻣ ﺍﺮﻳﺮﻘﺗ ﻼﻣﺎﺣ ،ﺎﻣﻮﻳ ﻦﻳﺮﺸﻋ ﺬﻨﻣ",
-        ],
+        text: "ﻳﺨﺮﺝ ﺍﻟﺪﻛﺘﻮﺭ ﻛﻤﺎﻝ ﻓﻲ ﺑﺪﻟﺔ ﻧﻈﻴﻔﺔ ﻣﻜﻮﻳﺔ ﻷﻭﻝ ﻣﺮﺓ ﻣﻨﺬ ﻋﺸﺮﻳﻦ ﻳﻮﻣﺎ، ﺣﺎﻣﻼ ﺗﻘﺮﻳﺮﺍ ﻣﺮﺗﺒﺎ ﻟﻠﺠﻨﺔ ﺍﻟﺘﻔﺘﻴﺶ.",
     },
     BeatDef {
         speaker: "kamal",
         portrait: "kamal",
         expr: 1,
         variant: "ruler_kamal",
-        lines: &[
-            "ﺔﺼﻘﻛ ﺐﺘﻜﻳ ﻥﺃ ﺪﺑ ﻻ ﺎﻨﻫ ﺙﺪﺣ ﺎﻣ ،ﻒﺳﻮﻳ ﺎﻳ ﻊﻤﺳﺍ",
-            ".ﺐﻋﺎﺘﻤﻟﺍ ﻦﻣ ﺎﻨﺘﺣﺍﺭﺃ ﺖﻗﺮﺘﺣﺍ ﻲﺘﻟﺍ ﺮﺗﺎﻓﺪﻟﺍﻭ ،ﺡﺎﺠﻧ",
-            ".ﻲﻟ ﺎﺒﺋﺎﻧ ﺓﺮﻫﺎﻘﻟﺍ ﻰﻟﺇ ﻲﻌﻣ ﺩﻮﻌﺘﺳ",
-        ],
+        text: "ﺍﺳﻤﻊ ﻳﺎ ﻳﻮﺳﻒ، ﻣﺎ ﺣﺪﺙ ﻫﻨﺎ ﻻ ﺑﺪ ﺃﻥ ﻳﻜﺘﺐ ﻛﻘﺼﺔ ﻧﺠﺎﺡ، ﻭﺍﻟﺪﻓﺎﺗﺮ ﺍﻟﺘﻲ ﺍﺣﺘﺮﻗﺖ ﺃﺭﺍﺣﺘﻨﺎ ﻣﻦ ﺍﻟﻤﺘﺎﻋﺐ. ﺳﺘﻌﻮﺩ ﻣﻌﻲ ﺇﻟﻰ ﺍﻟﻘﺎﻫﺮﺓ ﻧﺎﺋﺒﺎ ﻟﻲ.",
     },
     BeatDef {
         speaker: "kamal",
         portrait: "kamal",
         expr: 1,
         variant: "ruler_kamal",
-        lines: &[
-            "ﻮﻫ ﻢﻬﻤﻟﺍﻭ ،ﻒﺳﻮﻳ ﺎﻳ ﻉﻮﺒﺳﺃ ﺪﻌﺑ ﻥﻮﺴﻨﻴﺳ ﺎﻨﻫ ﺱﺎﻨﻟﺍ",
-            "ﻖﻠﻐﻨﻟﻭ ﻙﺪﻳ ﺪﻣ .ﺓﺭﺍﺯﻮﻟﺍ ﻰﻟﺇ ﻞﺼﻳ ﻱﺬﻟﺍ ﺮﻳﺮﻘﺘﻟﺍ",
-            ".ﺎﻌﻣ ﺔﺤﻔﺼﻟﺍ",
-        ],
+        text: "ﺍﻟﻨﺎﺱ ﻫﻨﺎ ﺳﻴﻨﺴﻮﻥ ﺑﻌﺪ ﺃﺳﺒﻮﻉ ﻳﺎ ﻳﻮﺳﻒ، ﻭﺍﻟﻤﻬﻢ ﻫﻮ ﺍﻟﺘﻘﺮﻳﺮ ﺍﻟﺬﻱ ﻳﺼﻞ ﺇﻟﻰ ﺍﻟﻮﺯﺍﺭﺓ. ﻣﺪ ﻳﺪﻙ ﻭﻟﻨﻐﻠﻖ ﺍﻟﺼﻔﺤﺔ ﻣﻌﺎ.",
     },
     BeatDef {
         speaker: "kamal",
         portrait: "kamal",
         expr: 2,
         variant: "not_ruler_kamal",
-        lines: &[
-            "ﺔﻨﺠﻟ ﻪﻌﻣﻭ ﺍﺪﻏ ﻞﺼﻳ ﺭﺎﻄﻘﻟﺍ ،ﻒﺳﻮﻳ ﺎﻳ ﺎﻨﻔﻠﺘﺧﺍ ﻮﻟ ﻰﺘﺣ",
-            "ﻥﺰﺨﻤﻟﺍ ﺕﺍﺯﻭﺎﺠﺗﻭ ﺎﻨﺗﺎﻓﻼﺧ ﺎﻨﺤﺘﻓ ﻥﺇ .ﺶﻴﺘﻔﺘﻟﺍ",
-            ".ﺓﺪﺣﺍﻭ ﺔﻳﺍﻭﺭ ﺐﺘﻜﻨﻠﻓ ؛ﻊﻴﻤﺠﻟﺍ ﺮﺴﺨﻴﺳ",
-        ],
+        text: "ﺣﺘﻰ ﻟﻮ ﺍﺧﺘﻠﻔﻨﺎ ﻳﺎ ﻳﻮﺳﻒ، ﺍﻟﻘﻄﺎﺭ ﻳﺼﻞ ﻏﺪﺍ ﻭﻣﻌﻪ ﻟﺠﻨﺔ ﺍﻟﺘﻔﺘﻴﺶ. ﺇﻥ ﻓﺘﺤﻨﺎ ﺧﻼﻓﺎﺗﻨﺎ ﻭﺗﺠﺎﻭﺯﺍﺕ ﺍﻟﻤﺨﺰﻥ ﺳﻴﺨﺴﺮ ﺍﻟﺠﻤﻴﻊ؛ ﻓﻠﻨﻜﺘﺐ ﺭﻭﺍﻳﺔ ﻭﺍﺣﺪﺓ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺡﻼﺻﺇ ﺕﺍﻮﺻﺃﻭ ،ﺔﻛﺮﺘﺸﻤﻟﺍ ﺓﺮﻛﺬﻤﻟﺎﺑ ﻩﺪﻳ ﻝﺎﻤﻛ ﺪﻤﻳ",
-            "ﻰﻘﺒﺗ ﻦﻟﻭ ،ﺮﺠﻔﻟﺍ ﺪﻨﻋ ﻞﺼﻴﺳ ﺭﺎﻄﻘﻟﺍ .ﺏﺮﺘﻘﺗ ﺮﺴﺠﻟﺍ",
-            ".ﺔﻴﻧﺎﺛ ﺔﺻﺮﻓ",
-        ],
+        text: "ﻳﻤﺪ ﻛﻤﺎﻝ ﻳﺪﻩ ﺑﺎﻟﻤﺬﻛﺮﺓ ﺍﻟﻤﺸﺘﺮﻛﺔ، ﻭﺃﺻﻮﺍﺕ ﺇﺻﻼﺡ ﺍﻟﺠﺴﺮ ﺗﻘﺘﺮﺏ. ﺍﻟﻘﻄﺎﺭ ﺳﻴﺼﻞ ﻋﻨﺪ ﺍﻟﻔﺠﺮ، ﻭﻟﻦ ﺗﺒﻘﻰ ﻓﺮﺻﺔ ﺛﺎﻧﻴﺔ.",
     },
 ];
 pub static S17_CHOICES: &[ChoiceDef] = &[
@@ -4043,76 +4427,49 @@ pub static S18_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "prev_1",
-        lines: &[
-            "ﺖﻬﺠﺗﺍ ،ﻝﺎﻤﻛ ﻊﻣ ﻙﺮﺘﺸﻤﻟﺍ ﺮﻳﺮﻘﺘﻟﺍ ﻰﻠﻋ ﺖﻘﻓﺍﻭ ﻥﺃ ﺪﻌﺑ",
-            "ﻝﻮﺻﻭ ﻞﺒﻗ ﻲﺿﺍﺮﻏﺃ ﺔﻴﻘﺑ ﻊﻤﺟﻷ ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ ﻰﻟﺇ",
-            ".ﺭﺎﻄﻘﻟﺍ",
-        ],
+        text: "ﺑﻌﺪ ﺃﻥ ﻭﺍﻓﻘﺖ ﻋﻠﻰ ﺍﻟﺘﻘﺮﻳﺮ ﺍﻟﻤﺸﺘﺮﻙ ﻣﻊ ﻛﻤﺎﻝ، ﺍﺗﺠﻬﺖ ﺇﻟﻰ ﻏﺮﻓﺔ ﺍﻟﺒﺮﻳﺪ ﻷﺟﻤﻊ ﺑﻘﻴﺔ ﺃﻏﺮﺍﺿﻲ ﻗﺒﻞ ﻭﺻﻮﻝ ﺍﻟﻘﻄﺎﺭ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_0",
-        lines: &[
-            "ﻢﺛ ،ﻪﺗﺮﻛﺬﻣ ﺖﻀﻓﺭ ﻥﺃ ﺪﻌﺑ ﺔﺣﺎﺴﻟﺍ ﻲﻓ ﻝﺎﻤﻛ ﺖﻛﺮﺗ",
-            ".ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ ﺖﻠﺧﺩ",
-        ],
+        text: "ﺗﺮﻛﺖ ﻛﻤﺎﻝ ﻓﻲ ﺍﻟﺴﺎﺣﺔ ﺑﻌﺪ ﺃﻥ ﺭﻓﻀﺖ ﻣﺬﻛﺮﺗﻪ، ﺛﻢ ﺩﺧﻠﺖ ﻏﺮﻓﺔ ﺍﻟﺒﺮﻳﺪ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "flag_s16_prevented",
-        lines: &[
-            "،ﻕﺍﺮﺣﻹﺍ ﺔﻟﻭﺎﺤﻣ ﻁﺎﺒﺣﺇ ﺪﻌﺑ ﺔﺋﺩﺎﻬﻟﺍ ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ ﻲﻓ",
-            "،ﺔﺼﻗﺎﻧ ﺞﻧﺮﻄﺷ ﺔﻌﻗﺭ ﻡﺎﻣﺃ ﻩﺪﺣﻭ ﺭﻮﺼﻨﻣ ﺲﻠﺠﻳ",
-            ".ﺔﻤﻳﺪﻘﻟﺍ ﻪﺘﻳﺮﺨﺳ ﻼﺑ ﺎﺒﻌﺘﻣ ﻭﺪﺒﻳ ﺓﺮﻣ ﻝﻭﻷﻭ",
-        ],
+        text: "ﻓﻲ ﻏﺮﻓﺔ ﺍﻟﺒﺮﻳﺪ ﺍﻟﻬﺎﺩﺋﺔ ﺑﻌﺪ ﺇﺣﺒﺎﻁ ﻣﺤﺎﻭﻟﺔ ﺍﻹﺣﺮﺍﻕ، ﻳﺠﻠﺲ ﻣﻨﺼﻮﺭ ﻭﺣﺪﻩ ﺃﻣﺎﻡ ﺭﻗﻌﺔ ﺷﻄﺮﻧﺞ ﻧﺎﻗﺼﺔ، ﻭﻷﻭﻝ ﻣﺮﺓ ﻳﺒﺪﻭ ﻣﺘﻌﺒﺎ ﺑﻼ ﺳﺨﺮﻳﺘﻪ ﺍﻟﻘﺪﻳﻤﺔ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "flag_not_s16_prevented",
-        lines: &[
-            "ﻡﺎﻣﺃ ﻩﺪﺣﻭ ﺭﻮﺼﻨﻣ ﺲﻠﺠﻳ ،ﺔﻗﻭﺮﺤﻣ ﻕﺍﺭﻭﺃ ﻡﺎﻛﺭ ﻂﺳﻭ",
-            "ﻼﺑ ﺎﺒﻌﺘﻣ ﻭﺪﺒﻳ ﺓﺮﻣ ﻝﻭﻷﻭ ،ﺔﺼﻗﺎﻧ ﺞﻧﺮﻄﺷ ﺔﻌﻗﺭ",
-            ".ﺔﻤﻳﺪﻘﻟﺍ ﻪﺘﻳﺮﺨﺳ",
-        ],
+        text: "ﻭﺳﻂ ﺭﻛﺎﻡ ﺃﻭﺭﺍﻕ ﻣﺤﺮﻭﻗﺔ، ﻳﺠﻠﺲ ﻣﻨﺼﻮﺭ ﻭﺣﺪﻩ ﺃﻣﺎﻡ ﺭﻗﻌﺔ ﺷﻄﺮﻧﺞ ﻧﺎﻗﺼﺔ، ﻭﻷﻭﻝ ﻣﺮﺓ ﻳﺒﺪﻭ ﻣﺘﻌﺒﺎ ﺑﻼ ﺳﺨﺮﻳﺘﻪ ﺍﻟﻘﺪﻳﻤﺔ.",
     },
     BeatDef {
         speaker: "mansour",
         portrait: "mansour",
         expr: 2,
         variant: "ruler_mansour",
-        lines: &[
-            "ﻥﺃ ﺮﻌﺷﻷ ﻥﺰﺨﻤﻟﺍ ﺭﺍﺮﺳﺃ ﻊﻤﺟﺃﻭ ﺱﺎﻨﻟﺍ ﻞﺋﺎﺳﺭ ﺃﺮﻗﺃ ﺖﻨﻛ",
-            "ﺔﻠﻴﻠﻟﺍ ﻊﻗﻭ ﺎﻣ ﻊﻗﻭ ﻦﻴﺣﻭ .ﻒﺳﻮﻳ ﺎﻳ ﺎﻨﻫ ﺔﻤﻴﻗ ﻲﻟ",
-            ".ﻥﺎﻜﻤﻟﺍ ﺍﺬﻫ ﺭﺍﺮﺳﻷﺍ ﻞﻛ ﻢﺤﺗ ﻢﻟ ،ﺔﻴﺿﺎﻤﻟﺍ",
-        ],
+        text: "ﻛﻨﺖ ﺃﻗﺮﺃ ﺭﺳﺎﺋﻞ ﺍﻟﻨﺎﺱ ﻭﺃﺟﻤﻊ ﺃﺳﺮﺍﺭ ﺍﻟﻤﺨﺰﻥ ﻷﺷﻌﺮ ﺃﻥ ﻟﻲ ﻗﻴﻤﺔ ﻫﻨﺎ ﻳﺎ ﻳﻮﺳﻒ. ﻭﺣﻴﻦ ﻭﻗﻊ ﻣﺎ ﻭﻗﻊ ﺍﻟﻠﻴﻠﺔ ﺍﻟﻤﺎﺿﻴﺔ، ﻟﻢ ﺗﺤﻢ ﻛﻞ ﺍﻷﺳﺮﺍﺭ ﻫﺬﺍ ﺍﻟﻤﻜﺎﻥ.",
     },
     BeatDef {
         speaker: "mansour",
         portrait: "mansour",
         expr: 2,
         variant: "not_ruler_mansour",
-        lines: &[
-            "ﻢﻟ ﺎﻬﺘﻌﻤﺟ ﻲﺘﻟﺍ ﻕﺍﺭﻭﻷﺍ ؛ﻒﺳﻮﻳ ﺎﻳ ﻖﺣ ﻰﻠﻋ ﺖﻨﻛ ﺎﻤﺑﺭ",
-            "ﺔﻠﻘﻧ ﻱﺪﻨﻋ ﺖﻟﺍﺯ ﺎﻣ ﻦﻜﻟ .ﺔﺣﺍﺭ ﺐﻠﺠﺗ ﻢﻟﻭ ﺍﺪﺣﺃ ﻢﺤﺗ",
-            ".ﺓﺮﻴﺧﺃ",
-        ],
+        text: "ﺭﺑﻤﺎ ﻛﻨﺖ ﻋﻠﻰ ﺣﻖ ﻳﺎ ﻳﻮﺳﻒ؛ ﺍﻷﻭﺭﺍﻕ ﺍﻟﺘﻲ ﺟﻤﻌﺘﻬﺎ ﻟﻢ ﺗﺤﻢ ﺃﺣﺪﺍ ﻭﻟﻢ ﺗﺠﻠﺐ ﺭﺍﺣﺔ. ﻟﻜﻦ ﻣﺎ ﺯﺍﻟﺖ ﻋﻨﺪﻱ ﻧﻘﻠﺔ ﺃﺧﻴﺮﺓ.",
     },
     BeatDef {
         speaker: "mansour",
         portrait: "mansour",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺎﻬﻌﻣﻭ ،ﻱﺮﺴﻟﺍ ﻥﺰﺨﻤﻟﺍ ﺮﺘﻓﺩ ﻦﻣ ﺔﻠﻣﺎﻛ ﺔﺨﺴﻧ ﻱﺪﻨﻋ",
-            "،ﺭﺎﻄﻘﻟﺍ ﻰﻟﺇ ﺎﻬﺑ ﺪﻌﺻﺍﻭ ﺎﻫﺬﺧ .ﻲﺒﻳﺩﺄﺘﻟﺍ ﻝﺎﻤﻛ ﻞﻘﻧ ﻒﻠﻣ",
-            ".ﺓﺮﻫﺎﻘﻟﺍ ﻲﻓ ﻚﻠﺒﻘﺘﺴﻣ ﺎﻬﺑ ﺪﻌﺘﺳﺍﻭ",
-        ],
+        text: "ﻋﻨﺪﻱ ﻧﺴﺨﺔ ﻛﺎﻣﻠﺔ ﻣﻦ ﺩﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ ﺍﻟﺴﺮﻱ، ﻭﻣﻌﻬﺎ ﻣﻠﻒ ﻧﻘﻞ ﻛﻤﺎﻝ ﺍﻟﺘﺄﺩﻳﺒﻲ. ﺧﺬﻫﺎ ﻭﺍﺻﻌﺪ ﺑﻬﺎ ﺇﻟﻰ ﺍﻟﻘﻄﺎﺭ، ﻭﺍﺳﺘﻌﺪ ﺑﻬﺎ ﻣﺴﺘﻘﺒﻠﻚ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ.",
     },
 ];
 pub static S18_CHOICES: &[ChoiceDef] = &[
@@ -4160,44 +4517,28 @@ pub static S19_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "prev_0",
-        lines: &[
-            "ﻲﺒﻴﺟ ﻲﻓ ﺮﻘﺘﺴﺗ ﻝﺎﻤﻛ ﻒﻠﻣﻭ ﻥﺰﺨﻤﻟﺍ ﺮﺘﻓﺩ ﺔﺨﺴﻧ",
-            "ﻝﻮﺻﻭ ﻞﺒﻗ ﺓﺮﻴﺧﻷﺍ ﻢﺴﺤﻟﺍ ﺔﻗﺭﻭ ﺎﻬﻧﺄﻛ ﺔﻠﻴﻘﺛ ،ﻲﻠﺧﺍﺪﻟﺍ",
-            ".ﺔﻨﺠﻠﻟﺍ",
-        ],
+        text: "ﻧﺴﺨﺔ ﺩﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ ﻭﻣﻠﻒ ﻛﻤﺎﻝ ﺗﺴﺘﻘﺮ ﻓﻲ ﺟﻴﺒﻲ ﺍﻟﺪﺍﺧﻠﻲ، ﺛﻘﻴﻠﺔ ﻛﺄﻧﻬﺎ ﻭﺭﻗﺔ ﺍﻟﺤﺴﻢ ﺍﻷﺧﻴﺮﺓ ﻗﺒﻞ ﻭﺻﻮﻝ ﺍﻟﻠﺠﻨﺔ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_1",
-        lines: &[
-            "ﺖﻴﺸﻣﻭ ،ﺞﻧﺮﻄﺸﻟﺍ ﺔﻌﻗﺭ ﻕﻮﻓ ﺭﻮﺼﻨﻣ ﻕﺍﺭﻭﺃ ﺖﻛﺮﺗ",
-            ".ﻒﻴﺻﺮﻟﺍ ﻮﺤﻧ ﻦﻴﺘﻏﺭﺎﻓ ﻦﻳﺪﻴﺑ",
-        ],
+        text: "ﺗﺮﻛﺖ ﺃﻭﺭﺍﻕ ﻣﻨﺼﻮﺭ ﻓﻮﻕ ﺭﻗﻌﺔ ﺍﻟﺸﻄﺮﻧﺞ، ﻭﻣﺸﻴﺖ ﺑﻴﺪﻳﻦ ﻓﺎﺭﻏﺘﻴﻦ ﻧﺤﻮ ﺍﻟﺮﺻﻴﻒ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺪﺣﺍﻭ ﺬﻨﻣ ﺓﺮﻣ ﻝﻭﻷ ﻱﺩﺍﻮﻟﺍ ﺖﻤﺻ ﺭﺎﻄﻗ ﺓﺭﺎﻔﺻ ﻖﺸﺗ",
-            "ﻝﺰﻨﻳﻭ ﻒﻴﺻﺮﻟﺍ ﻰﻠﻋ ﺭﺎﻄﻘﻟﺍ ﻒﻗﻮﺘﻳ !ﺎﻣﻮﻳ ﻦﻳﺮﺸﻋﻭ",
-            ".ﺓﺮﻫﺎﻘﻟﺍ ﻦﻣ ﺶﻴﺘﻔﺘﻟﺍ ﺔﻨﺠﻟ ﺲﻴﺋﺭ",
-        ],
+        text: "ﺗﺸﻖ ﺻﻔﺎﺭﺓ ﻗﻄﺎﺭ ﺻﻤﺖ ﺍﻟﻮﺍﺩﻱ ﻷﻭﻝ ﻣﺮﺓ ﻣﻨﺬ ﻭﺍﺣﺪ ﻭﻋﺸﺮﻳﻦ ﻳﻮﻣﺎ! ﻳﺘﻮﻗﻒ ﺍﻟﻘﻄﺎﺭ ﻋﻠﻰ ﺍﻟﺮﺻﻴﻒ ﻭﻳﻨﺰﻝ ﺭﺋﻴﺲ ﻟﺠﻨﺔ ﺍﻟﺘﻔﺘﻴﺶ ﻣﻦ ﺍﻟﻘﺎﻫﺮﺓ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺔﻧﻭﺆﻤﻟﺍ ﻥﺰﺨﻣ ﻦﻋ ﻲﺗﺩﺎﻬﺷ ﺔﻨﺠﻠﻟﺍ ﺲﻴﺋﺭ ﺐﻠﻄﻳ",
-            "ﻲﻓ ﻯﺮﺟ ﺎﻣﻭ ﺓﺪﻳﺪﺠﻟﺍ ﺓﺭﺍﺩﻹﺍﻭ ﻢﺘﺳﺭ ﺕﺎﻓﺮﺼﺗﻭ",
-            "ﻢﻟﺎﺳﻭ ،ﺔﻘﺜﺑ ﻢﺴﺘﺒﻳ ﻝﺎﻤﻛ .ﺔﻴﺿﺎﻤﻟﺍ ﺔﻠﻴﻠﻟﺍ ﺐﺘﻜﻤﻟﺍ",
-            ".ﻥﻭﺮﻈﺘﻨﻳ ﻕﺭﺎﻃﻭ ﺔﻨﻣﺁﻭ",
-        ],
+        text: "ﻳﻄﻠﺐ ﺭﺋﻴﺲ ﺍﻟﻠﺠﻨﺔ ﺷﻬﺎﺩﺗﻲ ﻋﻦ ﻣﺨﺰﻥ ﺍﻟﻤﺆﻭﻧﺔ ﻭﺗﺼﺮﻓﺎﺕ ﺭﺳﺘﻢ ﻭﺍﻹﺩﺍﺭﺓ ﺍﻟﺠﺪﻳﺪﺓ ﻭﻣﺎ ﺟﺮﻯ ﻓﻲ ﺍﻟﻤﻜﺘﺐ ﺍﻟﻠﻴﻠﺔ ﺍﻟﻤﺎﺿﻴﺔ. ﻛﻤﺎﻝ ﻳﺒﺘﺴﻢ ﺑﺜﻘﺔ، ﻭﺳﺎﻟﻢ ﻭﺁﻣﻨﺔ ﻭﻃﺎﺭﻕ ﻳﻨﺘﻈﺮﻭﻥ.",
     },
 ];
 pub static S19_CHOICES: &[ChoiceDef] = &[
@@ -4263,49 +4604,35 @@ pub static S20_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "prev_1",
-        lines: &[
-            "ﻲﺗﺩﺎﻬﺷ ﺪﻌﺑ ﺔﻄﺤﻤﻟﺍ ﻒﻠﻣ ﺔﻨﺠﻠﻟﺍ ﻝﺎﺟﺭ ﻖﻠﻏﺃ",
-            "ﻦﻣ ﺭﺎﻄﻘﻟﺍ ﻥﻮﺒﻗﺍﺮﻳ ﺔﻄﺤﻤﻟﺍ ﻞﻫﺃ ﻞﻇ ﺎﻤﻨﻴﺑ ،ﺔﺒﻀﺘﻘﻤﻟﺍ",
-            ".ﺖﻤﺼﺑ ﺪﻴﻌﺑ",
-        ],
+        text: "ﺃﻏﻠﻖ ﺭﺟﺎﻝ ﺍﻟﻠﺠﻨﺔ ﻣﻠﻒ ﺍﻟﻤﺤﻄﺔ ﺑﻌﺪ ﺷﻬﺎﺩﺗﻲ ﺍﻟﻤﻘﺘﻀﺒﺔ، ﺑﻴﻨﻤﺎ ﻇﻞ ﺃﻫﻞ ﺍﻟﻤﺤﻄﺔ ﻳﺮﺍﻗﺒﻮﻥ ﺍﻟﻘﻄﺎﺭ ﻣﻦ ﺑﻌﻴﺪ ﺑﺼﻤﺖ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_2",
-        lines: &[
-            "ﻩﻮﺟﻭ ﺖﺸﻤﻜﻧﺍﻭ ،ﻊﻴﻤﺠﻠﻟ ﺩﺎﺤﻟﺍ ﻲﻣﺎﻬﺗﺎﺑ ﺔﻋﺎﻘﻟﺍ ﺖﻜﺑﺭﺃ",
-            ".ﺐﻀﻐﻟﺍ ﻂﺳﻭ ﺮﻛﺬﺗ ﻢﻫﺀﺎﻤﺳﺃ ﻥﻮﻌﻤﺴﻳ ﻢﻫﻭ ﻝﺎﻤﻌﻟﺍ",
-        ],
+        text: "ﺃﺭﺑﻜﺖ ﺍﻟﻘﺎﻋﺔ ﺑﺎﺗﻬﺎﻣﻲ ﺍﻟﺤﺎﺩ ﻟﻠﺠﻤﻴﻊ، ﻭﺍﻧﻜﻤﺸﺖ ﻭﺟﻮﻩ ﺍﻟﻌﻤﺎﻝ ﻭﻫﻢ ﻳﺴﻤﻌﻮﻥ ﺃﺳﻤﺎﺀﻫﻢ ﺗﺬﻛﺮ ﻭﺳﻂ ﺍﻟﻐﻀﺐ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "prev_0",
-        lines: &[
-            "ﻰﻠﻋ ﻲﺘﻟﺎﻘﺘﺳﺍ ﺖﻌﺿﻭﻭ ﺔﻨﺠﻠﻟﺍ ﻡﺎﻣﺃ ﺔﻠﻣﺎﻛ ﻊﺋﺎﻗﻮﻟﺍ ﺖﻠﻗ",
-            ".ﻒﻴﺻﺮﻟﺍ ﻰﻟﺇ ﺖﺟﺮﺧﻭ ﻲﺘﺒﻴﻘﺣ ﺖﻠﻤﺣ ﻢﺛ ،ﺔﻟﻭﺎﻄﻟﺍ",
-        ],
+        text: "ﻗﻠﺖ ﺍﻟﻮﻗﺎﺋﻊ ﻛﺎﻣﻠﺔ ﺃﻣﺎﻡ ﺍﻟﻠﺠﻨﺔ ﻭﻭﺿﻌﺖ ﺍﺳﺘﻘﺎﻟﺘﻲ ﻋﻠﻰ ﺍﻟﻄﺎﻭﻟﺔ، ﺛﻢ ﺣﻤﻠﺖ ﺣﻘﻴﺒﺘﻲ ﻭﺧﺮﺟﺖ ﺇﻟﻰ ﺍﻟﺮﺻﻴﻒ.",
     },
     BeatDef {
         speaker: "yusuf",
         portrait: "yusuf",
         expr: 0,
         variant: "any",
-        lines: &[
-            "ﺭﺎﻄﻘﻟﺍﻭ ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﻒﻴﺻﺭ ﻰﻠﻋ ﺉﺩﺎﻫ ﺖﻤﺻ ﻢﻴﺨﻳ",
-            "ﺓﺭﺩﺎﻐﻤﻟﺍ ﺓﺭﺎﻔﺻﻭ ،ﻲﻔﺘﻛ ﻰﻠﻋ ﻲﺘﺒﻴﻘﺣ .ﻙﺮﺤﺘﻠﻟ ﺪﻌﺘﺴﻳ",
-            ".ﻱﺩﺍﻮﻟﺍ ﻕﻮﻓ ﻊﻔﺗﺮﺗ",
-        ],
+        text: "ﻳﺨﻴﻢ ﺻﻤﺖ ﻫﺎﺩﺉ ﻋﻠﻰ ﺭﺻﻴﻒ ﻭﺍﺩﻱ ﺍﻟﻤﻠﺢ ﻭﺍﻟﻘﻄﺎﺭ ﻳﺴﺘﻌﺪ ﻟﻠﺘﺤﺮﻙ. ﺣﻘﻴﺒﺘﻲ ﻋﻠﻰ ﻛﺘﻔﻲ، ﻭﺻﻔﺎﺭﺓ ﺍﻟﻤﻐﺎﺩﺭﺓ ﺗﺮﺗﻔﻊ ﻓﻮﻕ ﺍﻟﻮﺍﺩﻱ.",
     },
     BeatDef {
         speaker: "",
         portrait: "",
         expr: 0,
         variant: "any",
-        lines: &["ﻞﻛ ﺓﺮﻤﺛ ﺔﻣﺩﺎﻘﻟﺍ ﺮﻬﺷﻷﺍ ﻒﺸﻜﺘﻟ ،ﺍﺮﻴﺧﺃ ﺭﺎﻄﻘﻟﺍ ﻖﻠﻄﻨﻳ", ".ﺭﺍﺮﻗ"],
+        text: "ﻳﻨﻄﻠﻖ ﺍﻟﻘﻄﺎﺭ ﺃﺧﻴﺮﺍ، ﻟﺘﻜﺸﻒ ﺍﻷﺷﻬﺮ ﺍﻟﻘﺎﺩﻣﺔ ﺛﻤﺮﺓ ﻛﻞ ﻗﺮﺍﺭ.",
     },
 ];
 pub static S20_CHOICES: &[ChoiceDef] = &[ChoiceDef {
@@ -4581,8 +4908,8 @@ pub fn journal_entry(id: u8) -> Option<&'static JournalDef> {
     Some(&JOURNALS[(id - 1) as usize])
 }
 
-pub fn journal_lines(id: u8) -> &'static [&'static str] {
-    journal_entry(id).map(|j| j.lines).unwrap_or(&[])
+pub fn journal_text(id: u8) -> &'static str {
+    journal_entry(id).map(|j| j.text).unwrap_or("")
 }
 
 pub fn scene_variant_matches(variant: &str, ruler: u8, tariq: u8) -> bool {
