@@ -223,11 +223,15 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         "UI_DOSSIER_CLOSE": meta["dossier_close"],
         "UI_DOSSIER_PREV": meta["dossier_prev"],
         "UI_DOSSIER_NEXT": meta["dossier_next"],
+        "UI_EPILOGUE_LABEL": meta["epilogue_label"],
+        "UI_EPILOGUE_BTN": meta["epilogue_btn"],
+        "UI_EPILOGUE_HINT": meta["epilogue_hint"],
     }
     for name, text in ui_single.items():
         vis = shaper.single(text, name, max_lines=1)
         w(f"pub const {name}: &str = {rs(vis)};")
 
+    expr_ids_ep = {"neutral": 0, "intense": 1, "troubled": 2}
     # Order of 6 numbered endings: ending_01..ending_06 (index = number - 1)
     by_num = {e["number"]: e for e in endings}
     for n in range(1, 7):
@@ -244,6 +248,63 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         w(f"pub static ENDING_{n:02d}_BODY: &[&str] = {rs_list(body_lines)};")
         tar = shaper.wrap(e["tariq"], f"ending_{n:02d} tariq", 2)
         w(f"pub static ENDING_{n:02d}_TARIQ: &[&str] = {rs_list(tar)};")
+        ep = e["epilogue"]
+        w(f"pub const ENDING_{n:02d}_EPI_BG: &str = {rs(ep['bg'])};")
+        w(f"pub const ENDING_{n:02d}_EPI_LOC: &str = {rs(shaper.single(ep['location'], f'ending{n} epi loc'))};")
+        w(f"pub static ENDING_{n:02d}_EPI_BEATS: &[BeatDef] = &[")
+        for bi, beat in enumerate(ep["beats"]):
+            blines = shaper.wrap(
+                beat["text"],
+                f"ending_{n:02d} epi beat[{bi}]",
+                MAX_DIALOGUE_LINES,
+                max_bytes=MAX_WORLD_BYTES,
+                max_px=DIALOGUE_WRAP_PX,
+                font_size=DIALOGUE_REF_SIZE,
+            )
+            stats["max_beat_lines"] = max(stats["max_beat_lines"], len(blines))
+            w(
+                f"    BeatDef {{ speaker: {rs(beat['speaker'])}, portrait: {rs(beat['portrait'])}, "
+                f"expr: {expr_ids_ep[beat['expr']]}, variant: \"any\", lines: {rs_list(blines)} }},"
+            )
+        w("];")
+    w("")
+    ep_fates = story["epilogue_fates"]
+    w("pub static EPILOGUE_TARIQ: [&[&str]; 5] = [")
+    for key in ["default", "zealot", "spy", "principled", "broken"]:
+        flines = shaper.wrap(
+            ep_fates["tariq"][key],
+            f"epi_fate tariq.{key}",
+            2,
+            max_bytes=MAX_WORLD_BYTES,
+            max_px=DIALOGUE_WRAP_PX,
+            font_size=DIALOGUE_REF_SIZE,
+        )
+        w(f"    {rs_list(flines)}, // {key}")
+    w("];")
+    w("pub static EPILOGUE_SALEM: [&[&str]; 2] = [")
+    for key in ["free", "arrested"]:
+        flines = shaper.wrap(
+            ep_fates["salem"][key],
+            f"epi_fate salem.{key}",
+            2,
+            max_bytes=MAX_WORLD_BYTES,
+            max_px=DIALOGUE_WRAP_PX,
+            font_size=DIALOGUE_REF_SIZE,
+        )
+        w(f"    {rs_list(flines)}, // {key}")
+    w("];")
+    w("pub static EPILOGUE_AMINA: [&[&str]; 2] = [")
+    for key in ["closed", "opened"]:
+        flines = shaper.wrap(
+            ep_fates["amina"][key],
+            f"epi_fate amina.{key}",
+            2,
+            max_bytes=MAX_WORLD_BYTES,
+            max_px=DIALOGUE_WRAP_PX,
+            font_size=DIALOGUE_REF_SIZE,
+        )
+        w(f"    {rs_list(flines)}, // {key}")
+    w("];")
     w("")
     w("pub struct EndingDef {")
     w("    pub id: &'static str,")
@@ -251,12 +312,17 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("    pub bg: &'static str,")
     w("    pub body: &'static [&'static str],")
     w("    pub tariq: &'static [&'static str],")
+    w("    pub epilogue_bg: &'static str,")
+    w("    pub epilogue_location: &'static str,")
+    w("    pub epilogue_beats: &'static [BeatDef],")
     w("}")
     w("pub static ENDINGS: [EndingDef; 6] = [")
     for n in range(1, 7):
         w(
             f"    EndingDef {{ id: ENDING_{n:02d}_ID, title: ENDING_{n:02d}_TITLE, bg: ENDING_{n:02d}_BG, "
-            f"body: ENDING_{n:02d}_BODY, tariq: ENDING_{n:02d}_TARIQ }},"
+            f"body: ENDING_{n:02d}_BODY, tariq: ENDING_{n:02d}_TARIQ, "
+            f"epilogue_bg: ENDING_{n:02d}_EPI_BG, epilogue_location: ENDING_{n:02d}_EPI_LOC, "
+            f"epilogue_beats: ENDING_{n:02d}_EPI_BEATS }},"
         )
     w("];")
     w("")
@@ -652,6 +718,7 @@ def build_baked(story: dict, shaper: Shaper) -> dict:
         "journal_btn", "journal_title", "journal_empty", "journal_close",
         "journal_prev", "journal_next",
         "characters_btn", "dossier_title", "dossier_close", "dossier_prev", "dossier_next",
+        "epilogue_label", "epilogue_btn", "epilogue_hint",
         "about_title", "about_close", "mute_on", "mute_off", "hint_tap",
         "hint_choose", "ending_kicker", "ending_tariq_label", "restart",
         "to_title", "ending_choose", "title_hint",
