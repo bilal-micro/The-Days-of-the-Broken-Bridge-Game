@@ -373,17 +373,8 @@ fn thresholds_record_reflections_once_and_cap_journal() {
 fn generated_text_respects_mindpalace_label_budget() {
     for s in story::SCENES.iter() {
         for b in s.beats.iter() {
-            assert!(!b.lines.is_empty());
-            for line in b.lines {
-                assert!(!line.is_empty(), "empty beat line in {}", s.id);
-                assert!(
-                    line.len() <= 192,
-                    "beat line too long in {}: {}",
-                    s.id,
-                    line.len()
-                );
-                assert!(!line.contains('\n'));
-            }
+            assert!(!b.text.is_empty(), "empty beat text in {}", s.id);
+            assert!(!b.text.contains('\n'));
         }
         for c in s.choices.iter() {
             assert!(c.label.len() <= 96, "choice too long in {}", s.id);
@@ -394,9 +385,8 @@ fn generated_text_respects_mindpalace_label_budget() {
         let entry = story::journal_entry(n as u8).expect("journal entry");
         assert!(!entry.header.is_empty());
         assert!(entry.header.len() <= 192);
-        for line in entry.lines {
-            assert!(line.len() <= 192);
-        }
+        assert!(!entry.text.is_empty());
+        assert!(!entry.text.contains('\n'));
     }
     for e in story::ENDINGS.iter() {
         assert!(e.title.len() <= 96);
@@ -862,19 +852,20 @@ fn epilogue_beat3_reflects_tariq_salem_and_amina_flags() {
     s.epilogue_ending = 6;
     s.tariq = 3; // principled
     let v_clean = story_engine::epilogue_beat(6, 2, &s);
-    assert_eq!(v_clean.lines()[0], story::EPILOGUE_TARIQ[3][0]);
-    assert_eq!(v_clean.lines()[1], story::EPILOGUE_SALEM[0][0]);
-    assert_eq!(v_clean.lines()[2], story::EPILOGUE_AMINA[0][0]);
+    assert_eq!(v_clean.paragraphs()[0], story::EPILOGUE_TARIQ[3]);
+    assert_eq!(v_clean.paragraphs()[1], story::EPILOGUE_SALEM[0]);
+    assert_eq!(v_clean.paragraphs()[2], story::EPILOGUE_AMINA[0]);
 
     s.tariq = 2; // spy
     s.flags = story::FLAG_SALEM_ARRESTED | story::FLAG_OPENED_AMINA;
     let v_dark = story_engine::epilogue_beat(6, 2, &s);
-    assert_eq!(v_dark.lines()[0], story::EPILOGUE_TARIQ[2][0]);
-    assert_eq!(v_dark.lines()[1], story::EPILOGUE_SALEM[1][0]);
-    assert_eq!(v_dark.lines()[2], story::EPILOGUE_AMINA[1][0]);
-    assert_ne!(v_clean.lines(), v_dark.lines());
+    assert_eq!(v_dark.paragraphs()[0], story::EPILOGUE_TARIQ[2]);
+    assert_eq!(v_dark.paragraphs()[1], story::EPILOGUE_SALEM[1]);
+    assert_eq!(v_dark.paragraphs()[2], story::EPILOGUE_AMINA[1]);
+    assert_ne!(v_clean.paragraphs(), v_dark.paragraphs());
 
-    // All 5 tariq paths and 2x2 salem/amina combinations fit within MAX_BEAT_LINES.
+    // All 5 tariq paths and 2x2 salem/amina combinations fit within MAX_BEAT_LINES at 130%.
+    let max_sz = crate::world::dialogue_line_size(false, 130);
     for t in 0..=4u8 {
         for salem in [false, true] {
             for amina in [false, true] {
@@ -887,8 +878,181 @@ fn epilogue_beat3_reflects_tariq_salem_and_amina_flags() {
                     st.flags |= story::FLAG_OPENED_AMINA;
                 }
                 let view = story_engine::epilogue_beat(1, 2, &st);
-                assert!(view.line_count >= 3 && view.line_count <= story::MAX_BEAT_LINES);
+                let total_lines: usize = view
+                    .paragraphs()
+                    .iter()
+                    .map(|p| {
+                        crate::rtl::wrap_rtl_for_width(p, crate::world::DIALOGUE_MAX_WIDTH, max_sz)
+                            .len()
+                    })
+                    .sum();
+                assert!(
+                    (3..=story::MAX_BEAT_LINES).contains(&total_lines),
+                    "epilogue beat 3 wrapped to {total_lines} lines at 130%"
+                );
             }
+        }
+    }
+}
+
+#[test]
+fn exit_btn_mid_scene_and_epilogue_saves_and_resumes_exact_beat() {
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    let find_id = |app: &GameApp, name: &str| {
+        crate::ui::UiMap::build(app)
+            .pairs
+            .into_iter()
+            .find(|(n, _)| *n == name)
+            .expect("tracked button")
+            .1
+    };
+    let exit_id = find_id(&app, "exit_btn");
+    let continue_id = find_id(&app, "continue_btn");
+
+    // Start game, advance into scene 0 beat 1, click exit_btn.
+    rt.start_new_game(&mut app);
+    rt.beat_next(&mut app); // finish beat 0
+    rt.beat_next(&mut app); // move to beat 1
+    assert_eq!(rt.state.scene, 0);
+    assert_eq!(rt.state.beat, 1);
+
+    app.ui_events_mut()
+        .push(WidgetEvent::Click { widget: exit_id });
+    rt.tick(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::Title);
+    assert!(rt.has_save);
+    let saved = storage::load_save(&app).expect("save persisted on exit");
+    assert_eq!(saved.scene, 0);
+    assert_eq!(saved.beat, 1);
+
+    // Clicking continue_btn resumes the exact scene & beat.
+    app.ui_events_mut().push(WidgetEvent::Click {
+        widget: continue_id,
+    });
+    rt.tick(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::Game);
+    assert_eq!(rt.state.scene, 0);
+    assert_eq!(rt.state.beat, 1);
+
+    // Also verify exit_btn works mid-epilogue and resumes exact epilogue beat.
+    rt.start_epilogue(&mut app, 6);
+    rt.beat_next(&mut app); // finish beat 0
+    rt.beat_next(&mut app); // move to epilogue beat 1
+    app.ui_events_mut()
+        .push(WidgetEvent::Click { widget: exit_id });
+    rt.tick(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::Title);
+    assert!(rt.has_save);
+
+    app.ui_events_mut().push(WidgetEvent::Click {
+        widget: continue_id,
+    });
+    rt.tick(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::Game);
+    assert_eq!(rt.state.epilogue_ending, 6);
+    assert_eq!(rt.state.beat, 1);
+}
+
+#[test]
+fn wrapped_lines_fit_inner_width_at_max_font_scale() {
+    use crate::rtl::{measure_px, reorder_rtl_line, wrap_rtl_for_width};
+    use crate::world::{
+        DIALOGUE_MAX_WIDTH, DOSSIER_BODY_BASE_SIZE, JOURNAL_BODY_BASE_SIZE, NOTEBOOK_MAX_WIDTH,
+        dialogue_line_size, dossier_per_page,
+    };
+
+    // Digits remain LTR and paired quotes mirror correctly.
+    assert_eq!(reorder_rtl_line("1966"), "1966");
+    assert_eq!(reorder_rtl_line("«21»"), "«21»");
+
+    let s = 1.30f32;
+    let d_max = DIALOGUE_MAX_WIDTH;
+    let n_max = NOTEBOOK_MAX_WIDTH;
+
+    // Dialogue beats (main + alt + epilogue beats 0..2).
+    for sc in story::SCENES.iter() {
+        for b in sc.beats.iter() {
+            let sz = dialogue_line_size(!b.portrait.is_empty(), 130);
+            let lines = wrap_rtl_for_width(b.text, d_max, sz);
+            assert!(
+                lines.len() <= story::MAX_BEAT_LINES,
+                "{} beat wrapped to {} lines",
+                sc.id,
+                lines.len()
+            );
+            for line in &lines {
+                let w = measure_px(line, sz);
+                assert!(w <= d_max, "{} overflow: {w:.1} > {d_max}", sc.id);
+            }
+        }
+        if let Some(alt) = sc.alt {
+            for b in alt.beats.iter() {
+                let sz = dialogue_line_size(!b.portrait.is_empty(), 130);
+                let lines = wrap_rtl_for_width(b.text, d_max, sz);
+                assert!(lines.len() <= story::MAX_BEAT_LINES);
+                for line in &lines {
+                    assert!(measure_px(line, sz) <= d_max);
+                }
+            }
+        }
+    }
+    for e in story::ENDINGS.iter() {
+        for b in e.epilogue_beats.iter() {
+            let sz = dialogue_line_size(!b.portrait.is_empty(), 130);
+            let lines = wrap_rtl_for_width(b.text, d_max, sz);
+            assert!(lines.len() <= story::MAX_BEAT_LINES);
+            for line in &lines {
+                assert!(measure_px(line, sz) <= d_max);
+            }
+        }
+    }
+
+    // Journal entries at 130%.
+    let j_sz = JOURNAL_BODY_BASE_SIZE * s;
+    for n in 1..=story::JOURNAL_COUNT {
+        let entry = story::journal_entry(n as u8).expect("journal");
+        let lines = wrap_rtl_for_width(entry.text, n_max, j_sz);
+        assert!(
+            lines.len() <= 3,
+            "journal #{n} wrapped to {} lines at 130%",
+            lines.len()
+        );
+        for line in &lines {
+            let w = measure_px(line, j_sz);
+            assert!(w <= n_max, "journal #{n} overflow: {w:.1} > {n_max}");
+        }
+    }
+
+    // Dossier entries and pagination at <=100 vs >=115.
+    assert_eq!(dossier_per_page(85), 4);
+    assert_eq!(dossier_per_page(100), 4);
+    assert_eq!(dossier_per_page(115), 3);
+    assert_eq!(dossier_per_page(130), 3);
+    assert_eq!(story::DOSSIER_COUNT.div_ceil(dossier_per_page(130)), 3);
+
+    let dos_sz = DOSSIER_BODY_BASE_SIZE * s;
+    for def in story::CHARACTER_DOSSIER.iter() {
+        let bio_lines = wrap_rtl_for_width(def.bio, n_max, dos_sz);
+        assert!(bio_lines.len() <= 2, "{} bio > 2 lines", def.id);
+        for line in &bio_lines {
+            assert!(measure_px(line, dos_sz) <= n_max, "{} bio overflow", def.id);
+        }
+        let init_lines = wrap_rtl_for_width(def.initial, n_max, dos_sz);
+        assert!(init_lines.len() <= 2, "{} initial > 2 lines", def.id);
+        for line in &init_lines {
+            assert!(
+                measure_px(line, dos_sz) <= n_max,
+                "{} init overflow",
+                def.id
+            );
+        }
+    }
+    for (i, note) in story::CHARACTER_NOTES.iter().enumerate() {
+        let note_lines = wrap_rtl_for_width(note, n_max, dos_sz);
+        assert!(note_lines.len() <= 2, "note #{i} > 2 lines");
+        for line in &note_lines {
+            assert!(measure_px(line, dos_sz) <= n_max, "note #{i} overflow");
         }
     }
 }
@@ -915,4 +1079,196 @@ fn scene_20_choice_transitions_into_epilogue_then_ending() {
     assert_eq!(rt.screen, crate::state::Screen::Game);
     assert_eq!(rt.state.epilogue_ending, 5);
     assert_eq!(rt.state.beat, 0);
+}
+
+#[test]
+fn ending_pages_toggle_and_dynamic_explanations_match_history() {
+    use crate::rtl::{measure_px, wrap_rtl_for_width};
+    use crate::world::{
+        AXIS_EXPLAIN_BASE_SIZE, AXIS_HDR_BASE_SIZE, AXIS_STATE_BASE_SIZE, ENTITY_AXIS_FILLS,
+        ENTITY_AXIS_STATES, ENTITY_JOURNAL_BODIES, NOTEBOOK_MAX_WIDTH,
+    };
+
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    let find_id = |app: &GameApp, name: &str| {
+        crate::ui::UiMap::build(app)
+            .pairs
+            .into_iter()
+            .find(|(n, _)| *n == name)
+            .expect("tracked button")
+            .1
+    };
+    let analysis_id = find_id(&app, "ending_analysis_btn");
+    let summary_id = find_id(&app, "ending_summary_btn");
+    let p2_title_id = find_id(&app, "ending_p2_title_btn");
+
+    // Contrasting Run A: Principled Ending 6 path
+    let picks_good: [usize; 20] = [0, 1, 0, 1, 0, 2, 0, 2, 1, 0, 0, 2, 2, 1, 0, 1, 0, 1, 0, 0];
+    let (state_good, end_good) = play_path(&picks_good);
+    assert_eq!(end_good, 6);
+
+    // Contrasting Run B: Cairo deal / papers in fire / clipped testimony path (Ending 5)
+    let picks_dark: [usize; 20] = [1, 2, 1, 0, 1, 1, 2, 1, 0, 3, 2, 1, 1, 0, 1, 0, 1, 0, 1, 0];
+    let (state_dark, end_dark) = play_path(&picks_dark);
+    assert_eq!(end_dark, 5);
+
+    // Every axis produces distinct, non-empty, MSDF-complete explanations across the two runs.
+    let mut expl_good = Vec::new();
+    let mut expl_dark = Vec::new();
+    for axis in 0..4u8 {
+        let g = story_engine::axis_explanation(&state_good, axis);
+        let d = story_engine::axis_explanation(&state_dark, axis);
+        assert_ne!(
+            g,
+            story::UI_AXIS_REASON_FALLBACK,
+            "axis {axis} good fallback"
+        );
+        assert_ne!(
+            d,
+            story::UI_AXIS_REASON_FALLBACK,
+            "axis {axis} dark fallback"
+        );
+        assert_ne!(g, d, "axis {axis} must differentiate contrasting runs");
+        for txt in [&g, &d] {
+            for ch in txt.chars() {
+                assert!(
+                    story::GLYPH_ADVANCES
+                        .binary_search_by_key(&ch, |&(c, _)| c)
+                        .is_ok(),
+                    "missing MSDF glyph U+{:04X} ({ch:?}) in axis {axis} explanation",
+                    ch as u32
+                );
+            }
+        }
+        expl_good.push(g);
+        expl_dark.push(d);
+    }
+
+    // Verify specific actual choices are referenced accurately.
+    assert!(
+        expl_good[0].contains(
+            story::AXIS_REASONS
+                .iter()
+                .find(|r| r.scene == 8 && r.choice == 1 && r.axis == 0)
+                .unwrap()
+                .text
+        )
+    );
+    assert!(
+        expl_dark[0].contains(
+            story::AXIS_REASONS
+                .iter()
+                .find(|r| r.scene == 8 && r.choice == 0 && r.axis == 0)
+                .unwrap()
+                .text
+        )
+    );
+    assert!(
+        expl_dark[0].contains(
+            story::AXIS_REASONS
+                .iter()
+                .find(|r| r.scene == 15 && r.choice == 0 && r.axis == 0)
+                .unwrap()
+                .text
+        )
+    );
+
+    // Verify Page 1 <-> Page 2 toggle at max font_scale = 130.
+    rt.font_scale_pct = 130;
+    rt.state = state_good.clone();
+    rt.ending = 6;
+    rt.ending_page = 0;
+    rt.screen = crate::state::Screen::Ending;
+    rt.ui_dirty = true;
+    rt.tick(&mut app);
+    assert_eq!(rt.ending_page, 0);
+
+    // Click تحلیل القياسات -> Page 2
+    app.ui_events_mut().push(WidgetEvent::Click {
+        widget: analysis_id,
+    });
+    rt.tick(&mut app);
+    assert_eq!(rt.ending_page, 1);
+
+    let state_alpha = app
+        .world()
+        .get::<&TextMsdf>(StableId::new(ENTITY_AXIS_STATES[0]))
+        .expect("axis state 0")
+        .color[3];
+    let fill_alpha = app
+        .world()
+        .get::<&ShapeSdf>(StableId::new(ENTITY_AXIS_FILLS[0]))
+        .expect("axis fill 0")
+        .fill[3];
+    assert!(state_alpha > 0.9, "axis state visible on Page 2");
+    assert!(fill_alpha > 0.9, "bipolar fill visible on Page 2");
+
+    // Verify zero horizontal overflow on Ending Page 2 at font_scale = 130 across both runs.
+    let s = 1.30f32;
+    let hdr_sz = AXIS_HDR_BASE_SIZE * s;
+    let st_sz = AXIS_STATE_BASE_SIZE * s;
+    let ex_sz = AXIS_EXPLAIN_BASE_SIZE * s;
+    for axis in 0..4usize {
+        let hdr_w = measure_px(story::AXIS_LABELS[axis], hdr_sz);
+        for st_lbl in [
+            story::AXIS_STATE_NEG[axis],
+            story::AXIS_STATE_MID[axis],
+            story::AXIS_STATE_POS[axis],
+        ] {
+            let st_w = measure_px(st_lbl, st_sz);
+            assert!(
+                hdr_w + st_w + 40.0 <= NOTEBOOK_MAX_WIDTH,
+                "axis {axis} header+state overflow at 130%: {hdr_w:.1} + {st_w:.1} > {NOTEBOOK_MAX_WIDTH}"
+            );
+        }
+        for txt in [&expl_good[axis], &expl_dark[axis]] {
+            let lines = wrap_rtl_for_width(txt, NOTEBOOK_MAX_WIDTH, ex_sz);
+            assert!(
+                !lines.is_empty() && lines.len() <= 3,
+                "axis {axis} lines={}",
+                lines.len()
+            );
+            for line in &lines {
+                let w = measure_px(line, ex_sz);
+                assert!(
+                    w <= NOTEBOOK_MAX_WIDTH,
+                    "axis {axis} line overflow: {w:.1} > {NOTEBOOK_MAX_WIDTH}"
+                );
+            }
+        }
+    }
+
+    // Verify actual rendered explanation entity on Page 2 is populated.
+    let body_alpha = app
+        .world()
+        .get::<&TextMsdf>(StableId::new(ENTITY_JOURNAL_BODIES[0]))
+        .expect("axis explanation line 0")
+        .color[3];
+    assert!(body_alpha > 0.9, "explanation text visible on Page 2");
+
+    // Click ملخص النهاية -> back to Page 1 (world frame/bars hidden).
+    app.ui_events_mut()
+        .push(WidgetEvent::Click { widget: summary_id });
+    rt.tick(&mut app);
+    assert_eq!(rt.ending_page, 0);
+    let fill_alpha_after = app
+        .world()
+        .get::<&ShapeSdf>(StableId::new(ENTITY_AXIS_FILLS[0]))
+        .expect("axis fill 0")
+        .fill[3];
+    assert_eq!(fill_alpha_after, 0.0, "bipolar bars hidden back on Page 1");
+
+    // Verify Page 2 title button returns cleanly to Title with ending_page reset.
+    app.ui_events_mut().push(WidgetEvent::Click {
+        widget: analysis_id,
+    });
+    rt.tick(&mut app);
+    assert_eq!(rt.ending_page, 1);
+    app.ui_events_mut().push(WidgetEvent::Click {
+        widget: p2_title_id,
+    });
+    rt.tick(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::Title);
+    assert_eq!(rt.ending_page, 0);
 }
