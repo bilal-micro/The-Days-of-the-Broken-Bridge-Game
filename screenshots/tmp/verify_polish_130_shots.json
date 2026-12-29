@@ -1,0 +1,32 @@
+{
+  "out_dir": "screenshots/tmp",
+  "shots": [
+    {
+      "name": "verify_gameplay_130",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 120,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_game_130.json"
+    },
+    {
+      "name": "verify_gameplay_beat6_130",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 180,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_game_exit_130.json"
+    },
+    {
+      "name": "verify_after_exit_title_130",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 235,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_game_exit_130.json"
+    }
+  ]
+}

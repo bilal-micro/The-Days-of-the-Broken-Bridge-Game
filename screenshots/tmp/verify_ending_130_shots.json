@@ -1,0 +1,32 @@
+{
+  "out_dir": "screenshots/tmp",
+  "shots": [
+    {
+      "name": "verify_ending6_p1_130",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 1032,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_ending6_130.json"
+    },
+    {
+      "name": "verify_ending6_p2_130",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 1052,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_ending6_130.json"
+    },
+    {
+      "name": "verify_ending5_p2_130",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 1052,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_ending5_130.json"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "out_dir": "screenshots/tmp",
+  "shots": [
+    {
+      "name": "verify_title_130",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 35,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_title_130.json"
+    },
+    {
+      "name": "verify_gameplay_130",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 125,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_game_130.json"
+    },
+    {
+      "name": "verify_dossier_p1_130",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 85,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_dossier_p1_130.json"
+    },
+    {
+      "name": "verify_dossier_p2_130",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 100,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_dossier_p2_130.json"
+    }
+  ]
+}
