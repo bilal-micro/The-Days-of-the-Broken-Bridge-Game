@@ -36,6 +36,9 @@ pub const UI_DOSSIER_TITLE: &str = "ﺕﺎﻴﺼﺨﺸﻟﺍ ﻒﻠﻣ";
 pub const UI_DOSSIER_CLOSE: &str = "ﻕﻼﻏﺇ";
 pub const UI_DOSSIER_PREV: &str = "ﺔﻘﺑﺎﺴﻟﺍ";
 pub const UI_DOSSIER_NEXT: &str = "ﺔﻴﻟﺎﺘﻟﺍ";
+pub const UI_EPILOGUE_LABEL: &str = "ﺔﻤﺗﺎﺨﻟﺍ ﺪﻬﺸﻣ";
+pub const UI_EPILOGUE_BTN: &str = "ﻥﺍﺰﻴﻤﻟﺍ ﺮﻳﺮﻘﺗ ﺽﺮﻋ";
+pub const UI_EPILOGUE_HINT: &str = "ﺔﻳﺎﻜﺤﻟﺍ ﺔﻳﺎﻬﻧ";
 pub const ENDING_01_ID: &str = "ending_01";
 pub const ENDING_01_TITLE: &str = "ﺪﻳﺪﺠﻟﺍ ﻥﺍﻮﻠﻋ ﻑﻭﺅﺭ";
 pub const ENDING_01_BG: &str = "bg_station_rain";
@@ -53,6 +56,32 @@ pub static ENDING_01_BODY: &[&str] = &[
 ];
 pub static ENDING_01_TARIQ: &[&str] =
     &["ﻲﻓ ﻞﻤﺤﻳ ،ﺪﻳﺮﺒﻟﺍ ﺐﺘﻜﻣ ﻦﻣ ﺩﻭﺮﻄﻣ ﻕﺭﺎﻃ", ".ﻊﻴﻗﻮﺗ ﻼﺑ ﺔﻗﺭﻭ ﻪﺒﻴﺟ"];
+pub const ENDING_01_EPI_BG: &str = "bg_director_office";
+pub const ENDING_01_EPI_LOC: &str = "ﺓﺮﻫﺎﻘﻟﺍ ،ﺓﺭﺍﺩﻹﺍ ﺐﺘﻜﻣ";
+pub static ENDING_01_EPI_BEATS: &[BeatDef] = &[
+    BeatDef {
+        speaker: "",
+        portrait: "yusuf",
+        expr: 0,
+        variant: "any",
+        lines: &[
+            "ﻒﻠﺧ ﻒﺳﻮﻳ ﺲﻠﺟ ،ﺓﺮﻫﺎﻘﻟﺎﺑ ﺢﻴﺴﻓ ﺐﺘﻜﻣ ﻲﻓ ﻡﺎﻋ ﺪﻌﺑ",
+            "ﻲﻓ ﺢﺠﻧ .ﻝﺎﻤﻛ ﺭﺍﻮﺟ ﻰﻟﺇ ﻪﻤﺳﺍ ﻞﻤﺤﺗ ﺔﻴﺳﺎﺤﻧ ﺔﺣﻮﻟ",
+            ".ﺎﻏﺭﺎﻓ ﻲﻘﺑ ﻪﻠﺧﺍﺩ ﻦﻜﻟ ،ﻪﻟ ﻂﻄﺧ ﺎﻣ ﻞﻛ",
+        ],
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "any",
+        lines: &[
+            "ﺺﻘﻧ ﻦﻣ ﻰﻜﺘﺷﺍ ﺏﺎﺷ ﺐﺗﺎﻛ ﻞﻘﻧ ﺭﺍﺮﻗ ﺀﻭﺪﻬﺑ ﻊﻗﻭ",
+            "ﺔﻣﺎﺴﺘﺑﺍ ﺢﻤﻟ ،ﺓﺬﻓﺎﻨﻟﺍ ﺝﺎﺟﺯ ﻲﻓ ﺮﻈﻧ ﻦﻴﺣﻭ .ﺓﺪﻬﻌﻟﺍ",
+            ".ﻪﻴﻟﺇ ﺮﻈﻨﺗ ﺓﺩﺭﺎﺒﻟﺍ ﻢﺘﺳﺭ ﺭﻮﻣﺄﻤﻟﺍ",
+        ],
+    },
+];
 pub const ENDING_02_ID: &str = "ending_02";
 pub const ENDING_02_TITLE: &str = "ﻲﺟﺎﻌﻟﺍ ﺝﺮﺒﻟﺍ ﻲﻓ ﺱﺎﺒﻋ";
 pub const ENDING_02_BG: &str = "bg_director_office";
@@ -71,6 +100,32 @@ pub static ENDING_02_TARIQ: &[&str] = &[
     "ﻲﻓ ﻦﻴﻤﻠﻜﺘﻤﻟﺍ ﺀﺎﻤﺳﺃ ﻚﻟ ﺐﺘﻜﻳ ﻕﺭﺎﻃ",
     ".ﺡﺎﺒﺻ ﻞﻛ ﺭﺬﺘﻌﻳ ﻢﺛ ،ﺓﺮﻴﻐﺻ ﺔﺳﺍﺮﻛ",
 ];
+pub const ENDING_02_EPI_BG: &str = "bg_station_rain";
+pub const ENDING_02_EPI_LOC: &str = "ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﻒﻴﺻﺭ";
+pub static ENDING_02_EPI_BEATS: &[BeatDef] = &[
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "any",
+        lines: &[
+            "ﺔﻄﺤﻤﻟﺍ ﻒﻴﺷﺭﻷ ﺎﻨﻴﻣﺃ ﻒﺳﻮﻳ ﻲﻘﺑ ،ﺮﻬﺷﺃ ﺔﺘﺳ ﺪﻌﺑ",
+            "ﺕﻮﺻ ﻪﻟ ﻖﺒﻳ ﻢﻟ .ﻪﻴﻨﻴﻋ ﻲﻓ ﺮﻈﻨﻟﺍ ﻊﻴﻤﺠﻟﺍ ﻰﺷﺎﺤﺗ ﺎﻤﻨﻴﺑ",
+            ".ﺔﻤﻳﺪﻘﻟﺍ ﻕﺍﺭﻭﻷﺍ ﺲﻤﻫ ﻯﻮﺳ ﻪﻌﻤﺴﻳ",
+        ],
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "any",
+        lines: &[
+            "ﻕﻮﻓ ﺎﻴﻓﺎﺣ ﺮﻴﺴﻳ ﺔﻜﺴﻟﺍ ﺀﺍﺮﻔﺧ ﻪﻴﻠﻋ ﺮﺜﻋ ،ﺩﺭﺎﺑ ﺮﺠﻓ ﻲﻓ",
+            "ﻙﺮﺘﻳﻭ ﺱﺎﻨﻟﺍ ﺭﺍﺮﺳﺄﺑ ﻢﺘﻤﺘﻳ ﻥﺎﻛ .ﻩﺪﺣﻭ ﻥﺎﺒﻀﻘﻟﺍ",
+            ".ﺢﻳﺮﻟﺍ ﻊﻣ ﺮﻳﺎﻄﺘﺗ ﺔﻗﺰﻤﻤﻟﺍ ﻒﻳﺭﺎﻈﻤﻟﺍ",
+        ],
+    },
+];
 pub const ENDING_03_ID: &str = "ending_03";
 pub const ENDING_03_TITLE: &str = "ﺔﺸﺋﺎﻄﻟﺍ ﺔﻘﻠﻄﻟﺍ";
 pub const ENDING_03_BG: &str = "bg_fire_archive";
@@ -88,6 +143,32 @@ pub static ENDING_03_TARIQ: &[&str] = &[
     "ﻥﺃ ﻕﺪﺼﻳ ﻻ ،ﺮﻤﻤﻟﺍ ﺮﺧﺁ ﻲﻓ ﻡﻭﺰﻬﻣ ﻕﺭﺎﻃ",
     ".ﺓﺭﺍﺩﻹﺍ ﺏﺎﺑ ﻰﻠﻋ ﺭﺎﺻ ﻚﻤﺳﺍ",
 ];
+pub const ENDING_03_EPI_BG: &str = "bg_locomotive_shed";
+pub const ENDING_03_EPI_LOC: &str = "ﺕﺍﺮﻃﺎﻘﻟﺍ ﺮﺒﻨﻋ";
+pub static ENDING_03_EPI_BEATS: &[BeatDef] = &[
+    BeatDef {
+        speaker: "",
+        portrait: "yusuf",
+        expr: 1,
+        variant: "any",
+        lines: &[
+            "ﻝﺪﻌﻟﺍ ﻢﺳﺎﺑ ﺔﻄﺤﻤﻟﺍ ﻕﺰﻣﻭ ﻊﻴﻤﺠﻟﺍ ﻒﺳﻮﻳ ﻒﺸﻛ",
+            "ﻪﻘﻠﻏﺃ ﺏﺎﺑ ﻞﻛ .ﻪﺒﻧﺎﺟ ﻰﻟﺇ ﺪﺣﺍﻭ ﻒﻴﻠﺣ ﻖﺒﻳ ﻢﻠﻓ ،ﺭﺄﺜﻟﺍﻭ",
+            ".ﺪﻳﺪﺟ ﻭﺪﻋ ﻰﻟﺇ ﻝﻮﺤﺗ ﻪﻣﺎﻣﺃ",
+        ],
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "any",
+        lines: &[
+            "ﻚﺒﺘﺷﺍ ،ﺕﺍﺮﻃﺎﻘﻟﺍ ﺮﺒﻨﻋ ﺪﻨﻋ ﺔﻳﻮﺿﻮﻓ ﺔﻠﻴﻟ ﻲﻓ",
+            "ﺍﺪﻴﺣﻭ ﻒﺳﻮﻳ ﻂﻘﺳ .ﻡﺎﻛﺮﻟﺍ ﻂﺳﻭ ﺀﺍﺮﻔﺨﻟﺎﺑ ﻥﻮﺒﺿﺎﻐﻟﺍ",
+            ".ﺎﻬﻌﻓﺮﻴﻟ ﺪﺣﺃ ﻒﻘﻳ ﻢﻟ ﺓﺮﻣ ﺔﻴﻀﻘﻟ ﻡﻼﻈﻟﺍ ﻲﻓ",
+        ],
+    },
+];
 pub const ENDING_04_ID: &str = "ending_04";
 pub const ENDING_04_TITLE: &str = "ﺔﻣﺩﺎﻘﻟﺍ ﺔﻄﺤﻤﻟﺍ";
 pub const ENDING_04_BG: &str = "bg_canal_night";
@@ -103,6 +184,32 @@ pub static ENDING_04_BODY: &[&str] = &[
 ];
 pub static ENDING_04_TARIQ: &[&str] =
     &["،ﺩﻮﻌﻳ ﻦﻟ ﻼﺟﺭ ﻒﻴﺻﺮﻟﺍ ﻰﻠﻋ ﺮﻈﺘﻨﻳ ﻕﺭﺎﻃ", ".ﺪﻳﺮﺒﻟﺍ ﺮﺘﻓﺩ ﻖﻠﻐﻳ ﻢﺛ"];
+pub const ENDING_04_EPI_BG: &str = "bg_canal_night";
+pub const ENDING_04_EPI_LOC: &str = "ﺔﻳﺭﺪﻨﻜﺳﻹﺍ";
+pub static ENDING_04_EPI_BEATS: &[BeatDef] = &[
+    BeatDef {
+        speaker: "",
+        portrait: "yusuf",
+        expr: 2,
+        variant: "any",
+        lines: &[
+            "ﺍﺪﻳﺪﺟ ﺎﺒﺘﻜﻣ ﻒﺳﻮﻳ ﺪﺟﻭ ،ﺔﻳﺭﺪﻨﻜﺳﻹﺍ ﻲﻓ ﻡﺎﻋ ﺪﻌﺑ",
+            "ﺖﻤﺼﻟﺍ ﻦﻜﻟ .ﺮﺤﺒﻟﺍ ﻰﻠﻋ ﻞﻄﺗ ﺔﻓﺮﻏﻭ ﺓﺪﻳﺪﺟ ﺎﻫﻮﺟﻭﻭ",
+            ".ﻙﺎﻨﻫ ﻰﻟﺇ ﻪﻠﺒﻗ ﻞﺻﻭ ﻪﻨﻣ ﺏﺮﻫ ﻱﺬﻟﺍ",
+        ],
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "yusuf",
+        expr: 2,
+        variant: "any",
+        lines: &[
+            "ﺔﻔﻗﻮﺘﻤﻟﺍ ﻪﺘﻋﺎﺳ ﻲﻓ ﺎﻗﺪﺤﻣ ﻩﺪﺣﻭ ﺲﻠﺠﻳ ﺀﺎﺴﻣ ﻞﻛ",
+            "ﺪﻳﺪﺟ ﻦﻣ ﺔﻳﺪﻠﺠﻟﺍ ﻪﺘﺒﻴﻘﺣ ﻊﻤﺠﻳ ﻢﺛ .ﻞﻴﺴﻟﺍ ﺔﻠﻴﻟ ﺬﻨﻣ",
+            ".ﺔﻌﺑﺍﺭ ﺔﻨﻳﺪﻣ ﻰﻟﺇ ﻼﻘﻧ ﺐﻠﻄﻳﻭ",
+        ],
+    },
+];
 pub const ENDING_05_ID: &str = "ending_05";
 pub const ENDING_05_TITLE: &str = "ﻞﺟﺆﻤﻟﺍ ﻦﻳﺪﻟﺍ";
 pub const ENDING_05_BG: &str = "bg_mail_room";
@@ -120,6 +227,32 @@ pub static ENDING_05_BODY: &[&str] = &[
     ".ﺭﺎﻄﻘﻟﺍ ﻝﻮﺻﻭ ﻡﻮﻳ ﻩﺩﺍﺪﺳ",
 ];
 pub static ENDING_05_TARIQ: &[&str] = &["ﺭﺎﺻﻭ ،ﺎﺌﻴﺷ ﻝﻮﻘﻳ ﻻﺃ ﻚﻨﻣ ﻢﻠﻌﺗ ﻕﺭﺎﻃ", ".ﺔﻟﻵﺎﻛ ﻕﺍﺭﻭﻷﺍ ﻢﺘﺨﻳ"];
+pub const ENDING_05_EPI_BG: &str = "bg_canal_night";
+pub const ENDING_05_EPI_LOC: &str = "ﻢﻣﺮﻤﻟﺍ ﺮﺴﺠﻟﺍ";
+pub static ENDING_05_EPI_BEATS: &[BeatDef] = &[
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "any",
+        lines: &[
+            "ﻲﻓ ﺔﻄﺤﻤﻟﺍ ﺖﻗﺮﻏ ،ﺔﺘﻣﺎﺼﻟﺍ ﺕﺎﻘﻔﺼﻟﺍ ﻦﻣ ﺮﻬﺷﺃ ﺪﻌﺑ",
+            "ﺭﺍﺮﻗ ﺍﺮﻴﺧﺃ ﻞﺻﻭ ﺎﻤﻨﻴﺑ ،ﺀﺎﻳﺮﺑﺃ ﻝﺎﻤﻋ ﻞﺼﻓﻭ ﻖﻤﻋﺃ ﺩﺎﺴﻓ",
+            ".ﻪﻛﺮﺘﻳ ﻢﻟ ﻪﻋﺎﺑ ﺎﻣ ﻞﻘﺛ ﻦﻜﻟ .ﻒﺳﻮﻳ ﺔﻴﻗﺮﺗ",
+        ],
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "any",
+        lines: &[
+            "ﺭﺍﺮﻗﻭ ﻱﺩﺎﻣﺮﻟﺍ ﻪﻔﻄﻌﻣ ﻝﺎﻤﻌﻟﺍ ﺪﺟﻭ ،ﺉﺩﺎﻫ ﺡﺎﺒﺻ ﻲﻓ",
+            "ﻢﻟﻭ .ﻢﻣﺮﻤﻟﺍ ﺮﺴﺠﻟﺍ ﺔﻓﺎﺣ ﺪﻨﻋ ﺔﻳﺎﻨﻌﺑ ﻦﻴﻳﻮﻄﻣ ﺔﻴﻗﺮﺘﻟﺍ",
+            ".ﺍﺪﺑﺃ ﻪﺘﻓﺮﻏ ﻰﻟﺇ ﻒﺳﻮﻳ ﺪﻌﻳ",
+        ],
+    },
+];
 pub const ENDING_06_ID: &str = "ending_06";
 pub const ENDING_06_TITLE: &str = "ﻢﻴﻘﺘﺴﻤﻟﺍ ﻥﺍﺰﻴﻤﻟﺍ";
 pub const ENDING_06_BG: &str = "bg_canal_night";
@@ -139,6 +272,48 @@ pub static ENDING_06_TARIQ: &[&str] = &[
     "ﻞﺋﺎﺳﺭ ﻆﻔﺤﻳ ،ﻦﻴﻣﺃ ﺪﻳﺮﺑ ﺐﺗﺎﻛ ﻕﺭﺎﻃ",
     ".ﻪﻟ ﺲﻴﻟ ﺎﻣ ﺢﺘﻔﻳ ﻻﻭ ﺱﺎﻨﻟﺍ",
 ];
+pub const ENDING_06_EPI_BG: &str = "bg_water_tower";
+pub const ENDING_06_EPI_LOC: &str = "ﻩﺎﻴﻤﻟﺍ ﺝﺮﺑ ﺖﺤﺗ";
+pub static ENDING_06_EPI_BEATS: &[BeatDef] = &[
+    BeatDef {
+        speaker: "",
+        portrait: "yusuf",
+        expr: 0,
+        variant: "any",
+        lines: &[
+            "ﺔﻠﻬﺴﻟﺍ ﺔﻴﻗﺮﺘﻟﺍ ﺮﺴﺧ ،ﺔﻠﻣﺎﻛ ﺔﻘﻴﻘﺤﻟﺍ ﻒﺳﻮﻳ ﻝﺎﻗ ﺎﻣﺪﻌﺑ",
+            "ﻖﺜﻳ ،ﺔﻔﻳﺮﺷ ﺔﻌﺿﺍﻮﺘﻣ ﺔﻔﻴﻇﻭ ﺭﺎﺘﺧﺍ ﻪﻨﻜﻟ .ﺓﺮﻫﺎﻘﻟﺍ ﻲﻓ",
+            ".ﻪﺘﻤﻠﻜﺑ ﺱﺎﻨﻟﺍ ﺎﻬﻴﻓ",
+        ],
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "yusuf",
+        expr: 0,
+        variant: "any",
+        lines: &[
+            "ﻊﻣ ﺀﻭﺪﻬﺑ ﺲﻠﺟ ،ﻩﺎﻴﻤﻟﺍ ﺝﺮﺑ ﺖﺤﺗ ﻲﺒﻫﺬﻟﺍ ﺏﻭﺮﻐﻟﺍ ﺪﻨﻋ",
+            "ﺔﻋﺎﺳ ﺖﻧﺎﻛ ﻩﺪﻳ ﻲﻓﻭ .ﻕﺭﺎﻃﻭ ﻢﻟﺎﺳﻭ ﻦﺴﺣ ﺦﻴﺸﻟﺍ",
+            ".ﻰﻟﻭﻷﺍ ﺓﺮﻤﻠﻟ ﺕﺎﺒﺜﺑ ﻕﺪﺗ ﺔﻤﻣﺮﻤﻟﺍ ﺐﻴﺠﻟﺍ",
+        ],
+    },
+];
+
+pub static EPILOGUE_TARIQ: [&[&str]; 5] = [
+    &[".ﻞﻴﻘﺛ ﺖﻤﺼﺑ ﺪﻳﺮﺒﻟﺍ ﻲﻓ ﻪﻠﻤﻋ ﻞﺻﺍﻭ ﻕﺭﺎﻃ"],         // default
+    &[".ﺱﺎﻨﻟﺍ ﺔﻘﺣﻼﻣﻭ ﻰﻤﻋﻷﺍ ﺱﺎﻤﺤﻟﺍ ﻰﻟﺇ ﻑﺮﺼﻧﺍ ﻕﺭﺎﻃ"],   // zealot
+    &[".ﺓﺮﻴﻐﺻ ﺔﺳﺍﺮﻛ ﻲﻓ ﺱﺎﻨﻟﺍ ﺲﻤﻫ ﻞﻘﻨﻳ ﺭﺎﺻ ﻕﺭﺎﻃ"],     // spy
+    &[".ﻪﻟ ﺲﻴﻟ ﺎﻣ ﺢﺘﻔﻳ ﻻ ﺎﻨﻴﻣﺃ ﺪﻳﺮﺑ ﺐﺗﺎﻛ ﻲﻘﺑ ﻕﺭﺎﻃ"],  // principled
+    &[".ﻪﻴﻨﻴﻋ ﻊﻓﺮﻳ ﺪﻌﻳ ﻢﻟﻭ ﺮﻤﻤﻟﺍ ﺮﺧﺁ ﻲﻓ ﺮﺴﻜﻧﺍ ﻕﺭﺎﻃ"], // broken
+];
+pub static EPILOGUE_SALEM: [&[&str]; 2] = [
+    &[".ﺔﺷﺭﻮﻟﺍ ﺔﻣﺍﺮﻛ ﻆﻔﺤﻳ ﻪﻟﺎﻤﻋ ﻦﻴﺑ ﻲﻘﺑ ﻢﻟﺎﺳ"],   // free
+    &[".ﻞﻘﻨﻟﺍﻭ ﻖﻴﻘﺤﺘﻟﺍ ﻥﺍﺭﺪﺟ ﻒﻠﺧ ﺍﺪﻴﻌﺑ ﻞﻇ ﻢﻟﺎﺳ"], // arrested
+];
+pub static EPILOGUE_AMINA: [&[&str]; 2] = [
+    &[".ﺔﻘﺛﻭ ﺀﻭﺪﻬﺑ ﺓﺩﺎﻴﻌﻟﺍ ﻲﻓ ﺎﻬﻠﻤﻋ ﺖﻠﺻﺍﻭ ﺔﻨﻣﺁ"], // closed
+    &[".ﺖﻠﺣﺭﻭ ﺓﺩﺎﻴﻌﻟﺍ ﺏﺎﺑ ﺖﻘﻠﻏﺄﻓ ،ﺎﻫﺮﺳ ﺮﺴﻛ ﺮﻔﻐﺗ ﻢﻟ ﺔﻨﻣﺁ"], // opened
+];
 
 pub struct EndingDef {
     pub id: &'static str,
@@ -146,6 +321,9 @@ pub struct EndingDef {
     pub bg: &'static str,
     pub body: &'static [&'static str],
     pub tariq: &'static [&'static str],
+    pub epilogue_bg: &'static str,
+    pub epilogue_location: &'static str,
+    pub epilogue_beats: &'static [BeatDef],
 }
 pub static ENDINGS: [EndingDef; 6] = [
     EndingDef {
@@ -154,6 +332,9 @@ pub static ENDINGS: [EndingDef; 6] = [
         bg: ENDING_01_BG,
         body: ENDING_01_BODY,
         tariq: ENDING_01_TARIQ,
+        epilogue_bg: ENDING_01_EPI_BG,
+        epilogue_location: ENDING_01_EPI_LOC,
+        epilogue_beats: ENDING_01_EPI_BEATS,
     },
     EndingDef {
         id: ENDING_02_ID,
@@ -161,6 +342,9 @@ pub static ENDINGS: [EndingDef; 6] = [
         bg: ENDING_02_BG,
         body: ENDING_02_BODY,
         tariq: ENDING_02_TARIQ,
+        epilogue_bg: ENDING_02_EPI_BG,
+        epilogue_location: ENDING_02_EPI_LOC,
+        epilogue_beats: ENDING_02_EPI_BEATS,
     },
     EndingDef {
         id: ENDING_03_ID,
@@ -168,6 +352,9 @@ pub static ENDINGS: [EndingDef; 6] = [
         bg: ENDING_03_BG,
         body: ENDING_03_BODY,
         tariq: ENDING_03_TARIQ,
+        epilogue_bg: ENDING_03_EPI_BG,
+        epilogue_location: ENDING_03_EPI_LOC,
+        epilogue_beats: ENDING_03_EPI_BEATS,
     },
     EndingDef {
         id: ENDING_04_ID,
@@ -175,6 +362,9 @@ pub static ENDINGS: [EndingDef; 6] = [
         bg: ENDING_04_BG,
         body: ENDING_04_BODY,
         tariq: ENDING_04_TARIQ,
+        epilogue_bg: ENDING_04_EPI_BG,
+        epilogue_location: ENDING_04_EPI_LOC,
+        epilogue_beats: ENDING_04_EPI_BEATS,
     },
     EndingDef {
         id: ENDING_05_ID,
@@ -182,6 +372,9 @@ pub static ENDINGS: [EndingDef; 6] = [
         bg: ENDING_05_BG,
         body: ENDING_05_BODY,
         tariq: ENDING_05_TARIQ,
+        epilogue_bg: ENDING_05_EPI_BG,
+        epilogue_location: ENDING_05_EPI_LOC,
+        epilogue_beats: ENDING_05_EPI_BEATS,
     },
     EndingDef {
         id: ENDING_06_ID,
@@ -189,6 +382,9 @@ pub static ENDINGS: [EndingDef; 6] = [
         bg: ENDING_06_BG,
         body: ENDING_06_BODY,
         tariq: ENDING_06_TARIQ,
+        epilogue_bg: ENDING_06_EPI_BG,
+        epilogue_location: ENDING_06_EPI_LOC,
+        epilogue_beats: ENDING_06_EPI_BEATS,
     },
 ];
 
@@ -260,43 +456,43 @@ pub static CHARACTER_DOSSIER: [CharacterDossierDef; 7] = [
     CharacterDossierDef {
         id: "kamal",
         header: "ﺓﺩﺎﻴﻌﻟﺍ ﺐﻴﺒﻃ : ﻲﻗﻮﺳﺪﻟﺍ ﻝﺎﻤﻛ .ﺩ",
-        bio: &[".ﻼﻄﺑ ﺓﺮﻫﺎﻘﻠﻟ ﺓﺩﻮﻌﻟﺍﻭ ﺔﻄﺤﻤﻟﺍ ﺮﻴﻴﻐﺘﺑ ﻢﻠﺤﻳ ﻊﺒﻄﻟﺍ ﺩﺎﺣ ﺐﻴﺒﻃ"],
+        bio: &[".ﺎﻫﺮﻳﻮﻄﺗﻭ ﺔﻄﺤﻤﻟﺍ ﻞﻫﺃ ﺔﻣﺪﺨﻟ ﺱﺎﻤﺤﻟﺍ ﺪﻳﺪﺷ ؛ﺔﻴﻔﻳﺮﻟﺍ ﺓﺩﺎﻴﻌﻟﺍ ﺐﻴﺒﻃ"],
         initial: &[".ﺪﻌﺑ ﻪﺑ ﻖﺘﻠﺗ ﻢﻟ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],
     },
     CharacterDossierDef {
         id: "mansour",
         header: "ﺢﺋﺍﻮﻠﻟﺍﻭ ﺪﻳﺮﺒﻟﺍ ﻦﻴﻣﺃ : ﻲﻧﺍﻮﻠﺤﻟﺍ ﺭﻮﺼﻨﻣ .ﺃ",
-        bio: &[".ﻞﻈﻟﺍ ﻦﻣ ﺮﻄﻴﺴﻳﻭ ﻪﺴﻔﻧ ﻲﻤﺤﻴﻟ ﻞﺋﺎﺳﺮﻟﺍﻭ ﺭﺍﺮﺳﻷﺍ ﻊﻤﺠﻳ ﺉﺩﺎﻫ ﻒﻇﻮﻣ"],
+        bio: &[".ﺕﺍﻮﻨﺳ ﺬﻨﻣ ﻑﺍﺮﻐﻠﺘﻟﺍﻭ ﺪﻳﺮﺒﻟﺍ ﺐﺘﻜﻣ ﺮﻳﺪﻳ ﻉﺎﺒﻄﻟﺍ ﺉﺩﺎﻫ ﻢﻳﺪﻗ ﻒﻇﻮﻣ"],
         initial: &[".ﺪﻌﺑ ﻪﺑ ﻖﺘﻠﺗ ﻢﻟ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],
     },
     CharacterDossierDef {
         id: "rustum",
         header: "ﺔﻄﺤﻤﻟﺍ ﺮﻳﺪﻣ : ﻚﺑ ﻢﺘﺳﺭ ﺭﻮﻣﺄﻤﻟﺍ",
-        bio: &[".ﺕﺎﻘﻔﺼﻟﺎﺑ ﺕﻮﻜﺴﻟﺍ ﺾﻳﺎﻘﻳﻭ ﻥﺰﺨﻤﻟﺍ ﻲﻓ ﻢﻜﺤﺘﻳ ﻢﻳﺪﻗ ﺮﻳﺪﻣ"],
+        bio: &[".ﺎﻴﻤﺳﺭ ﺢﺋﺍﻮﻠﻟﺍ ﻖﻴﺒﻄﺗﻭ ﻥﺯﺎﺨﻤﻟﺍﻭ ﺎﻬﻧﻭﺆﺷ ﻦﻋ ﻝﻭﺆﺴﻤﻟﺍ ﺔﻄﺤﻤﻟﺍ ﺮﻳﺪﻣ"],
         initial: &[".ﺪﻌﺑ ﻪﺑ ﻖﺘﻠﺗ ﻢﻟ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],
     },
     CharacterDossierDef {
         id: "salem",
         header: "ﺔﺷﺭﻮﻟﺍﻭ ﻝﺎﻤﻌﻟﺍ ﺦﻴﺷ : ﻢﻟﺎﺳ ﻰﻄﺳﻷﺍ",
-        bio: &[".ﺕﺍﺭﺎﻌﺸﻟﺍ ﻦﻣ ﺏﺎﺗﺮﻳﻭ ﻝﺎﻤﻌﻟﺍ ﻕﻮﻘﺣ ﻦﻋ ﻊﻓﺍﺪﻳ ﺢﻳﺮﺻ ﺮﻴﺒﺧ ﻞﻣﺎﻋ"],
+        bio: &[".ﺔﻄﺤﻤﻟﺍ ﻑﺮﻌﻳ ﻡﻼﻜﻟﺍ ﻞﻴﻠﻗ ﻲﻠﻤﻋ ﻞﺟﺭ ؛ﺪﻳﺪﺤﻟﺍ ﺔﻜﺴﻟﺍ ﺔﻴﻜﻴﻧﺎﻜﻴﻣ ﺮﻴﺒﻛ"],
         initial: &[".ﺪﻌﺑ ﻪﺑ ﻖﺘﻠﺗ ﻢﻟ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],
     },
     CharacterDossierDef {
         id: "hassan",
         header: "ﺝﺮﺒﻟﺍ ﻢﻴﻜﺣﻭ ﻲﺗﺎﻋﺎﺴﻟﺍ : ﻱﻭﺎﺸﻨﻤﻟﺍ ﻦﺴﺣ ﺦﻴﺸﻟﺍ",
-        bio: &[".ﻙﺮﻴﻤﺿ ﻕﺪﺼﺑ ﻙﺮﻛﺬﻳﻭ ﺀﻭﺪﻬﺑ ﺱﺎﻨﻟﺍ ﺐﻗﺍﺮﻳ ﺯﻮﺠﻋ ﻲﺗﺎﻋﺎﺳ"],
+        bio: &[".ﺔﻤﻳﺪﻘﻟﺍ ﺕﺎﻋﺎﺴﻟﺍ ﺢﻠﺼﻳﻭ ﻩﺎﻴﻤﻟﺍ ﺝﺮﺑ ﺏﺮﻗ ﻦﻜﺴﻳ ﺉﺩﺎﻫ ﻦﺴﻣ ﻞﺟﺭ"],
         initial: &[".ﺪﻌﺑ ﻪﺑ ﻖﺘﻠﺗ ﻢﻟ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],
     },
     CharacterDossierDef {
         id: "amina",
         header: "ﺓﺩﺎﻴﻌﻟﺍ ﺔﺿﺮﻤﻣ : ﺔﻨﻣﺁ",
-        bio: &[".ﺎﻫﺪﻟﺍﻭ ﺺﺨﻳ ﺎﻤﻳﺪﻗ ﺎﺣﺮﺟ ﻲﻔﺨﺗﻭ ﻰﺿﺮﻤﻟﺍ ﻰﻋﺮﺗ ﺔﺼﻠﺨﻣ ﺔﺿﺮﻤﻣ"],
+        bio: &[".ﺔﺼﻠﺨﻣﻭ ﺔﺋﺩﺎﻫ ؛ﻞﺣﺍﺮﻟﺍ ﻑﺍﺮﻐﻠﺘﻟﺍ ﺲﻴﺋﺭ ﺔﻨﺑﺍﻭ ﺔﻴﻔﻳﺮﻟﺍ ﺓﺩﺎﻴﻌﻟﺍ ﺔﺿﺮﻤﻣ"],
         initial: &[".ﺪﻌﺑ ﻪﺑ ﻖﺘﻠﺗ ﻢﻟ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],
     },
     CharacterDossierDef {
         id: "tariq",
         header: "ﺏﺎﺸﻟﺍ ﺪﻳﺮﺒﻟﺍ ﺪﻋﺎﺴﻣ : ﻕﺭﺎﻃ",
-        bio: &[".ﺎﻴﻣﻮﻳ ﻚﻨﻣ ﻩﺍﺮﻳ ﺎﻣ ﻪﻟﺎﻌﻓﺃ ﻲﻓ ﺲﻜﻌﻳ ؛ﺮﺛﺄﺘﻟﺍ ﻊﻳﺮﺳ ﻪﻳﺰﻧ ﺏﺎﺷ"],
+        bio: &[".ﻲﻣﻮﻴﻟﺍ ﻞﻤﻌﻟﺍ ﺔﻌﺑﺎﺘﻣﻭ ﻢﻠﻌﺘﻠﻟ ﺲﻤﺤﺘﻣ ؛ﺪﻳﺮﺒﻟﺍ ﺐﺘﻜﻣ ﻲﻓ ﺪﻳﺪﺟ ﺏﺎﺷ"],
         initial: &[".ﺪﻌﺑ ﻪﺑ ﻖﺘﻠﺗ ﻢﻟ :ﻪﻌﻣ ﻒﻗﻮﻣ ﺮﺧﺁ"],
     },
 ];
@@ -4029,7 +4225,7 @@ pub static S20_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "prev_2",
         lines: &[
-            "ﻩﻮﺟﻭ ﺖﺸﻤﻜﻧﺍﻭ ،ﻊﻴﻤﺠﻠﻟ ﺓﺩﺎﺤﻟﺍ ﻲﺘﻧﺍﺩﺈﺑ ﺔﻋﺎﻘﻟﺍ ﺖﻜﺑﺭﺃ",
+            "ﻩﻮﺟﻭ ﺖﺸﻤﻜﻧﺍﻭ ،ﻊﻴﻤﺠﻠﻟ ﺩﺎﺤﻟﺍ ﻲﻣﺎﻬﺗﺎﺑ ﺔﻋﺎﻘﻟﺍ ﺖﻜﺑﺭﺃ",
             ".ﺐﻀﻐﻟﺍ ﻂﺳﻭ ﺮﻛﺬﺗ ﻢﻫﺀﺎﻤﺳﺃ ﻥﻮﻌﻤﺴﻳ ﻢﻫﻭ ﻝﺎﻤﻌﻟﺍ",
         ],
     },
