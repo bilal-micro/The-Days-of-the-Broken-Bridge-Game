@@ -27,6 +27,15 @@
       "tick": 1052,
       "seed": 42,
       "input": "screenshots/tmp/replay_ending5_130.json"
+    },
+    {
+      "name": "verify_about_130",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 35,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_about_130.json"
     }
   ]
 }
