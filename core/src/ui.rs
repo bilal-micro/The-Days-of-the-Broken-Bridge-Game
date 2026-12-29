@@ -52,21 +52,6 @@ const UI_BEAT_CHOICES: &str = "ﺕﺍﺭﺎﻴﺘﺧﻻﺍ"; // الاختيار
 
 const CHOICE_NAMES: [&str; 4] = ["choice_1", "choice_2", "choice_3", "choice_4"];
 
-const ENDING_SLOTS: [&str; 12] = [
-    "ending_1",
-    "ending_2",
-    "ending_3",
-    "ending_4",
-    "ending_5",
-    "ending_6",
-    "ending_7",
-    "ending_8",
-    "ending_9",
-    "ending_10",
-    "ending_11",
-    "ending_12",
-];
-
 /// Maps stable widget ids (stateful pre-order) back to authored names.
 pub struct UiMap {
     pub pairs: Vec<(&'static str, u16)>,
@@ -161,7 +146,7 @@ pub fn sync(app: &mut GameApp, rt: &Runtime) {
         Screen::Game => sync_game(app, rt),
         Screen::Journal => sync_journal(app, rt),
         Screen::Dossier => sync_dossier(app, rt),
-        Screen::About => {}
+        Screen::About => world::apply_about_page(app, rt.font_scale_pct),
         Screen::Ending => sync_ending(app, rt),
     }
 }
@@ -293,19 +278,7 @@ fn sync_ending(app: &mut GameApp, rt: &Runtime) {
         world::apply_ending_analysis_page(app, &rt.state, rt.font_scale_pct);
         return;
     }
-    world::set_journal_visible(app, false);
     let ending = story_engine::ending_def(rt.ending);
     app.ui_set_label("ending_title", ending.title);
-    for (i, name) in ENDING_SLOTS.iter().enumerate() {
-        let has = ending.body.get(i).is_some();
-        app.ui_set_visible(name, has);
-        app.ui_set_label(name, ending.body.get(i).copied().unwrap_or(""));
-    }
-    for (i, name) in ["ending_tariq_1", "ending_tariq_2"].iter().enumerate() {
-        let has = ending.tariq.get(i).is_some();
-        app.ui_set_visible(name, has);
-        app.ui_set_label(name, ending.tariq.get(i).copied().unwrap_or(""));
-    }
-    let unlocked = (rt.state.unlocked_count() as usize).min(6);
-    app.ui_set_label("ending_progress", story::ENDINGS_PROGRESS[unlocked]);
+    world::apply_ending_summary_page(app, rt.ending, rt.state.unlocked_count(), rt.font_scale_pct);
 }

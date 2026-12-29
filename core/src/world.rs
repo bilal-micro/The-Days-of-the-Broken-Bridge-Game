@@ -33,6 +33,8 @@ pub const NOTEBOOK_TEXT_X: f32 = 980.0;
 pub const NOTEBOOK_MAX_WIDTH: f32 = 880.0;
 pub const JOURNAL_BODY_BASE_SIZE: f32 = 38.0;
 pub const DOSSIER_BODY_BASE_SIZE: f32 = 36.0;
+pub const ENDING_BODY_BASE_SIZE: f32 = 38.0;
+pub const ABOUT_BODY_BASE_SIZE: f32 = 34.0;
 pub const NOTEBOOK_HDR_BASE_SIZE: f32 = 36.0;
 pub const AXIS_HDR_BASE_SIZE: f32 = 34.0;
 pub const AXIS_STATE_BASE_SIZE: f32 = 28.0;
@@ -719,6 +721,201 @@ pub fn apply_ending_analysis_page(
             if let Ok(mut shape) = app.world_mut().get::<&mut ShapeSdf>(StableId::new(div_id)) {
                 shape.fill[3] = 0.85;
             }
+        }
+    }
+}
+
+fn clear_notebook_slots(app: &mut GameApp, hdr_size: f32, body_size: f32) {
+    set_journal_visible(app, true);
+    hide_axis_analysis(app);
+    for id in ENTITY_JOURNAL_DIVS {
+        if let Ok(mut shape) = app.world_mut().get::<&mut ShapeSdf>(StableId::new(id)) {
+            shape.fill[3] = 0.0;
+        }
+    }
+    for id in ENTITY_JOURNAL_HDRS {
+        if let Ok(mut t) = app.world_mut().get::<&mut TextMsdf>(StableId::new(id)) {
+            t.size = hdr_size;
+        }
+        set_text(app, id, ".", COL_EMPTY);
+    }
+    for id in ENTITY_JOURNAL_BODIES {
+        if let Ok(mut t) = app.world_mut().get::<&mut TextMsdf>(StableId::new(id)) {
+            t.size = body_size;
+        }
+        set_text(app, id, ".", COL_EMPTY);
+    }
+}
+
+/// Render Ending Page 1 (`تقرير الميزان`) inside the shared double-bordered parchment frame:
+/// full-width right-aligned RTL ending paragraphs, subtle horizontal divider, brick-red
+/// `مصير طارق` header + fate lines, and bottom-anchored divider + unlocked endings counter.
+pub fn apply_ending_summary_page(
+    app: &mut GameApp,
+    ending_num: u8,
+    unlocked_count: u8,
+    font_scale_pct: u8,
+) {
+    let s = (font_scale_pct.clamp(85, 130) as f32) / 100.0;
+    let hdr_size = NOTEBOOK_HDR_BASE_SIZE * s;
+    let body_size = ENDING_BODY_BASE_SIZE * s;
+    clear_notebook_slots(app, hdr_size, body_size);
+
+    let ending = crate::story_engine::ending_def(ending_num);
+    let line_step = 52.0 + 22.0 * s;
+    let para_gap = 24.0 + 14.0 * s;
+    let hdr_gap = 48.0 + 18.0 * s;
+
+    let mut y = 310.0f32;
+    let mut slot = 0usize;
+    for para in ending.body_logical {
+        let lines = rtl::wrap_rtl_for_width(para, NOTEBOOK_MAX_WIDTH, body_size);
+        for line in lines {
+            if slot >= ENTITY_JOURNAL_BODIES.len() {
+                break;
+            }
+            let bid = ENTITY_JOURNAL_BODIES[slot];
+            slot += 1;
+            if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(bid)) {
+                tr.x = NOTEBOOK_TEXT_X;
+                tr.y = y;
+            }
+            set_text(app, bid, &line, COL_INK);
+            y += line_step;
+        }
+        y += para_gap;
+    }
+
+    // Divider 0 separating ending narrative from Tariq's fate.
+    let div0_y = y + 14.0;
+    if let Ok(mut tr) = app
+        .world_mut()
+        .get::<&mut Transform>(StableId::new(ENTITY_JOURNAL_DIVS[0]))
+    {
+        tr.x = 540.0;
+        tr.y = div0_y;
+    }
+    if let Ok(mut shape) = app
+        .world_mut()
+        .get::<&mut ShapeSdf>(StableId::new(ENTITY_JOURNAL_DIVS[0]))
+    {
+        shape.fill[3] = 0.85;
+    }
+
+    y = div0_y + 72.0;
+    if let Ok(mut tr) = app
+        .world_mut()
+        .get::<&mut Transform>(StableId::new(ENTITY_JOURNAL_HDRS[0]))
+    {
+        tr.x = NOTEBOOK_TEXT_X;
+        tr.y = y;
+    }
+    set_text(
+        app,
+        ENTITY_JOURNAL_HDRS[0],
+        story::UI_ENDING_TARIQ_LABEL,
+        COL_SPEAKER,
+    );
+    y += hdr_gap;
+
+    for line in rtl::wrap_rtl_for_width(ending.tariq_logical, NOTEBOOK_MAX_WIDTH, body_size) {
+        if slot >= ENTITY_JOURNAL_BODIES.len() {
+            break;
+        }
+        let bid = ENTITY_JOURNAL_BODIES[slot];
+        slot += 1;
+        if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(bid)) {
+            tr.x = NOTEBOOK_TEXT_X;
+            tr.y = y;
+        }
+        set_text(app, bid, &line, COL_INK);
+        y += line_step;
+    }
+
+    // Divider 1 + right-aligned unlocked endings progress anchored cleanly near frame bottom.
+    if let Ok(mut tr) = app
+        .world_mut()
+        .get::<&mut Transform>(StableId::new(ENTITY_JOURNAL_DIVS[1]))
+    {
+        tr.x = 540.0;
+        tr.y = 1796.0;
+    }
+    if let Ok(mut shape) = app
+        .world_mut()
+        .get::<&mut ShapeSdf>(StableId::new(ENTITY_JOURNAL_DIVS[1]))
+    {
+        shape.fill[3] = 0.85;
+    }
+    let prog_size = 34.0 * s;
+    if let Ok(mut t) = app
+        .world_mut()
+        .get::<&mut TextMsdf>(StableId::new(ENTITY_JOURNAL_HDRS[1]))
+    {
+        t.size = prog_size;
+    }
+    if let Ok(mut tr) = app
+        .world_mut()
+        .get::<&mut Transform>(StableId::new(ENTITY_JOURNAL_HDRS[1]))
+    {
+        tr.x = NOTEBOOK_TEXT_X;
+        tr.y = 1888.0;
+    }
+    let unlocked = (unlocked_count as usize).min(6);
+    set_text(
+        app,
+        ENTITY_JOURNAL_HDRS[1],
+        story::ENDINGS_PROGRESS[unlocked],
+        COL_MUTED,
+    );
+}
+
+/// Render `عن القصة` inside the shared double-bordered parchment frame:
+/// full-width right-aligned RTL paragraphs with a subtle divider before the controls guide.
+pub fn apply_about_page(app: &mut GameApp, font_scale_pct: u8) {
+    let s = (font_scale_pct.clamp(85, 130) as f32) / 100.0;
+    let hdr_size = NOTEBOOK_HDR_BASE_SIZE * s;
+    let body_size = ABOUT_BODY_BASE_SIZE * s;
+    clear_notebook_slots(app, hdr_size, body_size);
+
+    let line_step = 56.0 + 24.0 * s;
+    let para_gap = 42.0 + 18.0 * s;
+    let mut y = 332.0f32;
+    let mut slot = 0usize;
+
+    for (idx, para) in story::ABOUT_PARAS_LOGICAL.iter().enumerate() {
+        if idx == 4 {
+            let div_y = y + 18.0;
+            if let Ok(mut tr) = app
+                .world_mut()
+                .get::<&mut Transform>(StableId::new(ENTITY_JOURNAL_DIVS[0]))
+            {
+                tr.x = 540.0;
+                tr.y = div_y;
+            }
+            if let Ok(mut shape) = app
+                .world_mut()
+                .get::<&mut ShapeSdf>(StableId::new(ENTITY_JOURNAL_DIVS[0]))
+            {
+                shape.fill[3] = 0.85;
+            }
+            y = div_y + 84.0;
+        }
+        let color = if idx == 4 { COL_MUTED } else { COL_INK };
+        for line in rtl::wrap_rtl_for_width(para, NOTEBOOK_MAX_WIDTH, body_size) {
+            if slot >= ENTITY_JOURNAL_BODIES.len() {
+                break;
+            }
+            let bid = ENTITY_JOURNAL_BODIES[slot];
+            slot += 1;
+            if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(bid)) {
+                tr.x = NOTEBOOK_TEXT_X;
+                tr.y = y;
+            }
+            set_text(app, bid, &line, color);
+            y += line_step;
+        }
+        if idx < 3 {
+            y += para_gap;
         }
     }
 }

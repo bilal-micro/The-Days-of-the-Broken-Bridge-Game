@@ -1272,3 +1272,200 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
     assert_eq!(rt.screen, crate::state::Screen::Title);
     assert_eq!(rt.ending_page, 0);
 }
+
+#[test]
+fn axis2_terminology_and_unified_parchment_pages_at_130() {
+    use crate::rtl::{measure_px, wrap_rtl_for_width};
+    use crate::world::{
+        ABOUT_BODY_BASE_SIZE, ENDING_BODY_BASE_SIZE, ENTITY_AXIS_FILLS, ENTITY_JOURNAL_BODIES,
+        ENTITY_JOURNAL_DIVS, ENTITY_JOURNAL_FRAME, ENTITY_JOURNAL_HDRS, ENTITY_JOURNAL_INNER,
+        NOTEBOOK_MAX_WIDTH,
+    };
+
+    // Axis 2 (insight) uses clear reality-vs-escape terminology, never confusing "الأنا/الهو".
+    let s8_insight = story::AXIS_REASONS
+        .iter()
+        .find(|r| r.scene == 8 && r.choice == 0 && r.axis == 1)
+        .expect("scene 8 insight reason");
+    let s14_insight = story::AXIS_REASONS
+        .iter()
+        .find(|r| r.scene == 14 && r.choice == 1 && r.axis == 1)
+        .expect("scene 14 insight reason");
+    let mut e5_state = GameState::new_run(0, false);
+    e5_state.record_choice(8, 0);
+    e5_state.record_choice(14, 1);
+    e5_state.meters.insight_vs_illusion = -7;
+    let e5_expl = story_engine::axis_explanation(&e5_state, 1);
+    assert!(e5_expl.contains(s8_insight.text));
+    assert!(e5_expl.contains(s14_insight.text));
+    assert_ne!(
+        s8_insight.text, s14_insight.text,
+        "Ending 5 insight reasons must be distinct"
+    );
+    // Compare exact shaped word "الهروب" (U+FE8D U+FEDF U+FEEC U+FEAE U+FEED U+FE8F) count == 1.
+    let shaped_escape = "\u{FE8D}\u{FEDF}\u{FEEC}\u{FEAE}\u{FEED}\u{FE8F}";
+    assert_eq!(
+        e5_expl.matches(shaped_escape).count(),
+        1,
+        "Ending 5 Axis 2 explanation must not repeat الهروب: {e5_expl}"
+    );
+    // Verify none of Axis 2 labels/states contain "الأنا" (U+FE8D U+FEF7 U+FEE7 U+FE8E) or "الهو".
+    let shaped_ego = "\u{FE8D}\u{FEF7}\u{FEE7}\u{FE8E}";
+    for s in [
+        story::AXIS_LABELS[1],
+        story::AXIS_LABELS_LOGICAL[1],
+        story::AXIS_POS[1],
+        story::AXIS_MID[1],
+        story::AXIS_NEG[1],
+        story::AXIS_STATE_POS[1],
+        story::AXIS_STATE_MID[1],
+        story::AXIS_STATE_NEG[1],
+    ] {
+        assert!(!s.contains(shaped_ego), "unexpected الأنا in axis 2: {s}");
+    }
+
+    // All 6 endings fit in 12 slots & NOTEBOOK_MAX_WIDTH at font_scale = 130.
+    let scale = 1.30f32;
+    let e_sz = ENDING_BODY_BASE_SIZE * scale;
+    for n in 1..=6u8 {
+        let def = story_engine::ending_def(n);
+        let mut total = 0usize;
+        for para in def.body_logical {
+            let lines = wrap_rtl_for_width(para, NOTEBOOK_MAX_WIDTH, e_sz);
+            for line in &lines {
+                assert!(
+                    measure_px(line, e_sz) <= NOTEBOOK_MAX_WIDTH,
+                    "ending {n} body overflow"
+                );
+            }
+            total += lines.len();
+        }
+        let t_lines = wrap_rtl_for_width(def.tariq_logical, NOTEBOOK_MAX_WIDTH, e_sz);
+        for line in &t_lines {
+            assert!(
+                measure_px(line, e_sz) <= NOTEBOOK_MAX_WIDTH,
+                "ending {n} tariq overflow"
+            );
+        }
+        total += t_lines.len();
+        assert!(
+            total <= ENTITY_JOURNAL_BODIES.len(),
+            "ending {n} needed {total} slots (> 12) at 130%"
+        );
+    }
+
+    // About page fits in 12 slots & NOTEBOOK_MAX_WIDTH at font_scale = 130.
+    let a_sz = ABOUT_BODY_BASE_SIZE * scale;
+    let mut a_total = 0usize;
+    for para in story::ABOUT_PARAS_LOGICAL {
+        let lines = wrap_rtl_for_width(para, NOTEBOOK_MAX_WIDTH, a_sz);
+        for line in &lines {
+            assert!(
+                measure_px(line, a_sz) <= NOTEBOOK_MAX_WIDTH,
+                "about line overflow"
+            );
+        }
+        a_total += lines.len();
+    }
+    assert!(
+        a_total <= ENTITY_JOURNAL_BODIES.len(),
+        "about needed {a_total} slots (> 12) at 130%"
+    );
+
+    // Runtime verification: Ending Page 1 & About both activate the shared double-bordered frame.
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    let find_id = |app: &GameApp, name: &str| {
+        crate::ui::UiMap::build(app)
+            .pairs
+            .into_iter()
+            .find(|(n, _)| *n == name)
+            .expect("tracked button")
+            .1
+    };
+    rt.font_scale_pct = 130;
+    rt.ending = 6;
+    rt.ending_page = 0;
+    rt.screen = crate::state::Screen::Ending;
+    rt.ui_dirty = true;
+    rt.tick(&mut app);
+
+    let frame_a = app
+        .world()
+        .get::<&ShapeSdf>(StableId::new(ENTITY_JOURNAL_FRAME))
+        .unwrap()
+        .fill[3];
+    let inner_a = app
+        .world()
+        .get::<&ShapeSdf>(StableId::new(ENTITY_JOURNAL_INNER))
+        .unwrap()
+        .border[3];
+    let div0_a = app
+        .world()
+        .get::<&ShapeSdf>(StableId::new(ENTITY_JOURNAL_DIVS[0]))
+        .unwrap()
+        .fill[3];
+    let div1_a = app
+        .world()
+        .get::<&ShapeSdf>(StableId::new(ENTITY_JOURNAL_DIVS[1]))
+        .unwrap()
+        .fill[3];
+    let tariq_hdr_a = app
+        .world()
+        .get::<&TextMsdf>(StableId::new(ENTITY_JOURNAL_HDRS[0]))
+        .unwrap()
+        .color[3];
+    let fill0_a = app
+        .world()
+        .get::<&ShapeSdf>(StableId::new(ENTITY_AXIS_FILLS[0]))
+        .unwrap()
+        .fill[3];
+    assert!(frame_a > 0.9 && inner_a > 0.8);
+    assert!(div0_a > 0.5 && div1_a > 0.5);
+    assert!(tariq_hdr_a > 0.9);
+    assert_eq!(fill0_a, 0.0, "axis bars must be hidden on Ending Page 1");
+
+    // Open About from Title -> shared frame active; close -> frame hidden.
+    rt.screen = crate::state::Screen::Title;
+    rt.ui_dirty = true;
+    rt.tick(&mut app);
+    let about_id = find_id(&app, "about_btn");
+    let about_close_id = find_id(&app, "about_close_btn");
+    app.ui_events_mut()
+        .push(WidgetEvent::Click { widget: about_id });
+    rt.tick(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::About);
+    assert!(
+        app.world()
+            .get::<&ShapeSdf>(StableId::new(ENTITY_JOURNAL_FRAME))
+            .unwrap()
+            .fill[3]
+            > 0.9
+    );
+    assert!(
+        app.world()
+            .get::<&ShapeSdf>(StableId::new(ENTITY_JOURNAL_INNER))
+            .unwrap()
+            .border[3]
+            > 0.8
+    );
+    assert!(
+        app.world()
+            .get::<&TextMsdf>(StableId::new(ENTITY_JOURNAL_BODIES[0]))
+            .unwrap()
+            .color[3]
+            > 0.9
+    );
+    app.ui_events_mut().push(WidgetEvent::Click {
+        widget: about_close_id,
+    });
+    rt.tick(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::Title);
+    assert_eq!(
+        app.world()
+            .get::<&ShapeSdf>(StableId::new(ENTITY_JOURNAL_FRAME))
+            .unwrap()
+            .fill[3],
+        0.0
+    );
+}

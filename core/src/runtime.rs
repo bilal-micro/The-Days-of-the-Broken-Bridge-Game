@@ -389,6 +389,8 @@ impl Runtime {
                 if self.screen == Screen::Title {
                     self.foreground = Screen::Title;
                     self.screen = Screen::About;
+                    world::set_title_visible(app, false);
+                    world::set_journal_visible(app, true);
                     self.audio.cue(app, Cue::Page, self.state.muted);
                     self.ui_dirty = true;
                 }
@@ -396,6 +398,7 @@ impl Runtime {
             Action::AboutClose => {
                 if self.screen == Screen::About {
                     self.screen = self.foreground;
+                    world::set_journal_visible(app, false);
                     self.audio.cue(app, Cue::Advance, self.state.muted);
                     self.ui_dirty = true;
                 }
