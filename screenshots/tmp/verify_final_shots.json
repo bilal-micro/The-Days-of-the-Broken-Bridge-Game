@@ -1,0 +1,50 @@
+{
+  "out_dir": "screenshots/tmp",
+  "shots": [
+    {
+      "name": "verify_final_ending6_p1_130",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 1032,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_final_e6_130.json"
+    },
+    {
+      "name": "verify_final_ending6_p2_130",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 1052,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_final_e6_130.json"
+    },
+    {
+      "name": "verify_final_ending6_p3_130",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 1075,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_final_e6_130.json"
+    },
+    {
+      "name": "verify_final_ending5_p2_130",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 1052,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_final_e5_130.json"
+    },
+    {
+      "name": "verify_final_about_130",
+      "scene": "main.scene.json",
+      "width": 1080,
+      "height": 2400,
+      "tick": 35,
+      "seed": 42,
+      "input": "screenshots/tmp/replay_about_130.json"
+    }
+  ]
+}
