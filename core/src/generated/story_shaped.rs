@@ -201,6 +201,11 @@ pub const UI_ENDING_NEXT: &str = "ﺔﻴﻟﺎﺘﻟﺍ";
 pub const UI_EXIT_BTN: &str = "ﺝﻭﺮﺧ";
 pub const UI_AXIS_REASON_PREFIX: &str = "ﻷﻧﻚ";
 pub const UI_AXIS_REASON_FALLBACK: &str = "ﻟﻢ ﺗﻈﻬﺮ ﻣﻮﺍﻗﻒ ﺣﺎﺳﻤﺔ ﻛﺎﻓﻴﺔ ﻓﻲ ﻫﺬﺍ ﺍﻟﻤﺤﻮﺭ.";
+pub const UI_BADGE_NEW: &str = "ﺪﻳﺪﺟ";
+pub const UI_NOTIFY_JOURNAL_ONE: &str = "ﺗﺪﻭﻳﻦ ﺟﺪﻳﺪ ﻓﻲ ﺍﻟﻤﻔﻜﺮﺓ";
+pub const UI_NOTIFY_JOURNAL_PREFIX: &str = "ﺗﺪﻭﻳﻦ ﺟﺪﻳﺪ ﻓﻲ ﺍﻟﻤﻔﻜﺮﺓ:";
+pub const UI_NOTIFY_PERSON_ONE: &str = "ﺗﺤﺪﻳﺚ ﻣﻠﻒ:";
+pub const UI_NOTIFY_PERSON_MANY: &str = "ﺗﺤﺪﻳﺚ ﺍﻟﺸﺨﺼﻴﺎﺕ:";
 pub const ENDING_01_ID: &str = "ending_01";
 pub const ENDING_01_TITLE: &str = "ﺪﻳﺪﺠﻟﺍ ﻥﺍﻮﻠﻋ ﻑﻭﺅﺭ";
 pub const ENDING_01_BG: &str = "bg_station_rain";
@@ -1824,6 +1829,15 @@ pub static CHARACTER_NOTES: [&str; 72] = [
     "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺃﻧﻘﺬﺗﻪ ﻣﻦ ﺍﻟﺪﺧﺎﻥ ﻓﻈﻞ ﻣﻤﺘﻨﺎ ﻟﻚ ﻃﻮﺍﻝ ﺍﻟﻌﻤﺮ.",     // cn_tariq_s16_saved
     "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﻟﻦ ﻳﻨﺴﻰ ﺃﻧﻚ ﺍﺧﺘﺮﺕ ﺍﻷﻭﺭﺍﻕ ﻭﻫﻮ ﻳﺼﺮﺥ ﻭﺳﻂ ﺍﻟﺪﺧﺎﻥ.", // cn_tariq_s16_left
     "ﺁﺧﺮ ﻣﻮﻗﻒ ﻣﻌﻪ: ﺿﺒﻂ ﻣﻌﻚ ﺍﻟﻔﺎﻋﻞ ﻗﺒﻞ ﺇﺷﻌﺎﻝ ﺍﻟﻨﺎﺭ ﻓﻲ ﺍﻟﻤﻜﺘﺐ.",     // cn_tariq_s16_guard
+];
+pub static DOSSIER_SHORT_NAMES: [&str; 7] = [
+    "ﻛﻤﺎﻝ",  // kamal
+    "ﻣﻨﺼﻮﺭ", // mansour
+    "ﺭﺳﺘﻢ",  // rustum
+    "ﺳﺎﻟﻢ",  // salem
+    "ﺣﺴﻦ",   // hassan
+    "ﺁﻣﻨﺔ",  // amina
+    "ﻃﺎﺭﻕ",  // tariq
 ];
 pub fn character_status_text(npc_idx: usize, note_id: u8) -> &'static str {
     if note_id > 0 && (note_id as usize) <= CHARACTER_NOTES.len() {

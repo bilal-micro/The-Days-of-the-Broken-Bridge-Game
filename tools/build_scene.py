@@ -437,6 +437,38 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
                          "z_layer": 17.0},
         }))
 
+    # Transient parchment toast banner below top_bar (y=186..386, clear of portraits at y>=447)
+    notify_entities = [
+        entity(92, "notify_bg", {
+            "ScreenSpace": {},
+            "Transform": {"x": 540.0, "y": 236.0},
+            "ShapeSdf": {"shape": "rounded_rect", "size": [960.0, 88.0],
+                         "corner_radius": 16.0,
+                         "fill": [PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.0],
+                         "border": [WOOD_DARK[0], WOOD_DARK[1], WOOD_DARK[2], 0.0],
+                         "border_width": 4.0,
+                         "shadow_feather": 14.0, "shadow_offset": [0.0, 5.0],
+                         "shadow_strength": 0.0, "z_layer": 20.0},
+        }),
+        entity(93, "notify_accent", {
+            "ScreenSpace": {},
+            "Transform": {"x": 1004.0, "y": 236.0},
+            "ShapeSdf": {"shape": "rounded_rect", "size": [8.0, 56.0],
+                         "corner_radius": 4.0,
+                         "fill": [BRICK[0], BRICK[1], BRICK[2], 0.0],
+                         "border": [0.0, 0.0, 0.0, 0.0], "border_width": 0.0,
+                         "z_layer": 21.0},
+        }),
+    ]
+    for i in range(3):
+        notify_entities.append(entity(94 + i, f"notify_line_{i + 1}", {
+            "ScreenSpace": {},
+            "Transform": {"x": 982.0, "y": 236.0 + i * 38.0},
+            "TextMsdf": {"font": font_path, "text": ".", "size": 30.0 if i == 0 else 28.0,
+                         "color": [BRICK[0], BRICK[1], BRICK[2], 0.0] if i == 0 else [INK_BROWN[0], INK_BROWN[1], INK_BROWN[2], 0.0],
+                         "z_layer": 22.0, "align": "right"},
+        }))
+
     scene = {
         "version": 1,
         "name": "Days of the Broken Bridge",
@@ -516,7 +548,7 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
                              "border": [0.0, 0.0, 0.0, 0.0], "border_width": 0.0,
                              "z_layer": 30.0},
             }),
-        ] + text_entities + journal_entities,
+        ] + text_entities + journal_entities + notify_entities,
         "ui": ui_doc,
         "tweens": [],
         "transitions": [],

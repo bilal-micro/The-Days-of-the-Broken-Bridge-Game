@@ -279,6 +279,13 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w(f"pub const UI_AXIS_REASON_PREFIX: &str = {rs(shaper.logical('لأنك', 'axis reason prefix'))};")
     w(f"pub const UI_AXIS_REASON_FALLBACK: &str = {rs(shaper.logical('لم تظهر مواقف حاسمة كافية في هذا المحور.', 'axis reason fallback'))};")
 
+    # Notification toast & fresh-entry badge strings (reusing existing baked MSDF glyphs)
+    w(f"pub const UI_BADGE_NEW: &str = {rs(shaper.single('جديد', 'badge new'))};")
+    w(f"pub const UI_NOTIFY_JOURNAL_ONE: &str = {rs(shaper.logical('تدوين جديد في المفكرة', 'notify journal one'))};")
+    w(f"pub const UI_NOTIFY_JOURNAL_PREFIX: &str = {rs(shaper.logical('تدوين جديد في المفكرة:', 'notify journal prefix'))};")
+    w(f"pub const UI_NOTIFY_PERSON_ONE: &str = {rs(shaper.logical('تحديث ملف:', 'notify person one'))};")
+    w(f"pub const UI_NOTIFY_PERSON_MANY: &str = {rs(shaper.logical('تحديث الشخصيات:', 'notify person many'))};")
+
     expr_ids_ep = {"neutral": 0, "intense": 1, "troubled": 2}
     # Order of 6 numbered endings: ending_01..ending_06 (index = number - 1)
     by_num = {e["number"]: e for e in endings}
@@ -463,6 +470,19 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     for nk in note_order:
         ntext = shaper.logical(f"آخر موقف معه: {char_notes[nk]}", f"char_note {nk}")
         w(f"    {rs(ntext)}, // {nk}")
+    w("];")
+    short_names = {
+        "kamal": "كمال",
+        "mansour": "منصور",
+        "rustum": "رستم",
+        "salem": "سالم",
+        "hassan": "حسن",
+        "amina": "آمنة",
+        "tariq": "طارق",
+    }
+    w(f"pub static DOSSIER_SHORT_NAMES: [&str; {len(npc_order)}] = [")
+    for key in npc_order:
+        w(f"    {rs(shaper.logical(short_names[key], f'dossier short {key}'))}, // {key}")
     w("];")
     w("pub fn character_status_text(npc_idx: usize, note_id: u8) -> &'static str {")
     w("    if note_id > 0 && (note_id as usize) <= CHARACTER_NOTES.len() {")

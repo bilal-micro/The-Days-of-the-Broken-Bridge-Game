@@ -1581,6 +1581,150 @@
      "z_layer": 17.0
     }
    }
+  },
+  {
+   "id": 92,
+   "name": "notify_bg",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 236.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      960.0,
+      88.0
+     ],
+     "corner_radius": 16.0,
+     "fill": [
+      0.949,
+      0.9059,
+      0.8078,
+      0.0
+     ],
+     "border": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "border_width": 4.0,
+     "shadow_feather": 14.0,
+     "shadow_offset": [
+      0.0,
+      5.0
+     ],
+     "shadow_strength": 0.0,
+     "z_layer": 20.0
+    }
+   }
+  },
+  {
+   "id": 93,
+   "name": "notify_accent",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 1004.0,
+     "y": 236.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      8.0,
+      56.0
+     ],
+     "corner_radius": 4.0,
+     "fill": [
+      0.549,
+      0.1529,
+      0.1176,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 21.0
+    }
+   }
+  },
+  {
+   "id": 94,
+   "name": "notify_line_1",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 982.0,
+     "y": 236.0
+    },
+    "TextMsdf": {
+     "font": "assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 30.0,
+     "color": [
+      0.549,
+      0.1529,
+      0.1176,
+      0.0
+     ],
+     "z_layer": 22.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 95,
+   "name": "notify_line_2",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 982.0,
+     "y": 274.0
+    },
+    "TextMsdf": {
+     "font": "assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 28.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 22.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 96,
+   "name": "notify_line_3",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 982.0,
+     "y": 312.0
+    },
+    "TextMsdf": {
+     "font": "assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 28.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 22.0,
+     "align": "right"
+    }
+   }
   }
  ],
  "ui": {
