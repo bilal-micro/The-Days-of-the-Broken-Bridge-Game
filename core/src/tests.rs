@@ -36,24 +36,150 @@ fn play_path(picks: &[usize]) -> (GameState, u8) {
 fn all_six_endings_are_reachable_through_choices() {
     // Choice ordinals are visible-slot indices per scene (1..21, including scene_00 motive).
     let cases: [(&str, &str, u8, [usize; 21]); 18] = [
-        ("family", "ending_01", 1, [0, 2, 2, 1, 1, 1, 0, 0, 1, 2, 2, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0]),
-        ("family", "ending_02", 2, [0, 1, 0, 0, 2, 2, 2, 1, 2, 2, 1, 2, 1, 1, 0, 0, 1, 0, 0, 0, 0]),
-        ("family", "ending_03", 3, [0, 1, 0, 0, 0, 2, 2, 2, 1, 2, 1, 0, 1, 0, 1, 0, 1, 1, 1, 2, 0]),
-        ("family", "ending_04", 4, [0, 2, 1, 0, 1, 1, 2, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0]),
-        ("family", "ending_05", 5, [0, 1, 1, 2, 1, 0, 2, 1, 2, 0, 3, 0, 2, 1, 2, 0, 0, 0, 0, 2, 0]),
-        ("family", "ending_06", 6, [0, 1, 2, 0, 1, 1, 2, 1, 2, 1, 0, 0, 2, 1, 2, 0, 0, 0, 0, 0, 0]),
-        ("honor", "ending_01", 1, [1, 0, 0, 0, 2, 1, 1, 1, 1, 1, 2, 0, 2, 2, 2, 0, 0, 1, 1, 0, 0]),
-        ("honor", "ending_02", 2, [1, 2, 2, 2, 2, 1, 1, 2, 2, 2, 1, 2, 1, 0, 2, 0, 1, 1, 0, 2, 0]),
-        ("honor", "ending_03", 3, [1, 1, 2, 2, 2, 0, 1, 0, 2, 2, 0, 1, 1, 2, 2, 0, 0, 0, 1, 2, 0]),
-        ("honor", "ending_04", 4, [1, 0, 2, 2, 1, 1, 2, 1, 2, 1, 0, 1, 1, 0, 2, 0, 1, 0, 1, 1, 0]),
-        ("honor", "ending_05", 5, [1, 0, 0, 0, 1, 1, 1, 2, 1, 0, 2, 1, 0, 2, 1, 0, 0, 0, 0, 1, 0]),
-        ("honor", "ending_06", 6, [1, 2, 1, 2, 2, 2, 1, 1, 2, 1, 0, 2, 2, 2, 2, 0, 1, 0, 1, 0, 0]),
-        ("peace", "ending_01", 1, [2, 0, 2, 1, 2, 0, 1, 1, 2, 1, 2, 1, 2, 0, 2, 0, 1, 1, 0, 1, 0]),
-        ("peace", "ending_02", 2, [2, 2, 1, 2, 0, 0, 0, 2, 0, 2, 0, 1, 2, 2, 0, 0, 0, 0, 1, 1, 0]),
-        ("peace", "ending_03", 3, [2, 2, 2, 0, 2, 1, 0, 0, 2, 1, 2, 2, 0, 0, 2, 0, 0, 0, 0, 2, 0]),
-        ("peace", "ending_04", 4, [2, 1, 1, 0, 1, 1, 0, 1, 2, 1, 0, 1, 1, 1, 2, 0, 0, 0, 1, 2, 0]),
-        ("peace", "ending_05", 5, [2, 0, 0, 2, 1, 0, 0, 0, 2, 0, 0, 2, 1, 0, 0, 0, 0, 0, 0, 2, 0]),
-        ("peace", "ending_06", 6, [2, 2, 2, 2, 2, 2, 2, 0, 1, 1, 1, 1, 2, 2, 2, 0, 1, 0, 1, 0, 0]),
+        (
+            "family",
+            "ending_01",
+            1,
+            [
+                0, 2, 2, 1, 1, 1, 0, 0, 1, 2, 2, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0,
+            ],
+        ),
+        (
+            "family",
+            "ending_02",
+            2,
+            [
+                0, 1, 0, 0, 2, 2, 2, 1, 2, 2, 1, 2, 1, 1, 0, 0, 1, 0, 0, 0, 0,
+            ],
+        ),
+        (
+            "family",
+            "ending_03",
+            3,
+            [
+                0, 1, 0, 0, 0, 2, 2, 2, 1, 2, 1, 0, 1, 0, 1, 0, 1, 1, 1, 2, 0,
+            ],
+        ),
+        (
+            "family",
+            "ending_04",
+            4,
+            [
+                0, 2, 1, 0, 1, 1, 2, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0,
+            ],
+        ),
+        (
+            "family",
+            "ending_05",
+            5,
+            [
+                0, 1, 1, 2, 1, 0, 2, 1, 2, 0, 3, 0, 2, 1, 2, 0, 0, 0, 0, 2, 0,
+            ],
+        ),
+        (
+            "family",
+            "ending_06",
+            6,
+            [
+                0, 1, 2, 0, 1, 1, 2, 1, 2, 1, 0, 0, 2, 1, 2, 0, 0, 0, 0, 0, 0,
+            ],
+        ),
+        (
+            "honor",
+            "ending_01",
+            1,
+            [
+                1, 0, 0, 0, 2, 1, 1, 1, 1, 1, 2, 0, 2, 2, 2, 0, 0, 1, 1, 0, 0,
+            ],
+        ),
+        (
+            "honor",
+            "ending_02",
+            2,
+            [
+                1, 2, 2, 2, 2, 1, 1, 2, 2, 2, 1, 2, 1, 0, 2, 0, 1, 1, 0, 2, 0,
+            ],
+        ),
+        (
+            "honor",
+            "ending_03",
+            3,
+            [
+                1, 1, 2, 2, 2, 0, 1, 0, 2, 2, 0, 1, 1, 2, 2, 0, 0, 0, 1, 2, 0,
+            ],
+        ),
+        (
+            "honor",
+            "ending_04",
+            4,
+            [
+                1, 0, 2, 2, 1, 1, 2, 1, 2, 1, 0, 1, 1, 0, 2, 0, 1, 0, 1, 1, 0,
+            ],
+        ),
+        (
+            "honor",
+            "ending_05",
+            5,
+            [
+                1, 0, 0, 0, 1, 1, 1, 2, 1, 0, 2, 1, 0, 2, 1, 0, 0, 0, 0, 1, 0,
+            ],
+        ),
+        (
+            "honor",
+            "ending_06",
+            6,
+            [
+                1, 2, 1, 2, 2, 2, 1, 1, 2, 1, 0, 2, 2, 2, 2, 0, 1, 0, 1, 0, 0,
+            ],
+        ),
+        (
+            "peace",
+            "ending_01",
+            1,
+            [
+                2, 0, 2, 1, 2, 0, 1, 1, 2, 1, 2, 1, 2, 0, 2, 0, 1, 1, 0, 1, 0,
+            ],
+        ),
+        (
+            "peace",
+            "ending_02",
+            2,
+            [
+                2, 2, 1, 2, 0, 0, 0, 2, 0, 2, 0, 1, 2, 2, 0, 0, 0, 0, 1, 1, 0,
+            ],
+        ),
+        (
+            "peace",
+            "ending_03",
+            3,
+            [
+                2, 2, 2, 0, 2, 1, 0, 0, 2, 1, 2, 2, 0, 0, 2, 0, 0, 0, 0, 2, 0,
+            ],
+        ),
+        (
+            "peace",
+            "ending_04",
+            4,
+            [
+                2, 1, 1, 0, 1, 1, 0, 1, 2, 1, 0, 1, 1, 1, 2, 0, 0, 0, 1, 2, 0,
+            ],
+        ),
+        (
+            "peace",
+            "ending_05",
+            5,
+            [
+                2, 0, 0, 2, 1, 0, 0, 0, 2, 0, 0, 2, 1, 0, 0, 0, 0, 0, 0, 2, 0,
+            ],
+        ),
+        (
+            "peace",
+            "ending_06",
+            6,
+            [
+                2, 2, 2, 2, 2, 2, 2, 0, 1, 1, 1, 1, 2, 2, 2, 0, 1, 0, 1, 0, 0,
+            ],
+        ),
     ];
     for (motive, name, expected, picks) in cases {
         let (state, ending) = play_path(&picks);
@@ -75,7 +201,9 @@ fn all_six_endings_are_reachable_through_choices() {
     }
 
     // Ending 4 is ALSO reachable at Scene 20 if the player stays at Scene 15 (pick 0).
-    let stay_e4: [usize; 21] = [0, 2, 1, 0, 1, 1, 2, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0];
+    let stay_e4: [usize; 21] = [
+        0, 2, 1, 0, 1, 1, 2, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0,
+    ];
     let (stay_state, stay_ending) = play_path(&stay_e4);
     assert_eq!(stay_state.scene as usize, story::TOTAL_SCENES - 1);
     assert!(!stay_state.flag(story::FLAG_ESCAPE_NIGHT));
@@ -479,6 +607,7 @@ fn save_roundtrip_and_storage_meta_persist() {
         unlocked_endings: 0b0010_0100,
         muted: true,
         font_scale_pct: 115,
+        crisis_timer_enabled: true,
     };
     storage::persist_meta(&mut app, &meta);
     assert_eq!(storage::load_meta(&app), meta);
@@ -1346,7 +1475,10 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
         .get::<&TextMsdf>(StableId::new(ENTITY_JOURNAL_BODIES[0]))
         .expect("axis explanation line 0")
         .color[3];
-    assert!(body_alpha > 0.9, "explanation text visible on analysis page");
+    assert!(
+        body_alpha > 0.9,
+        "explanation text visible on analysis page"
+    );
 
     // Verify negative justice run renders عدل داخلي on analysis page.
     app.ui_events_mut().clear();
@@ -1379,7 +1511,10 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
         .get::<&TextMsdf>(StableId::new(ENTITY_JOURNAL_BODIES[0]))
         .expect("glossary body 0")
         .color[3];
-    assert!(body_alpha_p4 > 0.9, "glossary text visible on glossary page");
+    assert!(
+        body_alpha_p4 > 0.9,
+        "glossary text visible on glossary page"
+    );
 
     // Clicking التالية on Page 4 stays clamped at Page 4.
     click(&mut app, &mut rt, next_id);
@@ -1397,7 +1532,10 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
         .get::<&ShapeSdf>(StableId::new(ENTITY_AXIS_FILLS[0]))
         .expect("axis fill 0")
         .fill[3];
-    assert_eq!(fill_alpha_after, 0.0, "bipolar bars hidden back on summary page");
+    assert_eq!(
+        fill_alpha_after, 0.0,
+        "bipolar bars hidden back on summary page"
+    );
 
     // Verify title button from Page 4 returns cleanly to Title with ending_page reset.
     click(&mut app, &mut rt, next_id);
@@ -2222,11 +2360,17 @@ fn story_integrity_keys_variants_axis_reasons_and_reflections() {
         "flag_not_official_charge_filed",
         "flag_not_shared_own_ration",
         "flag_not_evidence_fragile",
+        "flag_took_cairo_deal",
+        "flag_timed_out_s02",
+        "flag_timed_out_s04",
+        "flag_timed_out_s06",
+        "flag_timed_out_s15",
+        "flag_timed_out_s16",
     ];
-    let known_flags_mask: u32 = (1 << 20) - 1;
+    let known_flags_mask: u32 = (1 << 25) - 1;
     let notes_len = story::CHARACTER_NOTES.len();
 
-    let mut checked = |choices: &[story::ChoiceDef]| {
+    let checked = |choices: &[story::ChoiceDef]| {
         for ch in choices {
             assert!(ch.effects.motive <= 3);
             assert_eq!(ch.effects.set_flags & !known_flags_mask, 0);
@@ -2275,19 +2419,32 @@ fn story_integrity_keys_variants_axis_reasons_and_reflections() {
             .iter()
             .find(|s| s.id == r.scene_id)
             .unwrap_or_else(|| panic!("axis reason references unknown scene {}", r.scene_id));
-        let choices = if r.is_alt {
-            scene.alt.expect("alt reason requires alt branch").choices
+        let delta = if r.choice == story::CHOICE_TIMEOUT {
+            assert!(!r.is_alt, "timeout axis reason must be on base scene");
+            let timer = scene
+                .timer
+                .unwrap_or_else(|| panic!("timeout reason on untimed scene {}", scene.id));
+            match r.axis {
+                0 => timer.outcome.effects.justice,
+                1 => timer.outcome.effects.insight,
+                2 => timer.outcome.effects.boundaries,
+                _ => timer.outcome.effects.human,
+            }
         } else {
-            scene.choices
-        };
-        let ch = choices
-            .get(r.choice as usize)
-            .unwrap_or_else(|| panic!("bad choice {} in {}", r.choice, scene.id));
-        let delta = match r.axis {
-            0 => ch.effects.justice,
-            1 => ch.effects.insight,
-            2 => ch.effects.boundaries,
-            _ => ch.effects.human,
+            let choices = if r.is_alt {
+                scene.alt.expect("alt reason requires alt branch").choices
+            } else {
+                scene.choices
+            };
+            let ch = choices
+                .get(r.choice as usize)
+                .unwrap_or_else(|| panic!("bad choice {} in {}", r.choice, scene.id));
+            match r.axis {
+                0 => ch.effects.justice,
+                1 => ch.effects.insight,
+                2 => ch.effects.boundaries,
+                _ => ch.effects.human,
+            }
         };
         assert_eq!(
             r.delta, delta,
@@ -2328,6 +2485,23 @@ fn story_integrity_keys_variants_axis_reasons_and_reflections() {
         check_reasons(scene, false, scene.choices);
         if let Some(alt) = scene.alt {
             check_reasons(scene, true, alt.choices);
+        }
+        if let Some(timer) = scene.timer {
+            for (axis, delta) in [
+                (0u8, timer.outcome.effects.justice),
+                (1u8, timer.outcome.effects.insight),
+                (2u8, timer.outcome.effects.boundaries),
+                (3u8, timer.outcome.effects.human),
+            ] {
+                if delta != 0 {
+                    assert!(
+                        seen.contains(&(scene.id, false, story::CHOICE_TIMEOUT, axis)),
+                        "missing timeout axis reason for {} axis {}",
+                        scene.id,
+                        axis
+                    );
+                }
+            }
         }
     }
 }
