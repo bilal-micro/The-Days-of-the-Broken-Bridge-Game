@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "image": "backgrounds.atlas.rgba",
+  "width": 2048,
+  "height": 2048,
+  "frames": {
+    "bg_audit_office": {
+      "x": 3,
+      "y": 3,
+      "w": 360,
+      "h": 800
+    },
+    "bg_canal_night": {
+      "x": 3,
+      "y": 809,
+      "w": 360,
+      "h": 800
+    },
+    "bg_clinic": {
+      "x": 369,
+      "y": 3,
+      "w": 360,
+      "h": 800
+    },
+    "bg_courtyard": {
+      "x": 369,
+      "y": 809,
+      "w": 360,
+      "h": 800
+    },
+    "bg_director_office": {
+      "x": 735,
+      "y": 3,
+      "w": 360,
+      "h": 800
+    },
+    "bg_fire_archive": {
+      "x": 735,
+      "y": 809,
+      "w": 360,
+      "h": 800
+    },
+    "bg_locomotive_shed": {
+      "x": 1101,
+      "y": 3,
+      "w": 360,
+      "h": 800
+    },
+    "bg_mail_room": {
+      "x": 1101,
+      "y": 809,
+      "w": 360,
+      "h": 800
+    },
+    "bg_station_rain": {
+      "x": 1467,
+      "y": 3,
+      "w": 360,
+      "h": 800
+    },
+    "bg_water_tower": {
+      "x": 1467,
+      "y": 809,
+      "w": 360,
+      "h": 800
+    }
+  }
+}

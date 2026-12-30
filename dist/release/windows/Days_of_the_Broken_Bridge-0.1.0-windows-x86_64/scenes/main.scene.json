@@ -1,0 +1,2952 @@
+{
+ "version": 1,
+ "name": "Days of the Broken Bridge",
+ "demo_motion": false,
+ "canvas": {
+  "width": 1080,
+  "height": 2400,
+  "background": [
+   0.1686,
+   0.1059,
+   0.0667,
+   1.0
+  ]
+ },
+ "root_entities": [
+  {
+   "id": 1,
+   "name": "camera",
+   "components": {
+    "Transform": {
+     "x": 540.0,
+     "y": 1200.0
+    },
+    "Camera2D": {
+     "x": 540.0,
+     "y": 1200.0,
+     "zoom": 1.0
+    }
+   }
+  },
+  {
+   "id": 10,
+   "name": "bg",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1200.0,
+     "scale_x": 3.0,
+     "scale_y": 3.0
+    },
+    "SpriteRenderer": {
+     "atlas": "../assets/atlases/backgrounds.atlas.json",
+     "frame": "bg_station_rain",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "z_layer": -10.0
+    }
+   }
+  },
+  {
+   "id": 11,
+   "name": "portrait",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 735.0,
+     "scale_x": 2.25,
+     "scale_y": 2.25
+    },
+    "SpriteRenderer": {
+     "atlas": "../assets/atlases/portraits.atlas.json",
+     "frame": "yusuf_neutral",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      0.0
+     ],
+     "z_layer": 3.0
+    }
+   }
+  },
+  {
+   "id": 12,
+   "name": "mood_scrim",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1200.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      1080.0,
+      2400.0
+     ],
+     "corner_radius": 0.0,
+     "fill": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 4.5
+    },
+    "Material2d": {
+     "shader": "../assets/shaders/tension_vignette.wgsl",
+     "params": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "id": 16,
+   "name": "title_card_bg",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 355.5
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      968.0,
+      351.0
+     ],
+     "corner_radius": 18.0,
+     "fill": [
+      0.949,
+      0.9059,
+      0.8078,
+      0.93
+     ],
+     "border": [
+      0.3608,
+      0.2275,
+      0.1294,
+      1.0
+     ],
+     "border_width": 5.0,
+     "shadow_feather": 16.0,
+     "shadow_offset": [
+      0.0,
+      6.0
+     ],
+     "shadow_strength": 0.35,
+     "z_layer": 2.0
+    }
+   }
+  },
+  {
+   "id": 13,
+   "name": "dialogue_card",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1310.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      1000.0,
+      520.0
+     ],
+     "corner_radius": 20.0,
+     "fill": [
+      0.949,
+      0.9059,
+      0.8078,
+      0.0
+     ],
+     "border": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "border_width": 8.0,
+     "shadow_feather": 20.0,
+     "shadow_offset": [
+      0.0,
+      8.0
+     ],
+     "shadow_strength": 0.0,
+     "z_layer": 6.0
+    }
+   }
+  },
+  {
+   "id": 15,
+   "name": "dialogue_card_inner",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1310.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      976.0,
+      496.0
+     ],
+     "corner_radius": 14.0,
+     "fill": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border": [
+      0.651,
+      0.4863,
+      0.3216,
+      0.0
+     ],
+     "border_width": 2.5,
+     "z_layer": 6.5
+    }
+   }
+  },
+  {
+   "id": 14,
+   "name": "card_accent",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 922.0,
+     "y": 1128.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      140.0,
+      5.0
+     ],
+     "corner_radius": 2.0,
+     "fill": [
+      0.549,
+      0.1529,
+      0.1176,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 8.0
+    }
+   }
+  },
+  {
+   "id": 40,
+   "name": "fade",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1200.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      1080.0,
+      2400.0
+     ],
+     "corner_radius": 0.0,
+     "fill": [
+      0.12,
+      0.08,
+      0.05,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 30.0
+    }
+   }
+  },
+  {
+   "id": 20,
+   "name": "font_probe",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 0.0,
+     "y": 0.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 24.0,
+     "color": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "z_layer": 0.0,
+     "align": "left"
+    }
+   }
+  },
+  {
+   "id": 30,
+   "name": "speaker_txt",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 992.0,
+     "y": 1108.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.549,
+      0.1529,
+      0.1176,
+      0.0
+     ],
+     "z_layer": 9.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 37,
+   "name": "hint_txt",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1536.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 28.0,
+     "color": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "z_layer": 9.0,
+     "align": "center"
+    }
+   }
+  },
+  {
+   "id": 31,
+   "name": "line_1",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 992.0,
+     "y": 1166.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 48.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 9.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 32,
+   "name": "line_2",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 992.0,
+     "y": 1228.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 48.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 9.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 33,
+   "name": "line_3",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 992.0,
+     "y": 1290.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 48.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 9.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 34,
+   "name": "line_4",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 992.0,
+     "y": 1352.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 48.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 9.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 35,
+   "name": "line_5",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 992.0,
+     "y": 1414.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 48.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 9.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 36,
+   "name": "line_6",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 992.0,
+     "y": 1476.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 48.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 9.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 50,
+   "name": "journal_outer_bg",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1200.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      1080.0,
+      2400.0
+     ],
+     "corner_radius": 0.0,
+     "fill": [
+      0.949,
+      0.9059,
+      0.8078,
+      0.0
+     ],
+     "border": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "border_width": 6.0,
+     "z_layer": 14.0
+    }
+   }
+  },
+  {
+   "id": 51,
+   "name": "journal_frame",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1110.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      984.0,
+      1780.0
+     ],
+     "corner_radius": 18.0,
+     "fill": [
+      0.9176,
+      0.8549,
+      0.7216,
+      0.0
+     ],
+     "border": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "border_width": 5.0,
+     "shadow_feather": 16.0,
+     "shadow_offset": [
+      0.0,
+      6.0
+     ],
+     "shadow_strength": 0.0,
+     "z_layer": 14.5
+    }
+   }
+  },
+  {
+   "id": 52,
+   "name": "journal_frame_inner",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1110.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      960.0,
+      1756.0
+     ],
+     "corner_radius": 12.0,
+     "fill": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border": [
+      0.651,
+      0.4863,
+      0.3216,
+      0.0
+     ],
+     "border_width": 2.5,
+     "z_layer": 14.8
+    }
+   }
+  },
+  {
+   "id": 53,
+   "name": "journal_div_1",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 500.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      888.0,
+      2.0
+     ],
+     "corner_radius": 1.0,
+     "fill": [
+      0.651,
+      0.4863,
+      0.3216,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 16.0
+    }
+   }
+  },
+  {
+   "id": 54,
+   "name": "journal_div_2",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 880.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      888.0,
+      2.0
+     ],
+     "corner_radius": 1.0,
+     "fill": [
+      0.651,
+      0.4863,
+      0.3216,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 16.0
+    }
+   }
+  },
+  {
+   "id": 55,
+   "name": "journal_div_3",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1260.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      888.0,
+      2.0
+     ],
+     "corner_radius": 1.0,
+     "fill": [
+      0.651,
+      0.4863,
+      0.3216,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 16.0
+    }
+   }
+  },
+  {
+   "id": 60,
+   "name": "journal_hdr_1",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 980.0,
+     "y": 296.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 36.0,
+     "color": [
+      0.549,
+      0.1529,
+      0.1176,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 61,
+   "name": "journal_hdr_2",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 980.0,
+     "y": 676.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 36.0,
+     "color": [
+      0.549,
+      0.1529,
+      0.1176,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 62,
+   "name": "journal_hdr_3",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 980.0,
+     "y": 1056.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 36.0,
+     "color": [
+      0.549,
+      0.1529,
+      0.1176,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 63,
+   "name": "journal_hdr_4",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 980.0,
+     "y": 1436.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 36.0,
+     "color": [
+      0.549,
+      0.1529,
+      0.1176,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 64,
+   "name": "journal_body_1",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 980.0,
+     "y": 350.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 65,
+   "name": "journal_body_2",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 980.0,
+     "y": 406.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 66,
+   "name": "journal_body_3",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 980.0,
+     "y": 462.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 67,
+   "name": "journal_body_4",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 980.0,
+     "y": 518.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 68,
+   "name": "journal_body_5",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 980.0,
+     "y": 574.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 69,
+   "name": "journal_body_6",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 980.0,
+     "y": 630.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 70,
+   "name": "journal_body_7",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 980.0,
+     "y": 686.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 71,
+   "name": "journal_body_8",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 980.0,
+     "y": 742.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 72,
+   "name": "journal_body_9",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 980.0,
+     "y": 798.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 73,
+   "name": "journal_body_10",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 980.0,
+     "y": 854.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 74,
+   "name": "journal_body_11",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 980.0,
+     "y": 910.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 75,
+   "name": "journal_body_12",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 980.0,
+     "y": 966.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 38.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 76,
+   "name": "axis_state_1",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 100.0,
+     "y": 310.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 28.0,
+     "color": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "left"
+    }
+   }
+  },
+  {
+   "id": 80,
+   "name": "axis_track_1",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 390.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      880.0,
+      22.0
+     ],
+     "corner_radius": 11.0,
+     "fill": [
+      0.8353,
+      0.7882,
+      0.698,
+      0.0
+     ],
+     "border": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "border_width": 2.5,
+     "z_layer": 16.2
+    }
+   }
+  },
+  {
+   "id": 84,
+   "name": "axis_fill_1",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 390.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      22.0,
+      22.0
+     ],
+     "corner_radius": 11.0,
+     "fill": [
+      0.549,
+      0.1529,
+      0.1176,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 16.6
+    }
+   }
+  },
+  {
+   "id": 88,
+   "name": "axis_tick_1",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 390.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      4.0,
+      38.0
+     ],
+     "corner_radius": 2.0,
+     "fill": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 17.0
+    }
+   }
+  },
+  {
+   "id": 77,
+   "name": "axis_state_2",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 100.0,
+     "y": 732.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 28.0,
+     "color": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "left"
+    }
+   }
+  },
+  {
+   "id": 81,
+   "name": "axis_track_2",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 812.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      880.0,
+      22.0
+     ],
+     "corner_radius": 11.0,
+     "fill": [
+      0.8353,
+      0.7882,
+      0.698,
+      0.0
+     ],
+     "border": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "border_width": 2.5,
+     "z_layer": 16.2
+    }
+   }
+  },
+  {
+   "id": 85,
+   "name": "axis_fill_2",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 812.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      22.0,
+      22.0
+     ],
+     "corner_radius": 11.0,
+     "fill": [
+      0.549,
+      0.1529,
+      0.1176,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 16.6
+    }
+   }
+  },
+  {
+   "id": 89,
+   "name": "axis_tick_2",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 812.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      4.0,
+      38.0
+     ],
+     "corner_radius": 2.0,
+     "fill": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 17.0
+    }
+   }
+  },
+  {
+   "id": 78,
+   "name": "axis_state_3",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 100.0,
+     "y": 1154.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 28.0,
+     "color": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "left"
+    }
+   }
+  },
+  {
+   "id": 82,
+   "name": "axis_track_3",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1234.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      880.0,
+      22.0
+     ],
+     "corner_radius": 11.0,
+     "fill": [
+      0.8353,
+      0.7882,
+      0.698,
+      0.0
+     ],
+     "border": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "border_width": 2.5,
+     "z_layer": 16.2
+    }
+   }
+  },
+  {
+   "id": 86,
+   "name": "axis_fill_3",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1234.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      22.0,
+      22.0
+     ],
+     "corner_radius": 11.0,
+     "fill": [
+      0.549,
+      0.1529,
+      0.1176,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 16.6
+    }
+   }
+  },
+  {
+   "id": 90,
+   "name": "axis_tick_3",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1234.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      4.0,
+      38.0
+     ],
+     "corner_radius": 2.0,
+     "fill": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 17.0
+    }
+   }
+  },
+  {
+   "id": 79,
+   "name": "axis_state_4",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 100.0,
+     "y": 1576.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 28.0,
+     "color": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "z_layer": 18.0,
+     "align": "left"
+    }
+   }
+  },
+  {
+   "id": 83,
+   "name": "axis_track_4",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1656.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      880.0,
+      22.0
+     ],
+     "corner_radius": 11.0,
+     "fill": [
+      0.8353,
+      0.7882,
+      0.698,
+      0.0
+     ],
+     "border": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "border_width": 2.5,
+     "z_layer": 16.2
+    }
+   }
+  },
+  {
+   "id": 87,
+   "name": "axis_fill_4",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1656.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      22.0,
+      22.0
+     ],
+     "corner_radius": 11.0,
+     "fill": [
+      0.549,
+      0.1529,
+      0.1176,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 16.6
+    }
+   }
+  },
+  {
+   "id": 91,
+   "name": "axis_tick_4",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1656.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      4.0,
+      38.0
+     ],
+     "corner_radius": 2.0,
+     "fill": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 17.0
+    }
+   }
+  },
+  {
+   "id": 92,
+   "name": "notify_bg",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 236.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      960.0,
+      88.0
+     ],
+     "corner_radius": 16.0,
+     "fill": [
+      0.949,
+      0.9059,
+      0.8078,
+      0.0
+     ],
+     "border": [
+      0.3608,
+      0.2275,
+      0.1294,
+      0.0
+     ],
+     "border_width": 4.0,
+     "shadow_feather": 14.0,
+     "shadow_offset": [
+      0.0,
+      5.0
+     ],
+     "shadow_strength": 0.0,
+     "z_layer": 20.0
+    }
+   }
+  },
+  {
+   "id": 93,
+   "name": "notify_accent",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 1004.0,
+     "y": 236.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      8.0,
+      56.0
+     ],
+     "corner_radius": 4.0,
+     "fill": [
+      0.549,
+      0.1529,
+      0.1176,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 21.0
+    }
+   }
+  },
+  {
+   "id": 94,
+   "name": "notify_line_1",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 982.0,
+     "y": 236.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 30.0,
+     "color": [
+      0.549,
+      0.1529,
+      0.1176,
+      0.0
+     ],
+     "z_layer": 22.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 95,
+   "name": "notify_line_2",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 982.0,
+     "y": 274.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 28.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 22.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 96,
+   "name": "notify_line_3",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 982.0,
+     "y": 312.0
+    },
+    "TextMsdf": {
+     "font": "../assets/fonts/arabic_main.msdf.json",
+     "text": ".",
+     "size": 28.0,
+     "color": [
+      0.1333,
+      0.0863,
+      0.0549,
+      0.0
+     ],
+     "z_layer": 22.0,
+     "align": "right"
+    }
+   }
+  },
+  {
+   "id": 97,
+   "name": "timer_bar_track",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1637.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      880.0,
+      14.0
+     ],
+     "corner_radius": 7.0,
+     "fill": [
+      0.24,
+      0.15,
+      0.09,
+      0.0
+     ],
+     "border": [
+      0.36,
+      0.23,
+      0.13,
+      0.0
+     ],
+     "border_width": 2.0,
+     "z_layer": 10.0
+    }
+   }
+  },
+  {
+   "id": 98,
+   "name": "timer_bar_fill",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1637.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      8.0,
+      8.0
+     ],
+     "corner_radius": 4.0,
+     "fill": [
+      0.784,
+      0.608,
+      0.329,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 10.5
+    }
+   }
+  }
+ ],
+ "ui": {
+  "theme": {
+   "bg": [
+    0.949,
+    0.9059,
+    0.8078,
+    1.0
+   ],
+   "surface": [
+    0.9176,
+    0.8549,
+    0.7216,
+    1.0
+   ],
+   "surface_pressed": [
+    0.8196,
+    0.7137,
+    0.5294,
+    1.0
+   ],
+   "surface_disabled": [
+    0.8353,
+    0.7882,
+    0.698,
+    1.0
+   ],
+   "text": [
+    0.1333,
+    0.0863,
+    0.0549,
+    1.0
+   ],
+   "text_disabled": [
+    0.4784,
+    0.3843,
+    0.2902,
+    1.0
+   ],
+   "accent": [
+    0.549,
+    0.1529,
+    0.1176,
+    1.0
+   ],
+   "border": [
+    0.3608,
+    0.2275,
+    0.1294,
+    1.0
+   ],
+   "scrim": [
+    0.1176,
+    0.0824,
+    0.0627,
+    0.65
+   ],
+   "corner_radius": 14,
+   "border_width": 5,
+   "spacing": 10,
+   "font_size": 40,
+   "font_scale": 1.0,
+   "shadow_feather": 10
+  },
+  "root": {
+   "type": "stack",
+   "direction": "column",
+   "gap": 0,
+   "children": [
+    {
+     "type": "stack",
+     "direction": "column",
+     "gap": 18,
+     "children": [
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 14,
+       "children": [
+        {
+         "type": "text",
+         "text": "1966 ﻒﻳﺮﺧ ،ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﺔﻄﺤﻣ",
+         "size": 28,
+         "width": 900,
+         "height": 52
+        },
+        {
+         "type": "text",
+         "text": "ﻉﻮﻄﻘﻤﻟﺍ ﺮﺴﺠﻟﺍ ﻡﺎﻳﺃ",
+         "size": 64,
+         "width": 900,
+         "height": 140
+        },
+        {
+         "type": "stack",
+         "direction": "row",
+         "gap": 0,
+         "children": [
+          {
+           "type": "stack",
+           "direction": "column",
+           "gap": 0,
+           "children": [],
+           "width": 340,
+           "height": 5
+          },
+          {
+           "type": "stack",
+           "direction": "column",
+           "gap": 0,
+           "children": [],
+           "width": 220,
+           "height": 5,
+           "fill": [
+            0.549,
+            0.1529,
+            0.1176,
+            1.0
+           ],
+           "corner_radius": 2,
+           "name": "title_rule"
+          },
+          {
+           "type": "stack",
+           "direction": "column",
+           "gap": 0,
+           "children": [],
+           "width": 340,
+           "height": 5
+          }
+         ],
+         "width": 900,
+         "height": 5
+        },
+        {
+         "type": "text",
+         "text": "ﻲﻗﻼﺧﺃﻭ ﻲﺴﻔﻧ ﻲﻠﻋﺎﻔﺗ ﺩﺮﺳ ﺔﺒﻌﻟ",
+         "size": 30,
+         "width": 900,
+         "height": 56
+        }
+       ],
+       "width": 968,
+       "padding": [
+        34,
+        28,
+        34,
+        28
+       ]
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 968,
+       "height": 360
+      },
+      {
+       "type": "button",
+       "name": "start_btn",
+       "label": "ﺔﻠﺣﺮﻟﺍ ﺀﺪﺑ",
+       "width": 968,
+       "height": 184,
+       "disabled": false
+      },
+      {
+       "type": "button",
+       "name": "continue_btn",
+       "label": "ﺔﻠﺣﺮﻟﺍ ﻝﺎﻤﻜﺘﺳﺍ",
+       "width": 968,
+       "height": 184,
+       "disabled": false
+      },
+      {
+       "type": "button",
+       "name": "about_btn",
+       "label": "ﺔﺼﻘﻟﺍ ﻦﻋ",
+       "width": 968,
+       "height": 184,
+       "disabled": false
+      },
+      {
+       "type": "button",
+       "name": "timer_toggle_btn",
+       "label": "ﻞﻌﻔﻣ :ﺕﺎﻣﺯﻷﺍ ﺖﻗﺆﻣ",
+       "width": 968,
+       "height": 184,
+       "disabled": false
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 16,
+       "children": [
+        {
+         "type": "button",
+         "name": "font_inc_btn",
+         "label": "ﺮﺒﻛﺃ ﻂﺧ",
+         "width": 260,
+         "height": 184,
+         "disabled": false
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [
+          {
+           "type": "text",
+           "text": "100 :ﻂﺨﻟﺍ ﻢﺠﺣ",
+           "size": 30,
+           "width": 392,
+           "height": 64,
+           "name": "font_size_label"
+          }
+         ],
+         "width": 416,
+         "height": 184,
+         "padding": [
+          12,
+          60,
+          12,
+          60
+         ],
+         "fill": [
+          0.949,
+          0.9059,
+          0.8078,
+          0.93
+         ],
+         "corner_radius": 14,
+         "border": [
+          0.3608,
+          0.2275,
+          0.1294,
+          1.0
+         ],
+         "border_width": 4,
+         "name": "font_size_wrap"
+        },
+        {
+         "type": "button",
+         "name": "font_dec_btn",
+         "label": "ﺮﻐﺻﺃ ﻂﺧ",
+         "width": 260,
+         "height": 184,
+         "disabled": false
+        }
+       ],
+       "width": 968,
+       "height": 184,
+       "name": "font_row"
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 968,
+       "height": 100
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 6,
+       "children": [
+        {
+         "type": "text",
+         "text": "ﺕﺎﻳﺎﻬﻧ ﺖﺳﻭ ...ﺎﻣﻮﻳ ﻥﻭﺮﺸﻋﻭ ﺪﺣﺍﻭ",
+         "size": 26,
+         "width": 900,
+         "height": 44
+        },
+        {
+         "type": "text",
+         "text": "ﺔﻳﺎﻜﺤﻟﺍ ﺀﺪﺒﻟ ﺔﻠﺣﺮﻟﺍ ﺀﺪﺑ ﻰﻠﻋ ﻂﻐﺿﺍ",
+         "size": 23,
+         "width": 900,
+         "height": 40
+        }
+       ],
+       "width": 968,
+       "padding": [
+        28,
+        16,
+        28,
+        16
+       ],
+       "fill": [
+        0.949,
+        0.9059,
+        0.8078,
+        0.9
+       ],
+       "corner_radius": 14,
+       "border": [
+        0.3608,
+        0.2275,
+        0.1294,
+        1.0
+       ],
+       "border_width": 3
+      }
+     ],
+     "width": 1080,
+     "height": 2400,
+     "padding": [
+      56,
+      180,
+      56,
+      64
+     ],
+     "name": "title_screen"
+    },
+    {
+     "type": "stack",
+     "direction": "column",
+     "gap": 0,
+     "children": [
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 8,
+       "children": [
+        {
+         "type": "stack",
+         "direction": "row",
+         "gap": 16,
+         "children": [
+          {
+           "type": "button",
+           "name": "exit_btn",
+           "label": "ﺝﻭﺮﺧ",
+           "width": 244,
+           "height": 76,
+           "disabled": false
+          },
+          {
+           "type": "button",
+           "name": "characters_btn",
+           "label": "ﺕﺎﻴﺼﺨﺸﻟﺍ",
+           "width": 244,
+           "height": 76,
+           "disabled": false
+          },
+          {
+           "type": "button",
+           "name": "journal_btn",
+           "label": "ﺓﺮﻜﻔﻤﻟﺍ",
+           "width": 244,
+           "height": 76,
+           "disabled": false
+          },
+          {
+           "type": "button",
+           "name": "mute_btn",
+           "label": "ﺕﻮﺻ",
+           "width": 244,
+           "height": 76,
+           "disabled": false
+          }
+         ],
+         "width": 1024,
+         "height": 76
+        },
+        {
+         "type": "stack",
+         "direction": "row",
+         "gap": 12,
+         "children": [
+          {
+           "type": "text",
+           "text": "ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﻰﻟﺇ ﺓﺮﻫﺎﻘﻟﺍ ﺭﺎﻄﻗ",
+           "size": 24,
+           "width": 370,
+           "height": 48,
+           "name": "location_label"
+          },
+          {
+           "type": "text",
+           "text": "ﻉﻮﻄﻘﻤﻟﺍ ﺮﺴﺠﻟﺍ :ﻝﻭﻷﺍ ﻞﺼﻔﻟﺍ",
+           "size": 24,
+           "width": 400,
+           "height": 48,
+           "name": "act_label"
+          },
+          {
+           "type": "text",
+           "text": "21 ﻦﻣ 01 ﻡﻮﻴﻟﺍ",
+           "size": 26,
+           "width": 230,
+           "height": 48,
+           "name": "day_label"
+          }
+         ],
+         "width": 1024,
+         "height": 48
+        }
+       ],
+       "width": 1080,
+       "height": 164,
+       "padding": [
+        28,
+        18,
+        28,
+        14
+       ],
+       "fill": [
+        0.949,
+        0.9059,
+        0.8078,
+        0.97
+       ],
+       "border": [
+        0.3608,
+        0.2275,
+        0.1294,
+        1.0
+       ],
+       "border_width": 5,
+       "shadow_offset": [
+        0,
+        4
+       ],
+       "shadow_feather": 12,
+       "shadow_strength": 0.3,
+       "name": "top_bar"
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 1080,
+       "height": 1318
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 16,
+       "children": [
+        {
+         "type": "button",
+         "name": "beat_next_btn",
+         "label": "ﻲﻟﺎﺘﻟﺍ",
+         "width": 250,
+         "height": 68,
+         "disabled": false
+        },
+        {
+         "type": "text",
+         "text": "",
+         "size": 28,
+         "width": 404,
+         "height": 68,
+         "name": "beat_counter_label"
+        },
+        {
+         "type": "button",
+         "name": "beat_prev_btn",
+         "label": "ﻖﺑﺎﺴﻟﺍ",
+         "width": 250,
+         "height": 68,
+         "disabled": false
+        }
+       ],
+       "width": 1080,
+       "height": 68,
+       "padding": [
+        72,
+        0,
+        72,
+        0
+       ],
+       "name": "dialogue_nav_row"
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 1080,
+       "height": 26
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 0,
+       "children": [
+        {
+         "type": "stack",
+         "direction": "row",
+         "gap": 20,
+         "children": [
+          {
+           "type": "stack",
+           "direction": "column",
+           "gap": 0,
+           "children": [],
+           "width": 200,
+           "height": 40
+          },
+          {
+           "type": "text",
+           "text": "...ﺪﻔﻨﻳ ﺖﻗﻮﻟﺍ",
+           "size": 26,
+           "width": 480,
+           "height": 40,
+           "name": "timer_label"
+          },
+          {
+           "type": "text",
+           "text": "ﺙ 16",
+           "size": 26,
+           "width": 200,
+           "height": 40,
+           "name": "timer_seconds_label"
+          }
+         ],
+         "width": 1000,
+         "height": 48,
+         "padding": [
+          40,
+          4,
+          40,
+          4
+         ],
+         "fill": [
+          0.949,
+          0.9059,
+          0.8078,
+          0.95
+         ],
+         "corner_radius": 12,
+         "border": [
+          0.3608,
+          0.2275,
+          0.1294,
+          1.0
+         ],
+         "border_width": 3,
+         "name": "timer_wrap"
+        }
+       ],
+       "width": 1080,
+       "height": 48,
+       "padding": [
+        40,
+        0,
+        40,
+        0
+       ],
+       "name": "timer_row"
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 1080,
+       "height": 26,
+       "name": "timer_bar_spacer"
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 16,
+       "children": [
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [
+          {
+           "type": "text",
+           "text": "ﻚﻔﻗﻮﻣ ﺮﺘﺧﺍ",
+           "size": 32,
+           "width": 952,
+           "height": 46,
+           "name": "choices_hint"
+          }
+         ],
+         "width": 1000,
+         "height": 62,
+         "padding": [
+          24,
+          8,
+          24,
+          8
+         ],
+         "fill": [
+          0.949,
+          0.9059,
+          0.8078,
+          0.95
+         ],
+         "corner_radius": 14,
+         "border": [
+          0.3608,
+          0.2275,
+          0.1294,
+          1.0
+         ],
+         "border_width": 3,
+         "name": "choices_hint_wrap"
+        },
+        {
+         "type": "button",
+         "name": "choice_1",
+         "label": "",
+         "width": 1000,
+         "height": 130,
+         "disabled": false
+        },
+        {
+         "type": "button",
+         "name": "choice_2",
+         "label": "",
+         "width": 1000,
+         "height": 130,
+         "disabled": false
+        },
+        {
+         "type": "button",
+         "name": "choice_3",
+         "label": "",
+         "width": 1000,
+         "height": 130,
+         "disabled": false
+        },
+        {
+         "type": "button",
+         "name": "choice_4",
+         "label": "",
+         "width": 1000,
+         "height": 130,
+         "disabled": false
+        }
+       ],
+       "width": 1080,
+       "height": 682,
+       "padding": [
+        40,
+        14,
+        40,
+        14
+       ],
+       "name": "choices_wrap"
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 1080,
+       "height": 68
+      }
+     ],
+     "width": 1080,
+     "height": 2400,
+     "padding": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "name": "game_screen"
+    },
+    {
+     "type": "stack",
+     "direction": "column",
+     "gap": 16,
+     "children": [
+      {
+       "type": "text",
+       "text": "ﻒﺳﻮﻳ ﺓﺮﻜﻔﻣ",
+       "size": 50,
+       "width": 984,
+       "height": 76
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 0,
+       "children": [
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 392,
+         "height": 5
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 200,
+         "height": 5,
+         "fill": [
+          0.549,
+          0.1529,
+          0.1176,
+          1.0
+         ],
+         "corner_radius": 2,
+         "name": "journal_rule"
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 392,
+         "height": 5
+        }
+       ],
+       "width": 984,
+       "height": 5
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 984,
+       "height": 1816
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 16,
+       "children": [
+        {
+         "type": "button",
+         "name": "journal_next_btn",
+         "label": "ﺔﻴﻟﺎﺘﻟﺍ ﺔﺤﻔﺼﻟﺍ",
+         "width": 300,
+         "height": 88,
+         "disabled": false
+        },
+        {
+         "type": "text",
+         "text": "",
+         "size": 30,
+         "width": 352,
+         "height": 88,
+         "name": "journal_page_label"
+        },
+        {
+         "type": "button",
+         "name": "journal_prev_btn",
+         "label": "ﺔﻘﺑﺎﺴﻟﺍ ﺔﺤﻔﺼﻟﺍ",
+         "width": 300,
+         "height": 88,
+         "disabled": false
+        }
+       ],
+       "width": 984,
+       "height": 88
+      },
+      {
+       "type": "button",
+       "name": "journal_close_btn",
+       "label": "ﺓﺮﻜﻔﻤﻟﺍ ﻕﻼﻏﺇ",
+       "width": 984,
+       "height": 104,
+       "disabled": false
+      }
+     ],
+     "width": 1080,
+     "height": 2400,
+     "padding": [
+      48,
+      88,
+      48,
+      64
+     ],
+     "name": "journal_screen"
+    },
+    {
+     "type": "stack",
+     "direction": "column",
+     "gap": 16,
+     "children": [
+      {
+       "type": "text",
+       "text": "ﺕﺎﻴﺼﺨﺸﻟﺍ ﻒﻠﻣ",
+       "size": 50,
+       "width": 984,
+       "height": 76
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 0,
+       "children": [
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 392,
+         "height": 5
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 200,
+         "height": 5,
+         "fill": [
+          0.549,
+          0.1529,
+          0.1176,
+          1.0
+         ],
+         "corner_radius": 2,
+         "name": "dossier_rule"
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 392,
+         "height": 5
+        }
+       ],
+       "width": 984,
+       "height": 5
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 984,
+       "height": 1816
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 16,
+       "children": [
+        {
+         "type": "button",
+         "name": "dossier_next_btn",
+         "label": "ﺔﻴﻟﺎﺘﻟﺍ",
+         "width": 300,
+         "height": 88,
+         "disabled": false
+        },
+        {
+         "type": "text",
+         "text": "",
+         "size": 30,
+         "width": 352,
+         "height": 88,
+         "name": "dossier_page_label"
+        },
+        {
+         "type": "button",
+         "name": "dossier_prev_btn",
+         "label": "ﺔﻘﺑﺎﺴﻟﺍ",
+         "width": 300,
+         "height": 88,
+         "disabled": false
+        }
+       ],
+       "width": 984,
+       "height": 88
+      },
+      {
+       "type": "button",
+       "name": "dossier_close_btn",
+       "label": "ﻕﻼﻏﺇ",
+       "width": 984,
+       "height": 104,
+       "disabled": false
+      }
+     ],
+     "width": 1080,
+     "height": 2400,
+     "padding": [
+      48,
+      88,
+      48,
+      64
+     ],
+     "name": "dossier_screen"
+    },
+    {
+     "type": "stack",
+     "direction": "column",
+     "gap": 16,
+     "children": [
+      {
+       "type": "text",
+       "text": "ﺔﺼﻘﻟﺍ ﻦﻋ",
+       "size": 50,
+       "width": 984,
+       "height": 76
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 0,
+       "children": [
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 392,
+         "height": 5
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 200,
+         "height": 5,
+         "fill": [
+          0.549,
+          0.1529,
+          0.1176,
+          1.0
+         ],
+         "corner_radius": 2,
+         "name": "about_rule"
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 392,
+         "height": 5
+        }
+       ],
+       "width": 984,
+       "height": 5
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 984,
+       "height": 1816
+      },
+      {
+       "type": "button",
+       "name": "about_close_btn",
+       "label": "ﻕﻼﻏﺇ",
+       "width": 984,
+       "height": 104,
+       "disabled": false
+      }
+     ],
+     "width": 1080,
+     "height": 2400,
+     "padding": [
+      48,
+      88,
+      48,
+      64
+     ],
+     "name": "about_screen"
+    },
+    {
+     "type": "stack",
+     "direction": "column",
+     "gap": 16,
+     "children": [
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 8,
+       "children": [
+        {
+         "type": "text",
+         "text": "ﻥﺍﺰﻴﻤﻟﺍ ﺮﻳﺮﻘﺗ",
+         "size": 28,
+         "width": 984,
+         "height": 42
+        },
+        {
+         "type": "text",
+         "text": "",
+         "size": 50,
+         "width": 984,
+         "height": 76,
+         "name": "ending_title"
+        },
+        {
+         "type": "stack",
+         "direction": "row",
+         "gap": 0,
+         "children": [
+          {
+           "type": "stack",
+           "direction": "column",
+           "gap": 0,
+           "children": [],
+           "width": 392,
+           "height": 5
+          },
+          {
+           "type": "stack",
+           "direction": "column",
+           "gap": 0,
+           "children": [],
+           "width": 200,
+           "height": 5,
+           "fill": [
+            0.549,
+            0.1529,
+            0.1176,
+            1.0
+           ],
+           "corner_radius": 2,
+           "name": "ending_rule"
+          },
+          {
+           "type": "stack",
+           "direction": "column",
+           "gap": 0,
+           "children": [],
+           "width": 392,
+           "height": 5
+          }
+         ],
+         "width": 984,
+         "height": 5
+        }
+       ],
+       "width": 984,
+       "name": "ending_header"
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 984,
+       "height": 1810
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 16,
+       "children": [
+        {
+         "type": "button",
+         "name": "ending_next_btn",
+         "label": "ﺔﻴﻟﺎﺘﻟﺍ",
+         "width": 300,
+         "height": 88,
+         "disabled": false
+        },
+        {
+         "type": "text",
+         "text": "",
+         "size": 30,
+         "width": 352,
+         "height": 88,
+         "name": "ending_page_label"
+        },
+        {
+         "type": "button",
+         "name": "ending_prev_btn",
+         "label": "ﺔﻘﺑﺎﺴﻟﺍ",
+         "width": 300,
+         "height": 88,
+         "disabled": false
+        }
+       ],
+       "width": 984,
+       "height": 88
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 16,
+       "children": [
+        {
+         "type": "button",
+         "name": "ending_title_btn",
+         "label": "ﻑﻼﻐﻟﺍ ﻰﻟﺇ ﺓﺩﻮﻌﻟﺍ",
+         "width": 484,
+         "height": 88,
+         "disabled": false
+        },
+        {
+         "type": "button",
+         "name": "ending_restart_btn",
+         "label": "ﺓﺪﻳﺪﺟ ﺔﻠﺣﺭ ﺀﺪﺑ",
+         "width": 484,
+         "height": 88,
+         "disabled": false
+        }
+       ],
+       "width": 984,
+       "height": 88
+      }
+     ],
+     "width": 1080,
+     "height": 2400,
+     "padding": [
+      48,
+      52,
+      48,
+      64
+     ],
+     "name": "ending_screen"
+    }
+   ],
+   "width": 1080,
+   "height": 2400,
+   "padding": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "tweens": [],
+ "transitions": [],
+ "particle_emitters": []
+}
