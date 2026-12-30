@@ -6,6 +6,8 @@ use crate::generated::story_shaped as story;
 use crate::state::{GameState, Screen};
 use crate::storage::{self, MetaState};
 use crate::story_engine::{self, BeatFilter, Flow};
+use crate::tension;
+use crate::timer::{CrisisTimer, TimerEvent};
 use crate::ui::UiMap;
 use crate::world;
 
@@ -30,6 +32,7 @@ enum Action {
     Mute,
     FontDec,
     FontInc,
+    ToggleTimer,
     ExitToTitle,
     BeatPrev,
     BeatNext,
@@ -44,6 +47,7 @@ pub struct Runtime {
     pub screen: Screen,
     pub state: GameState,
     pub beats: BeatFilter,
+    pub timer: CrisisTimer,
     pub has_save: bool,
     pub font_scale_pct: u8,
     pub ending: u8,
@@ -69,6 +73,8 @@ pub struct Runtime {
     foreground: Screen,
     audio: Ambience,
     applied_mute: Option<bool>,
+    last_timer_sec: u8,
+    last_timer_visible: bool,
 }
 
 impl Runtime {
@@ -81,6 +87,7 @@ impl Runtime {
             screen: Screen::Title,
             state,
             beats,
+            timer: CrisisTimer::new(),
             has_save: false,
             font_scale_pct: storage::DEFAULT_FONT_SCALE,
             ending: 0,
@@ -106,6 +113,8 @@ impl Runtime {
             foreground: Screen::Game,
             audio: Ambience::for_title(),
             applied_mute: None,
+            last_timer_sec: 255,
+            last_timer_visible: false,
         }
     }
 
@@ -127,6 +136,17 @@ impl Runtime {
             && self.reveal_done
             && total > 0
             && (self.state.beat as usize) + 1 >= total
+    }
+
+    pub fn timer_visible(&self) -> bool {
+        if self.screen != Screen::Game || self.in_epilogue() {
+            return false;
+        }
+        if !self.state.crisis_timer_enabled || !self.choices_visible() {
+            return false;
+        }
+        let scene = story_engine::current_scene(&self.state);
+        scene.timer.is_some() && (self.timer.is_active() || self.timer.is_expired())
     }
 
     #[cfg(test)]
@@ -172,6 +192,7 @@ impl Runtime {
             unlocked_endings: self.state.unlocked_endings,
             muted: self.state.muted,
             font_scale_pct: self.font_scale_pct,
+            crisis_timer_enabled: self.state.crisis_timer_enabled,
         }
     }
 
@@ -254,6 +275,10 @@ impl Runtime {
     pub fn start_new_game(&mut self, app: &mut GameApp) {
         self.run_started = true;
         self.state.reset_run();
+        self.timer.cancel_instant();
+        tension::apply_visual_tension(app, &self.timer);
+        self.last_timer_sec = 255;
+        self.last_timer_visible = false;
         self.journal_fresh_count = 0;
         self.dossier_fresh_mask = 0;
         self.clear_notify(app);
@@ -287,6 +312,10 @@ impl Runtime {
         self.state.unlocked_endings |= unlocked;
         self.state.muted = muted;
         self.state.sync_scene_meta();
+        self.timer.cancel_instant();
+        tension::apply_visual_tension(app, &self.timer);
+        self.last_timer_sec = 255;
+        self.last_timer_visible = false;
         self.run_started = true;
         self.has_save = true;
         self.journal_fresh_count = 0;
@@ -321,6 +350,10 @@ impl Runtime {
 
     fn show_title(&mut self, app: &mut GameApp) {
         self.screen = Screen::Title;
+        self.timer.cancel_instant();
+        tension::apply_visual_tension(app, &self.timer);
+        self.last_timer_sec = 255;
+        self.last_timer_visible = false;
         self.ending_page = 0;
         self.journal_fresh_count = 0;
         self.dossier_fresh_mask = 0;
@@ -336,6 +369,8 @@ impl Runtime {
 
     pub fn start_epilogue(&mut self, app: &mut GameApp, number: u8) {
         self.ending = number;
+        self.timer.cancel_instant();
+        tension::apply_visual_tension(app, &self.timer);
         self.state.epilogue_ending = number;
         self.state.beat = 0;
         self.state.max_beat_reached = 0;
@@ -352,6 +387,8 @@ impl Runtime {
     fn finish_epilogue(&mut self, app: &mut GameApp) {
         let number = self.state.epilogue_ending.max(self.ending).clamp(1, 6);
         self.ending = number;
+        self.timer.cancel_instant();
+        tension::apply_visual_tension(app, &self.timer);
         self.ending_page = 0;
         self.state.epilogue_ending = 0;
         self.state.unlocked_endings |= 1 << (number - 1);
@@ -373,7 +410,7 @@ impl Runtime {
     }
 
     pub fn choose_visible(&mut self, app: &mut GameApp, pos: usize) {
-        if !self.choices_visible() {
+        if !self.choices_visible() || self.timer.is_expired() {
             return;
         }
         if self.in_epilogue() {
@@ -385,6 +422,9 @@ impl Runtime {
         }
         self.audio.cue(app, Cue::Choose, self.state.muted);
         let outcome = story_engine::choose_with_outcome(&mut self.state, pos);
+        if outcome.flow != Flow::Stay {
+            self.timer.begin_recovery();
+        }
         match outcome.flow {
             Flow::NextScene => {
                 self.trigger_notify(outcome.journal_added, outcome.updated_npcs_mask);
@@ -404,6 +444,34 @@ impl Runtime {
             }
             Flow::Stay => {}
         }
+    }
+
+    fn commit_timeout(&mut self, app: &mut GameApp) {
+        let outcome = story_engine::apply_timeout(&mut self.state);
+        match outcome.flow {
+            Flow::NextScene => {
+                self.trigger_notify(outcome.journal_added, outcome.updated_npcs_mask);
+                self.rebuild_beats();
+                let scene = story_engine::current_scene(&self.state);
+                world::set_bg(app, scene.bg);
+                self.enter_beat(app, false);
+                self.audio.for_scene(self.state.scene as usize);
+                self.audio.cue(app, Cue::Page, self.state.muted);
+                self.begin_fade(30);
+                self.save_active_run(app);
+                self.ui_dirty = true;
+            }
+            Flow::Ending(number) => {
+                self.trigger_notify(outcome.journal_added, outcome.updated_npcs_mask);
+                self.start_epilogue(app, number);
+            }
+            Flow::Stay => {}
+        }
+        self.timer.cancel_instant();
+        tension::apply_visual_tension(app, &self.timer);
+        self.last_timer_sec = 255;
+        self.last_timer_visible = false;
+        self.ui_dirty = true;
     }
 
     pub fn open_dossier(&mut self, app: &mut GameApp) {
@@ -569,6 +637,23 @@ impl Runtime {
                     self.ui_dirty = true;
                 }
             }
+            Action::ToggleTimer => {
+                if matches!(self.screen, Screen::Title | Screen::Game) {
+                    self.state.crisis_timer_enabled = !self.state.crisis_timer_enabled;
+                    if !self.state.crisis_timer_enabled {
+                        self.timer.cancel_instant();
+                        tension::apply_visual_tension(app, &self.timer);
+                        self.last_timer_sec = 255;
+                        self.last_timer_visible = false;
+                    }
+                    storage::persist_meta(app, &self.meta());
+                    if self.has_save {
+                        storage::persist_save(app, &self.state);
+                    }
+                    self.audio.cue(app, Cue::Tap, self.state.muted);
+                    self.ui_dirty = true;
+                }
+            }
             Action::ExitToTitle => {
                 if self.screen == Screen::Game {
                     self.exit_to_title(app);
@@ -627,6 +712,7 @@ impl Runtime {
             "mute_btn" => Some(Action::Mute),
             "font_dec_btn" => Some(Action::FontDec),
             "font_inc_btn" => Some(Action::FontInc),
+            "timer_toggle_btn" => Some(Action::ToggleTimer),
             "beat_prev_btn" => Some(Action::BeatPrev),
             "beat_next_btn" => Some(Action::BeatNext),
             "choice_1" => Some(Action::Choice(0)),
@@ -679,6 +765,7 @@ impl Runtime {
             self.state.unlocked_endings |= meta.unlocked_endings;
             if !self.run_started && !self.meta_loaded {
                 self.state.muted = meta.muted;
+                self.state.crisis_timer_enabled = meta.crisis_timer_enabled;
                 self.font_scale_pct = storage::normalize_font_scale(meta.font_scale_pct);
                 world::apply_font_scale(app, self.font_scale_pct);
                 self.meta_loaded = true;
@@ -753,6 +840,52 @@ impl Runtime {
         }
     }
 
+    fn update_timer(&mut self, app: &mut GameApp) -> TimerEvent {
+        let enabled = self.state.crisis_timer_enabled;
+        let in_game = self.screen == Screen::Game && !self.in_epilogue();
+        let can_tick = in_game && self.choices_visible();
+        let paused = !in_game;
+        if in_game {
+            let scene = story_engine::current_scene(&self.state);
+            let scene_idx = self.state.scene;
+            if let Some(def) = scene.timer {
+                if can_tick && enabled && !self.timer.is_armed_for(scene_idx) {
+                    self.timer.arm(scene_idx, def);
+                }
+            } else if !self.timer.is_recovering()
+                && (self.timer.is_active()
+                    || self.timer.is_expired()
+                    || self.timer.urgency() > 0.0
+                    || self.timer.flash_alpha() > 0.0)
+            {
+                self.timer.cancel_instant();
+            }
+        }
+        let ev = self.timer.step(enabled, can_tick, paused);
+        match ev {
+            TimerEvent::Tick => self.audio.cue(app, Cue::WatchTick, self.state.muted),
+            TimerEvent::UrgentTick => {
+                self.audio.cue(app, Cue::WatchTickUrgent, self.state.muted);
+                self.audio.cue(app, Cue::WatchHeartbeat, self.state.muted);
+                self.ui_dirty = true;
+            }
+            TimerEvent::Expired => {
+                self.audio.cue(app, Cue::WatchTimeout, self.state.muted);
+                self.ui_dirty = true;
+            }
+            TimerEvent::CommitTimeout => self.commit_timeout(app),
+            TimerEvent::None => {}
+        }
+        let visible = self.timer_visible();
+        let sec = self.timer.remaining_secs_ceil();
+        if visible != self.last_timer_visible || sec != self.last_timer_sec {
+            self.last_timer_visible = visible;
+            self.last_timer_sec = sec;
+            self.ui_dirty = true;
+        }
+        ev
+    }
+
     fn update_notify(&mut self, app: &mut GameApp) {
         if self.screen != Screen::Game || self.notify_ticks == 0 {
             return;
@@ -786,6 +919,8 @@ impl Runtime {
         if self.screen == Screen::Game {
             self.update_game(app, tapped);
         }
+        let _ = self.update_timer(app);
+        tension::apply_visual_tension(app, &self.timer);
         self.update_fade(app);
         self.update_notify(app);
         if self.applied_mute != Some(self.state.muted) {

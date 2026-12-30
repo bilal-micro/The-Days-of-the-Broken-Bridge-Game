@@ -16,12 +16,13 @@ const SCREENS: [(&str, Screen); 5] = [
     ("about_screen", Screen::About),
 ];
 
-const TRACKED: [&str; 26] = [
+const TRACKED: [&str; 27] = [
     "start_btn",
     "continue_btn",
     "about_btn",
     "font_inc_btn",
     "font_dec_btn",
+    "timer_toggle_btn",
     "exit_btn",
     "characters_btn",
     "journal_btn",
@@ -140,6 +141,14 @@ pub fn sync(app: &mut GameApp, rt: &Runtime) {
             let max_scale = crate::storage::FONT_SCALES[crate::storage::FONT_SCALES.len() - 1];
             app.ui_set_disabled("font_dec_btn", rt.font_scale_pct <= min_scale);
             app.ui_set_disabled("font_inc_btn", rt.font_scale_pct >= max_scale);
+            app.ui_set_label(
+                "timer_toggle_btn",
+                if rt.state.crisis_timer_enabled {
+                    story::UI_TIMER_TOGGLE_ON
+                } else {
+                    story::UI_TIMER_TOGGLE_OFF
+                },
+            );
         }
         Screen::Game => sync_game(app, rt),
         Screen::Journal => {
@@ -211,6 +220,7 @@ fn sync_game(app: &mut GameApp, rt: &Runtime) {
     app.ui_set_visible("choices_hint_wrap", show);
 
     if in_epilogue {
+        app.ui_set_visible("timer_wrap", false);
         let ending = story_engine::ending_def(rt.state.epilogue_ending);
         app.ui_set_label("day_label", story::UI_EPILOGUE_LABEL);
         app.ui_set_label("act_label", ending.title);
@@ -247,6 +257,7 @@ fn sync_game(app: &mut GameApp, rt: &Runtime) {
         );
     }
     let visible = story_engine::visible_choices(scene.choices, &rt.state);
+    let timer_expired = rt.timer.is_expired();
     for (i, name) in CHOICE_NAMES.iter().enumerate() {
         let label = if show {
             visible[i]
@@ -258,13 +269,29 @@ fn sync_game(app: &mut GameApp, rt: &Runtime) {
         match label {
             Some(label) => {
                 app.ui_set_visible(name, true);
-                app.ui_set_disabled(name, false);
+                app.ui_set_disabled(name, timer_expired);
                 app.ui_set_label(name, label);
             }
             None => {
                 app.ui_set_visible(name, false);
             }
         }
+    }
+    let timer_show = rt.timer_visible();
+    app.ui_set_visible("timer_wrap", timer_show);
+    if let Some(def) = scene.timer {
+        app.ui_set_label(
+            "timer_label",
+            if timer_expired {
+                story::UI_TIMER_EXPIRED_HINT
+            } else {
+                def.label
+            },
+        );
+        app.ui_set_label(
+            "timer_seconds_label",
+            story::timer_seconds_label(rt.timer.remaining_secs_ceil()),
+        );
     }
 }
 

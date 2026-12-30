@@ -30,6 +30,8 @@ pub struct MetaState {
     pub muted: bool,
     #[serde(default = "default_font_scale")]
     pub font_scale_pct: u8,
+    #[serde(default = "crate::state::default_true")]
+    pub crisis_timer_enabled: bool,
 }
 
 impl Default for MetaState {
@@ -38,6 +40,7 @@ impl Default for MetaState {
             unlocked_endings: 0,
             muted: false,
             font_scale_pct: DEFAULT_FONT_SCALE,
+            crisis_timer_enabled: true,
         }
     }
 }

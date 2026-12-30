@@ -18,6 +18,10 @@ pub enum Cue {
     Choose,
     Page,
     Tap,
+    WatchTick,
+    WatchTickUrgent,
+    WatchHeartbeat,
+    WatchTimeout,
 }
 
 pub struct Ambience {
@@ -184,6 +188,28 @@ impl Ambience {
                 CLICK_ENV,
             ),
             Cue::Tap => cue_emit(app, Waveform::Sine, 520.0, 490.0, 0.028, 0.014, CLICK_ENV),
+            Cue::WatchTick => cue_emit(
+                app,
+                Waveform::Triangle,
+                1450.0,
+                1180.0,
+                0.02,
+                0.018,
+                CLICK_ENV,
+            ),
+            Cue::WatchTickUrgent => cue_emit(
+                app,
+                Waveform::Triangle,
+                1980.0,
+                1560.0,
+                0.024,
+                0.032,
+                STAMP_ENV,
+            ),
+            Cue::WatchHeartbeat => {
+                cue_emit(app, Waveform::Sine, 72.0, 54.0, 0.13, 0.055, STAMP_ENV)
+            }
+            Cue::WatchTimeout => cue_emit(app, Waveform::Sine, 196.0, 128.0, 0.38, 0.07, PAD_ENV),
         }
     }
 

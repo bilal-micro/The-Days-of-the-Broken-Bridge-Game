@@ -9,6 +9,10 @@ pub const TRUST_MIN: i8 = -5;
 pub const TRUST_MAX: i8 = 10;
 pub const MAX_JOURNAL: usize = 32;
 
+pub fn default_true() -> bool {
+    true
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Screen {
     Title,
@@ -91,6 +95,8 @@ pub struct GameState {
     pub unlocked_endings: u8,
     pub muted: bool,
     pub epilogue_ending: u8,
+    #[serde(default = "default_true")]
+    pub crisis_timer_enabled: bool,
 }
 
 impl Default for GameState {
@@ -122,6 +128,7 @@ impl GameState {
             unlocked_endings,
             muted,
             epilogue_ending: 0,
+            crisis_timer_enabled: true,
         };
         s.sync_scene_meta();
         s
@@ -167,7 +174,9 @@ impl GameState {
     pub fn reset_run(&mut self) {
         let unlocked = self.unlocked_endings;
         let muted = self.muted;
+        let timer = self.crisis_timer_enabled;
         *self = Self::new_run(unlocked, muted);
+        self.crisis_timer_enabled = timer;
     }
 
     pub fn flag(&self, bit: u32) -> bool {
@@ -249,6 +258,33 @@ impl GameState {
         if self.history.len() > 32 {
             self.history.remove(0);
         }
+    }
+
+    pub fn record_timeout(&mut self, scene: u8) {
+        self.history
+            .push(((scene as u16) << 4) | (story::CHOICE_TIMEOUT as u16));
+        if self.history.len() > 32 {
+            self.history.remove(0);
+        }
+    }
+
+    /// Apply a timeout outcome atomically: effects, journal entry, character updates, thresholds.
+    pub fn apply_timeout_with_counts(&mut self, outcome: &story::TimeoutOutcomeDef) -> u8 {
+        self.apply_effects(&outcome.effects);
+        let mut added = u8::from(self.push_journal_tracked(outcome.journal));
+        for &(npc_idx, note_id) in outcome.char_updates {
+            if let Some(slot) = self.character_updates.get_mut(npc_idx as usize) {
+                *slot = note_id;
+            }
+        }
+        for _ in 0..story::THRESHOLDS.len() {
+            let Some((bit, journal)) = story::threshold_journal(self, self.threshold_mask) else {
+                break;
+            };
+            self.threshold_mask |= bit;
+            added = added.saturating_add(u8::from(self.push_journal_tracked(journal)));
+        }
+        added
     }
 
     pub fn meters_sum(&self) -> i32 {

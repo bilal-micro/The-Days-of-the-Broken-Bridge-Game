@@ -8,6 +8,7 @@ use crate::rtl;
 
 pub const ENTITY_BG: u64 = 10;
 pub const ENTITY_PORTRAIT: u64 = 11;
+pub const ENTITY_MOOD_SCRIM: u64 = 12;
 pub const ENTITY_CARD: u64 = 13;
 pub const ENTITY_ACCENT: u64 = 14;
 pub const ENTITY_CARD_INNER: u64 = 15;
@@ -29,6 +30,8 @@ pub const ENTITY_AXIS_TICKS: [u64; 4] = [88, 89, 90, 91];
 pub const ENTITY_NOTIFY_BG: u64 = 92;
 pub const ENTITY_NOTIFY_ACCENT: u64 = 93;
 pub const ENTITY_NOTIFY_LINES: [u64; 3] = [94, 95, 96];
+pub const ENTITY_TIMER_TRACK: u64 = 97;
+pub const ENTITY_TIMER_FILL: u64 = 98;
 pub const NOTIFY_CARD_TOP: f32 = 186.0;
 pub const NOTIFY_MAX_WIDTH: f32 = 880.0;
 pub const NOTIFY_TEXT_X: f32 = 982.0;
@@ -523,12 +526,7 @@ pub fn apply_journal_page(
 }
 
 /// Render the foundational motive dossier page shown before NPC cards.
-fn apply_motive_dossier_page(
-    app: &mut GameApp,
-    motive: u8,
-    body_size: f32,
-    s: f32,
-) {
+fn apply_motive_dossier_page(app: &mut GameApp, motive: u8, body_size: f32, s: f32) {
     let hdr_gap = 54.0 + 26.0 * s;
     let body_gap = 48.0 + 22.0 * s;
     let mut y = 330.0f32;
@@ -562,7 +560,12 @@ fn apply_motive_dossier_page(
             tr.x = NOTEBOOK_TEXT_X;
             tr.y = y;
         }
-        set_text(app, ENTITY_JOURNAL_BODIES[0], story::UI_MOTIVE_UNKNOWN, COL_MUTED);
+        set_text(
+            app,
+            ENTITY_JOURNAL_BODIES[0],
+            story::UI_MOTIVE_UNKNOWN,
+            COL_MUTED,
+        );
         return;
     };
 
@@ -579,7 +582,12 @@ fn apply_motive_dossier_page(
         tr.x = NOTEBOOK_TEXT_X;
         tr.y = y;
     }
-    set_text(app, ENTITY_JOURNAL_BODIES[0], story::UI_MOTIVE_LABEL, COL_MUTED);
+    set_text(
+        app,
+        ENTITY_JOURNAL_BODIES[0],
+        story::UI_MOTIVE_LABEL,
+        COL_MUTED,
+    );
     y += body_gap;
 
     if let Ok(mut tr) = app
@@ -810,8 +818,7 @@ pub fn apply_ending_motive_page(
     y += hdr_gap + 22.0;
 
     let Some(def) = story::motive_def(state.motive) else {
-        for line in
-            rtl::wrap_rtl_for_width(story::UI_MOTIVE_UNKNOWN, NOTEBOOK_MAX_WIDTH, body_size)
+        for line in rtl::wrap_rtl_for_width(story::UI_MOTIVE_UNKNOWN, NOTEBOOK_MAX_WIDTH, body_size)
         {
             if body_slot >= ENTITY_JOURNAL_BODIES.len() {
                 break;

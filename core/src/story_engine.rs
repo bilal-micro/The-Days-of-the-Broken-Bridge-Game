@@ -16,6 +16,7 @@ pub struct ActiveScene {
     pub beats: &'static [story::BeatDef],
     pub choices: &'static [story::ChoiceDef],
     pub is_alt: bool,
+    pub timer: Option<&'static story::TimerDef>,
 }
 
 /// Conditional alternate event selector driven by prior player decisions.
@@ -54,6 +55,7 @@ pub fn current_scene(state: &GameState) -> ActiveScene {
             beats: alt.beats,
             choices: alt.choices,
             is_alt: true,
+            timer: None,
         };
     }
     ActiveScene {
@@ -66,6 +68,7 @@ pub fn current_scene(state: &GameState) -> ActiveScene {
         beats: base.beats,
         choices: base.choices,
         is_alt: false,
+        timer: base.timer,
     }
 }
 
@@ -256,6 +259,56 @@ pub fn choose_with_outcome(state: &mut GameState, choice_pos: usize) -> ChoiceOu
     }
 }
 
+/// Resolve a crisis timeout on the active timed scene and advance.
+pub fn apply_timeout(state: &mut GameState) -> ChoiceOutcome {
+    let stay = ChoiceOutcome {
+        flow: Flow::Stay,
+        journal_added: 0,
+        updated_npcs_mask: 0,
+    };
+    let scene_idx = state.scene as usize;
+    if scene_idx >= story::TOTAL_SCENES || state.epilogue_ending != 0 {
+        return stay;
+    }
+    let scene = current_scene(state);
+    let Some(timer) = scene.timer else {
+        return stay;
+    };
+    let prev_chars = state.character_updates;
+    state.record_timeout(scene_idx as u8);
+    let journal_added = state.apply_timeout_with_counts(&timer.outcome);
+    let mut updated_npcs_mask = 0u8;
+    for (i, (&after, &before)) in state
+        .character_updates
+        .iter()
+        .zip(prev_chars.iter())
+        .enumerate()
+    {
+        if after != before && i < 7 {
+            updated_npcs_mask |= 1 << i;
+        }
+    }
+    state.unread_persons_mask |= updated_npcs_mask;
+    if scene.ending_trigger || scene_idx + 1 >= story::TOTAL_SCENES {
+        let ending = state.resolve_ending();
+        state.unlocked_endings |= 1 << (ending - 1);
+        return ChoiceOutcome {
+            flow: Flow::Ending(ending),
+            journal_added,
+            updated_npcs_mask,
+        };
+    }
+    state.scene = (scene_idx + 1) as u8;
+    state.sync_scene_meta();
+    state.beat = 0;
+    state.max_beat_reached = 0;
+    ChoiceOutcome {
+        flow: Flow::NextScene,
+        journal_added,
+        updated_npcs_mask,
+    }
+}
+
 pub fn ending_def(number: u8) -> &'static story::EndingDef {
     let idx = (number.clamp(1, 6) - 1) as usize;
     &story::ENDINGS[idx]
@@ -393,10 +446,7 @@ pub fn axis_explanation(state: &GameState, axis: u8) -> String {
             continue;
         };
         if let Some(reason) = story::AXIS_REASONS.iter().find(|r| {
-            r.scene_id == scene_def.id
-                && r.is_alt == is_alt
-                && r.choice == choice
-                && r.axis == axis
+            r.scene_id == scene_def.id && r.is_alt == is_alt && r.choice == choice && r.axis == axis
         }) {
             matched.push((scene, reason));
         }
@@ -410,22 +460,38 @@ pub fn axis_explanation(state: &GameState, axis: u8) -> String {
     let mut chosen: Vec<(u8, &'static story::AxisReasonDef)> = Vec::with_capacity(2);
     match axis_outcome_kind(val) {
         2 => {
-            let mut pos: Vec<_> = matched.iter().copied().filter(|(_, r)| r.delta > 0).collect();
+            let mut pos: Vec<_> = matched
+                .iter()
+                .copied()
+                .filter(|(_, r)| r.delta > 0)
+                .collect();
             pos.sort_by(|(sa, a), (sb, b)| b.delta.cmp(&a.delta).then(sb.cmp(sa)));
             for item in pos.into_iter().take(2) {
                 chosen.push(item);
             }
         }
         0 => {
-            let mut neg: Vec<_> = matched.iter().copied().filter(|(_, r)| r.delta < 0).collect();
+            let mut neg: Vec<_> = matched
+                .iter()
+                .copied()
+                .filter(|(_, r)| r.delta < 0)
+                .collect();
             neg.sort_by(|(sa, a), (sb, b)| a.delta.cmp(&b.delta).then(sb.cmp(sa)));
             for item in neg.into_iter().take(2) {
                 chosen.push(item);
             }
         }
         _ => {
-            let mut pos: Vec<_> = matched.iter().copied().filter(|(_, r)| r.delta > 0).collect();
-            let mut neg: Vec<_> = matched.iter().copied().filter(|(_, r)| r.delta < 0).collect();
+            let mut pos: Vec<_> = matched
+                .iter()
+                .copied()
+                .filter(|(_, r)| r.delta > 0)
+                .collect();
+            let mut neg: Vec<_> = matched
+                .iter()
+                .copied()
+                .filter(|(_, r)| r.delta < 0)
+                .collect();
             pos.sort_by(|(sa, a), (sb, b)| b.delta.cmp(&a.delta).then(sb.cmp(sa)));
             neg.sort_by(|(sa, a), (sb, b)| a.delta.cmp(&b.delta).then(sb.cmp(sa)));
             if let Some(p) = pos.first() {
@@ -443,12 +509,7 @@ pub fn axis_explanation(state: &GameState, axis: u8) -> String {
             .copied()
             .filter(|(s, _)| !chosen.iter().any(|(cs, _)| cs == s))
             .collect();
-        rest.sort_by(|(sa, a), (sb, b)| {
-            b.delta
-                .abs()
-                .cmp(&a.delta.abs())
-                .then(sb.cmp(sa))
-        });
+        rest.sort_by(|(sa, a), (sb, b)| b.delta.abs().cmp(&a.delta.abs()).then(sb.cmp(sa)));
         for item in rest {
             if chosen.len() >= 2 {
                 break;

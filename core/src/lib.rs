@@ -10,9 +10,15 @@ mod runtime;
 mod state;
 mod storage;
 mod story_engine;
+mod tension;
+mod timer;
 mod ui;
 mod world;
 
+#[cfg(test)]
+mod crisis_runtime_tests;
+#[cfg(test)]
+mod crisis_tests;
 #[cfg(test)]
 mod tests;
 
