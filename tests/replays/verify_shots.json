@@ -4,42 +4,42 @@
  "shots": [
   {
    "name": "ending_06",
-   "tick": 4985,
+   "tick": 6761,
    "width": 1080,
    "height": 2400,
    "input": "ending_06.json"
   },
   {
    "name": "ending_01",
-   "tick": 5026,
+   "tick": 6878,
    "width": 1080,
    "height": 2400,
    "input": "ending_01.json"
   },
   {
    "name": "ending_02",
-   "tick": 5092,
+   "tick": 6809,
    "width": 1080,
    "height": 2400,
    "input": "ending_02.json"
   },
   {
    "name": "ending_03",
-   "tick": 4985,
+   "tick": 6728,
    "width": 1080,
    "height": 2400,
    "input": "ending_03.json"
   },
   {
    "name": "ending_04",
-   "tick": 4980,
+   "tick": 6772,
    "width": 1080,
    "height": 2400,
    "input": "ending_04.json"
   },
   {
    "name": "ending_05",
-   "tick": 5026,
+   "tick": 6946,
    "width": 1080,
    "height": 2400,
    "input": "ending_05.json"

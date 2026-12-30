@@ -77,6 +77,30 @@
    }
   },
   {
+   "id": 99,
+   "name": "modal_portrait",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 200.0,
+     "y": 360.0,
+     "scale_x": 0.72,
+     "scale_y": 0.72
+    },
+    "SpriteRenderer": {
+     "atlas": "../assets/atlases/portraits.atlas.json",
+     "frame": "yusuf_neutral",
+     "color": [
+      1.0,
+      1.0,
+      1.0,
+      0.0
+     ],
+     "z_layer": 18.5
+    }
+   }
+  },
+  {
    "id": 12,
    "name": "mood_scrim",
    "components": {
@@ -1989,8 +2013,8 @@
       },
       {
        "type": "button",
-       "name": "about_btn",
-       "label": "ﺔﺼﻘﻟﺍ ﻦﻋ",
+       "name": "endings_btn",
+       "label": "ﺕﺎﻳﺎﻬﻨﻟﺍ",
        "width": 968,
        "height": 184,
        "disabled": false
@@ -2073,49 +2097,61 @@
        "gap": 0,
        "children": [],
        "width": 968,
-       "height": 100
+       "height": 18
       },
       {
        "type": "stack",
        "direction": "column",
-       "gap": 6,
+       "gap": 10,
        "children": [
         {
-         "type": "text",
-         "text": "ﺕﺎﻳﺎﻬﻧ ﺖﺳﻭ ...ﺎﻣﻮﻳ ﻥﻭﺮﺸﻋﻭ ﺪﺣﺍﻭ",
-         "size": 26,
-         "width": 900,
-         "height": 44
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [
+          {
+           "type": "text",
+           "text": "ﺕﺎﻳﺎﻬﻧ ﺖﺳﻭ ...ﺎﻣﻮﻳ ﻥﻭﺮﺸﻋﻭ ﺪﺣﺍﻭ",
+           "size": 26,
+           "width": 912,
+           "height": 46
+          }
+         ],
+         "width": 968,
+         "height": 62,
+         "padding": [
+          28,
+          8,
+          28,
+          8
+         ],
+         "fill": [
+          0.949,
+          0.9059,
+          0.8078,
+          0.9
+         ],
+         "corner_radius": 14,
+         "border": [
+          0.3608,
+          0.2275,
+          0.1294,
+          1.0
+         ],
+         "border_width": 3,
+         "name": "footer_card"
         },
         {
-         "type": "text",
-         "text": "ﺔﻳﺎﻜﺤﻟﺍ ﺀﺪﺒﻟ ﺔﻠﺣﺮﻟﺍ ﺀﺪﺑ ﻰﻠﻋ ﻂﻐﺿﺍ",
-         "size": 23,
-         "width": 900,
-         "height": 40
+         "type": "button",
+         "name": "footer_btn",
+         "label": "ﺔﺼﻘﻟﺍ ﺔﻳﺅﺮﻟ ﺎﻨﻫ ﻂﻐﺿﺍ",
+         "width": 968,
+         "height": 184,
+         "disabled": false
         }
        ],
        "width": 968,
-       "padding": [
-        28,
-        16,
-        28,
-        16
-       ],
-       "fill": [
-        0.949,
-        0.9059,
-        0.8078,
-        0.9
-       ],
-       "corner_radius": 14,
-       "border": [
-        0.3608,
-        0.2275,
-        0.1294,
-        1.0
-       ],
-       "border_width": 3
+       "name": "footer_group"
       }
      ],
      "width": 1080,
@@ -2787,6 +2823,270 @@
       64
      ],
      "name": "about_screen"
+    },
+    {
+     "type": "stack",
+     "direction": "column",
+     "gap": 16,
+     "children": [
+      {
+       "type": "text",
+       "text": "ﺕﺎﻳﺎﻬﻨﻟﺍ",
+       "size": 50,
+       "width": 984,
+       "height": 76
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 0,
+       "children": [
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 392,
+         "height": 5
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 200,
+         "height": 5,
+         "fill": [
+          0.549,
+          0.1529,
+          0.1176,
+          1.0
+         ],
+         "corner_radius": 2,
+         "name": "endings_rule"
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 392,
+         "height": 5
+        }
+       ],
+       "width": 984,
+       "height": 5
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 984,
+       "height": 76
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 24,
+       "children": [
+        {
+         "type": "button",
+         "name": "ending_slot_1",
+         "label": "؟؟؟",
+         "width": 936,
+         "height": 250,
+         "disabled": false
+        },
+        {
+         "type": "button",
+         "name": "ending_slot_2",
+         "label": "؟؟؟",
+         "width": 936,
+         "height": 250,
+         "disabled": false
+        },
+        {
+         "type": "button",
+         "name": "ending_slot_3",
+         "label": "؟؟؟",
+         "width": 936,
+         "height": 250,
+         "disabled": false
+        },
+        {
+         "type": "button",
+         "name": "ending_slot_4",
+         "label": "؟؟؟",
+         "width": 936,
+         "height": 250,
+         "disabled": false
+        },
+        {
+         "type": "button",
+         "name": "ending_slot_5",
+         "label": "؟؟؟",
+         "width": 936,
+         "height": 250,
+         "disabled": false
+        },
+        {
+         "type": "button",
+         "name": "ending_slot_6",
+         "label": "؟؟؟",
+         "width": 936,
+         "height": 250,
+         "disabled": false
+        }
+       ],
+       "width": 984,
+       "padding": [
+        24,
+        0,
+        24,
+        0
+       ],
+       "name": "endings_slots_col"
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 984,
+       "height": 88
+      },
+      {
+       "type": "button",
+       "name": "endings_close_btn",
+       "label": "ﻉﻮﺟﺭ",
+       "width": 984,
+       "height": 104,
+       "disabled": false
+      }
+     ],
+     "width": 1080,
+     "height": 2400,
+     "padding": [
+      48,
+      88,
+      48,
+      64
+     ],
+     "name": "endings_screen"
+    },
+    {
+     "type": "stack",
+     "direction": "column",
+     "gap": 16,
+     "children": [
+      {
+       "type": "text",
+       "text": "ﺕﺎﻳﺎﻬﻨﻟﺍ",
+       "size": 50,
+       "width": 984,
+       "height": 76
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 0,
+       "children": [
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 392,
+         "height": 5
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 200,
+         "height": 5,
+         "fill": [
+          0.549,
+          0.1529,
+          0.1176,
+          1.0
+         ],
+         "corner_radius": 2,
+         "name": "ending_modal_rule"
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 392,
+         "height": 5
+        }
+       ],
+       "width": 984,
+       "height": 5
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 984,
+       "height": 1816
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 16,
+       "children": [
+        {
+         "type": "button",
+         "name": "ending_modal_down_btn",
+         "label": "ﻞﻔﺳﺃ",
+         "width": 300,
+         "height": 88,
+         "disabled": false
+        },
+        {
+         "type": "text",
+         "text": "",
+         "size": 30,
+         "width": 352,
+         "height": 88,
+         "name": "ending_modal_scroll_label"
+        },
+        {
+         "type": "button",
+         "name": "ending_modal_up_btn",
+         "label": "ﻰﻠﻋﺃ",
+         "width": 300,
+         "height": 88,
+         "disabled": false
+        }
+       ],
+       "width": 984,
+       "height": 88
+      },
+      {
+       "type": "button",
+       "name": "ending_modal_close_btn",
+       "label": "ﻕﻼﻏﺇ",
+       "width": 984,
+       "height": 104,
+       "disabled": false
+      }
+     ],
+     "width": 1080,
+     "height": 2400,
+     "padding": [
+      48,
+      88,
+      48,
+      64
+     ],
+     "name": "ending_modal_screen"
     },
     {
      "type": "stack",

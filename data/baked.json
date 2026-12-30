@@ -32,7 +32,7 @@
   "restart": "ﺓﺪﻳﺪﺟ ﺔﻠﺣﺭ ﺀﺪﺑ",
   "to_title": "ﻑﻼﻐﻟﺍ ﻰﻟﺇ ﺓﺩﻮﻌﻟﺍ",
   "ending_choose": "ﻚﻘﻳﺮﻃ ﺮﺘﺧﺍ",
-  "title_hint": "ﺔﻳﺎﻜﺤﻟﺍ ﺀﺪﺒﻟ ﺔﻠﺣﺮﻟﺍ ﺀﺪﺑ ﻰﻠﻋ ﻂﻐﺿﺍ",
+  "title_hint": "ﺔﺼﻘﻟﺍ ﺔﻳﺅﺮﻟ ﺎﻨﻫ ﻂﻐﺿﺍ",
   "ending_analysis_title": "ﺕﺎﺳﺎﻴﻘﻟﺍ ﻞﻴﻠﺤﺗ",
   "ending_analysis_btn": "ﺕﺎﺳﺎﻴﻘﻟﺍ ﻞﻴﻠﺤﺗ",
   "ending_summary_btn": "ﺔﻳﺎﻬﻨﻟﺍ ﺺﺨﻠﻣ",
@@ -47,7 +47,13 @@
   "timer_toggle_on": "ﻞﻌﻔﻣ :ﺕﺎﻣﺯﻷﺍ ﺖﻗﺆﻣ",
   "timer_toggle_off": "ﺔﺋﺩﺎﻬﻟﺍ ﺓﺀﺍﺮﻘﻟﺍ ﻊﺿﻭ :ﺕﺎﻣﺯﻷﺍ ﺖﻗﺆﻣ",
   "timer_expired_hint": "...ﺖﻗﻮﻟﺍ ﺪﻔﻧ",
-  "timer_seconds_suffix": "ﺙ"
+  "timer_seconds_suffix": "ﺙ",
+  "endings_btn": "ﺕﺎﻳﺎﻬﻨﻟﺍ",
+  "endings_title": "ﺕﺎﻳﺎﻬﻨﻟﺍ",
+  "endings_close": "ﻉﻮﺟﺭ",
+  "ending_modal_close": "ﻕﻼﻏﺇ",
+  "ending_modal_up": "ﻰﻠﻋﺃ",
+  "ending_modal_down": "ﻞﻔﺳﺃ"
  },
  "about_lines": [
   "ﻱﺪﻳﺪﺤﻟﺍ ﺮﺴﺠﻟﺍ ﻒﻴﻨﻋ ﻞﻴﺳ ﺮﻣﺪﻳ .1966 ﻒﻳﺮﺧ",

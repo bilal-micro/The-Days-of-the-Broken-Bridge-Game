@@ -185,7 +185,7 @@ pub const UI_ENDING_TARIQ_LABEL: &str = "ﻕﺭﺎﻃ ﺮﻴﺼﻣ";
 pub const UI_RESTART: &str = "ﺓﺪﻳﺪﺟ ﺔﻠﺣﺭ ﺀﺪﺑ";
 pub const UI_TO_TITLE: &str = "ﻑﻼﻐﻟﺍ ﻰﻟﺇ ﺓﺩﻮﻌﻟﺍ";
 pub const UI_ENDING_CHOOSE: &str = "ﻚﻘﻳﺮﻃ ﺮﺘﺧﺍ";
-pub const UI_TITLE_HINT: &str = "ﺔﻳﺎﻜﺤﻟﺍ ﺀﺪﺒﻟ ﺔﻠﺣﺮﻟﺍ ﺀﺪﺑ ﻰﻠﻋ ﻂﻐﺿﺍ";
+pub const UI_TITLE_HINT: &str = "ﺔﺼﻘﻟﺍ ﺔﻳﺅﺮﻟ ﺎﻨﻫ ﻂﻐﺿﺍ";
 pub const UI_CHARACTERS_BTN: &str = "ﺕﺎﻴﺼﺨﺸﻟﺍ";
 pub const UI_DOSSIER_TITLE: &str = "ﺕﺎﻴﺼﺨﺸﻟﺍ ﻒﻠﻣ";
 pub const UI_DOSSIER_CLOSE: &str = "ﻕﻼﻏﺇ";
@@ -210,6 +210,22 @@ pub const UI_TIMER_TOGGLE_OFF: &str = "ﺔﺋﺩﺎﻬﻟﺍ ﺓﺀﺍﺮﻘﻟ�
 pub const UI_TIMER_EXPIRED_HINT: &str = "...ﺖﻗﻮﻟﺍ ﺪﻔﻧ";
 pub const UI_TIMER_SECONDS_SUFFIX: &str = "ﺙ";
 pub const UI_EXIT_BTN: &str = "ﺝﻭﺮﺧ";
+pub const UI_ENDINGS_BTN: &str = "ﺕﺎﻳﺎﻬﻨﻟﺍ";
+pub const UI_ENDINGS_TITLE: &str = "ﺕﺎﻳﺎﻬﻨﻟﺍ";
+pub const UI_ENDINGS_CLOSE: &str = "ﻉﻮﺟﺭ";
+pub const UI_ENDING_MODAL_CLOSE: &str = "ﻕﻼﻏﺇ";
+pub const UI_ENDING_MODAL_UP: &str = "ﻰﻠﻋﺃ";
+pub const UI_ENDING_MODAL_DOWN: &str = "ﻞﻔﺳﺃ";
+pub const UI_LOCKED_ENDING_MASK: &str = "؟؟؟";
+pub const UI_MODAL_REACHED_AT_LOGICAL: &str = "ﺗﺎﺭﻳﺦ ﺍﻟﻮﺻﻮﻝ:";
+pub const UI_MODAL_REACHED_GENERIC_LOGICAL: &str = "ﺗﻢ ﺍﻟﻮﺻﻮﻝ ﺇﻟﻰ ﻫﺬﻩ ﺍﻟﻨﻬﺎﻳﺔ";
+pub const UI_MODAL_DAY_PREFIX_LOGICAL: &str = "ﺍﻟﻴﻮﻡ";
+pub const UI_MODAL_CHAPTER_PREFIX_LOGICAL: &str = "ﺍﻟﻔﺼﻞ";
+pub const UI_MODAL_REACH_COUNT_PREFIX_LOGICAL: &str = "ﻋﺪﺩ ﻣﺮﺍﺕ ﺍﻟﻮﺻﻮﻝ:";
+pub const UI_MODAL_CHOICES_HDR_LOGICAL: &str = "ﺃﺑﺮﺯ ﻗﺮﺍﺭﺍﺗﻚ ﻓﻲ ﺗﻠﻚ ﺍﻟﺮﺣﻠﺔ";
+pub const UI_MODAL_AXES_HDR_LOGICAL: &str = "ﺍﻟﻤﻴﺰﺍﻥ ﺍﻟﻨﻔﺴﻲ ﻭﺍﻷﺧﻼﻗﻲ";
+pub const UI_MODAL_TIMEOUT_CHOICE_LOGICAL: &str = "ﻧﻔﺪ ﺍﻟﻮﻗﺖ ﻓﻲ ﻟﺤﻈﺔ ﺃﺯﻣﺔ";
+pub const UI_MODAL_NO_CHOICES_LOGICAL: &str = "ﺗﻢ ﺍﻟﻮﺻﻮﻝ ﻗﺒﻞ ﺣﻔﻆ ﺗﻔﺎﺻﻴﻞ ﺍﻟﻘﺮﺍﺭﺍﺕ.";
 pub fn timer_seconds_label(secs: u8) -> &'static str {
     match secs.min(16) {
         0 => "ﺙ 0",
@@ -389,7 +405,11 @@ pub const UI_NOTIFY_PERSON_ONE: &str = "ﺗﺤﺪﻳﺚ ﻣﻠﻒ:";
 pub const UI_NOTIFY_PERSON_MANY: &str = "ﺗﺤﺪﻳﺚ ﺍﻟﺸﺨﺼﻴﺎﺕ:";
 pub const ENDING_01_ID: &str = "ending_01";
 pub const ENDING_01_TITLE: &str = "ﺪﻳﺪﺠﻟﺍ ﻥﺍﻮﻠﻋ ﻑﻭﺅﺭ";
+pub const ENDING_01_TITLE_LOGICAL: &str = "ﺭﺅﻭﻑ ﻋﻠﻮﺍﻥ ﺍﻟﺠﺪﻳﺪ";
 pub const ENDING_01_BG: &str = "bg_station_rain";
+pub const ENDING_01_PORTRAIT: &str = "yusuf";
+pub const ENDING_01_PORTRAIT_EXPR: u8 = 0;
+pub const ENDING_01_REF_CHARS: usize = 583;
 pub static ENDING_01_BODY: &[&str] = &[
     "ﻰﻟﻭﻷﺍ ﺔﺟﺭﺪﻟﺍ ﻲﻓ ﺓﺮﻫﺎﻘﻟﺍ ﻰﻟﺇ ﺩﻮﻌﺗ",
     "ﺎﻤﻜﻨﻋ ﺐﺘﻜﺗﻭ ،ﻝﺎﻤﻛ ﺭﻮﺘﻛﺪﻟﺍ ﺐﻧﺎﺠﺑ",
@@ -432,7 +452,11 @@ pub static ENDING_01_EPI_BEATS: &[BeatDef] = &[
 pub static ENDING_01_EARLY_EPI_BEATS: &[BeatDef] = &[];
 pub const ENDING_02_ID: &str = "ending_02";
 pub const ENDING_02_TITLE: &str = "ﻲﺟﺎﻌﻟﺍ ﺝﺮﺒﻟﺍ ﻲﻓ ﺱﺎﺒﻋ";
+pub const ENDING_02_TITLE_LOGICAL: &str = "ﻋﺒﺎﺱ ﻓﻲ ﺍﻟﺒﺮﺝ ﺍﻟﻌﺎﺟﻲ";
 pub const ENDING_02_BG: &str = "bg_director_office";
+pub const ENDING_02_PORTRAIT: &str = "";
+pub const ENDING_02_PORTRAIT_EXPR: u8 = 0;
+pub const ENDING_02_REF_CHARS: usize = 564;
 pub static ENDING_02_BODY: &[&str] = &[
     "ﻰﻘﺒﺗﻭ ﺓﺮﻫﺎﻘﻟﺍ ﻰﻟﺇ ﺓﺩﻮﻌﻟﺍ ﺾﻓﺮﺗ",
     "ﺫﺎﺘﺳﻷﺍ ﻦﻣ ﻲﻔﺧ ﻢﻋﺪﺑ ﺔﻄﺤﻤﻠﻟ ﺍﺮﻳﺪﻣ",
@@ -477,7 +501,11 @@ pub static ENDING_02_EPI_BEATS: &[BeatDef] = &[
 pub static ENDING_02_EARLY_EPI_BEATS: &[BeatDef] = &[];
 pub const ENDING_03_ID: &str = "ending_03";
 pub const ENDING_03_TITLE: &str = "ﺔﺸﺋﺎﻄﻟﺍ ﺔﻘﻠﻄﻟﺍ";
+pub const ENDING_03_TITLE_LOGICAL: &str = "ﺍﻟﻄﻠﻘﺔ ﺍﻟﻄﺎﺋﺸﺔ";
 pub const ENDING_03_BG: &str = "bg_fire_archive";
+pub const ENDING_03_PORTRAIT: &str = "yusuf";
+pub const ENDING_03_PORTRAIT_EXPR: u8 = 1;
+pub const ENDING_03_REF_CHARS: usize = 617;
 pub static ENDING_03_BODY: &[&str] = &[
     "؛ﺰﻴﻴﻤﺗ ﻼﺑ ﻊﻴﻤﺠﻟﺍ ﺪﺿ ﺔﻬﺟﺍﻮﻤﻟﺍ ﺖﻠﻌﺷﺃ",
     "ﺖﻟﺎﻃ ﻰﺿﻮﻔﻟﺍ ﻦﻜﻟ ،ﻪﻣﻮﺼﺧﻭ ﻢﺘﺳﺭ ﻂﻘﺴﻓ",
@@ -524,7 +552,11 @@ pub static ENDING_03_EPI_BEATS: &[BeatDef] = &[
 pub static ENDING_03_EARLY_EPI_BEATS: &[BeatDef] = &[];
 pub const ENDING_04_ID: &str = "ending_04";
 pub const ENDING_04_TITLE: &str = "ﺔﻣﺩﺎﻘﻟﺍ ﺔﻄﺤﻤﻟﺍ";
+pub const ENDING_04_TITLE_LOGICAL: &str = "ﺍﻟﻤﺤﻄﺔ ﺍﻟﻘﺎﺩﻣﺔ";
 pub const ENDING_04_BG: &str = "bg_canal_night";
+pub const ENDING_04_PORTRAIT: &str = "yusuf";
+pub const ENDING_04_PORTRAIT_EXPR: u8 = 2;
+pub const ENDING_04_REF_CHARS: usize = 543;
 pub static ENDING_04_BODY: &[&str] = &[
     "ﻰﻟﺇ ﻼﻘﻧ ﺐﻠﻄﺗ ﻭﺃ ﺭﺎﻄﻘﻟﺍ ﻝﻮﺻﻭ ﻞﺒﻗ ﺏﺮﻬﺗ",
     ".ﺓﺪﻳﺪﺟ ﻩﻮﺟﻮﻟﺍﻭ ﻞﻤﺟﺃ ﻥﺎﻜﻤﻟﺍ .ﺪﻴﻌﺑ ﻉﺮﻓ",
@@ -580,7 +612,11 @@ pub static ENDING_04_EARLY_EPI_BEATS: &[BeatDef] = &[
 ];
 pub const ENDING_05_ID: &str = "ending_05";
 pub const ENDING_05_TITLE: &str = "ﻞﺟﺆﻤﻟﺍ ﻦﻳﺪﻟﺍ";
+pub const ENDING_05_TITLE_LOGICAL: &str = "ﺍﻟﺪﻳﻦ ﺍﻟﻤﺆﺟﻞ";
 pub const ENDING_05_BG: &str = "bg_mail_room";
+pub const ENDING_05_PORTRAIT: &str = "";
+pub const ENDING_05_PORTRAIT_EXPR: u8 = 0;
+pub const ENDING_05_REF_CHARS: usize = 584;
 pub static ENDING_05_BODY: &[&str] = &[
     ".ﺕﻮﻜﺳ ﺀﺍﺭﻭ ﺕﻮﻜﺳﻭ ،ﺔﻘﻔﺻ ﺀﺍﺭﻭ ﺔﻘﻔﺻ",
     "ﺎﻤﻣ ﺃﻮﺳﺃ ﻞﺑ ،ﺖﻧﺎﻛ ﺎﻤﻛ ﺔﻄﺤﻤﻟﺍ ﺩﻮﻌﺗ",
@@ -623,7 +659,11 @@ pub static ENDING_05_EPI_BEATS: &[BeatDef] = &[
 pub static ENDING_05_EARLY_EPI_BEATS: &[BeatDef] = &[];
 pub const ENDING_06_ID: &str = "ending_06";
 pub const ENDING_06_TITLE: &str = "ﻢﻴﻘﺘﺴﻤﻟﺍ ﻥﺍﺰﻴﻤﻟﺍ";
+pub const ENDING_06_TITLE_LOGICAL: &str = "ﺍﻟﻤﻴﺰﺍﻥ ﺍﻟﻤﺴﺘﻘﻴﻢ";
 pub const ENDING_06_BG: &str = "bg_canal_night";
+pub const ENDING_06_PORTRAIT: &str = "yusuf";
+pub const ENDING_06_PORTRAIT_EXPR: u8 = 0;
+pub const ENDING_06_REF_CHARS: usize = 595;
 pub static ENDING_06_BODY: &[&str] = &[
     "ﺖﻴﻘﺑ ﻡﺃ ﻕﺍﺭﻭﻷﺍ ﺭﺎﻨﻟﺍ ﺖﻟﺎﻃ ﺀﺍﻮﺳ",
     "ﺕﺪﻬﺷﻭ ﺡﺍﻭﺭﻷﺍ ﻰﻠﻋ ﻡﻭﺎﺴﺗ ﻢﻟ ،ﺔﻤﻟﺎﺳ",
@@ -687,7 +727,11 @@ pub static EPILOGUE_AMINA: [&str; 2] = [
 pub struct EndingDef {
     pub id: &'static str,
     pub title: &'static str,
+    pub title_logical: &'static str,
     pub bg: &'static str,
+    pub portrait: &'static str,
+    pub portrait_expr: u8,
+    pub reference_recap_chars: usize,
     pub body: &'static [&'static str],
     pub body_logical: &'static [&'static str],
     pub tariq: &'static [&'static str],
@@ -701,7 +745,11 @@ pub static ENDINGS: [EndingDef; 6] = [
     EndingDef {
         id: ENDING_01_ID,
         title: ENDING_01_TITLE,
+        title_logical: ENDING_01_TITLE_LOGICAL,
         bg: ENDING_01_BG,
+        portrait: ENDING_01_PORTRAIT,
+        portrait_expr: ENDING_01_PORTRAIT_EXPR,
+        reference_recap_chars: ENDING_01_REF_CHARS,
         body: ENDING_01_BODY,
         body_logical: ENDING_01_BODY_LOGICAL,
         tariq: ENDING_01_TARIQ,
@@ -714,7 +762,11 @@ pub static ENDINGS: [EndingDef; 6] = [
     EndingDef {
         id: ENDING_02_ID,
         title: ENDING_02_TITLE,
+        title_logical: ENDING_02_TITLE_LOGICAL,
         bg: ENDING_02_BG,
+        portrait: ENDING_02_PORTRAIT,
+        portrait_expr: ENDING_02_PORTRAIT_EXPR,
+        reference_recap_chars: ENDING_02_REF_CHARS,
         body: ENDING_02_BODY,
         body_logical: ENDING_02_BODY_LOGICAL,
         tariq: ENDING_02_TARIQ,
@@ -727,7 +779,11 @@ pub static ENDINGS: [EndingDef; 6] = [
     EndingDef {
         id: ENDING_03_ID,
         title: ENDING_03_TITLE,
+        title_logical: ENDING_03_TITLE_LOGICAL,
         bg: ENDING_03_BG,
+        portrait: ENDING_03_PORTRAIT,
+        portrait_expr: ENDING_03_PORTRAIT_EXPR,
+        reference_recap_chars: ENDING_03_REF_CHARS,
         body: ENDING_03_BODY,
         body_logical: ENDING_03_BODY_LOGICAL,
         tariq: ENDING_03_TARIQ,
@@ -740,7 +796,11 @@ pub static ENDINGS: [EndingDef; 6] = [
     EndingDef {
         id: ENDING_04_ID,
         title: ENDING_04_TITLE,
+        title_logical: ENDING_04_TITLE_LOGICAL,
         bg: ENDING_04_BG,
+        portrait: ENDING_04_PORTRAIT,
+        portrait_expr: ENDING_04_PORTRAIT_EXPR,
+        reference_recap_chars: ENDING_04_REF_CHARS,
         body: ENDING_04_BODY,
         body_logical: ENDING_04_BODY_LOGICAL,
         tariq: ENDING_04_TARIQ,
@@ -753,7 +813,11 @@ pub static ENDINGS: [EndingDef; 6] = [
     EndingDef {
         id: ENDING_05_ID,
         title: ENDING_05_TITLE,
+        title_logical: ENDING_05_TITLE_LOGICAL,
         bg: ENDING_05_BG,
+        portrait: ENDING_05_PORTRAIT,
+        portrait_expr: ENDING_05_PORTRAIT_EXPR,
+        reference_recap_chars: ENDING_05_REF_CHARS,
         body: ENDING_05_BODY,
         body_logical: ENDING_05_BODY_LOGICAL,
         tariq: ENDING_05_TARIQ,
@@ -766,7 +830,11 @@ pub static ENDINGS: [EndingDef; 6] = [
     EndingDef {
         id: ENDING_06_ID,
         title: ENDING_06_TITLE,
+        title_logical: ENDING_06_TITLE_LOGICAL,
         bg: ENDING_06_BG,
+        portrait: ENDING_06_PORTRAIT,
+        portrait_expr: ENDING_06_PORTRAIT_EXPR,
+        reference_recap_chars: ENDING_06_REF_CHARS,
         body: ENDING_06_BODY,
         body_logical: ENDING_06_BODY_LOGICAL,
         tariq: ENDING_06_TARIQ,
@@ -811,6 +879,9 @@ pub const AXIS_0_POS: &str = "ﺔﻔﺼﻨﻣﻭ ﺔﻠﻘﺘﺴﻣ ﺔﻴﻌﺟ
 pub const AXIS_0_STATE_NEG: &str = "ﻲﻠﺧﺍﺩ ﻝﺪﻋ";
 pub const AXIS_0_STATE_MID: &str = "ﺢﺟﺭﺄﺘﻣ";
 pub const AXIS_0_STATE_POS: &str = "ﻲﺟﺭﺎﺧ ﻝﺪﻋ";
+pub const AXIS_0_STATE_NEG_LOGICAL: &str = "ﻋﺪﻝ ﺩﺍﺧﻠﻲ";
+pub const AXIS_0_STATE_MID_LOGICAL: &str = "ﻣﺘﺄﺭﺟﺢ";
+pub const AXIS_0_STATE_POS_LOGICAL: &str = "ﻋﺪﻝ ﺧﺎﺭﺟﻲ";
 pub const AXIS_1_LABEL: &str = "ﻮﻬﻟﺍ ﺔﻬﺟﺍﻮﻣ ﻲﻓ ﺎﻧﻷﺍ";
 pub const AXIS_1_LABEL_LOGICAL: &str = "ﺍﻷﻧﺎ ﻓﻲ ﻣﻮﺍﺟﻬﺔ ﺍﻟﻬﻮ";
 pub const AXIS_1_NEG: &str = "ﻢﻟﻷﺍ ﻦﻣ ﺏﻭﺮﻬﻟﺍﻭ ﻱﺰﻳﺮﻐﻟﺍ ﻉﺎﻓﺪﻧﻻﺍ";
@@ -819,6 +890,9 @@ pub const AXIS_1_POS: &str = "ﺲﻔﻨﻟﺍ ﻂﺒﺿﻭ ﻊﻗﺍﻮﻟﺍ �
 pub const AXIS_1_STATE_NEG: &str = "ﻮﻬﻟﺍ ﻉﺎﻓﺪﻧﺍ";
 pub const AXIS_1_STATE_MID: &str = "ﺢﺟﺭﺄﺘﻣ";
 pub const AXIS_1_STATE_POS: &str = "ﺎﻧﻷﺍ ﻲﻋﻭ";
+pub const AXIS_1_STATE_NEG_LOGICAL: &str = "ﺍﻧﺪﻓﺎﻉ ﺍﻟﻬﻮ";
+pub const AXIS_1_STATE_MID_LOGICAL: &str = "ﻣﺘﺄﺭﺟﺢ";
+pub const AXIS_1_STATE_POS_LOGICAL: &str = "ﻭﻋﻲ ﺍﻷﻧﺎ";
 pub const AXIS_2_LABEL: &str = "ﺩﻭﺪﺤﻟﺍﻭ ﺉﺩﺎﺒﻤﻟﺎﺑ ﻡﺍﺰﺘﻟﻻﺍ";
 pub const AXIS_2_LABEL_LOGICAL: &str = "ﺍﻻﻟﺘﺰﺍﻡ ﺑﺎﻟﻤﺒﺎﺩﺉ ﻭﺍﻟﺤﺪﻭﺩ";
 pub const AXIS_2_NEG: &str = "ﺭﺍﺮﺳﻷﺍ ﺮﺴﻛﻭ ﺩﻭﺪﺤﻟﺍ ﺯﻭﺎﺠﺗ";
@@ -827,6 +901,9 @@ pub const AXIS_2_POS: &str = "ﺭﻭﺪﻟﺍ ﺩﻭﺪﺣﻭ ﺔﻣﺮﺤﻟﺍ
 pub const AXIS_2_STATE_NEG: &str = "ﺩﻭﺪﺤﻠﻟ ﺯﻭﺎﺠﺘﻣ";
 pub const AXIS_2_STATE_MID: &str = "ﻂﻐﻀﻟﺍ ﺖﺤﺗ ﻥﺮﻣ";
 pub const AXIS_2_STATE_POS: &str = "ﺩﻭﺪﺤﻟﺎﺑ ﻂﺒﻀﻨﻣ";
+pub const AXIS_2_STATE_NEG_LOGICAL: &str = "ﻣﺘﺠﺎﻭﺯ ﻟﻠﺤﺪﻭﺩ";
+pub const AXIS_2_STATE_MID_LOGICAL: &str = "ﻣﺮﻥ ﺗﺤﺖ ﺍﻟﻀﻐﻂ";
+pub const AXIS_2_STATE_POS_LOGICAL: &str = "ﻣﻨﻀﺒﻂ ﺑﺎﻟﺤﺪﻭﺩ";
 pub const AXIS_3_LABEL: &str = "«ﻦﺤﻨﻟﺍ» ﻥﺎﺑﻭﺫ ﻡﺃ ﻥﺎﺴﻧﻹﺍ";
 pub const AXIS_3_LABEL_LOGICAL: &str = "ﺍﻹﻧﺴﺎﻥ ﺃﻡ ﺫﻭﺑﺎﻥ «ﺍﻟﻨﺤﻦ»";
 pub const AXIS_3_NEG: &str = "ﻡﺎﻈﻨﻟﺍ ﻭﺃ ﺓﺮﻜﻔﻟﺍ ﻲﻓ ﺔﻳﻮﻬﻟﺍ ﻮﺤﻣ";
@@ -835,6 +912,9 @@ pub const AXIS_3_POS: &str = "ﺔﻠﻘﺘﺴﻣ ﺔﻳﺎﻏ ﺩﺮﻔﻟﺍ �
 pub const AXIS_3_STATE_NEG: &str = "«ﻦﺤﻨﻟﺍ» ﻲﻓ ﻥﺎﺑﻭﺫ";
 pub const AXIS_3_STATE_MID: &str = "ﺔﻘﻠﻗ ﺔﻧﺯﺍﻮﻣ";
 pub const AXIS_3_STATE_POS: &str = "ﻻﻭﺃ ﻥﺎﺴﻧﻹﺍ";
+pub const AXIS_3_STATE_NEG_LOGICAL: &str = "ﺫﻭﺑﺎﻥ ﻓﻲ «ﺍﻟﻨﺤﻦ»";
+pub const AXIS_3_STATE_MID_LOGICAL: &str = "ﻣﻮﺍﺯﻧﺔ ﻗﻠﻘﺔ";
+pub const AXIS_3_STATE_POS_LOGICAL: &str = "ﺍﻹﻧﺴﺎﻥ ﺃﻭﻻ";
 pub static AXIS_LABELS: [&str; 4] = [AXIS_0_LABEL, AXIS_1_LABEL, AXIS_2_LABEL, AXIS_3_LABEL];
 pub static AXIS_LABELS_LOGICAL: [&str; 4] = [
     AXIS_0_LABEL_LOGICAL,
@@ -862,6 +942,24 @@ pub static AXIS_STATE_POS: [&str; 4] = [
     AXIS_1_STATE_POS,
     AXIS_2_STATE_POS,
     AXIS_3_STATE_POS,
+];
+pub static AXIS_STATE_NEG_LOGICAL: [&str; 4] = [
+    AXIS_0_STATE_NEG_LOGICAL,
+    AXIS_1_STATE_NEG_LOGICAL,
+    AXIS_2_STATE_NEG_LOGICAL,
+    AXIS_3_STATE_NEG_LOGICAL,
+];
+pub static AXIS_STATE_MID_LOGICAL: [&str; 4] = [
+    AXIS_0_STATE_MID_LOGICAL,
+    AXIS_1_STATE_MID_LOGICAL,
+    AXIS_2_STATE_MID_LOGICAL,
+    AXIS_3_STATE_MID_LOGICAL,
+];
+pub static AXIS_STATE_POS_LOGICAL: [&str; 4] = [
+    AXIS_0_STATE_POS_LOGICAL,
+    AXIS_1_STATE_POS_LOGICAL,
+    AXIS_2_STATE_POS_LOGICAL,
+    AXIS_3_STATE_POS_LOGICAL,
 ];
 
 pub struct GlossaryDef {
@@ -2808,6 +2906,7 @@ pub struct Effects {
 }
 pub struct ChoiceDef {
     pub label: &'static str,
+    pub label_logical: &'static str,
     pub requires_took_deal: bool,
     pub requires_motive: u8,
     pub effects: Effects,
@@ -2907,6 +3006,7 @@ pub static S01_BEATS: &[BeatDef] = &[
 pub static S01_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺓﺮﻫﺎﻘﻟﺍ ﻲﻓ ﻲﺘﻴﺑﻭ ﻲﻣﺃ ﻲﻤﺣﺃ",
+        label_logical: "ﺃﺣﻤﻲ ﺃﻣﻲ ﻭﺑﻴﺘﻲ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -2928,6 +3028,7 @@ pub static S01_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺍﺩﺪﺠﻣ ﻢﻟﺎﻈﻟ ﻲﻨﺤﻧﺃ ﻻﻭ ﻲﺘﻣﺍﺮﻛ ﺩﺮﺘﺳﺃ",
+        label_logical: "ﺃﺳﺘﺮﺩ ﻛﺮﺍﻣﺘﻲ ﻭﻻ ﺃﻧﺤﻨﻲ ﻟﻈﺎﻟﻢ ﻣﺠﺪﺩﺍ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -2949,6 +3050,7 @@ pub static S01_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺕﺎﻋﺍﺮﺻ ﻼﺑ ﺀﻭﺪﻫﻭ ﻒﻳﺮﺷ ﻞﻤﻋ ﻦﻋ ﺚﺤﺑﺃ",
+        label_logical: "ﺃﺑﺤﺚ ﻋﻦ ﻋﻤﻞ ﺷﺮﻳﻒ ﻭﻫﺪﻭﺀ ﺑﻼ ﺻﺮﺍﻋﺎﺕ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3052,6 +3154,7 @@ pub static S02_BEATS: &[BeatDef] = &[
 pub static S02_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻝﺎﻤﻌﻟﺍ ﺕﻮﻴﺑ ﺪﻘﻔﺘﻟ ﻢﻟﺎﺳ ﻊﻣ ﻝﺰﻧﺃ",
+        label_logical: "ﺃﻧﺰﻝ ﻣﻊ ﺳﺎﻟﻢ ﻟﺘﻔﻘﺪ ﺑﻴﻮﺕ ﺍﻟﻌﻤﺎﻝ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3073,6 +3176,7 @@ pub static S02_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺔﻠﻴﻠﻟﺍ ﻥﺰﺨﻤﻟﺍ ﺪﻘﻔﺘﻟ ﻝﺎﻤﻛ ﻖﻓﺍﺭﺃ",
+        label_logical: "ﺃﺭﺍﻓﻖ ﻛﻤﺎﻝ ﻟﺘﻔﻘﺪ ﺍﻟﻤﺨﺰﻥ ﺍﻟﻠﻴﻠﺔ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3094,6 +3198,7 @@ pub static S02_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺢﺋﺍﻮﻠﻟﺍ ﺔﻌﺟﺍﺮﻤﻟ ﺭﻮﺼﻨﻣ ﺐﺘﻜﻣ ﻞﺧﺩﺃ",
+        label_logical: "ﺃﺩﺧﻞ ﻣﻜﺘﺐ ﻣﻨﺼﻮﺭ ﻟﻤﺮﺍﺟﻌﺔ ﺍﻟﻠﻮﺍﺋﺢ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3176,6 +3281,7 @@ pub static S03_BEATS: &[BeatDef] = &[
 pub static S03_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺎﻴﻧﺎﺛ ﺍﺪﻫﺎﺷ ﻥﻮﻜﻴﻟ ﻪﻴﻠﻋ ﻝﺎﻤﻛ ﻊﻠﻃﺃ",
+        label_logical: "ﺃﻃﻠﻊ ﻛﻤﺎﻝ ﻋﻠﻴﻪ ﻟﻴﻜﻮﻥ ﺷﺎﻫﺪﺍ ﺛﺎﻧﻴﺎ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3197,6 +3303,7 @@ pub static S03_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺔﻧﺍﺰﺨﻠﻟ ﻩﺪﻴﻋﺃﻭ ﺎﻴﻤﺳﺭ ﺺﻘﻨﻟﺍ ﺖﺒﺛﺃ",
+        label_logical: "ﺃﺛﺒﺖ ﺍﻟﻨﻘﺺ ﺭﺳﻤﻴﺎ ﻭﺃﻋﻴﺪﻩ ﻟﻠﺨﺰﺍﻧﺔ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3218,6 +3325,7 @@ pub static S03_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻲﺘﺒﻴﻘﺣ ﻲﻓ ﺏﺎﺴﺤﻟﺍ ﺔﻗﺭﻭ ﻲﻔﺧﺃ",
+        label_logical: "ﺃﺧﻔﻲ ﻭﺭﻗﺔ ﺍﻟﺤﺴﺎﺏ ﻓﻲ ﺣﻘﻴﺒﺘﻲ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3317,6 +3425,7 @@ pub static S04_BEATS: &[BeatDef] = &[
 pub static S04_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺎﻤﻬﺗﺀﺍﺮﻗ ﻥﻭﺩ ﻦﻴﻓﻭﺮﻈﻤﻟﺍ ﻢﺘﺧ ﺪﻴﻋﺃ",
+        label_logical: "ﺃﻋﻴﺪ ﺧﺘﻢ ﺍﻟﻤﻈﺮﻭﻓﻴﻦ ﺩﻭﻥ ﻗﺮﺍﺀﺗﻬﻤﺎ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3338,6 +3447,7 @@ pub static S04_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺎﻨﻫ ﻱﺮﺠﻳ ﺎﻣ ﻑﺮﻋﻷ ﻦﻴﺘﻟﺎﺳﺮﻟﺍ ﺃﺮﻗﺃ",
+        label_logical: "ﺃﻗﺮﺃ ﺍﻟﺮﺳﺎﻟﺘﻴﻦ ﻷﻋﺮﻑ ﻣﺎ ﻳﺠﺮﻱ ﻫﻨﺎ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3359,6 +3469,7 @@ pub static S04_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻯﺮﺧﻷﺍ ﻖﻠﻏﺃﻭ ﺮﺟﺎﺘﻟﺍ ﺔﻟﺎﺳﺭ ﺃﺮﻗﺃ",
+        label_logical: "ﺃﻗﺮﺃ ﺭﺳﺎﻟﺔ ﺍﻟﺘﺎﺟﺮ ﻭﺃﻏﻠﻖ ﺍﻷﺧﺮﻯ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3448,6 +3559,7 @@ pub static S05_BEATS: &[BeatDef] = &[
 pub static S05_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺎﻌﻳﺮﺳ ﺀﺍﻭﺪﻟﺍ ﻞﺼﻴﻟ ﺭﻮﺼﻨﻣ ﺔﻳﻮﺴﺗ ﻞﺒﻗﺃ",
+        label_logical: "ﺃﻗﺒﻞ ﺗﺴﻮﻳﺔ ﻣﻨﺼﻮﺭ ﻟﻴﺼﻞ ﺍﻟﺪﻭﺍﺀ ﺳﺮﻳﻌﺎ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3469,6 +3581,7 @@ pub static S05_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻢﺘﺳﺭ ﺐﺘﻜﻣ ﻰﻟﺇ ﺎﻴﻤﺳﺭ ﺍﺮﻀﺤﻣ ﻞﻤﺣﺃ",
+        label_logical: "ﺃﺣﻤﻞ ﻣﺤﻀﺮﺍ ﺭﺳﻤﻴﺎ ﺇﻟﻰ ﻣﻜﺘﺐ ﺭﺳﺘﻢ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3490,6 +3603,7 @@ pub static S05_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻞﻔﻄﻟﺍ ﺫﺎﻘﻧﻹ ﻝﺎﻤﻛ ﻊﻣ ﺔﻧﺍﺰﺨﻟﺍ ﺢﺘﻓﺃ",
+        label_logical: "ﺃﻓﺘﺢ ﺍﻟﺨﺰﺍﻧﺔ ﻣﻊ ﻛﻤﺎﻝ ﻹﻧﻘﺎﺫ ﺍﻟﻄﻔﻞ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3589,6 +3703,7 @@ pub static S06_BEATS: &[BeatDef] = &[
 pub static S06_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻞﻀﻓﺃ ﻝﺎﺣ ﻲﻓ ﺔﻄﺤﻤﻟﺍ ﻙﺮﺗﺃ ﻥﺃ ﺪﻳﺭﺃ",
+        label_logical: "ﺃﺭﻳﺪ ﺃﻥ ﺃﺗﺮﻙ ﺍﻟﻤﺤﻄﺔ ﻓﻲ ﺣﺎﻝ ﺃﻓﻀﻞ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3610,6 +3725,7 @@ pub static S06_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺓﺮﻫﺎﻘﻟﺍ ﻲﻓ ﻲﻤﺳﺍﻭ ﻲﻠﻤﻋ ﺩﺍﺩﺮﺘﺳﺍ ﺪﻳﺭﺃ",
+        label_logical: "ﺃﺭﻳﺪ ﺍﺳﺘﺮﺩﺍﺩ ﻋﻤﻠﻲ ﻭﺍﺳﻤﻲ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3631,6 +3747,7 @@ pub static S06_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺮﺧﺁ ﻰﻟﺇ ﻥﺎﻜﻣ ﻦﻣ ﺏﺮﻫﺃ ﻲﻨﻧﺃ ﻰﺸﺧﺃ",
+        label_logical: "ﺃﺧﺸﻰ ﺃﻧﻨﻲ ﺃﻫﺮﺏ ﻣﻦ ﻣﻜﺎﻥ ﺇﻟﻰ ﺁﺧﺮ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3699,6 +3816,7 @@ pub static S07_BEATS: &[BeatDef] = &[
 pub static S07_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺎﻘﺣﻻ ﻖﻴﻗﺪﻟﺍ ﺩﺮﻴﻟ ﻪﻨﻣ ﺍﺭﺍﺮﻗﺇ ﺬﺧﺁ",
+        label_logical: "ﺁﺧﺬ ﺇﻗﺮﺍﺭﺍ ﻣﻨﻪ ﻟﻴﺮﺩ ﺍﻟﺪﻗﻴﻖ ﻻﺣﻘﺎ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3720,6 +3838,7 @@ pub static S07_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻝﺎﻤﻛ ﻎﻠﺑﺃﻭ ﻖﻴﻘﺤﺘﻠﻟ ﺔﻌﻗﺍﻮﻟﺍ ﻞﻴﺣﺃ",
+        label_logical: "ﺃﺣﻴﻞ ﺍﻟﻮﺍﻗﻌﺔ ﻟﻠﺘﺤﻘﻴﻖ ﻭﺃﺑﻠﻎ ﻛﻤﺎﻝ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3741,6 +3860,7 @@ pub static S07_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻲﺘﻧﻭﺆﻣ ﺝﺮﻓ ﻢﺳﺎﻗﺃﻭ ﻝﺍﻮﺠﻟﺍ ﺪﻴﻋﺃ",
+        label_logical: "ﺃﻋﻴﺪ ﺍﻟﺠﻮﺍﻝ ﻭﺃﻗﺎﺳﻢ ﻓﺮﺝ ﻣﺆﻭﻧﺘﻲ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3861,6 +3981,7 @@ pub static S08_BEATS: &[BeatDef] = &[
 pub static S08_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺕﺎﻔﻠﻤﻟﺍ ﺏﺎﺑ ﻖﻠﻏﺃﻭ ﺖﻌﻤﺳ ﺎﻤﺑ ﻲﻔﺘﻛﺃ",
+        label_logical: "ﺃﻛﺘﻔﻲ ﺑﻤﺎ ﺳﻤﻌﺖ ﻭﺃﻏﻠﻖ ﺑﺎﺏ ﺍﻟﻤﻠﻔﺎﺕ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3882,6 +4003,7 @@ pub static S08_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻪﻨﻋ ﺭﻮﺼﻨﻣ ﻪﻟﺎﻗ ﺎﻤﺑ ﻝﺎﻤﻛ ﻪﺟﺍﻭﺃ",
+        label_logical: "ﺃﻭﺍﺟﻪ ﻛﻤﺎﻝ ﺑﻤﺎ ﻗﺎﻟﻪ ﻣﻨﺼﻮﺭ ﻋﻨﻪ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3903,6 +4025,7 @@ pub static S08_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺔﻄﺤﻤﻟﺍ ﺕﺎﻔﻠﻣ ﺔﻴﻘﺑ ﻰﻠﻋ ﻉﻼﻃﻻﺍ ﺐﻠﻃﺃ",
+        label_logical: "ﺃﻃﻠﺐ ﺍﻻﻃﻼﻉ ﻋﻠﻰ ﺑﻘﻴﺔ ﻣﻠﻔﺎﺕ ﺍﻟﻤﺤﻄﺔ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3957,6 +4080,7 @@ pub static S08_ALT_BEATS: &[BeatDef] = &[
 pub static S08_ALT_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻢﺘﺳﺭ ﻪﺟﺍﻭﺃﻭ ﺔﻠﻴﻠﻟﺍ ﻥﺰﺨﻤﻟﺍ ﻢﻫﺍﺩﺃ",
+        label_logical: "ﺃﺩﺍﻫﻢ ﺍﻟﻤﺨﺰﻥ ﺍﻟﻠﻴﻠﺔ ﻭﺃﻭﺍﺟﻪ ﺭﺳﺘﻢ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3978,6 +4102,7 @@ pub static S08_ALT_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺮﺟﺎﺘﻟﺍ ﻒﺸﻜﻟ ﺍﺮﺳ ﻖﻳﺩﺎﻨﺼﻟﺍ ﻊﺒﺘﺗﺃ",
+        label_logical: "ﺃﺗﺘﺒﻊ ﺍﻟﺼﻨﺎﺩﻳﻖ ﺳﺮﺍ ﻟﻜﺸﻒ ﺍﻟﺘﺎﺟﺮ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -3999,6 +4124,7 @@ pub static S08_ALT_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻞﻴﻟﺪﻟﺍ ﺮﻈﺘﻧﺃﻭ ﻦﻳﺪﻫﺎﺸﺑ ﺔﻌﻗﺍﻮﻟﺍ ﻥﻭﺩﺃ",
+        label_logical: "ﺃﺩﻭﻥ ﺍﻟﻮﺍﻗﻌﺔ ﺑﺸﺎﻫﺪﻳﻦ ﻭﺃﻧﺘﻈﺮ ﺍﻟﺪﻟﻴﻞ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4082,6 +4208,7 @@ pub static S09_BEATS: &[BeatDef] = &[
 pub static S09_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺮﺗﺎﻓﺪﻟﺍ ﺔﻌﺟﺍﺮﻣﻭ ﺀﺎﻨﻔﻟﺍ ﺔﺋﺪﻬﺘﻟ ﻮﻋﺩﺃ",
+        label_logical: "ﺃﺩﻋﻮ ﻟﺘﻬﺪﺋﺔ ﺍﻟﻔﻨﺎﺀ ﻭﻣﺮﺍﺟﻌﺔ ﺍﻟﺪﻓﺎﺗﺮ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4103,6 +4230,7 @@ pub static S09_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺓﺭﺍﺩﻹﺍ ﺔﻨﺠﻟ ﺪﻳﺅﺃﻭ ﻝﺎﻤﻛ ﺐﻧﺎﺠﺑ ﺪﻌﺻﺃ",
+        label_logical: "ﺃﺻﻌﺪ ﺑﺠﺎﻧﺐ ﻛﻤﺎﻝ ﻭﺃﺅﻳﺪ ﻟﺠﻨﺔ ﺍﻹﺩﺍﺭﺓ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4124,6 +4252,7 @@ pub static S09_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻝﺎﻤﻌﻟﺍﻭ ﻢﻟﺎﺳ ﻊﻣ ﺎﻛﺮﺘﺸﻣ ﺎﺴﻠﺠﻣ ﺡﺮﺘﻗﺃ",
+        label_logical: "ﺃﻗﺘﺮﺡ ﻣﺠﻠﺴﺎ ﻣﺸﺘﺮﻛﺎ ﻣﻊ ﺳﺎﻟﻢ ﻭﺍﻟﻌﻤﺎﻝ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4234,6 +4363,7 @@ pub static S10_BEATS: &[BeatDef] = &[
 pub static S10_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻥﺰﺨﻤﻟﺍ ﻒﻠﻣ ﻖﻠﻏﺃﻭ ﺽﺮﻌﻟﺍ ﻞﺒﻗﺃ",
+        label_logical: "ﺃﻗﺒﻞ ﺍﻟﻌﺮﺽ ﻭﺃﻏﻠﻖ ﻣﻠﻒ ﺍﻟﻤﺨﺰﻥ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4255,6 +4385,7 @@ pub static S10_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻥﺰﺨﻤﻟﺍ ﺮﻳﺮﻘﺗ ﻞﻤﻛﺃﻭ ﺔﻗﺭﻮﻟﺍ ﻙﺮﺗﺃ",
+        label_logical: "ﺃﺗﺮﻙ ﺍﻟﻮﺭﻗﺔ ﻭﺃﻛﻤﻞ ﺗﻘﺮﻳﺮ ﺍﻟﻤﺨﺰﻥ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4276,6 +4407,7 @@ pub static S10_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻥﺰﺨﻤﻟﺍ ﺺﻘﻧ ﻒﺸﻜﺑ ﻪﻟ ﺡﻮﻟﺃﻭ ﺾﻓﺭﺃ",
+        label_logical: "ﺃﺭﻓﺾ ﻭﺃﻟﻮﺡ ﻟﻪ ﺑﻜﺸﻒ ﻧﻘﺺ ﺍﻟﻤﺨﺰﻥ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4330,6 +4462,7 @@ pub static S11_BEATS: &[BeatDef] = &[
 pub static S11_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺔﻨﻣﺁﻭ ﻢﻟﺎﺳ ﻢﻀﻳ ﺓﺭﺍﺩﺇ ﺲﻠﺠﻣ ﻞﻜﺷﺃ",
+        label_logical: "ﺃﺷﻜﻞ ﻣﺠﻠﺲ ﺇﺩﺍﺭﺓ ﻳﻀﻢ ﺳﺎﻟﻢ ﻭﺁﻣﻨﺔ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4351,6 +4484,7 @@ pub static S11_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺭﻮﺼﻨﻣ ﻑﺍﺮﺷﻹ ﺡﺎﺘﻔﻤﻟﺍﻭ ﺩﺮﺠﻟﺍ ﻢﻠﺳﺃ",
+        label_logical: "ﺃﺳﻠﻢ ﺍﻟﺠﺮﺩ ﻭﺍﻟﻤﻔﺘﺎﺡ ﻹﺷﺮﺍﻑ ﻣﻨﺼﻮﺭ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4372,6 +4506,7 @@ pub static S11_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻝﺎﻤﻛ ﺔﻨﺠﻠﻟ ﻥﺰﺨﻤﻟﺍ ﺓﺭﺍﺩﺇ ﻢﻠﺳﺃ",
+        label_logical: "ﺃﺳﻠﻢ ﺇﺩﺍﺭﺓ ﺍﻟﻤﺨﺰﻥ ﻟﻠﺠﻨﺔ ﻛﻤﺎﻝ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4393,6 +4528,7 @@ pub static S11_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺔﻨﺠﻠﻟﺍ ﻝﻮﺻﻭ ﻰﺘﺣ ﻪﻌﻗﻮﻣ ﻲﻓ ﻢﺘﺳﺭ ﻲﻘﺑﺃ",
+        label_logical: "ﺃﺑﻘﻲ ﺭﺳﺘﻢ ﻓﻲ ﻣﻮﻗﻌﻪ ﺣﺘﻰ ﻭﺻﻮﻝ ﺍﻟﻠﺠﻨﺔ",
         requires_took_deal: true,
         requires_motive: 0,
         effects: Effects {
@@ -4496,6 +4632,7 @@ pub static S12_BEATS: &[BeatDef] = &[
 pub static S12_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺓﺍﻭﺎﺴﻤﻟﺎﺑ ﺐﻟﺎﻃﺃﻭ ﺺﺼﺤﻟﺍ ﺔﻔﻋﺎﻀﻣ ﺾﻓﺭﺃ",
+        label_logical: "ﺃﺭﻓﺾ ﻣﻀﺎﻋﻔﺔ ﺍﻟﺤﺼﺺ ﻭﺃﻃﺎﻟﺐ ﺑﺎﻟﻤﺴﺎﻭﺍﺓ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4517,6 +4654,7 @@ pub static S12_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻞﺧﺪﺗ ﻥﻭﺩ ﺩﺮﺠﻟﺍ ﻲﻓ ﻲﻠﻤﻋ ﻰﻠﻋ ﺮﺼﺘﻗﺃ",
+        label_logical: "ﺃﻗﺘﺼﺮ ﻋﻠﻰ ﻋﻤﻠﻲ ﻓﻲ ﺍﻟﺠﺮﺩ ﺩﻭﻥ ﺗﺪﺧﻞ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4538,6 +4676,7 @@ pub static S12_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻥﻵﺍ ﺔﻄﺤﻤﻟﺍ ﺭﺍﺮﻘﺘﺳﻻ ﺔﺤﺋﻼﻟﺍ ﻊﻗﻭﺃ",
+        label_logical: "ﺃﻭﻗﻊ ﺍﻟﻼﺋﺤﺔ ﻻﺳﺘﻘﺮﺍﺭ ﺍﻟﻤﺤﻄﺔ ﺍﻵﻥ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4655,6 +4794,7 @@ pub static S13_BEATS: &[BeatDef] = &[
 pub static S13_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻪﻓﺮﺼﺗ ﻲﻓ ﺭﺬﺤﻟﺍﻭ ﻱﻭﺮﺘﻟﺍ ﻪﻨﻣ ﺐﻠﻃﺃ",
+        label_logical: "ﺃﻃﻠﺐ ﻣﻨﻪ ﺍﻟﺘﺮﻭﻱ ﻭﺍﻟﺤﺬﺭ ﻓﻲ ﺗﺼﺮﻓﻪ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4676,6 +4816,7 @@ pub static S13_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺔﻨﺘﻔﻠﻟ ﺎﻌﻨﻣ ﺐﺘﻜﻤﻟﺎﺑ ﻞﻤﻌﻟﺍ ﻦﻋ ﻪﻔﻗﻭﺃ",
+        label_logical: "ﺃﻭﻗﻔﻪ ﻋﻦ ﺍﻟﻌﻤﻞ ﺑﺎﻟﻤﻜﺘﺐ ﻣﻨﻌﺎ ﻟﻠﻔﺘﻨﺔ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4697,6 +4838,7 @@ pub static S13_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻢﻬﻣﺎﻣﺃ ﺔﻴﻟﻭﺆﺴﻤﻟﺍ ﻞﻤﺤﺗﺃﻭ ﻪﻌﻣ ﻒﻗﺃ",
+        label_logical: "ﺃﻗﻒ ﻣﻌﻪ ﻭﺃﺗﺤﻤﻞ ﺍﻟﻤﺴﺆﻭﻟﻴﺔ ﺃﻣﺎﻣﻬﻢ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4779,6 +4921,7 @@ pub static S14_BEATS: &[BeatDef] = &[
 pub static S14_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺪﺣﺃ ﺎﻫﺃﺮﻘﻳ ﻻ ﻲﻛ ﺍﺭﻮﻓ ﺔﻟﺎﺳﺮﻟﺍ ﻒﻠﺗﺃ",
+        label_logical: "ﺃﺗﻠﻒ ﺍﻟﺮﺳﺎﻟﺔ ﻓﻮﺭﺍ ﻛﻲ ﻻ ﻳﻘﺮﺃﻫﺎ ﺃﺣﺪ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4800,6 +4943,7 @@ pub static S14_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺔﻨﻣﺁ ﺔﺋﺪﻬﺘﻟ ﺎﻬﺑ ﺡﻮﻟﺃﻭ ﺔﻟﺎﺳﺮﻟﺍ ﺃﺮﻗﺃ",
+        label_logical: "ﺃﻗﺮﺃ ﺍﻟﺮﺳﺎﻟﺔ ﻭﺃﻟﻮﺡ ﺑﻬﺎ ﻟﺘﻬﺪﺋﺔ ﺁﻣﻨﺔ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4821,6 +4965,7 @@ pub static S14_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺎﻴﺼﺨﺷ ﺔﻨﻣﺁ ﻰﻟﺇ ﺔﻘﻠﻐﻣ ﺔﻟﺎﺳﺮﻟﺍ ﺪﻴﻋﺃ",
+        label_logical: "ﺃﻋﻴﺪ ﺍﻟﺮﺳﺎﻟﺔ ﻣﻐﻠﻘﺔ ﺇﻟﻰ ﺁﻣﻨﺔ ﺷﺨﺼﻴﺎ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4896,6 +5041,7 @@ pub static S14_ALT_BEATS: &[BeatDef] = &[
 pub static S14_ALT_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻻﻭﺃ ﻦﺴﻟﺍ ﺭﺎﺒﻛﻭ ﻝﺎﻔﻃﻸﻟ ﺀﺍﻭﺪﻟﺍ ﻲﻄﻋﺃ",
+        label_logical: "ﺃﻋﻄﻲ ﺍﻟﺪﻭﺍﺀ ﻟﻸﻃﻔﺎﻝ ﻭﻛﺒﺎﺭ ﺍﻟﺴﻦ ﺃﻭﻻ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4917,6 +5063,7 @@ pub static S14_ALT_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻰﺿﺮﻤﻟﺍ ﻰﻠﻋ ﻱﻭﺎﺴﺘﻟﺎﺑ ﺕﺎﻋﺮﺠﻟﺍ ﻢﺴﻗﺃ",
+        label_logical: "ﺃﻗﺴﻢ ﺍﻟﺠﺮﻋﺎﺕ ﺑﺎﻟﺘﺴﺎﻭﻱ ﻋﻠﻰ ﺍﻟﻤﺮﺿﻰ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4938,6 +5085,7 @@ pub static S14_ALT_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻦﻴﻴﺳﺎﺳﻷﺍ ﻞﻴﻐﺸﺘﻟﺍ ﻝﺎﻤﻌﻟ ﺀﺍﻭﺪﻟﺍ ﺺﺼﺧﺃ",
+        label_logical: "ﺃﺧﺼﺺ ﺍﻟﺪﻭﺍﺀ ﻟﻌﻤﺎﻝ ﺍﻟﺘﺸﻐﻴﻞ ﺍﻷﺳﺎﺳﻴﻴﻦ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5028,6 +5176,7 @@ pub static S15_BEATS: &[BeatDef] = &[
 pub static S15_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺔﻄﺤﻤﻟﺍ ﻡﺎﻈﻧ ﻰﻠﻋ ﺎﻇﺎﻔﺣ ﺮﻀﺤﻤﻟﺍ ﻊﻗﻭﺃ",
+        label_logical: "ﺃﻭﻗﻊ ﺍﻟﻤﺤﻀﺮ ﺣﻔﺎﻇﺎ ﻋﻠﻰ ﻧﻈﺎﻡ ﺍﻟﻤﺤﻄﺔ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5049,6 +5198,7 @@ pub static S15_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻢﻟﺎﺳ ﺐﻧﺎﺟ ﻰﻟﺇ ﻒﻗﺃﻭ ﺮﻀﺤﻤﻟﺍ ﺾﻓﺭﺃ",
+        label_logical: "ﺃﺭﻓﺾ ﺍﻟﻤﺤﻀﺮ ﻭﺃﻗﻒ ﺇﻟﻰ ﺟﺎﻧﺐ ﺳﺎﻟﻢ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5070,6 +5220,7 @@ pub static S15_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺔﺋﺪﻬﺘﻠﻟ ﺎﺘﻗﺆﻣ ﻪﺘﻴﺒﻟ ﻩﺩﺎﻌﺑﺇ ﺡﺮﺘﻗﺃ",
+        label_logical: "ﺃﻗﺘﺮﺡ ﺇﺑﻌﺎﺩﻩ ﻟﺒﻴﺘﻪ ﻣﺆﻗﺘﺎ ﻟﻠﺘﻬﺪﺋﺔ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5124,6 +5275,7 @@ pub static S15_ALT_BEATS: &[BeatDef] = &[
 pub static S15_ALT_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻢﻬﻌﻣ ﺭﻭﺎﺤﺗﺃﻭ ﺩﻮﻗﻮﻟﺍ ﺮﺗﺎﻓﺩ ﺢﺘﻓﺃ",
+        label_logical: "ﺃﻓﺘﺢ ﺩﻓﺎﺗﺮ ﺍﻟﻮﻗﻮﺩ ﻭﺃﺗﺤﺎﻭﺭ ﻣﻌﻬﻢ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5145,6 +5297,7 @@ pub static S15_ALT_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺔﺷﺭﻮﻟﺍ ﺏﺎﺑ ﻖﻠﻏﺃﻭ ﺎﺘﻗﺆﻣ ﺍﺮﻈﺣ ﺽﺮﻓﺃ",
+        label_logical: "ﺃﻓﺮﺽ ﺣﻈﺮﺍ ﻣﺆﻗﺘﺎ ﻭﺃﻏﻠﻖ ﺑﺎﺏ ﺍﻟﻮﺭﺷﺔ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5166,6 +5319,7 @@ pub static S15_ALT_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻝﺎﻤﻌﻟﺍ ﻥﺎﻬﺟﺍﻮﻳ ﺭﻮﺼﻨﻣﻭ ﻝﺎﻤﻛ ﻙﺮﺗﺃ",
+        label_logical: "ﺃﺗﺮﻙ ﻛﻤﺎﻝ ﻭﻣﻨﺼﻮﺭ ﻳﻮﺍﺟﻬﺎﻥ ﺍﻟﻌﻤﺎﻝ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5291,6 +5445,7 @@ pub static S16_BEATS: &[BeatDef] = &[
 pub static S16_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺔﻄﺤﻤﻟﺍ ﻰﻟﺇ ﺩﻮﻋﺃﻭ ﻲﺘﺒﻴﻘﺣ ﻞﻤﺣﺃ",
+        label_logical: "ﺃﺣﻤﻞ ﺣﻘﻴﺒﺘﻲ ﻭﺃﻋﻮﺩ ﺇﻟﻰ ﺍﻟﻤﺤﻄﺔ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5312,6 +5467,7 @@ pub static S16_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺔﻠﻴﻠﻟﺍ ﺔﻄﺤﻤﻟﺍ ﺭﺩﺎﻏﺃﻭ ﺏﺭﺎﻘﻟﺍ ﺐﻛﺭﺃ",
+        label_logical: "ﺃﺭﻛﺐ ﺍﻟﻘﺎﺭﺏ ﻭﺃﻏﺎﺩﺭ ﺍﻟﻤﺤﻄﺔ ﺍﻟﻠﻴﻠﺔ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5397,6 +5553,7 @@ pub static S17_BEATS: &[BeatDef] = &[
 pub static S17_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻱﺪﻳﺪﺤﻟﺍ ﻕﻭﺪﻨﺼﻟﺍ ﺫﺎﻘﻧﻹ ﺐﺘﻜﻤﻠﻟ ﻊﻓﺪﻧﺃ",
+        label_logical: "ﺃﻧﺪﻓﻊ ﻟﻠﻤﻜﺘﺐ ﻹﻧﻘﺎﺫ ﺍﻟﺼﻨﺪﻭﻕ ﺍﻟﺤﺪﻳﺪﻱ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5418,6 +5575,7 @@ pub static S17_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺾﻳﺮﻤﻟﺍﻭ ﻕﺭﺎﻃ ﺫﺎﻘﻧﻹ ﺓﺩﺎﻴﻌﻠﻟ ﻊﻓﺪﻧﺃ",
+        label_logical: "ﺃﻧﺪﻓﻊ ﻟﻠﻌﻴﺎﺩﺓ ﻹﻧﻘﺎﺫ ﻃﺎﺭﻕ ﻭﺍﻟﻤﺮﻳﺾ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5496,6 +5654,7 @@ pub static S17_ALT_BEATS: &[BeatDef] = &[
 pub static S17_ALT_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻪﻠﺳﺭﺃ ﻦﻣ ﻒﺸﻜﻟ ﻪﺑﻮﺠﺘﺳﺃﻭ ﻪﻤﺣﺭﺃ",
+        label_logical: "ﺃﺭﺣﻤﻪ ﻭﺃﺳﺘﺠﻮﺑﻪ ﻟﻜﺸﻒ ﻣﻦ ﺃﺭﺳﻠﻪ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5517,6 +5676,7 @@ pub static S17_ALT_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺐﻳﺮﺨﺗ ﻱﺃ ﻉﺩﺮﻟ ﺎﻨﻠﻋ ﻪﺴﺒﺣﺃ",
+        label_logical: "ﺃﺣﺒﺴﻪ ﻋﻠﻨﺎ ﻟﺮﺩﻉ ﺃﻱ ﺗﺨﺮﻳﺐ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5538,6 +5698,7 @@ pub static S17_ALT_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﻢﺘﺳﺭ ﺪﺿ ﻂﻐﺿ ﺔﻗﺭﻭ ﻪﻓﺍﺮﺘﻋﺎﺑ ﻆﻔﺘﺣﺃ",
+        label_logical: "ﺃﺣﺘﻔﻆ ﺑﺎﻋﺘﺮﺍﻓﻪ ﻭﺭﻗﺔ ﺿﻐﻂ ﺿﺪ ﺭﺳﺘﻢ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5635,6 +5796,7 @@ pub static S18_BEATS: &[BeatDef] = &[
 pub static S18_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺔﻨﺠﻠﻟ ﻲﺘﻳﺍﻭﺮﺑ ﻚﺴﻤﺗﺃﻭ ﻪﺗﺮﻛﺬﻣ ﺾﻓﺭﺃ",
+        label_logical: "ﺃﺭﻓﺾ ﻣﺬﻛﺮﺗﻪ ﻭﺃﺗﻤﺴﻚ ﺑﺮﻭﺍﻳﺘﻲ ﻟﻠﺠﻨﺔ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5656,6 +5818,7 @@ pub static S18_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺔﻨﺠﻠﻟ ﻙﺮﺘﺸﻤﻟﺍ ﺮﻳﺮﻘﺘﻟﺍ ﻰﻠﻋ ﻖﻓﺍﻭﺃ",
+        label_logical: "ﺃﻭﺍﻓﻖ ﻋﻠﻰ ﺍﻟﺘﻘﺮﻳﺮ ﺍﻟﻤﺸﺘﺮﻙ ﻟﻠﺠﻨﺔ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5731,6 +5894,7 @@ pub static S19_BEATS: &[BeatDef] = &[
 pub static S19_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻲﻘﺣ ﻥﺎﻤﻀﻟ ﺔﻴﻃﺎﻴﺘﺣﻻﺍ ﺔﺨﺴﻨﻟﺍ ﺬﺧﺁ",
+        label_logical: "ﺁﺧﺬ ﺍﻟﻨﺴﺨﺔ ﺍﻻﺣﺘﻴﺎﻃﻴﺔ ﻟﻀﻤﺎﻥ ﺣﻘﻲ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5752,6 +5916,7 @@ pub static S19_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺞﻧﺮﻄﺸﻟﺍ ﺔﻌﻗﺭ ﻰﻠﻋ ﺔﺨﺴﻨﻟﺍ ﻙﺮﺗﺃ",
+        label_logical: "ﺃﺗﺮﻙ ﺍﻟﻨﺴﺨﺔ ﻋﻠﻰ ﺭﻗﻌﺔ ﺍﻟﺸﻄﺮﻧﺞ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5876,6 +6041,7 @@ pub static S20_BEATS: &[BeatDef] = &[
 pub static S20_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻲﺘﻟﺎﻘﺘﺳﺍ ﻊﺿﺃﻭ ﺔﻠﻣﺎﻛ ﻊﺋﺎﻗﻮﻟﺍ ﺽﺮﻋﺃ",
+        label_logical: "ﺃﻋﺮﺽ ﺍﻟﻮﻗﺎﺋﻊ ﻛﺎﻣﻠﺔ ﻭﺃﺿﻊ ﺍﺳﺘﻘﺎﻟﺘﻲ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5897,6 +6063,7 @@ pub static S20_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺀﻭﺪﻬﺑ ﻒﻠﻤﻟﺍ ﻖﻠﻐﺗ ﺔﺒﻀﺘﻘﻣ ﺓﺩﺎﻬﺷ ﻡﺪﻗﺃ",
+        label_logical: "ﺃﻗﺪﻡ ﺷﻬﺎﺩﺓ ﻣﻘﺘﻀﺒﺔ ﺗﻐﻠﻖ ﺍﻟﻤﻠﻒ ﺑﻬﺪﻭﺀ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5918,6 +6085,7 @@ pub static S20_CHOICES: &[ChoiceDef] = &[
     },
     ChoiceDef {
         label: "ﺔﻳﺭﻮﻓ ﺔﺒﺳﺎﺤﻤﺑ ﺐﻟﺎﻃﺃﻭ ﻊﻴﻤﺠﻟﺍ ﻦﻳﺩﺃ",
+        label_logical: "ﺃﺩﻳﻦ ﺍﻟﺠﻤﻴﻊ ﻭﺃﻃﺎﻟﺐ ﺑﻤﺤﺎﺳﺒﺔ ﻓﻮﺭﻳﺔ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -5978,6 +6146,7 @@ pub static S21_BEATS: &[BeatDef] = &[
 ];
 pub static S21_CHOICES: &[ChoiceDef] = &[ChoiceDef {
     label: "ﺔﻤﺗﺎﺨﻟﺍ ﺪﻬﺸﻣ ﻊﺑﺎﺗﺃ",
+    label_logical: "ﺃﺗﺎﺑﻊ ﻣﺸﻬﺪ ﺍﻟﺨﺎﺗﻤﺔ",
     requires_took_deal: false,
     requires_motive: 0,
     effects: Effects {
@@ -6276,6 +6445,21 @@ pub static SCENES: [SceneDef; 21] = [
 
 pub fn scene_index(id: &str) -> Option<usize> {
     SCENES.iter().position(|s| s.id == id)
+}
+
+pub fn choice_label_logical(choice_id: &str) -> Option<&'static str> {
+    let (scene_part, choice_part) = choice_id.split_once(':')?;
+    if choice_part == "timeout" {
+        return Some(UI_MODAL_TIMEOUT_CHOICE_LOGICAL);
+    }
+    let idx: usize = choice_part.parse().ok()?;
+    if let Some(base_id) = scene_part.strip_suffix(".alt") {
+        let scene = SCENES.iter().find(|s| s.id == base_id)?;
+        let alt = scene.alt?;
+        return alt.choices.get(idx).map(|c| c.label_logical);
+    }
+    let scene = SCENES.iter().find(|s| s.id == scene_part)?;
+    scene.choices.get(idx).map(|c| c.label_logical)
 }
 
 pub fn journal_entry(id: u8) -> Option<&'static JournalDef> {
