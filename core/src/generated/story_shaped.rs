@@ -3,7 +3,7 @@
 // BiDi-reordered for left-to-right rendering, and <= 92 UTF-8 bytes per line.
 #![allow(dead_code)]
 
-pub const TOTAL_SCENES: usize = 20;
+pub const TOTAL_SCENES: usize = 21;
 pub const MAX_BEAT_LINES: usize = 6;
 
 pub const GLYPH_ADV_REF_SIZE: f32 = 48.0;
@@ -198,10 +198,163 @@ pub const UI_ENDING_SUMMARY_BTN: &str = "ﺔﻳﺎﻬﻨﻟﺍ ﺺﺨﻠﻣ";
 pub const UI_ENDING_GLOSSARY_TITLE: &str = "ﻢﻴﻫﺎﻔﻤﻟﺍ ﻞﻴﻟﺩ";
 pub const UI_ENDING_PREV: &str = "ﺔﻘﺑﺎﺴﻟﺍ";
 pub const UI_ENDING_NEXT: &str = "ﺔﻴﻟﺎﺘﻟﺍ";
+pub const UI_MOTIVE_LABEL: &str = "ﻲﺼﺨﺸﻟﺍ ﻊﻓﺍﺪﻟﺍ";
+pub const UI_MOTIVE_DOSSIER_TITLE: &str = "ﻙﺭﺪﺻ ﻲﻓ ﻪﻠﻤﺤﺗ ﺎﻣ";
+pub const UI_ENDING_MOTIVE_TITLE: &str = "ﺖﻠﺻﻭ ﻦﻳﺃ ﻰﻟﺇﻭ ﺕﺃﺪﺑ ﻦﻳﺃ ﻦﻣ";
+pub const UI_ENDING_MOTIVE_STARTED: &str = "ﺔﻄﺤﻤﻟﺍ ﻪﺑ ﺖﻠﺧﺩ ﻱﺬﻟﺍ ﻊﻓﺍﺪﻟﺍ";
+pub const UI_ENDING_TENSION_LABEL: &str = "ﻚﺗﺍﺭﺍﺮﻗ ﻦﻤﺛ";
 pub const UI_EXIT_BTN: &str = "ﺝﻭﺮﺧ";
+pub const MOTIVE_COUNT: usize = 3;
+pub struct MotiveDef {
+    pub id: &'static str,
+    pub title: &'static str,
+    pub summary: &'static str,
+    pub whisper_tag: &'static str,
+}
+pub static MOTIVES: [MotiveDef; 3] = [
+    MotiveDef {
+        id: "family",
+        title: "ﺖﻴﺒﻟﺍ ﺔﻧﺎﻣﺃ",
+        summary: "ﻭﺍﻟﺪﺗﻚ ﺍﻟﻤﺮﻳﻀﺔ ﻭﻣﻌﺎﺵ ﺍﻷﺳﺮﺓ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ ﻣﻌﻠﻘﺎﻥ ﻋﻠﻰ ﻧﺘﻴﺠﺔ ﺗﻈﻠﻤﻚ ﺍﻹﺩﺍﺭﻱ؛ ﺃﻱ ﺗﻘﺮﻳﺮ ﺳﻠﺒﻲ ﻣﻦ ﻣﺤﻄﺔ ﻭﺍﺩﻱ ﺍﻟﻤﻠﺢ ﻳﻌﻨﻲ ﻓﺼﻠﻚ ﻧﻬﺎﺋﻴﺎ ﻭﺍﻧﻬﻴﺎﺭ ﺍﻟﺒﻴﺖ ﺧﻠﻔﻚ.",
+        whisper_tag: "ﺗﻘﺮﻳﺮ ﻭﺍﺣﺪ ﺳﻴﺊ ﻳﻜﻔﻲ ﻟﻴﺨﺴﺮﻧﻲ ﺑﻴﺘﻲ ﻭﺃﻣﻲ.",
+    },
+    MotiveDef {
+        id: "honor",
+        title: "ﺭﺎﺒﺘﻋﻻﺍ ﺩﺭ",
+        summary: "ﻣﺪﻳﺮﻙ ﺍﻟﺴﺎﺑﻖ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ ﻟﻔﻖ ﻟﻚ ﻣﺨﺎﻟﻔﺔ ﻣﺎﻟﻴﺔ ﻟﻴﻐﻄﻲ ﻋﻠﻰ ﻓﺴﺎﺩﻩ ﻭﻧﻘﻠﻚ ﺗﺄﺩﻳﺒﻴﺎ؛ ﺟﺮﺡ ﺍﻹﻫﺎﻧﺔ ﻣﺎ ﺯﺍﻝ ﻣﻔﺘﻮﺣﺎ، ﻭﻓﻲ ﺻﺪﺭﻙ ﻋﻬﺪ ﺻﺎﻣﺖ ﺃﻻ ﺗﻨﺤﻨﻲ ﻷﻱ ﺻﺎﺣﺐ ﺳﻠﻄﺔ ﻣﺠﺪﺩﺍ.",
+        whisper_tag: "ﻟﻦ ﺃﺳﻤﺢ ﻷﺣﺪ ﺃﻥ ﻳﻜﺴﺮﻧﻲ ﺃﻭ ﻳﻬﺰﻣﻨﻲ ﻣﺮﺗﻴﻦ.",
+    },
+    MotiveDef {
+        id: "peace",
+        title: "ﺔﻔﻴﻈﻨﻟﺍ ﺔﻳﺍﺪﺒﻟﺍ",
+        summary: "ﺧﺮﺟﺖ ﻣﻦ ﺍﻟﻘﺎﻫﺮﺓ ﻣﻨﻬﻜﺎ ﻣﻦ ﺻﺮﺍﻋﺎﺕ ﺍﻟﻤﻜﺎﺗﺐ ﻭﺍﻟﻨﻔﺎﻕ ﻭﺍﻟﺸﻚ؛ ﺟﺌﺖ ﺇﻟﻰ ﻭﺍﺩﻱ ﺍﻟﻤﻠﺢ ﺭﻏﺒﺔ ﻓﻲ ﻫﺪﻧﺔ ﺻﺎﺩﻗﺔ ﻭﺧﺪﻣﺔ ﻫﺎﺩﺋﺔ ﺗﻌﻴﺪ ﺇﻟﻴﻚ ﺍﻟﺴﻜﻴﻨﺔ.",
+        whisper_tag: "ﺃﺭﻳﺪ ﻫﺪﻭﺀﺍ ﺣﻘﻴﻘﻴﺎ ﺑﻌﻴﺪﺍ ﻋﻦ ﻭﺣﻞ ﺍﻟﻤﻜﺎﺗﺐ ﻭﺍﻟﺼﻔﻘﺎﺕ.",
+    },
+];
+pub fn motive_def(motive: u8) -> Option<&'static MotiveDef> {
+    if motive == 0 {
+        return None;
+    }
+    MOTIVES.get((motive - 1) as usize)
+}
+pub fn motive_index(id: &str) -> u8 {
+    match id {
+        "family" => 1,
+        "honor" => 2,
+        "peace" => 3,
+        _ => 0,
+    }
+}
+
+pub struct MotiveReflectionDef {
+    pub motive: u8,
+    pub ending: u8,
+    pub text: &'static str,
+}
+pub static MOTIVE_REFLECTIONS: [MotiveReflectionDef; 18] = [
+    MotiveReflectionDef {
+        motive: 1,
+        ending: 1,
+        text: "ﺩﺧﻠﺖ ﻭﺍﺩﻱ ﺍﻟﻤﻠﺢ ﺧﺎﺋﻔﺎ ﻋﻠﻰ ﺑﻴﺘﻚ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ، ﻓﺎﺳﺘﻄﻌﺖ ﺃﻥ ﺗﺤﻤﻴﻪ ﻓﻌﻼ ﻟﻜﻨﻚ ﻋﺪﺕ ﺇﻟﻴﻪ ﺑﻘﻠﺐ ﺭﺳﺘﻢ، ﺑﻌﺪ ﺃﻥ ﻫﺪﻣﺖ ﺑﻴﻮﺕ ﻋﻤﺎﻝ ﻛﺎﻧﻮﺍ ﻳﺸﺒﻬﻮﻥ ﺃﻫﻠﻚ ﺗﻤﺎﻣﺎ.",
+    },
+    MotiveReflectionDef {
+        motive: 1,
+        ending: 2,
+        text: "ﺣﻔﻈﺖ ﺍﻟﺒﻴﺖ ﻣﻦ ﺍﻟﻔﺼﻞ، ﻟﻜﻨﻚ ﺍﺧﺘﺮﺕ ﺃﻥ ﺗﺤﻤﻴﻪ ﺑﺎﻷﺳﺮﺍﺭ ﻭﺍﻟﺮﻫﺒﺔ؛ ﻋﺪﺕ ﺇﻟﻰ ﺍﻟﻘﺎﻫﺮﺓ ﺑﻤﻌﺎﺵ ﻣﻀﻤﻮﻥ ﻭﻭﺟﻪ ﻻ ﻳﻘﺪﺭ ﻋﻠﻰ ﺍﻟﻨﻮﻡ ﺑﺴﻼﻡ.",
+    },
+    MotiveReflectionDef {
+        motive: 1,
+        ending: 3,
+        text: "ﺟﺌﺖ ﻟﺘﺤﻤﻲ ﺃﻣﻚ ﻭﺑﻴﺘﻚ، ﻓﻈﻨﻨﺖ ﺃﻥ ﺣﺮﻕ ﺍﻟﺠﻤﻴﻊ ﺳﻴﻨﻬﻲ ﻛﻞ ﻣﻦ ﻳﺴﺘﻄﻴﻊ ﺇﻳﺬﺍﺀﻛﻢ؛ ﻟﻜﻨﻚ ﺗﺮﻛﺖ ﻭﺭﺍﺀﻙ ﻣﺤﻄﺔ ﻣﺤﻄﻤﺔ ﻭﻋﺪﺕ ﺇﻟﻰ ﺑﻴﺘﻚ ﺃﺛﻘﻞ ﻣﻤﺎ ﻏﺎﺩﺭﺗﻪ.",
+    },
+    MotiveReflectionDef {
+        motive: 1,
+        ending: 4,
+        text: "ﻫﺮﺑﺖ ﻟﺘﻨﻘﺬ ﻣﺎ ﺑﻘﻲ ﻣﻦ ﻣﺴﺘﻘﺒﻠﻚ، ﻓﻨﺠﻮﺕ ﺑﺠﻠﺪﻙ ﻭﺣﺪﻙ؛ ﺃﻣﺎ ﺍﻟﺒﻴﺖ ﺍﻟﺬﻱ ﺗﺮﻛﺘﻪ ﺧﻠﻔﻚ ﻓﻘﺪ ﺑﻘﻲ ﻣﻌﻠﻘﺎ ﻋﻠﻰ ﺗﻘﺮﻳﺮ ﻟﻢ ﺗﻜﺘﺒﻪ، ﻭﻋﻠﻰ ﺃﻡ ﺗﻨﺘﻈﺮ ﺧﺒﺮﺍ ﻻ ﻳﺄﺗﻲ.",
+    },
+    MotiveReflectionDef {
+        motive: 1,
+        ending: 5,
+        text: "ﺍﺷﺘﺮﻳﺖ ﺃﻣﺎﻥ ﺑﻴﺘﻚ ﺑﺼﻔﻘﺎﺕ ﺻﻐﻴﺮﺓ ﻣﻦ ﺍﻟﺼﻤﺖ، ﺛﻢ ﺍﻛﺘﺸﻔﺖ ﺃﻥ ﺍﻟﺪﻳﻦ ﻻ ﻳﺴﺪﺩ ﺑﺎﻟﻤﺎﻝ؛ ﻓﻜﻞ ﺳﻜﻮﺕ ﺗﺮﻛﺘﻪ ﻫﻨﺎ ﺳﻴﺨﺼﻢ ﻣﻦ ﻛﺮﺍﻣﺔ ﺗﻌﻮﺩ ﺑﻬﺎ ﺇﻟﻰ ﺍﻟﻘﺎﻫﺮﺓ.",
+    },
+    MotiveReflectionDef {
+        motive: 1,
+        ending: 6,
+        text: "ﻛﺎﻥ ﺑﻴﺘﻚ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ ﺃﻏﻠﻰ ﻣﺎ ﺗﻤﻠﻚ، ﻭﻣﻊ ﺫﻟﻚ ﺭﻓﻀﺖ ﺃﻥ ﺗﻄﻌﻤﻪ ﻣﻦ ﻇﻠﻢ ﺍﻵﺧﺮﻳﻦ؛ ﺧﺴﺮﺕ ﺍﻟﺘﺮﻗﻴﺔ ﺍﻟﺴﻬﻠﺔ، ﻟﻜﻨﻚ ﻋﺪﺕ ﺇﻟﻴﻬﻢ ﺑﻮﺟﻪ ﻳﺴﺘﻄﻴﻊ ﺍﻟﻨﻈﺮ ﻓﻲ ﻋﻴﻮﻧﻬﻢ ﺑﻼ ﺧﺠﻞ.",
+    },
+    MotiveReflectionDef {
+        motive: 2,
+        ending: 1,
+        text: "ﺩﺧﻠﺖ ﻟﺘﺴﺘﺮﺩ ﻛﺮﺍﻣﺘﻚ ﻣﻦ ﺃﺻﺤﺎﺏ ﺍﻟﺴﻠﻄﺔ، ﻓﺎﻧﺘﻬﻴﺖ ﺇﻟﻰ ﺃﻥ ﺗﺼﺒﺢ ﻭﺍﺣﺪﺍ ﻣﻨﻬﻢ؛ ﺭﻓﻌﺖ ﺭﺃﺳﻚ ﺃﻣﺎﻡ ﺍﻟﻮﺯﺍﺭﺓ، ﻟﻜﻨﻚ ﺧﻔﻀﺘﻪ ﺃﻣﺎﻡ ﻭﺟﻬﻚ ﻓﻲ ﺍﻟﺰﺟﺎﺝ.",
+    },
+    MotiveReflectionDef {
+        motive: 2,
+        ending: 2,
+        text: "ﺃﺭﺩﺕ ﺃﻻ ﻳﻬﺰﻡ ﺍﺳﻤﻚ ﻣﺮﺓ ﺃﺧﺮﻯ، ﻓﺠﻤﻌﺖ ﺍﻷﺳﺮﺍﺭ ﻛﻤﺎ ﻓﻌﻞ ﻣﺪﻳﺮﻙ ﺍﻟﻘﺪﻳﻢ؛ ﺻﺮﺕ ﻻ ﻳﻬﺰﻡ ﺃﺣﺪﻙ، ﻟﻜﻨﻚ ﺻﺮﺕ ﻭﺣﻴﺪﺍ ﻻ ﻳﺠﺮﺅ ﺃﺣﺪ ﻋﻠﻰ ﺍﻟﻨﻈﺮ ﻓﻲ ﻋﻴﻨﻴﻚ.",
+    },
+    MotiveReflectionDef {
+        motive: 2,
+        ending: 3,
+        text: "ﺟﺌﺖ ﻟﺘﺜﺒﺖ ﺃﻥ ﺃﺣﺪﺍ ﻟﻦ ﻳﻜﺴﺮﻙ ﻛﻤﺎ ﻓﻌﻞ ﻣﺪﻳﺮﻙ ﺍﻟﻘﺪﻳﻢ، ﻓﺎﻧﺘﻬﻰ ﺑﻚ ﺍﻷﻣﺮ ﺗﻜﺴﺮ ﺍﻟﻤﺤﻄﺔ ﻛﻠﻬﺎ ﻭﺗﺘﺤﻮﻝ ﺇﻟﻰ ﺻﻮﺭﺓ ﺃﺷﺪ ﻗﺴﻮﺓ ﻣﻤﻦ ﺛﺮﺕ ﻋﻠﻴﻪ.",
+    },
+    MotiveReflectionDef {
+        motive: 2,
+        ending: 4,
+        text: "ﻫﺮﺑﺖ ﻗﺒﻞ ﺃﻥ ﺗﻬﺰﻡ ﺛﺎﻧﻴﺔ، ﻓﻈﻨﻨﺖ ﺃﻥ ﺍﻟﻔﺮﺍﺭ ﻳﺤﻔﻆ ﻣﺎﺀ ﺍﻟﻮﺟﻪ؛ ﻟﻜﻦ ﺍﺳﻤﻚ ﺍﻟﺬﻱ ﺃﺭﺩﺕ ﺇﻧﻘﺎﺫﻩ ﺳﺎﻓﺮ ﻣﻌﻚ ﺇﻟﻰ ﻣﺤﻄﺔ ﺟﺪﻳﺪﺓ ﻳﻌﺮﻓﻚ ﻓﻴﻬﺎ ﺍﻟﺨﺰﻱ ﻭﺣﺪﻩ.",
+    },
+    MotiveReflectionDef {
+        motive: 2,
+        ending: 5,
+        text: "ﻗﺎﻳﻀﺖ ﻛﺮﺍﻣﺘﻚ ﺑﺎﻟﺼﻔﻘﺎﺕ ﻟﺘﺤﺘﻔﻆ ﺑﻤﻜﺎﻧﻚ، ﻓﺨﺴﺮﺕ ﺍﻟﻤﻌﺮﻛﺔ ﺍﻟﺘﻲ ﺟﺌﺖ ﺗﺨﻮﺿﻬﺎ؛ ﻟﻢ ﻳﻌﺪ ﻳﻬﻢ ﻣﻦ ﻇﻠﻤﻚ ﺣﻴﻦ ﺻﺮﺕ ﺃﻧﺖ ﻣﻦ ﻳﻮﻗﻊ ﻋﻠﻰ ﺍﻟﻈﻠﻢ.",
+    },
+    MotiveReflectionDef {
+        motive: 2,
+        ending: 6,
+        text: "ﻛﺎﻥ ﺭﺩ ﺍﻋﺘﺒﺎﺭﻙ ﺍﻟﺤﻘﻴﻘﻲ ﺃﻥ ﺗﻈﻞ ﻧﻈﻴﻔﺎ ﻓﻲ ﻣﻜﺎﻥ ﻳﺸﺘﺮﻱ ﺍﻟﺠﻤﻴﻊ ﻓﻴﻪ ﺃﻧﻔﺴﻬﻢ؛ ﻟﻢ ﺗﻨﻞ ﻣﻨﺼﺒﺎ ﻳﻠﻴﻖ ﺑﻚ، ﻟﻜﻨﻚ ﺍﺳﺘﻌﺪﺕ ﺍﺳﻤﺎ ﻻ ﻳﺴﺘﻄﻴﻊ ﺃﺣﺪ ﺍﻧﺘﺰﺍﻋﻪ ﻣﻨﻚ.",
+    },
+    MotiveReflectionDef {
+        motive: 3,
+        ending: 1,
+        text: "ﺟﺌﺖ ﺗﺒﺤﺚ ﻋﻦ ﻫﺪﻭﺀ ﺑﻌﻴﺪ ﻋﻦ ﺿﺠﻴﺞ ﺍﻟﻘﺎﻫﺮﺓ، ﻓﺎﺧﺘﺮﺕ ﺃﻥ ﺗﺼﻤﺖ ﻭﺗﻨﺤﺎﺯ ﺇﻟﻰ ﺍﻷﻗﻮﻯ ﺣﺘﻰ ﺗﻌﻮﺩ ﺳﺮﻳﻌﺎ؛ ﻫﺪﺃﺕ ﺍﻟﻤﻤﺮﺍﺕ ﻣﻦ ﺣﻮﻟﻚ، ﻟﻜﻦ ﺍﻟﺴﻼﻡ ﺍﻟﺬﻱ ﺃﺧﺬﺗﻪ ﻛﺎﻥ ﺳﻼﻡ ﻣﻦ ﻳﺨﺎﻑ ﺃﻥ ﻳﺴﺄﻝ.",
+    },
+    MotiveReflectionDef {
+        motive: 3,
+        ending: 2,
+        text: "ﺑﺤﺜﺖ ﻋﻦ ﺍﻟﺴﻜﻴﻨﺔ ﺑﻌﻴﺪﺍ ﻋﻦ ﺿﺠﻴﺞ ﺍﻟﻘﺎﻫﺮﺓ، ﻓﻈﻨﻨﺖ ﺃﻥ ﺍﻟﺼﻤﺖ ﻳﺼﻨﻊ ﺑﺎﻣﺘﻼﻙ ﺍﻷﺳﺮﺍﺭ؛ ﻓﻬﺪﺃﺕ ﺍﻟﻤﻤﺮﺍﺕ ﻣﻦ ﺣﻮﻟﻚ، ﻟﻜﻨﻬﺎ ﺻﺎﺭﺕ ﺻﻤﺖ ﺍﻟﻤﻘﺎﺑﺮ.",
+    },
+    MotiveReflectionDef {
+        motive: 3,
+        ending: 3,
+        text: "ﺟﺌﺖ ﺗﺒﺤﺚ ﻋﻦ ﻫﺪﻧﺔ ﻣﻦ ﺍﻟﻔﻮﺿﻰ، ﻓﺎﻧﺘﻬﻴﺖ ﺇﻟﻰ ﺃﻥ ﺗﻜﻮﻥ ﺃﻛﺒﺮ ﻣﺼﺪﺭ ﻟﻠﻔﻮﺿﻰ ﻓﻲ ﺍﻟﻤﺤﻄﺔ؛ ﻟﻢ ﻳﺒﻖ ﺳﻼﻡ ﺇﻻ ﻓﻲ ﻗﻠﺐ ﺍﺣﺘﺮﻕ ﻣﻊ ﻣﺎ ﺃﺣﺮﻗﺖ.",
+    },
+    MotiveReflectionDef {
+        motive: 3,
+        ending: 4,
+        text: "ﺭﻛﺒﺖ ﺍﻟﻘﺎﺭﺏ ﺗﺒﺤﺚ ﻋﻦ ﺳﻜﻴﻨﺔ ﻓﻲ ﻣﻜﺎﻥ ﺁﺧﺮ، ﻓﻮﺟﺪﺕ ﺃﻥ ﺍﻟﻬﺪﻭﺀ ﺍﻟﺬﻱ ﻇﻨﻨﺘﻪ ﻓﺮﺍﺭﺍ ﻣﻦ ﺍﻟﻀﺠﻴﺞ ﻛﺎﻥ ﻫﻮ ﺍﻟﻀﺠﻴﺞ ﻧﻔﺴﻪ؛ ﻓﺎﻟﻤﺤﻄﺔ ﻟﻢ ﺗﻜﻦ ﺳﺠﻨﺎﻙ، ﺑﻞ ﻣﺮﺁﺗﻚ.",
+    },
+    MotiveReflectionDef {
+        motive: 3,
+        ending: 5,
+        text: "ﻓﻀﻠﺖ ﺍﻟﺼﻔﻘﺎﺕ ﺍﻟﻬﺎﺩﺋﺔ ﻋﻠﻰ ﺍﻟﻤﻮﺍﺟﻬﺔ ﺍﻟﺼﺎﺧﺒﺔ، ﻓﺎﺷﺘﺮﻳﺖ ﺳﻜﻴﻨﺔ ﻣﺆﻗﺘﺔ ﺑﺜﻤﻦ ﺿﻤﻴﺮﻙ؛ ﺳﺮﻋﺎﻥ ﻣﺎ ﺳﺘﻨﺘﻬﻲ ﺍﻟﻬﺪﻧﺔ ﻭﻳﺒﻘﻰ ﺍﻟﺴﺆﺍﻝ: ﺃﻳﻦ ﻛﺎﻧﺖ ﺭﺍﺣﺘﻚ ﻣﻤﺎ ﺣﺪﺙ ﻫﻨﺎ؟",
+    },
+    MotiveReflectionDef {
+        motive: 3,
+        ending: 6,
+        text: "ﻛﻨﺖ ﺗﺒﺤﺚ ﻋﻦ ﺳﻼﻡ ﻳﺸﺒﻪ ﺍﻟﺼﻔﻘﺔ ﺍﻟﻬﺎﺩﺋﺔ، ﻓﺎﻛﺘﺸﻔﺖ ﺃﻥ ﺍﻟﺴﻼﻡ ﺍﻟﺤﻘﻴﻘﻲ ﻻ ﻳﺸﺘﺮﻯ ﺑﺎﻟﺴﻜﻮﺕ؛ ﺩﻓﻌﺖ ﺛﻤﻦ ﺍﻟﺼﺪﻕ ﻫﻨﺎ ﻭﺍﻵﻥ، ﻓﻌﺪﺕ ﺃﺧﻒ ﺭﻭﺣﺎ ﻣﻤﺎ ﺟﺌﺖ.",
+    },
+];
+pub fn motive_reflection(motive: u8, ending: u8) -> &'static str {
+    MOTIVE_REFLECTIONS
+        .iter()
+        .find(|r| r.motive == motive && r.ending == ending)
+        .map(|r| r.text)
+        .unwrap_or("")
+}
+
 pub const UI_AXIS_REASON_PREFIX: &str = "ﻷﻧﻚ";
 pub const UI_AXIS_REASON_FALLBACK: &str = "ﻟﻢ ﺗﻈﻬﺮ ﻣﻮﺍﻗﻒ ﺣﺎﺳﻤﺔ ﻛﺎﻓﻴﺔ ﻓﻲ ﻫﺬﺍ ﺍﻟﻤﺤﻮﺭ.";
 pub const UI_BADGE_NEW: &str = "ﺪﻳﺪﺟ";
+pub const UI_MOTIVE_UNKNOWN: &str = "ﻟﻢ ﻳﺤﺴﻢ ﺍﻟﺪﺍﻓﻊ ﺑﻌﺪ.";
 pub const UI_NOTIFY_JOURNAL_ONE: &str = "ﺗﺪﻭﻳﻦ ﺟﺪﻳﺪ ﻓﻲ ﺍﻟﻤﻔﻜﺮﺓ";
 pub const UI_NOTIFY_JOURNAL_PREFIX: &str = "ﺗﺪﻭﻳﻦ ﺟﺪﻳﺪ ﻓﻲ ﺍﻟﻤﻔﻜﺮﺓ:";
 pub const UI_NOTIFY_PERSON_ONE: &str = "ﺗﺤﺪﻳﺚ ﻣﻠﻒ:";
@@ -607,9 +760,9 @@ pub static ABOUT_LINES: &[&str] = &[
     "ﻖﻠﻐﻤﻟﺍ ﺀﺍﻭﺪﻟﺍﻭ ﺔﻧﻭﺆﻤﻟﺍ ﻥﺰﺨﻣ ﻦﻴﺑ",
     "،ﻞﺋﺎﺳﺮﻟﺎﺑ ﺔﺳﺪﻜﻤﻟﺍ ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏﻭ",
     ".ﺓﺮﻫﺎﻇ ﺲﻴﻳﺎﻘﻣ ﻼﺑ ﻡﻮﻳ ﻞﻛ ﻚﺗﺍﺭﺍﺮﻗ ﺬﺨﺘﺗ",
-    ".ﺕﺎﻳﺎﻬﻧ ﺖﺳﻭ ﻝﻮﺼﻓ ﺔﻌﺑﺭﺃﻭ ﺍﺪﻬﺸﻣ ﻥﻭﺮﺸﻋ",
-    "ﻞﻫﺃ ﻲﻓ ﺎﻴﻘﻴﻘﺣ ﺍﺮﺛﺃ ﻙﺮﺘﻳ ﺭﺍﺮﻗ ﻞﻛ",
-    ".ﻚﺗﺮﻜﻔﻣ ﻲﻓﻭ ﺔﻄﺤﻤﻟﺍ",
+    "ﺖﺳﻭ ﻝﻮﺼﻓ ﺔﻌﺑﺭﺃﻭ ﺍﺪﻬﺸﻣ ﻥﻭﺮﺸﻋﻭ ﺪﺣﺍﻭ",
+    "ﻲﻓ ﺎﻴﻘﻴﻘﺣ ﺍﺮﺛﺃ ﻙﺮﺘﻳ ﺭﺍﺮﻗ ﻞﻛ .ﺕﺎﻳﺎﻬﻧ",
+    ".ﻚﺗﺮﻜﻔﻣ ﻲﻓﻭ ﺔﻄﺤﻤﻟﺍ ﻞﻫﺃ",
     "ﻂﻐﺿﺍ :ﺓﺭﺄﻔﻟﺍ ﻭﺃ ﺲﻤﻠﻟﺎﺑ ﺐﻌﻠﻟﺍ",
     "ﻦﻴﺣ ﻚﻔﻗﻮﻣ ﺮﺘﺧﺍﻭ ،ﺭﺍﻮﺤﻟﺍ ﺔﻌﺑﺎﺘﻤﻟ",
     ".ﺖﻗﻮﻟﺍ ﻦﻴﺤﻳ",
@@ -618,7 +771,7 @@ pub static ABOUT_PARAS_LOGICAL: &[&str] = &[
     "ﺧﺮﻳﻒ 1966. ﻳﺪﻣﺮ ﺳﻴﻞ ﻋﻨﻴﻒ ﺍﻟﺠﺴﺮ ﺍﻟﺤﺪﻳﺪﻱ ﺍﻟﻮﺣﻴﺪ ﻟﻤﺤﻄﺔ ﻭﺍﺩﻱ ﺍﻟﻤﻠﺢ، ﻓﻴﻨﻘﻄﻊ ﺳﺘﻮﻥ ﺷﺨﺼﺎ ﻋﻦ ﺍﻟﻌﺎﻟﻢ 21 ﻳﻮﻣﺎ.",
     "ﺃﻧﺖ ﻳﻮﺳﻒ ﺍﻟﻤﻨﻴﺎﻭﻱ، ﻣﻮﻇﻒ ﺣﻜﻮﻣﻲ ﻧﻘﻞ ﻣﻦ ﺍﻟﻘﺎﻫﺮﺓ ﺇﻟﻰ ﻫﺬﻩ ﺍﻟﻤﺤﻄﺔ ﺍﻟﺼﺤﺮﺍﻭﻳﺔ ﻋﻘﺎﺑﺎ ﺑﻌﺪ ﺧﻼﻑ ﻣﻊ ﻣﺪﻳﺮﻩ.",
     "ﺑﻴﻦ ﻣﺨﺰﻥ ﺍﻟﻤﺆﻭﻧﺔ ﻭﺍﻟﺪﻭﺍﺀ ﺍﻟﻤﻐﻠﻖ ﻭﻏﺮﻓﺔ ﺍﻟﺒﺮﻳﺪ ﺍﻟﻤﻜﺪﺳﺔ ﺑﺎﻟﺮﺳﺎﺋﻞ، ﺗﺘﺨﺬ ﻗﺮﺍﺭﺍﺗﻚ ﻛﻞ ﻳﻮﻡ ﺑﻼ ﻣﻘﺎﻳﻴﺲ ﻇﺎﻫﺮﺓ.",
-    "ﻋﺸﺮﻭﻥ ﻣﺸﻬﺪﺍ ﻭﺃﺭﺑﻌﺔ ﻓﺼﻮﻝ ﻭﺳﺖ ﻧﻬﺎﻳﺎﺕ. ﻛﻞ ﻗﺮﺍﺭ ﻳﺘﺮﻙ ﺃﺛﺮﺍ ﺣﻘﻴﻘﻴﺎ ﻓﻲ ﺃﻫﻞ ﺍﻟﻤﺤﻄﺔ ﻭﻓﻲ ﻣﻔﻜﺮﺗﻚ.",
+    "ﻭﺍﺣﺪ ﻭﻋﺸﺮﻭﻥ ﻣﺸﻬﺪﺍ ﻭﺃﺭﺑﻌﺔ ﻓﺼﻮﻝ ﻭﺳﺖ ﻧﻬﺎﻳﺎﺕ. ﻛﻞ ﻗﺮﺍﺭ ﻳﺘﺮﻙ ﺃﺛﺮﺍ ﺣﻘﻴﻘﻴﺎ ﻓﻲ ﺃﻫﻞ ﺍﻟﻤﺤﻄﺔ ﻭﻓﻲ ﻣﻔﻜﺮﺗﻚ.",
     "ﺍﻟﻠﻌﺐ ﺑﺎﻟﻠﻤﺲ ﺃﻭ ﺍﻟﻔﺄﺭﺓ: ﺍﺿﻐﻂ ﻟﻤﺘﺎﺑﻌﺔ ﺍﻟﺤﻮﺍﺭ، ﻭﺍﺧﺘﺮ ﻣﻮﻗﻔﻚ ﺣﻴﻦ ﻳﺤﻴﻦ ﺍﻟﻮﻗﺖ.",
 ];
 
@@ -707,288 +860,16 @@ pub static CONCEPTS_GLOSSARY: [GlossaryDef; 4] = [
 ];
 
 pub struct AxisReasonDef {
-    pub scene: u8,
+    pub scene_id: &'static str,
     pub is_alt: bool,
     pub choice: u8,
     pub axis: u8,
     pub delta: i8,
     pub text: &'static str,
 }
-pub static AXIS_REASONS: [AxisReasonDef; 121] = [
+pub static AXIS_REASONS: [AxisReasonDef; 130] = [
     AxisReasonDef {
-        scene: 1,
-        is_alt: false,
-        choice: 0,
-        axis: 0,
-        delta: -1,
-        text: "ﺃﻃﻠﻌﺖ ﻛﻤﺎﻝ ﻋﻠﻰ ﺩﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ",
-    },
-    AxisReasonDef {
-        scene: 1,
-        is_alt: false,
-        choice: 1,
-        axis: 0,
-        delta: 2,
-        text: "ﺳﺠﻠﺖ ﺍﻟﻨﻘﺺ ﺭﺳﻤﻴﺎ",
-    },
-    AxisReasonDef {
-        scene: 1,
-        is_alt: false,
-        choice: 2,
-        axis: 0,
-        delta: -2,
-        text: "ﺃﺧﻔﻴﺖ ﺩﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ",
-    },
-    AxisReasonDef {
-        scene: 3,
-        is_alt: false,
-        choice: 1,
-        axis: 0,
-        delta: 2,
-        text: "ﺭﻓﻌﺖ ﻣﺤﻀﺮﺍ ﺭﺳﻤﻴﺎ ﻟﺮﺳﺘﻢ",
-    },
-    AxisReasonDef {
-        scene: 3,
-        is_alt: false,
-        choice: 2,
-        axis: 0,
-        delta: -1,
-        text: "ﻓﺘﺤﺖ ﺍﻟﺨﺰﺍﻧﺔ ﺧﺎﺭﺝ ﺍﻟﻨﻈﺎﻡ",
-    },
-    AxisReasonDef {
-        scene: 5,
-        is_alt: false,
-        choice: 2,
-        axis: 0,
-        delta: 1,
-        text: "ﺃﻋﺪﺕ ﺍﻟﺪﻗﻴﻖ ﻭﻗﺎﺳﻤﺖ ﻓﺮﺝ ﻣﺆﻭﻧﺘﻚ",
-    },
-    AxisReasonDef {
-        scene: 6,
-        is_alt: true,
-        choice: 0,
-        axis: 0,
-        delta: -1,
-        text: "ﺩﺍﻫﻤﺖ ﺍﻟﻤﺨﺰﻥ ﺩﻭﻥ ﺩﻟﻴﻞ",
-    },
-    AxisReasonDef {
-        scene: 6,
-        is_alt: true,
-        choice: 1,
-        axis: 0,
-        delta: 1,
-        text: "ﺗﺘﺒﻌﺖ ﺍﻟﺼﻨﺎﺩﻳﻖ ﺑﻬﺪﻭﺀ",
-    },
-    AxisReasonDef {
-        scene: 6,
-        is_alt: true,
-        choice: 2,
-        axis: 0,
-        delta: 2,
-        text: "ﻭﺛﻘﺖ ﺍﻟﻮﺍﻗﻌﺔ ﺑﺸﺎﻫﺪﻳﻦ",
-    },
-    AxisReasonDef {
-        scene: 7,
-        is_alt: false,
-        choice: 2,
-        axis: 0,
-        delta: 2,
-        text: "ﺍﻗﺘﺮﺣﺖ ﻣﺠﻠﺴﺎ ﻣﺸﺘﺮﻛﺎ",
-    },
-    AxisReasonDef {
-        scene: 8,
-        is_alt: false,
-        choice: 0,
-        axis: 0,
-        delta: -4,
-        text: "ﻗﺒﻠﺖ ﺻﻔﻘﺔ ﺍﻟﻘﺎﻫﺮﺓ",
-    },
-    AxisReasonDef {
-        scene: 8,
-        is_alt: false,
-        choice: 1,
-        axis: 0,
-        delta: 4,
-        text: "ﺭﻓﻀﺖ ﺻﻔﻘﺔ ﺍﻟﻘﺎﻫﺮﺓ",
-    },
-    AxisReasonDef {
-        scene: 8,
-        is_alt: false,
-        choice: 2,
-        axis: 0,
-        delta: -2,
-        text: "ﻟﻮﺣﺖ ﺑﺪﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ ﻟﻠﻀﻐﻂ",
-    },
-    AxisReasonDef {
-        scene: 9,
-        is_alt: false,
-        choice: 0,
-        axis: 0,
-        delta: 1,
-        text: "ﺷﻜﻠﺖ ﻣﺠﻠﺴﺎ ﻳﻀﻢ ﺍﻟﻌﻤﺎﻝ",
-    },
-    AxisReasonDef {
-        scene: 9,
-        is_alt: false,
-        choice: 3,
-        axis: 0,
-        delta: -2,
-        text: "ﺃﺑﻘﻴﺖ ﺭﺳﺘﻢ ﻓﻲ ﻣﻮﻗﻌﻪ",
-    },
-    AxisReasonDef {
-        scene: 10,
-        is_alt: false,
-        choice: 0,
-        axis: 0,
-        delta: 2,
-        text: "ﻃﺎﻟﺒﺖ ﺑﻤﺴﺎﻭﺍﺓ ﺍﻟﺤﺼﺺ",
-    },
-    AxisReasonDef {
-        scene: 11,
-        is_alt: false,
-        choice: 1,
-        axis: 0,
-        delta: -2,
-        text: "ﺃﻭﻗﻔﺖ ﻃﺎﺭﻕ ﻋﻦ ﺍﻟﻤﻜﺘﺐ",
-    },
-    AxisReasonDef {
-        scene: 11,
-        is_alt: false,
-        choice: 2,
-        axis: 0,
-        delta: 2,
-        text: "ﺗﺤﻤﻠﺖ ﺍﻟﻤﺴﺆﻭﻟﻴﺔ ﻣﻊ ﻃﺎﺭﻕ",
-    },
-    AxisReasonDef {
-        scene: 12,
-        is_alt: true,
-        choice: 0,
-        axis: 0,
-        delta: 1,
-        text: "ﻗﺪﻣﺖ ﺍﻟﺪﻭﺍﺀ ﻟﻸﻃﻔﺎﻝ ﻭﻛﺒﺎﺭ ﺍﻟﺴﻦ",
-    },
-    AxisReasonDef {
-        scene: 12,
-        is_alt: true,
-        choice: 1,
-        axis: 0,
-        delta: 2,
-        text: "ﻗﺴﻤﺖ ﺍﻟﺪﻭﺍﺀ ﺑﺎﻟﺘﺴﺎﻭﻱ",
-    },
-    AxisReasonDef {
-        scene: 12,
-        is_alt: true,
-        choice: 2,
-        axis: 0,
-        delta: -1,
-        text: "ﻗﺼﺮﺕ ﺍﻟﺪﻭﺍﺀ ﻋﻠﻰ ﺑﻌﺾ ﺍﻟﻌﻤﺎﻝ",
-    },
-    AxisReasonDef {
-        scene: 13,
-        is_alt: false,
-        choice: 2,
-        axis: 0,
-        delta: -1,
-        text: "ﺃﺑﻌﺪﺕ ﺳﺎﻟﻢ ﻟﺒﻴﺘﻪ ﻟﻠﺘﻬﺪﺋﺔ",
-    },
-    AxisReasonDef {
-        scene: 13,
-        is_alt: true,
-        choice: 0,
-        axis: 0,
-        delta: 2,
-        text: "ﻓﺘﺤﺖ ﺩﻓﺎﺗﺮ ﺍﻟﻮﻗﻮﺩ ﻟﻠﻌﻤﺎﻝ",
-    },
-    AxisReasonDef {
-        scene: 13,
-        is_alt: true,
-        choice: 1,
-        axis: 0,
-        delta: -1,
-        text: "ﺃﻏﻠﻘﺖ ﺑﺎﺏ ﺍﻟﻮﺭﺷﺔ ﺃﻣﺎﻡ ﺍﻟﻌﻤﺎﻝ",
-    },
-    AxisReasonDef {
-        scene: 14,
-        is_alt: false,
-        choice: 0,
-        axis: 0,
-        delta: 1,
-        text: "ﻋﺪﺕ ﺇﻟﻰ ﺍﻟﻤﺤﻄﺔ ﻭﻟﻢ ﺗﻬﺮﺏ",
-    },
-    AxisReasonDef {
-        scene: 15,
-        is_alt: false,
-        choice: 0,
-        axis: 0,
-        delta: -4,
-        text: "ﺍﺧﺘﺮﺕ ﺍﻷﻭﺭﺍﻕ ﻟﻴﻠﺔ ﺍﻟﺤﺮﻳﻖ",
-    },
-    AxisReasonDef {
-        scene: 15,
-        is_alt: false,
-        choice: 1,
-        axis: 0,
-        delta: 3,
-        text: "ﺃﻧﻘﺬﺕ ﻃﺎﺭﻕ ﻭﺍﻟﻤﺮﻳﺾ ﻟﻴﻠﺔ ﺍﻟﺤﺮﻳﻖ",
-    },
-    AxisReasonDef {
-        scene: 15,
-        is_alt: true,
-        choice: 0,
-        axis: 0,
-        delta: 3,
-        text: "ﺭﺣﻤﺖ ﺍﻟﻤﺨﺮﺏ ﻭﻛﺸﻔﺖ ﻣﺤﺮﺿﻪ",
-    },
-    AxisReasonDef {
-        scene: 15,
-        is_alt: true,
-        choice: 2,
-        axis: 0,
-        delta: -2,
-        text: "ﺍﺣﺘﻔﻈﺖ ﺑﺎﻻﻋﺘﺮﺍﻑ ﻭﺭﻗﺔ ﺿﻐﻂ",
-    },
-    AxisReasonDef {
-        scene: 16,
-        is_alt: false,
-        choice: 1,
-        axis: 0,
-        delta: -3,
-        text: "ﻭﺍﻓﻘﺖ ﻋﻠﻰ ﺗﻘﺮﻳﺮ ﻛﻤﺎﻝ ﺍﻟﻤﺸﺘﺮﻙ",
-    },
-    AxisReasonDef {
-        scene: 17,
-        is_alt: false,
-        choice: 0,
-        axis: 0,
-        delta: -2,
-        text: "ﺃﺧﺬﺕ ﻧﺴﺨﺔ ﻣﻨﺼﻮﺭ ﺍﻻﺣﺘﻴﺎﻃﻴﺔ",
-    },
-    AxisReasonDef {
-        scene: 18,
-        is_alt: false,
-        choice: 0,
-        axis: 0,
-        delta: 3,
-        text: "ﺷﻬﺪﺕ ﺑﺎﻟﺤﻖ ﺍﻟﻜﺎﻣﻞ",
-    },
-    AxisReasonDef {
-        scene: 18,
-        is_alt: false,
-        choice: 1,
-        axis: 0,
-        delta: -2,
-        text: "ﻗﺪﻣﺖ ﺷﻬﺎﺩﺓ ﻣﻘﺘﻀﺒﺔ",
-    },
-    AxisReasonDef {
-        scene: 18,
-        is_alt: false,
-        choice: 2,
-        axis: 0,
-        delta: -3,
-        text: "ﺃﺩﻧﺖ ﺍﻟﺠﻤﻴﻊ ﻟﻠﻤﺤﺎﺳﺒﺔ ﺍﻟﻔﻮﺭﻳﺔ",
-    },
-    AxisReasonDef {
-        scene: 0,
+        scene_id: "scene_01",
         is_alt: false,
         choice: 0,
         axis: 1,
@@ -996,399 +877,7 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﻧﺰﻟﺖ ﻟﺘﻔﻘﺪ ﺑﻴﻮﺕ ﺍﻟﻌﻤﺎﻝ",
     },
     AxisReasonDef {
-        scene: 1,
-        is_alt: false,
-        choice: 1,
-        axis: 1,
-        delta: 1,
-        text: "ﺃﺛﺒﺖ ﺍﻟﻨﻘﺺ ﻓﻲ ﺍﻟﺪﻓﺘﺮ ﺭﺳﻤﻴﺎ",
-    },
-    AxisReasonDef {
-        scene: 4,
-        is_alt: false,
-        choice: 0,
-        axis: 1,
-        delta: 1,
-        text: "ﺍﺧﺘﺮﺕ ﺗﺮﻙ ﺍﻟﻤﺤﻄﺔ ﺑﺤﺎﻝ ﺃﻓﻀﻞ",
-    },
-    AxisReasonDef {
-        scene: 4,
-        is_alt: false,
-        choice: 1,
-        axis: 1,
-        delta: -2,
-        text: "ﻃﻠﺒﺖ ﺍﺳﺘﺮﺩﺍﺩ ﺍﺳﻤﻚ ﺑﺎﻟﻘﺎﻫﺮﺓ",
-    },
-    AxisReasonDef {
-        scene: 4,
-        is_alt: false,
-        choice: 2,
-        axis: 1,
-        delta: 2,
-        text: "ﺍﻋﺘﺮﻓﺖ ﺑﺨﻮﻓﻚ ﻣﻦ ﺍﻟﻬﺮﻭﺏ",
-    },
-    AxisReasonDef {
-        scene: 6,
-        is_alt: false,
-        choice: 0,
-        axis: 1,
-        delta: 2,
-        text: "ﺃﻏﻠﻘﺖ ﺑﺎﺏ ﻣﻠﻔﺎﺕ ﺍﻟﻤﺤﻄﺔ",
-    },
-    AxisReasonDef {
-        scene: 6,
-        is_alt: false,
-        choice: 1,
-        axis: 1,
-        delta: -2,
-        text: "ﻭﺍﺟﻬﺖ ﻛﻤﺎﻝ ﺑﺤﺪﻳﺚ ﻣﻨﺼﻮﺭ",
-    },
-    AxisReasonDef {
-        scene: 6,
-        is_alt: true,
-        choice: 1,
-        axis: 1,
-        delta: 2,
-        text: "ﺗﺘﺒﻌﺖ ﺍﻟﺼﻨﺎﺩﻳﻖ ﻟﻜﺸﻒ ﺍﻟﺤﻘﻴﻘﺔ",
-    },
-    AxisReasonDef {
-        scene: 6,
-        is_alt: true,
-        choice: 2,
-        axis: 1,
-        delta: 1,
-        text: "ﻭﺛﻘﺖ ﺍﻟﻮﺍﻗﻌﺔ ﻭﺍﻧﺘﻈﺮﺕ ﺍﻟﺪﻟﻴﻞ",
-    },
-    AxisReasonDef {
-        scene: 7,
-        is_alt: false,
-        choice: 0,
-        axis: 1,
-        delta: -1,
-        text: "ﺍﻛﺘﻔﻴﺖ ﺑﺘﻬﺪﺋﺔ ﺍﻟﺴﺎﺣﺔ",
-    },
-    AxisReasonDef {
-        scene: 8,
-        is_alt: false,
-        choice: 0,
-        axis: 1,
-        delta: -3,
-        text: "ﻗﺒﻠﺖ ﻋﺮﺽ ﺍﻟﻘﺎﻫﺮﺓ ﻟﻤﻐﺎﺩﺭﺓ ﺍﻟﻤﺤﻄﺔ",
-    },
-    AxisReasonDef {
-        scene: 8,
-        is_alt: false,
-        choice: 1,
-        axis: 1,
-        delta: 2,
-        text: "ﺗﺮﻛﺖ ﻋﺮﺽ ﺍﻟﻘﺎﻫﺮﺓ ﻭﺃﻛﻤﻠﺖ ﺍﻟﺘﻘﺮﻳﺮ",
-    },
-    AxisReasonDef {
-        scene: 10,
-        is_alt: false,
-        choice: 1,
-        axis: 1,
-        delta: -2,
-        text: "ﺗﺠﻨﺒﺖ ﺍﻟﺘﺪﺧﻞ ﻓﻲ ﻗﺴﻤﺔ ﺍﻟﺤﺼﺺ",
-    },
-    AxisReasonDef {
-        scene: 10,
-        is_alt: false,
-        choice: 2,
-        axis: 1,
-        delta: -2,
-        text: "ﻭﻗﻌﺖ ﺍﻟﻼﺋﺤﺔ ﻃﻠﺒﺎ ﻟﻼﺳﺘﻘﺮﺍﺭ",
-    },
-    AxisReasonDef {
-        scene: 11,
-        is_alt: false,
-        choice: 2,
-        axis: 1,
-        delta: 3,
-        text: "ﻭﻗﻔﺖ ﻣﻊ ﻃﺎﺭﻕ ﻭﺗﺤﻤﻠﺖ ﺍﻟﻤﺴﺆﻭﻟﻴﺔ",
-    },
-    AxisReasonDef {
-        scene: 12,
-        is_alt: false,
-        choice: 0,
-        axis: 1,
-        delta: -1,
-        text: "ﺃﺗﻠﻔﺖ ﺭﺳﺎﻟﺔ ﺁﻣﻨﺔ ﺳﺮﻳﻌﺎ",
-    },
-    AxisReasonDef {
-        scene: 12,
-        is_alt: true,
-        choice: 0,
-        axis: 1,
-        delta: 1,
-        text: "ﻗﺪﻣﺖ ﺍﻷﻃﻔﺎﻝ ﻭﻛﺒﺎﺭ ﺍﻟﺴﻦ ﺑﺎﻟﺪﻭﺍﺀ",
-    },
-    AxisReasonDef {
-        scene: 13,
-        is_alt: true,
-        choice: 0,
-        axis: 1,
-        delta: 2,
-        text: "ﺗﺤﺎﻭﺭﺕ ﻣﻊ ﺍﻟﻌﻤﺎﻝ ﺑﺎﻟﺪﻓﺎﺗﺮ",
-    },
-    AxisReasonDef {
-        scene: 13,
-        is_alt: true,
-        choice: 2,
-        axis: 1,
-        delta: -1,
-        text: "ﺗﺮﻛﺖ ﻏﻴﺮﻙ ﻳﻮﺍﺟﻪ ﺍﻟﻌﻤﺎﻝ",
-    },
-    AxisReasonDef {
-        scene: 14,
-        is_alt: false,
-        choice: 0,
-        axis: 1,
-        delta: 4,
-        text: "ﻋﺪﺕ ﻟﻠﻤﺤﻄﺔ ﻭﺭﻓﻀﺖ ﺍﻟﻘﺎﺭﺏ",
-    },
-    AxisReasonDef {
-        scene: 14,
-        is_alt: false,
-        choice: 1,
-        axis: 1,
-        delta: -4,
-        text: "ﺭﻛﺒﺖ ﺍﻟﻘﺎﺭﺏ ﺍﻟﻠﻴﻠﻲ ﻭﻏﺎﺩﺭﺕ ﺍﻟﻤﺤﻄﺔ ﻗﺒﻞ ﺍﻟﻤﻮﺍﺟﻬﺔ",
-    },
-    AxisReasonDef {
-        scene: 15,
-        is_alt: true,
-        choice: 0,
-        axis: 1,
-        delta: 2,
-        text: "ﺍﺳﺘﺠﻮﺑﺖ ﺍﻟﻤﺨﺮﺏ ﺑﻬﺪﻭﺀ",
-    },
-    AxisReasonDef {
-        scene: 16,
-        is_alt: false,
-        choice: 0,
-        axis: 1,
-        delta: 2,
-        text: "ﺭﻓﻀﺖ ﻣﺬﻛﺮﺓ ﻛﻤﺎﻝ",
-    },
-    AxisReasonDef {
-        scene: 17,
-        is_alt: false,
-        choice: 1,
-        axis: 1,
-        delta: 3,
-        text: "ﺗﺮﻛﺖ ﻧﺴﺨﺔ ﻣﻨﺼﻮﺭ ﺍﻻﺣﺘﻴﺎﻃﻴﺔ",
-    },
-    AxisReasonDef {
-        scene: 18,
-        is_alt: false,
-        choice: 0,
-        axis: 1,
-        delta: 2,
-        text: "ﺷﻬﺪﺕ ﺑﺎﻟﺤﻖ ﻭﻗﺪﻣﺖ ﺍﺳﺘﻘﺎﻟﺘﻚ",
-    },
-    AxisReasonDef {
-        scene: 18,
-        is_alt: false,
-        choice: 1,
-        axis: 1,
-        delta: -1,
-        text: "ﻗﺪﻣﺖ ﺷﻬﺎﺩﺓ ﻣﻘﺘﻀﺒﺔ",
-    },
-    AxisReasonDef {
-        scene: 0,
-        is_alt: false,
-        choice: 2,
-        axis: 2,
-        delta: 1,
-        text: "ﺭﺍﺟﻌﺖ ﺍﻟﻠﻮﺍﺋﺢ ﻣﻊ ﻣﻨﺼﻮﺭ",
-    },
-    AxisReasonDef {
-        scene: 2,
-        is_alt: false,
-        choice: 0,
-        axis: 2,
-        delta: 3,
-        text: "ﺃﻋﺪﺕ ﺧﺘﻢ ﺍﻟﺒﺮﻳﺪ ﺩﻭﻥ ﻗﺮﺍﺀﺗﻪ",
-    },
-    AxisReasonDef {
-        scene: 2,
-        is_alt: false,
-        choice: 1,
-        axis: 2,
-        delta: -3,
-        text: "ﻗﺮﺃﺕ ﺍﻟﺮﺳﺎﻟﺘﻴﻦ ﺍﻟﺴﺮﻳﺘﻴﻦ",
-    },
-    AxisReasonDef {
-        scene: 2,
-        is_alt: false,
-        choice: 2,
-        axis: 2,
-        delta: -1,
-        text: "ﻓﺘﺤﺖ ﺭﺳﺎﻟﺔ ﺍﻟﺘﺎﺟﺮ",
-    },
-    AxisReasonDef {
-        scene: 3,
-        is_alt: false,
-        choice: 0,
-        axis: 2,
-        delta: -2,
-        text: "ﻗﺒﻠﺖ ﺗﺴﻮﻳﺔ ﻣﻨﺼﻮﺭ ﻟﻠﺪﻭﺍﺀ",
-    },
-    AxisReasonDef {
-        scene: 5,
-        is_alt: false,
-        choice: 0,
-        axis: 2,
-        delta: -1,
-        text: "ﺃﺧﺬﺕ ﺇﻗﺮﺍﺭﺍ ﻋﻠﻰ ﻓﺮﺝ",
-    },
-    AxisReasonDef {
-        scene: 5,
-        is_alt: false,
-        choice: 2,
-        axis: 2,
-        delta: 1,
-        text: "ﻗﺎﺳﻤﺖ ﻓﺮﺝ ﻣﺆﻭﻧﺘﻚ ﺩﻭﻥ ﺇﻗﺮﺍﺭ",
-    },
-    AxisReasonDef {
-        scene: 6,
-        is_alt: false,
-        choice: 0,
-        axis: 2,
-        delta: 1,
-        text: "ﺃﻏﻠﻘﺖ ﺑﺎﺏ ﻣﻠﻔﺎﺕ ﺍﻟﻤﺤﻄﺔ",
-    },
-    AxisReasonDef {
-        scene: 6,
-        is_alt: false,
-        choice: 2,
-        axis: 2,
-        delta: -3,
-        text: "ﻃﻠﺒﺖ ﻣﻠﻔﺎﺕ ﺍﻟﻤﺤﻄﺔ ﺍﻟﺨﺎﺻﺔ",
-    },
-    AxisReasonDef {
-        scene: 6,
-        is_alt: true,
-        choice: 1,
-        axis: 2,
-        delta: 1,
-        text: "ﺍﻟﺘﺰﻣﺖ ﺑﺘﺘﺒﻊ ﺍﻟﺼﻨﺎﺩﻳﻖ ﺩﻭﻥ ﺍﻗﺘﺤﺎﻡ",
-    },
-    AxisReasonDef {
-        scene: 6,
-        is_alt: true,
-        choice: 2,
-        axis: 2,
-        delta: 1,
-        text: "ﺍﻧﺘﻈﺮﺕ ﺍﻟﺪﻟﻴﻞ ﺑﺸﺎﻫﺪﻳﻦ",
-    },
-    AxisReasonDef {
-        scene: 8,
-        is_alt: false,
-        choice: 2,
-        axis: 2,
-        delta: -1,
-        text: "ﻫﺪﺩﺕ ﺑﺪﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ",
-    },
-    AxisReasonDef {
-        scene: 11,
-        is_alt: false,
-        choice: 0,
-        axis: 2,
-        delta: -3,
-        text: "ﻃﻠﺒﺖ ﻣﻦ ﻃﺎﺭﻕ ﺍﻟﺘﺮﻭﻱ ﺍﻟﺤﺬﺭ",
-    },
-    AxisReasonDef {
-        scene: 12,
-        is_alt: false,
-        choice: 0,
-        axis: 2,
-        delta: 1,
-        text: "ﺃﺗﻠﻔﺖ ﺭﺳﺎﻟﺔ ﺁﻣﻨﺔ ﺩﻭﻥ ﻗﺮﺍﺀﺗﻬﺎ",
-    },
-    AxisReasonDef {
-        scene: 12,
-        is_alt: false,
-        choice: 1,
-        axis: 2,
-        delta: -4,
-        text: "ﻗﺮﺃﺕ ﺭﺳﺎﻟﺔ ﺁﻣﻨﺔ ﺍﻟﺨﺎﺻﺔ",
-    },
-    AxisReasonDef {
-        scene: 12,
-        is_alt: false,
-        choice: 2,
-        axis: 2,
-        delta: 4,
-        text: "ﺃﻋﺪﺕ ﺭﺳﺎﻟﺔ ﺁﻣﻨﺔ ﻣﻐﻠﻘﺔ",
-    },
-    AxisReasonDef {
-        scene: 12,
-        is_alt: true,
-        choice: 0,
-        axis: 2,
-        delta: 2,
-        text: "ﻭﺯﻋﺖ ﺍﻟﺪﻭﺍﺀ ﻭﻓﻖ ﺍﻷﻭﻟﻮﻳﺔ ﺍﻹﻧﺴﺎﻧﻴﺔ",
-    },
-    AxisReasonDef {
-        scene: 12,
-        is_alt: true,
-        choice: 1,
-        axis: 2,
-        delta: 1,
-        text: "ﻗﺴﻤﺖ ﺍﻟﺠﺮﻋﺎﺕ ﺑﺎﻟﺘﺴﺎﻭﻱ",
-    },
-    AxisReasonDef {
-        scene: 13,
-        is_alt: true,
-        choice: 0,
-        axis: 2,
-        delta: 1,
-        text: "ﻛﺸﻔﺖ ﺍﻟﺪﻓﺎﺗﺮ ﻓﻲ ﺣﻮﺍﺭ ﻣﻔﺘﻮﺡ",
-    },
-    AxisReasonDef {
-        scene: 15,
-        is_alt: true,
-        choice: 0,
-        axis: 2,
-        delta: 2,
-        text: "ﺍﺣﺘﺮﻣﺖ ﺣﺪﻭﺩ ﺍﻟﺘﺤﻘﻴﻖ ﺩﻭﻥ ﺍﺑﺘﺰﺍﺯ",
-    },
-    AxisReasonDef {
-        scene: 15,
-        is_alt: true,
-        choice: 2,
-        axis: 2,
-        delta: -2,
-        text: "ﺧﺒﺄﺕ ﺍﻻﻋﺘﺮﺍﻑ ﻟﻠﻀﻐﻂ ﻋﻠﻰ ﺭﺳﺘﻢ",
-    },
-    AxisReasonDef {
-        scene: 17,
-        is_alt: false,
-        choice: 0,
-        axis: 2,
-        delta: -4,
-        text: "ﺃﺧﺬﺕ ﻧﺴﺨﺔ ﻣﻨﺼﻮﺭ ﺍﻻﺣﺘﻴﺎﻃﻴﺔ",
-    },
-    AxisReasonDef {
-        scene: 17,
-        is_alt: false,
-        choice: 1,
-        axis: 2,
-        delta: 3,
-        text: "ﺗﺮﻛﺖ ﻧﺴﺨﺔ ﻣﻨﺼﻮﺭ ﻣﻜﺎﻧﻬﺎ",
-    },
-    AxisReasonDef {
-        scene: 18,
-        is_alt: false,
-        choice: 0,
-        axis: 2,
-        delta: 1,
-        text: "ﺷﻬﺪﺕ ﺑﺤﺪﻭﺩ ﺍﻟﺤﻖ ﺍﻟﻮﺍﺿﺢ",
-    },
-    AxisReasonDef {
-        scene: 0,
+        scene_id: "scene_01",
         is_alt: false,
         choice: 0,
         axis: 3,
@@ -1396,7 +885,7 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺗﻔﻘﺪﺕ ﺑﻴﻮﺕ ﺍﻟﻌﻤﺎﻝ ﻣﻊ ﺳﺎﻟﻢ",
     },
     AxisReasonDef {
-        scene: 0,
+        scene_id: "scene_01",
         is_alt: false,
         choice: 1,
         axis: 3,
@@ -1404,23 +893,167 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺭﺍﻓﻘﺖ ﻛﻤﺎﻝ ﻟﻠﻤﺨﺰﻥ",
     },
     AxisReasonDef {
-        scene: 3,
+        scene_id: "scene_01",
+        is_alt: false,
+        choice: 2,
+        axis: 2,
+        delta: 1,
+        text: "ﺭﺍﺟﻌﺖ ﺍﻟﻠﻮﺍﺋﺢ ﻣﻊ ﻣﻨﺼﻮﺭ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_02",
+        is_alt: false,
+        choice: 0,
+        axis: 0,
+        delta: -1,
+        text: "ﺃﻃﻠﻌﺖ ﻛﻤﺎﻝ ﻋﻠﻰ ﺩﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_02",
+        is_alt: false,
+        choice: 1,
+        axis: 0,
+        delta: 2,
+        text: "ﺳﺠﻠﺖ ﺍﻟﻨﻘﺺ ﺭﺳﻤﻴﺎ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_02",
+        is_alt: false,
+        choice: 1,
+        axis: 1,
+        delta: 1,
+        text: "ﺃﺛﺒﺖ ﺍﻟﻨﻘﺺ ﻓﻲ ﺍﻟﺪﻓﺘﺮ ﺭﺳﻤﻴﺎ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_02",
+        is_alt: false,
+        choice: 2,
+        axis: 0,
+        delta: -2,
+        text: "ﺃﺧﻔﻴﺖ ﺩﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_03",
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: -1,
+        text: "ﺃﻋﻴﺪ ﺧﺘﻢ ﺍﻟﻤﻈﺮﻭﻓﻴﻦ ﺩﻭﻥ ﻗﺮﺍﺀﺗﻬﻤﺎ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_03",
+        is_alt: false,
+        choice: 0,
+        axis: 2,
+        delta: 3,
+        text: "ﺃﻋﺪﺕ ﺧﺘﻢ ﺍﻟﺒﺮﻳﺪ ﺩﻭﻥ ﻗﺮﺍﺀﺗﻪ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_03",
+        is_alt: false,
+        choice: 1,
+        axis: 1,
+        delta: 1,
+        text: "ﺃﻗﺮﺃ ﺍﻟﺮﺳﺎﻟﺘﻴﻦ ﻷﻋﺮﻑ ﻣﺎ ﻳﺠﺮﻱ ﻫﻨﺎ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_03",
+        is_alt: false,
+        choice: 1,
+        axis: 2,
+        delta: -3,
+        text: "ﻗﺮﺃﺕ ﺍﻟﺮﺳﺎﻟﺘﻴﻦ ﺍﻟﺴﺮﻳﺘﻴﻦ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_03",
+        is_alt: false,
+        choice: 2,
+        axis: 2,
+        delta: -1,
+        text: "ﻓﺘﺤﺖ ﺭﺳﺎﻟﺔ ﺍﻟﺘﺎﺟﺮ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_04",
+        is_alt: false,
+        choice: 0,
+        axis: 0,
+        delta: -1,
+        text: "ﺃﻗﺒﻞ ﺗﺴﻮﻳﺔ ﻣﻨﺼﻮﺭ ﻟﻴﺼﻞ ﺍﻟﺪﻭﺍﺀ ﺳﺮﻳﻌﺎ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_04",
+        is_alt: false,
+        choice: 0,
+        axis: 2,
+        delta: -2,
+        text: "ﻗﺒﻠﺖ ﺗﺴﻮﻳﺔ ﻣﻨﺼﻮﺭ ﻟﻠﺪﻭﺍﺀ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_04",
+        is_alt: false,
+        choice: 0,
+        axis: 3,
+        delta: 1,
+        text: "ﺃﻗﺒﻞ ﺗﺴﻮﻳﺔ ﻣﻨﺼﻮﺭ ﻟﻴﺼﻞ ﺍﻟﺪﻭﺍﺀ ﺳﺮﻳﻌﺎ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_04",
+        is_alt: false,
+        choice: 1,
+        axis: 0,
+        delta: 2,
+        text: "ﺭﻓﻌﺖ ﻣﺤﻀﺮﺍ ﺭﺳﻤﻴﺎ ﻟﺮﺳﺘﻢ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_04",
+        is_alt: false,
+        choice: 1,
+        axis: 2,
+        delta: 1,
+        text: "ﺃﺣﻤﻞ ﻣﺤﻀﺮﺍ ﺭﺳﻤﻴﺎ ﺇﻟﻰ ﻣﻜﺘﺐ ﺭﺳﺘﻢ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_04",
         is_alt: false,
         choice: 1,
         axis: 3,
-        delta: 2,
+        delta: -1,
         text: "ﺣﻤﻠﺖ ﻣﺤﻀﺮ ﺍﻟﺪﻭﺍﺀ ﺭﺳﻤﻴﺎ",
     },
     AxisReasonDef {
-        scene: 3,
+        scene_id: "scene_04",
+        is_alt: false,
+        choice: 2,
+        axis: 0,
+        delta: -1,
+        text: "ﻓﺘﺤﺖ ﺍﻟﺨﺰﺍﻧﺔ ﺧﺎﺭﺝ ﺍﻟﻨﻈﺎﻡ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_04",
+        is_alt: false,
+        choice: 2,
+        axis: 2,
+        delta: -1,
+        text: "ﺃﻓﺘﺢ ﺍﻟﺨﺰﺍﻧﺔ ﻣﻊ ﻛﻤﺎﻝ ﻹﻧﻘﺎﺫ ﺍﻟﻄﻔﻞ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_04",
         is_alt: false,
         choice: 2,
         axis: 3,
-        delta: 1,
+        delta: 2,
         text: "ﺃﻧﻘﺬﺕ ﺍﻟﻄﻔﻞ ﻣﻦ ﻧﻘﺺ ﺍﻟﺪﻭﺍﺀ",
     },
     AxisReasonDef {
-        scene: 4,
+        scene_id: "scene_05",
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: 1,
+        text: "ﺍﺧﺘﺮﺕ ﺗﺮﻙ ﺍﻟﻤﺤﻄﺔ ﺑﺤﺎﻝ ﺃﻓﻀﻞ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_05",
         is_alt: false,
         choice: 0,
         axis: 3,
@@ -1428,7 +1061,39 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺃﺭﺩﺕ ﺗﺮﻙ ﺍﻟﻤﺤﻄﺔ ﺑﺤﺎﻝ ﺃﻓﻀﻞ",
     },
     AxisReasonDef {
-        scene: 5,
+        scene_id: "scene_05",
+        is_alt: false,
+        choice: 1,
+        axis: 0,
+        delta: -1,
+        text: "ﺃﺭﻳﺪ ﺍﺳﺘﺮﺩﺍﺩ ﻋﻤﻠﻲ ﻭﺍﺳﻤﻲ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_05",
+        is_alt: false,
+        choice: 1,
+        axis: 1,
+        delta: -2,
+        text: "ﻃﻠﺒﺖ ﺍﺳﺘﺮﺩﺍﺩ ﺍﺳﻤﻚ ﺑﺎﻟﻘﺎﻫﺮﺓ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_05",
+        is_alt: false,
+        choice: 2,
+        axis: 1,
+        delta: 2,
+        text: "ﺍﻋﺘﺮﻓﺖ ﺑﺨﻮﻓﻚ ﻣﻦ ﺍﻟﻬﺮﻭﺏ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_06",
+        is_alt: false,
+        choice: 0,
+        axis: 2,
+        delta: -1,
+        text: "ﺃﺧﺬﺕ ﺇﻗﺮﺍﺭﺍ ﻋﻠﻰ ﻓﺮﺝ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_06",
         is_alt: false,
         choice: 0,
         axis: 3,
@@ -1436,7 +1101,15 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺃﺧﺬﺕ ﺇﻗﺮﺍﺭﺍ ﻋﻠﻰ ﻓﺮﺝ",
     },
     AxisReasonDef {
-        scene: 5,
+        scene_id: "scene_06",
+        is_alt: false,
+        choice: 1,
+        axis: 2,
+        delta: 1,
+        text: "ﺃﺣﻴﻞ ﺍﻟﻮﺍﻗﻌﺔ ﻟﻠﺘﺤﻘﻴﻖ ﻭﺃﺑﻠﻎ ﻛﻤﺎﻝ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_06",
         is_alt: false,
         choice: 1,
         axis: 3,
@@ -1444,7 +1117,15 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺃﺣﻠﺖ ﻓﺮﺝ ﻟﻠﺘﺤﻘﻴﻖ",
     },
     AxisReasonDef {
-        scene: 5,
+        scene_id: "scene_06",
+        is_alt: false,
+        choice: 2,
+        axis: 0,
+        delta: 1,
+        text: "ﺃﻋﺪﺕ ﺍﻟﺪﻗﻴﻖ ﻭﻗﺎﺳﻤﺖ ﻓﺮﺝ ﻣﺆﻭﻧﺘﻚ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_06",
         is_alt: false,
         choice: 2,
         axis: 3,
@@ -1452,7 +1133,47 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﻗﺎﺳﻤﺖ ﻓﺮﺝ ﻣﺆﻭﻧﺘﻚ",
     },
     AxisReasonDef {
-        scene: 6,
+        scene_id: "scene_07",
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: 2,
+        text: "ﺃﻏﻠﻘﺖ ﺑﺎﺏ ﻣﻠﻔﺎﺕ ﺍﻟﻤﺤﻄﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_07",
+        is_alt: false,
+        choice: 0,
+        axis: 2,
+        delta: 1,
+        text: "ﺃﻏﻠﻘﺖ ﺑﺎﺏ ﻣﻠﻔﺎﺕ ﺍﻟﻤﺤﻄﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_07",
+        is_alt: false,
+        choice: 1,
+        axis: 1,
+        delta: -2,
+        text: "ﻭﺍﺟﻬﺖ ﻛﻤﺎﻝ ﺑﺤﺪﻳﺚ ﻣﻨﺼﻮﺭ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_07",
+        is_alt: false,
+        choice: 2,
+        axis: 2,
+        delta: -3,
+        text: "ﻃﻠﺒﺖ ﻣﻠﻔﺎﺕ ﺍﻟﻤﺤﻄﺔ ﺍﻟﺨﺎﺻﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_07",
+        is_alt: true,
+        choice: 0,
+        axis: 0,
+        delta: -1,
+        text: "ﺩﺍﻫﻤﺖ ﺍﻟﻤﺨﺰﻥ ﺩﻭﻥ ﺩﻟﻴﻞ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_07",
         is_alt: true,
         choice: 0,
         axis: 3,
@@ -1460,7 +1181,63 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﻭﺍﺟﻬﺖ ﺭﺳﺘﻢ ﻓﻲ ﺍﻟﻤﺨﺰﻥ",
     },
     AxisReasonDef {
-        scene: 7,
+        scene_id: "scene_07",
+        is_alt: true,
+        choice: 1,
+        axis: 0,
+        delta: 1,
+        text: "ﺗﺘﺒﻌﺖ ﺍﻟﺼﻨﺎﺩﻳﻖ ﺑﻬﺪﻭﺀ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_07",
+        is_alt: true,
+        choice: 1,
+        axis: 1,
+        delta: 2,
+        text: "ﺗﺘﺒﻌﺖ ﺍﻟﺼﻨﺎﺩﻳﻖ ﻟﻜﺸﻒ ﺍﻟﺤﻘﻴﻘﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_07",
+        is_alt: true,
+        choice: 1,
+        axis: 2,
+        delta: 1,
+        text: "ﺍﻟﺘﺰﻣﺖ ﺑﺘﺘﺒﻊ ﺍﻟﺼﻨﺎﺩﻳﻖ ﺩﻭﻥ ﺍﻗﺘﺤﺎﻡ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_07",
+        is_alt: true,
+        choice: 2,
+        axis: 0,
+        delta: 2,
+        text: "ﻭﺛﻘﺖ ﺍﻟﻮﺍﻗﻌﺔ ﺑﺸﺎﻫﺪﻳﻦ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_07",
+        is_alt: true,
+        choice: 2,
+        axis: 1,
+        delta: 1,
+        text: "ﻭﺛﻘﺖ ﺍﻟﻮﺍﻗﻌﺔ ﻭﺍﻧﺘﻈﺮﺕ ﺍﻟﺪﻟﻴﻞ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_07",
+        is_alt: true,
+        choice: 2,
+        axis: 2,
+        delta: 1,
+        text: "ﺍﻧﺘﻈﺮﺕ ﺍﻟﺪﻟﻴﻞ ﺑﺸﺎﻫﺪﻳﻦ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_08",
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: -1,
+        text: "ﺍﻛﺘﻔﻴﺖ ﺑﺘﻬﺪﺋﺔ ﺍﻟﺴﺎﺣﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_08",
         is_alt: false,
         choice: 1,
         axis: 3,
@@ -1468,7 +1245,15 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺃﻳﺪﺕ ﻟﺠﻨﺔ ﺍﻹﺩﺍﺭﺓ",
     },
     AxisReasonDef {
-        scene: 7,
+        scene_id: "scene_08",
+        is_alt: false,
+        choice: 2,
+        axis: 0,
+        delta: 2,
+        text: "ﺍﻗﺘﺮﺣﺖ ﻣﺠﻠﺴﺎ ﻣﺸﺘﺮﻛﺎ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_08",
         is_alt: false,
         choice: 2,
         axis: 3,
@@ -1476,7 +1261,63 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺍﻗﺘﺮﺣﺖ ﻣﺠﻠﺴﺎ ﻣﺸﺘﺮﻛﺎ ﻣﻊ ﺍﻟﻌﻤﺎﻝ",
     },
     AxisReasonDef {
-        scene: 9,
+        scene_id: "scene_09",
+        is_alt: false,
+        choice: 0,
+        axis: 0,
+        delta: -3,
+        text: "ﻗﺒﻠﺖ ﺻﻔﻘﺔ ﺍﻟﻘﺎﻫﺮﺓ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_09",
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: -3,
+        text: "ﻗﺒﻠﺖ ﻋﺮﺽ ﺍﻟﻘﺎﻫﺮﺓ ﻟﻤﻐﺎﺩﺭﺓ ﺍﻟﻤﺤﻄﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_09",
+        is_alt: false,
+        choice: 1,
+        axis: 0,
+        delta: 3,
+        text: "ﺭﻓﻀﺖ ﺻﻔﻘﺔ ﺍﻟﻘﺎﻫﺮﺓ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_09",
+        is_alt: false,
+        choice: 1,
+        axis: 1,
+        delta: 2,
+        text: "ﺗﺮﻛﺖ ﻋﺮﺽ ﺍﻟﻘﺎﻫﺮﺓ ﻭﺃﻛﻤﻠﺖ ﺍﻟﺘﻘﺮﻳﺮ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_09",
+        is_alt: false,
+        choice: 2,
+        axis: 0,
+        delta: -2,
+        text: "ﻟﻮﺣﺖ ﺑﺪﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ ﻟﻠﻀﻐﻂ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_09",
+        is_alt: false,
+        choice: 2,
+        axis: 2,
+        delta: -1,
+        text: "ﻫﺪﺩﺕ ﺑﺪﻓﺘﺮ ﺍﻟﻤﺨﺰﻥ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_10",
+        is_alt: false,
+        choice: 0,
+        axis: 0,
+        delta: 1,
+        text: "ﺷﻜﻠﺖ ﻣﺠﻠﺴﺎ ﻳﻀﻢ ﺍﻟﻌﻤﺎﻝ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_10",
         is_alt: false,
         choice: 0,
         axis: 3,
@@ -1484,15 +1325,39 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺿﻤﻤﺖ ﺳﺎﻟﻢ ﻭﺁﻣﻨﺔ ﻟﻤﺠﻠﺲ ﺍﻹﺩﺍﺭﺓ",
     },
     AxisReasonDef {
-        scene: 10,
+        scene_id: "scene_10",
+        is_alt: false,
+        choice: 3,
+        axis: 0,
+        delta: -2,
+        text: "ﺃﺑﻘﻴﺖ ﺭﺳﺘﻢ ﻓﻲ ﻣﻮﻗﻌﻪ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_11",
+        is_alt: false,
+        choice: 0,
+        axis: 0,
+        delta: 2,
+        text: "ﻃﺎﻟﺒﺖ ﺑﻤﺴﺎﻭﺍﺓ ﺍﻟﺤﺼﺺ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_11",
         is_alt: false,
         choice: 0,
         axis: 3,
-        delta: 3,
+        delta: 2,
         text: "ﺭﻓﻀﺖ ﻣﻀﺎﻋﻔﺔ ﺍﻟﺤﺼﺺ ﻭﻃﺎﻟﺒﺖ ﺑﺎﻟﻤﺴﺎﻭﺍﺓ",
     },
     AxisReasonDef {
-        scene: 10,
+        scene_id: "scene_11",
+        is_alt: false,
+        choice: 1,
+        axis: 1,
+        delta: -2,
+        text: "ﺗﺠﻨﺒﺖ ﺍﻟﺘﺪﺧﻞ ﻓﻲ ﻗﺴﻤﺔ ﺍﻟﺤﺼﺺ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_11",
         is_alt: false,
         choice: 1,
         axis: 3,
@@ -1500,15 +1365,39 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺍﻛﺘﻔﻴﺖ ﺑﺎﻟﺠﺮﺩ ﺩﻭﻥ ﻧﺼﺮﺓ ﺍﻟﻌﻤﺎﻝ",
     },
     AxisReasonDef {
-        scene: 10,
+        scene_id: "scene_11",
+        is_alt: false,
+        choice: 2,
+        axis: 0,
+        delta: -1,
+        text: "ﺃﻭﻗﻊ ﺍﻟﻼﺋﺤﺔ ﻻﺳﺘﻘﺮﺍﺭ ﺍﻟﻤﺤﻄﺔ ﺍﻵﻥ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_11",
+        is_alt: false,
+        choice: 2,
+        axis: 1,
+        delta: -2,
+        text: "ﻭﻗﻌﺖ ﺍﻟﻼﺋﺤﺔ ﻃﻠﺒﺎ ﻟﻼﺳﺘﻘﺮﺍﺭ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_11",
         is_alt: false,
         choice: 2,
         axis: 3,
-        delta: -3,
+        delta: -2,
         text: "ﻭﻗﻌﺖ ﻻﺋﺤﺔ ﺍﻟﺤﺼﺺ ﻟﻠﻨﻈﺎﻡ",
     },
     AxisReasonDef {
-        scene: 11,
+        scene_id: "scene_12",
+        is_alt: false,
+        choice: 0,
+        axis: 2,
+        delta: -3,
+        text: "ﻃﻠﺒﺖ ﻣﻦ ﻃﺎﺭﻕ ﺍﻟﺘﺮﻭﻱ ﺍﻟﺤﺬﺭ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_12",
         is_alt: false,
         choice: 0,
         axis: 3,
@@ -1516,7 +1405,47 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﻃﻠﺒﺖ ﻣﻦ ﻃﺎﺭﻕ ﺍﻟﺼﻤﺖ ﻭﺍﻟﺤﺬﺭ ﺑﺪﻝ ﺍﻟﻤﻮﺍﺟﻬﺔ",
     },
     AxisReasonDef {
-        scene: 12,
+        scene_id: "scene_12",
+        is_alt: false,
+        choice: 1,
+        axis: 0,
+        delta: -2,
+        text: "ﺃﻭﻗﻔﺖ ﻃﺎﺭﻕ ﻋﻦ ﺍﻟﻤﻜﺘﺐ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_12",
+        is_alt: false,
+        choice: 2,
+        axis: 0,
+        delta: 2,
+        text: "ﺗﺤﻤﻠﺖ ﺍﻟﻤﺴﺆﻭﻟﻴﺔ ﻣﻊ ﻃﺎﺭﻕ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_12",
+        is_alt: false,
+        choice: 2,
+        axis: 1,
+        delta: 3,
+        text: "ﻭﻗﻔﺖ ﻣﻊ ﻃﺎﺭﻕ ﻭﺗﺤﻤﻠﺖ ﺍﻟﻤﺴﺆﻭﻟﻴﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_13",
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: -1,
+        text: "ﺃﺗﻠﻔﺖ ﺭﺳﺎﻟﺔ ﺁﻣﻨﺔ ﺳﺮﻳﻌﺎ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_13",
+        is_alt: false,
+        choice: 1,
+        axis: 2,
+        delta: -4,
+        text: "ﻗﺮﺃﺕ ﺭﺳﺎﻟﺔ ﺁﻣﻨﺔ ﺍﻟﺨﺎﺻﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_13",
         is_alt: false,
         choice: 1,
         axis: 3,
@@ -1524,7 +1453,15 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﻟﻮﺣﺖ ﺑﺮﺳﺎﻟﺔ ﺁﻣﻨﺔ ﻹﺳﻜﺎﺗﻬﺎ",
     },
     AxisReasonDef {
-        scene: 12,
+        scene_id: "scene_13",
+        is_alt: false,
+        choice: 2,
+        axis: 2,
+        delta: 3,
+        text: "ﺃﻋﺪﺕ ﺭﺳﺎﻟﺔ ﺁﻣﻨﺔ ﻣﻐﻠﻘﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_13",
         is_alt: false,
         choice: 2,
         axis: 3,
@@ -1532,7 +1469,31 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺃﻋﺪﺕ ﺭﺳﺎﻟﺔ ﺁﻣﻨﺔ ﻣﻐﻠﻘﺔ",
     },
     AxisReasonDef {
-        scene: 12,
+        scene_id: "scene_13",
+        is_alt: true,
+        choice: 0,
+        axis: 0,
+        delta: 1,
+        text: "ﻗﺪﻣﺖ ﺍﻟﺪﻭﺍﺀ ﻟﻸﻃﻔﺎﻝ ﻭﻛﺒﺎﺭ ﺍﻟﺴﻦ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_13",
+        is_alt: true,
+        choice: 0,
+        axis: 1,
+        delta: 1,
+        text: "ﻗﺪﻣﺖ ﺍﻷﻃﻔﺎﻝ ﻭﻛﺒﺎﺭ ﺍﻟﺴﻦ ﺑﺎﻟﺪﻭﺍﺀ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_13",
+        is_alt: true,
+        choice: 0,
+        axis: 2,
+        delta: 2,
+        text: "ﻭﺯﻋﺖ ﺍﻟﺪﻭﺍﺀ ﻭﻓﻖ ﺍﻷﻭﻟﻮﻳﺔ ﺍﻹﻧﺴﺎﻧﻴﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_13",
         is_alt: true,
         choice: 0,
         axis: 3,
@@ -1540,7 +1501,23 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺃﻋﻄﻴﺖ ﺍﻟﺪﻭﺍﺀ ﻟﻸﻃﻔﺎﻝ ﻭﻛﺒﺎﺭ ﺍﻟﺴﻦ",
     },
     AxisReasonDef {
-        scene: 12,
+        scene_id: "scene_13",
+        is_alt: true,
+        choice: 1,
+        axis: 0,
+        delta: 2,
+        text: "ﻗﺴﻤﺖ ﺍﻟﺪﻭﺍﺀ ﺑﺎﻟﺘﺴﺎﻭﻱ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_13",
+        is_alt: true,
+        choice: 1,
+        axis: 2,
+        delta: 1,
+        text: "ﻗﺴﻤﺖ ﺍﻟﺠﺮﻋﺎﺕ ﺑﺎﻟﺘﺴﺎﻭﻱ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_13",
         is_alt: true,
         choice: 1,
         axis: 3,
@@ -1548,7 +1525,15 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﻗﺴﻤﺖ ﺍﻟﺪﻭﺍﺀ ﺑﺎﻟﺘﺴﺎﻭﻱ",
     },
     AxisReasonDef {
-        scene: 12,
+        scene_id: "scene_13",
+        is_alt: true,
+        choice: 2,
+        axis: 1,
+        delta: 1,
+        text: "ﺃﺧﺼﺺ ﺍﻟﺪﻭﺍﺀ ﻟﻌﻤﺎﻝ ﺍﻟﺘﺸﻐﻴﻞ ﺍﻷﺳﺎﺳﻴﻴﻦ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_13",
         is_alt: true,
         choice: 2,
         axis: 3,
@@ -1556,7 +1541,7 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺣﺮﻣﺖ ﺍﻟﻀﻌﻔﺎﺀ ﻣﻦ ﺍﻟﺪﻭﺍﺀ",
     },
     AxisReasonDef {
-        scene: 13,
+        scene_id: "scene_14",
         is_alt: false,
         choice: 0,
         axis: 3,
@@ -1564,7 +1549,7 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﻭﻗﻌﺖ ﻣﺤﻀﺮ ﺍﻋﺘﻘﺎﻝ ﺳﺎﻟﻢ",
     },
     AxisReasonDef {
-        scene: 13,
+        scene_id: "scene_14",
         is_alt: false,
         choice: 1,
         axis: 3,
@@ -1572,7 +1557,15 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺭﻓﻀﺖ ﻣﺤﻀﺮ ﺳﺎﻟﻢ ﻭﻭﻗﻔﺖ ﻣﻌﻪ",
     },
     AxisReasonDef {
-        scene: 13,
+        scene_id: "scene_14",
+        is_alt: false,
+        choice: 2,
+        axis: 0,
+        delta: -1,
+        text: "ﺃﺑﻌﺪﺕ ﺳﺎﻟﻢ ﻟﺒﻴﺘﻪ ﻟﻠﺘﻬﺪﺋﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_14",
         is_alt: false,
         choice: 2,
         axis: 3,
@@ -1580,7 +1573,31 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺃﺑﻌﺪﺕ ﺳﺎﻟﻢ ﻟﺒﻴﺘﻪ ﻣﺆﻗﺘﺎ",
     },
     AxisReasonDef {
-        scene: 13,
+        scene_id: "scene_14",
+        is_alt: true,
+        choice: 0,
+        axis: 0,
+        delta: 2,
+        text: "ﻓﺘﺤﺖ ﺩﻓﺎﺗﺮ ﺍﻟﻮﻗﻮﺩ ﻟﻠﻌﻤﺎﻝ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_14",
+        is_alt: true,
+        choice: 0,
+        axis: 1,
+        delta: 2,
+        text: "ﺗﺤﺎﻭﺭﺕ ﻣﻊ ﺍﻟﻌﻤﺎﻝ ﺑﺎﻟﺪﻓﺎﺗﺮ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_14",
+        is_alt: true,
+        choice: 0,
+        axis: 2,
+        delta: 1,
+        text: "ﻛﺸﻔﺖ ﺍﻟﺪﻓﺎﺗﺮ ﻓﻲ ﺣﻮﺍﺭ ﻣﻔﺘﻮﺡ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_14",
         is_alt: true,
         choice: 0,
         axis: 3,
@@ -1588,7 +1605,15 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﻓﺘﺤﺖ ﺍﻟﺪﻓﺎﺗﺮ ﻟﻠﻌﻤﺎﻝ ﻭﺗﺤﺎﻭﺭﺕ ﻣﻌﻬﻢ",
     },
     AxisReasonDef {
-        scene: 13,
+        scene_id: "scene_14",
+        is_alt: true,
+        choice: 1,
+        axis: 0,
+        delta: -1,
+        text: "ﺃﻏﻠﻘﺖ ﺑﺎﺏ ﺍﻟﻮﺭﺷﺔ ﺃﻣﺎﻡ ﺍﻟﻌﻤﺎﻝ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_14",
         is_alt: true,
         choice: 1,
         axis: 3,
@@ -1596,7 +1621,15 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺃﻏﻠﻘﺖ ﺍﻟﻮﺭﺷﺔ ﺿﺪ ﺍﻟﻌﻤﺎﻝ",
     },
     AxisReasonDef {
-        scene: 13,
+        scene_id: "scene_14",
+        is_alt: true,
+        choice: 2,
+        axis: 1,
+        delta: -1,
+        text: "ﺗﺮﻛﺖ ﻏﻴﺮﻙ ﻳﻮﺍﺟﻪ ﺍﻟﻌﻤﺎﻝ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_14",
         is_alt: true,
         choice: 2,
         axis: 3,
@@ -1604,7 +1637,31 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺗﺮﻛﺖ ﺍﻟﻌﻤﺎﻝ ﺑﻼ ﺳﻨﺪ",
     },
     AxisReasonDef {
-        scene: 14,
+        scene_id: "scene_15",
+        is_alt: false,
+        choice: 0,
+        axis: 0,
+        delta: 1,
+        text: "ﻋﺪﺕ ﺇﻟﻰ ﺍﻟﻤﺤﻄﺔ ﻭﻟﻢ ﺗﻬﺮﺏ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_15",
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: 4,
+        text: "ﻋﺪﺕ ﻟﻠﻤﺤﻄﺔ ﻭﺭﻓﻀﺖ ﺍﻟﻘﺎﺭﺏ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_15",
+        is_alt: false,
+        choice: 1,
+        axis: 1,
+        delta: -4,
+        text: "ﺭﻛﺒﺖ ﺍﻟﻘﺎﺭﺏ ﺍﻟﻠﻴﻠﻲ ﻭﻏﺎﺩﺭﺕ ﺍﻟﻤﺤﻄﺔ ﻗﺒﻞ ﺍﻟﻤﻮﺍﺟﻬﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_15",
         is_alt: false,
         choice: 1,
         axis: 3,
@@ -1612,23 +1669,63 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﻏﺎﺩﺭﺕ ﺍﻟﻤﺤﻄﺔ ﺑﺎﻟﻘﺎﺭﺏ ﺍﻟﻠﻴﻠﻲ",
     },
     AxisReasonDef {
-        scene: 15,
+        scene_id: "scene_16",
+        is_alt: false,
+        choice: 0,
+        axis: 0,
+        delta: -2,
+        text: "ﺃﻧﻘﺬﺕ ﺍﻟﺼﻨﺪﻭﻕ ﺍﻟﺤﺪﻳﺪﻱ ﻟﻴﻠﺔ ﺍﻟﺤﺮﻳﻖ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_16",
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: 1,
+        text: "ﺍﺣﺘﻔﻈﺖ ﺑﺄﻭﺭﺍﻕ ﺍﻟﺘﻮﺭﻳﺪ ﺍﻟﻤﺨﺘﻮﻣﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_16",
         is_alt: false,
         choice: 0,
         axis: 3,
         delta: -4,
-        text: "ﺃﻧﻘﺬﺕ ﺍﻷﻭﺭﺍﻕ ﻭﺗﺮﻛﺖ ﻃﺎﺭﻕ ﻭﺍﻟﻤﺮﻳﺾ",
+        text: "ﺗﺮﻛﺖ ﻃﺎﺭﻗﺎ ﻭﺍﻟﻤﺮﻳﺾ ﻓﻲ ﺍﻟﺪﺧﺎﻥ",
     },
     AxisReasonDef {
-        scene: 15,
+        scene_id: "scene_16",
+        is_alt: false,
+        choice: 1,
+        axis: 0,
+        delta: 2,
+        text: "ﺃﻧﻘﺬﺕ ﻃﺎﺭﻗﺎ ﻭﺍﻟﻤﺮﻳﺾ ﻟﻴﻠﺔ ﺍﻟﺤﺮﻳﻖ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_16",
         is_alt: false,
         choice: 1,
         axis: 3,
         delta: 4,
-        text: "ﺃﻧﻘﺬﺕ ﻃﺎﺭﻕ ﻭﺍﻟﻤﺮﻳﺾ ﻟﻴﻠﺔ ﺍﻟﺤﺮﻳﻖ",
+        text: "ﺃﻧﻘﺬﺕ ﻃﺎﺭﻗﺎ ﻭﺍﻟﻤﺮﻳﺾ ﻟﻴﻠﺔ ﺍﻟﺤﺮﻳﻖ",
     },
     AxisReasonDef {
-        scene: 15,
+        scene_id: "scene_16",
+        is_alt: true,
+        choice: 0,
+        axis: 0,
+        delta: 1,
+        text: "ﺭﺣﻤﺖ ﺍﻟﻤﺨﺮﺏ ﻭﻛﺸﻔﺖ ﻣﺤﺮﺿﻪ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_16",
+        is_alt: true,
+        choice: 0,
+        axis: 2,
+        delta: 1,
+        text: "ﺍﺣﺘﺮﻣﺖ ﺣﺪﻭﺩ ﺍﻟﺘﺤﻘﻴﻖ ﺩﻭﻥ ﺍﺑﺘﺰﺍﺯ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_16",
         is_alt: true,
         choice: 0,
         axis: 3,
@@ -1636,7 +1733,23 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺭﺣﻤﺖ ﺍﻟﻤﺨﺮﺏ ﻭﺍﺳﺘﺠﻮﺑﺘﻪ",
     },
     AxisReasonDef {
-        scene: 15,
+        scene_id: "scene_16",
+        is_alt: true,
+        choice: 1,
+        axis: 0,
+        delta: 1,
+        text: "ﺃﺣﺒﺴﻪ ﻋﻠﻨﺎ ﻟﺮﺩﻉ ﺃﻱ ﺗﺨﺮﻳﺐ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_16",
+        is_alt: true,
+        choice: 1,
+        axis: 1,
+        delta: 1,
+        text: "ﺃﺣﺒﺴﻪ ﻋﻠﻨﺎ ﻟﺮﺩﻉ ﺃﻱ ﺗﺨﺮﻳﺐ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_16",
         is_alt: true,
         choice: 1,
         axis: 3,
@@ -1644,7 +1757,31 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺣﺒﺴﺖ ﺍﻟﻤﺨﺮﺏ ﻋﻠﻨﺎ ﻟﻠﺮﺩﻉ",
     },
     AxisReasonDef {
-        scene: 16,
+        scene_id: "scene_16",
+        is_alt: true,
+        choice: 2,
+        axis: 0,
+        delta: -2,
+        text: "ﺍﺣﺘﻔﻈﺖ ﺑﺎﻻﻋﺘﺮﺍﻑ ﻭﺭﻗﺔ ﺿﻐﻂ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_16",
+        is_alt: true,
+        choice: 2,
+        axis: 2,
+        delta: -2,
+        text: "ﺧﺒﺄﺕ ﺍﻻﻋﺘﺮﺍﻑ ﻟﻠﻀﻐﻂ ﻋﻠﻰ ﺭﺳﺘﻢ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_17",
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: 2,
+        text: "ﺭﻓﻀﺖ ﻣﺬﻛﺮﺓ ﻛﻤﺎﻝ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_17",
         is_alt: false,
         choice: 0,
         axis: 3,
@@ -1652,7 +1789,15 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺗﻤﺴﻜﺖ ﺑﺮﻭﺍﻳﺘﻚ ﺿﺪ ﻣﺬﻛﺮﺓ ﻛﻤﺎﻝ",
     },
     AxisReasonDef {
-        scene: 16,
+        scene_id: "scene_17",
+        is_alt: false,
+        choice: 1,
+        axis: 0,
+        delta: -3,
+        text: "ﻭﺍﻓﻘﺖ ﻋﻠﻰ ﺗﻘﺮﻳﺮ ﻛﻤﺎﻝ ﺍﻟﻤﺸﺘﺮﻙ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_17",
         is_alt: false,
         choice: 1,
         axis: 3,
@@ -1660,7 +1805,63 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﻭﺍﻓﻘﺖ ﻋﻠﻰ ﺗﻘﺮﻳﺮ ﻛﻤﺎﻝ ﺍﻟﻤﺸﺘﺮﻙ",
     },
     AxisReasonDef {
-        scene: 18,
+        scene_id: "scene_18",
+        is_alt: false,
+        choice: 0,
+        axis: 0,
+        delta: -2,
+        text: "ﺃﺧﺬﺕ ﻧﺴﺨﺔ ﻣﻨﺼﻮﺭ ﺍﻻﺣﺘﻴﺎﻃﻴﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_18",
+        is_alt: false,
+        choice: 0,
+        axis: 2,
+        delta: -4,
+        text: "ﺃﺧﺬﺕ ﻧﺴﺨﺔ ﻣﻨﺼﻮﺭ ﺍﻻﺣﺘﻴﺎﻃﻴﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_18",
+        is_alt: false,
+        choice: 1,
+        axis: 1,
+        delta: 3,
+        text: "ﺗﺮﻛﺖ ﻧﺴﺨﺔ ﻣﻨﺼﻮﺭ ﺍﻻﺣﺘﻴﺎﻃﻴﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_18",
+        is_alt: false,
+        choice: 1,
+        axis: 2,
+        delta: 3,
+        text: "ﺗﺮﻛﺖ ﻧﺴﺨﺔ ﻣﻨﺼﻮﺭ ﻣﻜﺎﻧﻬﺎ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_19",
+        is_alt: false,
+        choice: 0,
+        axis: 0,
+        delta: 3,
+        text: "ﺷﻬﺪﺕ ﺑﺎﻟﺤﻖ ﺍﻟﻜﺎﻣﻞ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_19",
+        is_alt: false,
+        choice: 0,
+        axis: 1,
+        delta: 2,
+        text: "ﺷﻬﺪﺕ ﺑﺎﻟﺤﻖ ﻭﻗﺪﻣﺖ ﺍﺳﺘﻘﺎﻟﺘﻚ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_19",
+        is_alt: false,
+        choice: 0,
+        axis: 2,
+        delta: 1,
+        text: "ﺷﻬﺪﺕ ﺑﺤﺪﻭﺩ ﺍﻟﺤﻖ ﺍﻟﻮﺍﺿﺢ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_19",
         is_alt: false,
         choice: 0,
         axis: 3,
@@ -1668,7 +1869,23 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺷﻬﺪﺕ ﺑﺎﻟﺤﻖ ﺍﻟﻜﺎﻣﻞ ﻟﻠﻌﻤﺎﻝ",
     },
     AxisReasonDef {
-        scene: 18,
+        scene_id: "scene_19",
+        is_alt: false,
+        choice: 1,
+        axis: 0,
+        delta: -2,
+        text: "ﻗﺪﻣﺖ ﺷﻬﺎﺩﺓ ﻣﻘﺘﻀﺒﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_19",
+        is_alt: false,
+        choice: 1,
+        axis: 1,
+        delta: -1,
+        text: "ﻗﺪﻣﺖ ﺷﻬﺎﺩﺓ ﻣﻘﺘﻀﺒﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_19",
         is_alt: false,
         choice: 1,
         axis: 3,
@@ -1676,7 +1893,15 @@ pub static AXIS_REASONS: [AxisReasonDef; 121] = [
         text: "ﺃﻏﻠﻘﺖ ﺍﻟﻤﻠﻒ ﺑﺸﻬﺎﺩﺓ ﻣﻘﺘﻀﺒﺔ",
     },
     AxisReasonDef {
-        scene: 18,
+        scene_id: "scene_19",
+        is_alt: false,
+        choice: 2,
+        axis: 0,
+        delta: -3,
+        text: "ﺃﺩﻧﺖ ﺍﻟﺠﻤﻴﻊ ﻟﻠﻤﺤﺎﺳﺒﺔ ﺍﻟﻔﻮﺭﻳﺔ",
+    },
+    AxisReasonDef {
+        scene_id: "scene_19",
         is_alt: false,
         choice: 2,
         axis: 3,
@@ -1941,12 +2166,12 @@ pub fn journal_page_label(page: usize, total: usize) -> &'static str {
     }
 }
 
-pub const JOURNAL_COUNT: usize = 74;
+pub const JOURNAL_COUNT: usize = 101;
 pub struct JournalDef {
     pub header: &'static str,
     pub text: &'static str,
 }
-pub static JOURNALS: [JournalDef; 74] = [
+pub static JOURNALS: [JournalDef; 101] = [
     JournalDef {
         header: "ﺲﻔﻨﻟﺍ ﻊﻣ ﺔﻔﻗﻭ : ﺓﺮﻃﺎﺧ",
         text: "ﺻﺮﺕ ﺃﺑﺤﺚ ﻋﻦ ﺍﻻﻧﺘﺼﺎﺭ ﻋﻠﻰ ﺧﺼﻮﻣﻲ ﺃﻛﺜﺮ ﻣﻤﺎ ﺃﺑﺤﺚ ﻋﻦ ﺣﻖ ﺍﻟﻨﺎﺱ ﻫﻨﺎ.",
@@ -1993,7 +2218,7 @@ pub static JOURNALS: [JournalDef; 74] = [
     }, // j_s1_3
     JournalDef {
         header: "ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ : 02 ﻡﻮﻴﻟﺍ",
-        text: "ﺃﺧﻔﻴﺖ ﻭﺭﻗﺔ ﺣﺴﺎﺏ ﺍﻟﻤﺨﺰﻥ ﻓﻲ ﺣﻘﻴﺒﺘﻲ. ﺧﻔﻖ ﻗﻠﺒﻲ ﺑﺸﺪﺓ، ﻭﺃﺣﺴﺴﺖ ﺃﻧﻨﻲ ﺃﻣﺴﻚ ﺑﻮﺭﻗﺔ ﻗﻮﻳﺔ ﺿﺪ ﺭﺳﺘﻢ.",
+        text: "ﺃﺧﻔﻴﺖ ﻭﺭﻗﺔ ﺣﺴﺎﺏ ﺍﻟﻤﺨﺰﻥ ﻓﻲ ﺣﻘﻴﺒﺘﻲ؛ ﻫﻲ ﺩﻟﻴﻞ ﻻ ﻳﺴﺘﻄﻴﻊ ﺭﺳﺘﻢ ﻃﻤﺴﻪ، ﻟﻜﻨﻨﻲ ﺃﺧﺬﺗﻬﺎ ﺧﺎﺭﺝ ﺍﻹﺟﺮﺍﺀ ﻭﺻﺮﺕ ﺃﺧﺎﻑ ﻣﻦ ﻧﻈﺮﺓ ﺍﻟﻨﺎﺱ ﺇﻟﻲ.",
     }, // j_s2_1
     JournalDef {
         header: "ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ : 02 ﻡﻮﻴﻟﺍ",
@@ -2001,31 +2226,31 @@ pub static JOURNALS: [JournalDef; 74] = [
     }, // j_s2_2
     JournalDef {
         header: "ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ : 02 ﻡﻮﻴﻟﺍ",
-        text: "ﺳﺠﻠﺖ ﻧﻘﺺ ﺍﻟﻤﺨﺰﻥ ﺭﺳﻤﻴﺎ ﻭﺃﻋﺪﺕ ﺍﻟﺪﻓﺘﺮ ﺇﻟﻰ ﺍﻟﺨﺰﺍﻧﺔ. ﻛﺎﻥ ﻗﺮﺍﺭﺍ ﺻﻌﺒﺎ، ﻟﻜﻦ ﻳﺪﻱ ﻛﺎﻧﺖ ﺛﺎﺑﺘﺔ.",
+        text: "ﺳﺠﻠﺖ ﻧﻘﺺ ﺍﻟﻤﺨﺰﻥ ﺭﺳﻤﻴﺎ ﻭﺃﻋﺪﺕ ﺍﻟﺪﻓﺘﺮ ﺇﻟﻰ ﺍﻟﺨﺰﺍﻧﺔ؛ ﻟﻜﻨﻨﻲ ﺭﺃﻳﺖ ﺭﺳﺘﻢ ﻳﻐﻠﻖ ﺍﻟﺨﺰﺍﺋﻦ ﻣﺒﻜﺮﺍ ﻭﻳﻜﺘﺐ ﻣﺬﻛﺮﺓ ﻣﻀﺎﺩﺓ ﺿﺪﻱ ﻗﺒﻞ ﺃﻥ ﻳﺠﻒ ﺍﻟﺤﺒﺮ.",
     }, // j_s2_3
     JournalDef {
         header: "ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ : 03 ﻡﻮﻴﻟﺍ",
-        text: "ﻗﺮﺃﺕ ﺍﻟﺮﺳﺎﻟﺘﻴﻦ ﻣﻊ ﻣﻨﺼﻮﺭ. ﻛﺎﻥ ﻃﺎﺭﻕ ﻳﻘﻒ ﺑﻌﻴﺪﺍ ﺑﺎﻟﻤﺼﺒﺎﺡ، ﻭﺷﻌﺮﺕ ﺑﻨﻈﺮﺗﻪ ﺗﻼﺣﻖ ﻳﺪﻱ.",
+        text: "ﻗﺮﺃﺕ ﺍﻟﺮﺳﺎﻟﺘﻴﻦ ﻣﻊ ﻣﻨﺼﻮﺭ ﻭﻋﺮﻓﺖ ﻣﺨﺒﺄ ﺍﻟﺪﻭﺍﺀ ﻭﺍﻟﺪﻗﻴﻖ؛ ﻟﻜﻦ ﻃﺎﺭﻕ ﺭﺁﻧﻲ ﻭﺻﺎﺭ ﻳﺴﺠﻞ ﻣﺎ ﻳﺮﺍﻩ ﻋﻦ ﺍﻟﻨﺎﺱ.",
     }, // j_s3_1
     JournalDef {
         header: "ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ : 03 ﻡﻮﻴﻟﺍ",
-        text: "ﻗﺮﺃﺕ ﺭﺳﺎﻟﺔ ﺍﻟﺘﺎﺟﺮ ﻓﻘﻂ ﻭﺃﻋﺪﺕ ﺍﻷﺧﺮﻯ ﻣﻐﻠﻘﺔ. ﻓﺘﺤﺖ ﺑﺎﺑﺎ ﺻﻐﻴﺮﺍ ﻟﻠﻔﻀﻮﻝ ﻭﻻ ﺃﻋﺮﻑ ﺇﻥ ﻛﻨﺖ ﻗﺪ ﺃﻏﻠﻘﺘﻪ.",
+        text: "ﻗﺮﺃﺕ ﺭﺳﺎﻟﺔ ﺍﻟﺘﺎﺟﺮ ﻓﻘﻂ ﻭﺃﻏﻠﻘﺖ ﺍﻷﺧﺮﻯ؛ ﺃﻋﺮﻑ ﺍﻵﻥ ﺃﻳﻦ ﻳﺨﻔﻲ ﺭﺳﺘﻢ ﺍﻟﺼﻨﺎﺩﻳﻖ، ﻟﻜﻦ ﻛﺴﺮﺕ ﺣﺮﻣﺔ ﺍﻟﺮﺳﺎﻟﺔ ﻗﻠﻴﻼ.",
     }, // j_s3_2
     JournalDef {
         header: "ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ : 03 ﻡﻮﻴﻟﺍ",
-        text: "ﺭﻓﻀﺖ ﻋﺮﺽ ﻣﻨﺼﻮﺭ ﻭﺃﻋﺪﺕ ﺧﺘﻢ ﺍﻟﺮﺳﺎﻟﺘﻴﻦ ﺃﻣﺎﻡ ﻃﺎﺭﻕ. ﺍﺑﺘﺴﻢ ﻣﻨﺼﻮﺭ ﺑﺴﺨﺮﻳﺔ ﻭﻗﺎﻝ ﺇﻥ ﺍﻟﺠﻮﻉ ﺳﻴﻐﻴﺮ ﺭﺃﻳﻲ.",
+        text: "ﺭﻓﻀﺖ ﻋﺮﺽ ﻣﻨﺼﻮﺭ ﻭﺃﻋﺪﺕ ﺧﺘﻢ ﺍﻟﻤﻈﺮﻭﻓﻴﻦ ﺃﻣﺎﻡ ﻃﺎﺭﻕ؛ ﺣﻔﻈﺖ ﺣﺮﻣﺔ ﺍﻟﻨﺎﺱ، ﻟﻜﻨﻨﻲ ﺧﺮﺟﺖ ﺑﻼ ﺩﻟﻴﻞ ﻋﻦ ﻣﺨﺒﺄ ﺍﻟﺪﻭﺍﺀ ﻭﺍﻟﺪﻗﻴﻖ.",
     }, // j_s3_3
     JournalDef {
         header: "ﺔﻄﺤﻤﻟﺍ ﺓﺩﺎﻴﻋ : 04 ﻡﻮﻴﻟﺍ",
-        text: "ﻛﺴﺮﻧﺎ ﻗﻔﻞ ﺧﺰﺍﻧﺔ ﺍﻟﻌﻬﺪﺓ ﻋﻠﻨﺎ ﻭﺃﺣﻀﺮﻧﺎ ﺍﻟﺪﻭﺍﺀ ﻟﻠﻄﻔﻞ. ﻧﺎﻡ ﺍﻟﺼﻐﻴﺮ ﺃﺧﻴﺮﺍ، ﻭﺍﻧﻜﺴﺮﺕ ﻫﻴﺒﺔ ﺭﺳﺘﻢ ﺃﻣﺎﻡ ﺍﻟﺠﻤﻴﻊ.",
+        text: "ﻓﺘﺤﻨﺎ ﺍﻟﺨﺰﺍﻧﺔ ﻣﻊ ﻛﻤﺎﻝ ﻭﺃﻧﻘﺬﻧﺎ ﺍﻟﻄﻔﻞ ﻓﻲ ﺩﻗﺎﺋﻖ؛ ﻟﻜﻦ ﺭﺳﺘﻢ ﺣﺮﺭ ﻣﺤﻀﺮﺍ ﺑﺘﻬﻤﺔ ﻛﺴﺮ ﻋﻬﺪﺓ ﺣﻜﻮﻣﻴﺔ ﻳﻬﺪﺩ ﻣﻠﻔﻲ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ.",
     }, // j_s4_1
     JournalDef {
         header: "ﺔﻄﺤﻤﻟﺍ ﺓﺩﺎﻴﻋ : 04 ﻡﻮﻴﻟﺍ",
-        text: "ﺃﺣﻀﺮ ﻣﻨﺼﻮﺭ ﺻﻨﺪﻭﻕ ﺍﻟﺪﻭﺍﺀ ﻣﻘﺎﺑﻞ ﺗﺄﺟﻴﻞ ﺍﻟﺠﺮﺩ ﺃﺳﺒﻮﻋﺎ. ﺃﻧﻘﺬﻧﺎ ﺍﻟﻄﻔﻞ، ﻟﻜﻨﻨﻲ ﺻﺮﺕ ﻣﺪﻳﻨﺎ ﻟﻪ.",
+        text: "ﺃﺣﻀﺮ ﻣﻨﺼﻮﺭ ﺍﻟﺪﻭﺍﺀ ﻓﻲ ﺻﻤﺖ ﻣﻘﺎﺑﻞ ﺗﺄﺟﻴﻞ ﺍﻟﺠﺮﺩ ﺃﺳﺒﻮﻋﺎ؛ ﻧﺠﺎ ﺍﻟﻄﻔﻞ ﺑﻼ ﺿﺠﺔ، ﻟﻜﻨﻨﻲ ﺻﺮﺕ ﻣﺪﻳﻨﺎ ﻟﻪ ﻭﺷﺮﻳﻜﺎ ﻓﻲ ﺍﻟﺴﻜﻮﺕ ﻋﻠﻰ ﺍﻟﺪﻗﻴﻖ.",
     }, // j_s4_2
     JournalDef {
         header: "ﺔﻄﺤﻤﻟﺍ ﺓﺩﺎﻴﻋ : 04 ﻡﻮﻴﻟﺍ",
-        text: "ﻭﺍﺟﻬﺖ ﺭﺳﺘﻢ ﺑﻤﺤﻀﺮ ﺭﺳﻤﻲ ﻓﺎﺭﺗﺒﻚ ﻭﻭﻗﻊ ﺍﻹﻓﺮﺍﺝ ﻋﻦ ﺍﻟﺪﻭﺍﺀ. ﻟﻢ ﺃﺭﻓﻊ ﺻﻮﺗﻲ، ﻭﻟﻢ ﺃﺗﺮﺍﺟﻊ ﺃﻳﻀﺎ.",
+        text: "ﺣﻤﻠﺖ ﺍﻟﻤﺤﻀﺮ ﺍﻟﺮﺳﻤﻲ ﺇﻟﻰ ﺭﺳﺘﻢ ﻓﺎﺑﺘﺴﻢ ﻭﻣﺎﻃﻞ ﺣﺘﻰ ﺍﻟﻔﺠﺮ؛ ﻧﺠﺎ ﺍﻟﻄﻔﻞ ﺑﺎﻟﻜﺎﺩ ﺑﻌﺪ ﻟﻴﻠﺔ ﻣﺮﻋﺒﺔ، ﻭﺷﻌﺮﺕ ﺃﻥ ﺗﻤﺴﻜﻲ ﺑﺎﻹﺟﺮﺍﺀ ﻛﻠﻒ ﻃﻔﻼ ﺑﺮﻳﺌﺎ.",
     }, // j_s4_3
     JournalDef {
         header: "ﻦﺴﺣ ﺦﻴﺸﻟﺍ ﺔﻓﺮﻏ : 05 ﻡﻮﻴﻟﺍ",
@@ -2041,11 +2266,11 @@ pub static JOURNALS: [JournalDef; 74] = [
     }, // j_s5_3
     JournalDef {
         header: "ﺔﻧﻭﺆﻤﻟﺍ ﻥﺰﺨﻣ : 06 ﻡﻮﻴﻟﺍ",
-        text: "ﺃﺣﻠﺖ ﻓﺮﺝ ﺇﻟﻰ ﺍﻟﺘﺤﻘﻴﻖ ﺃﻣﺎﻡ ﺍﻟﺠﻤﻴﻊ. ﺑﻜﻰ ﺍﻟﺮﺟﻞ ﺑﻴﻨﻤﺎ ﻛﺎﻥ ﻛﻤﺎﻝ ﻳﺨﻄﺐ ﻋﻦ ﺍﻟﻨﻈﺎﻡ، ﻭﻟﻢ ﺃﻧﺲ ﻭﺟﻬﻪ.",
+        text: "ﺃﺣﻠﺖ ﻓﺮﺝ ﺇﻟﻰ ﺍﻟﺘﺤﻘﻴﻖ ﻭﺃﺑﻠﻐﺖ ﻛﻤﺎﻝ؛ ﺃﺭﺩﺕ ﻣﻨﻊ ﺍﻧﻔﻼﺕ ﺍﻟﻤﺨﺰﻥ ﻭﺳﻘﻮﻁ ﺍﻟﻌﺪﺍﻟﺔ ﺑﻴﻦ ﺍﻟﺠﺎﺋﻌﻴﻦ، ﻟﻜﻦ ﻭﺟﻪ ﻓﺮﺝ ﺍﻟﻤﺬﻋﻮﺭ ﺑﻘﻲ ﺃﻣﺎﻣﻲ.",
     }, // j_s6_1
     JournalDef {
         header: "ﺔﻧﻭﺆﻤﻟﺍ ﻥﺰﺨﻣ : 06 ﻡﻮﻴﻟﺍ",
-        text: "ﺳﺘﺮﺕ ﻋﻠﻰ ﻓﺮﺝ ﻭﻗﺎﺳﻤﺘﻪ ﺣﺼﺘﻲ ﻣﻦ ﺍﻟﺪﻗﻴﻖ. ﻧﻈﺮ ﺇﻟﻲ ﺑﺪﻫﺸﺔ ﻛﺄﻧﻪ ﻟﻢ ﻳﻌﺘﺪ ﺍﻟﺮﺣﻤﺔ ﻓﻲ ﻫﺬﺍ ﺍﻟﻤﻜﺎﻥ.",
+        text: "ﺃﻋﺪﺕ ﺍﻟﺠﻮﺍﻝ ﻭﻗﺎﺳﻤﺖ ﻓﺮﺝ ﻣﺆﻭﻧﺘﻲ؛ ﺍﻧﺘﺸﺮ ﺧﺒﺮ ﺗﻌﺎﻃﻔﻲ ﺑﻴﻦ ﺍﻟﺒﻴﻮﺕ ﺍﻟﺠﺎﺋﻌﺔ ﻓﺼﺎﺭ ﺍﻟﻨﺎﺱ ﻳﻄﺮﻗﻮﻥ ﺑﺎﺑﻲ ﺳﺮﺍ، ﻭﻟﻢ ﻳﻌﺪ ﻣﺎ ﻳﻜﻔﻲ ﺃﺣﺪﺍ.",
     }, // j_s6_2
     JournalDef {
         header: "ﺔﻧﻭﺆﻤﻟﺍ ﻥﺰﺨﻣ : 06 ﻡﻮﻴﻟﺍ",
@@ -2105,7 +2330,7 @@ pub static JOURNALS: [JournalDef; 74] = [
     }, // j_s10_4
     JournalDef {
         header: "ﺓﺭﺍﺩﻹﺍ ﺐﺘﻜﻣ : 13 ﻡﻮﻴﻟﺍ",
-        text: "ﻭﻗﻌﺖ ﻻﺋﺤﺔ ﺍﻟﺤﺼﺺ ﺍﻟﺠﺪﻳﺪﺓ ﺍﻟﺘﻲ ﺗﻤﻨﺢ ﺍﻹﺩﺍﺭﺓ ﺿﻌﻒ ﻧﺼﻴﺐ ﺍﻟﻌﻤﺎﻝ، ﻭﺃﻗﻨﻌﺖ ﻧﻔﺴﻲ ﺃﻥ ﺫﻟﻚ ﻟﺤﻔﻆ ﺍﻟﻬﺪﻭﺀ.",
+        text: "ﻭﻗﻌﺖ ﺣﺼﺔ ﺍﻟﺤﺮﺍﺱ ﺍﻟﻤﻀﺎﻋﻔﺔ ﻣﺆﻗﺘﺎ ﺑﺤﺠﺔ ﺣﻤﺎﻳﺔ ﺍﻟﻤﺨﺰﻥ ﻭﺍﺳﺘﻘﺮﺍﺭ ﺍﻟﻤﺤﻄﺔ؛ ﺑﺪﺍ ﺍﻟﻘﺮﺍﺭ ﻣﻨﻄﻘﻴﺎ، ﻟﻜﻨﻪ ﻓﺘﺢ ﺑﺎﺏ ﺍﻻﻣﺘﻴﺎﺯﺍﺕ ﻭﺍﻟﻔﺴﺎﺩ.",
     }, // j_s11_1
     JournalDef {
         header: "ﺓﺭﺍﺩﻹﺍ ﺐﺘﻜﻣ : 13 ﻡﻮﻴﻟﺍ",
@@ -2133,11 +2358,11 @@ pub static JOURNALS: [JournalDef; 74] = [
     }, // j_s13_1
     JournalDef {
         header: "ﺪﻳﺮﺒﻟﺍ ﺐﺘﻜﻣ : 15 ﻡﻮﻴﻟﺍ",
-        text: "ﺃﻋﺪﺕ ﺍﻟﺮﺳﺎﻟﺔ ﻣﻐﻠﻘﺔ ﺇﻟﻰ ﺁﻣﻨﺔ. ﺷﻜﺮﺗﻨﻲ ﺑﺼﻮﺕ ﺧﺎﻓﺖ ﻭﻫﻲ ﺗﻌﻠﻢ ﺃﻥ ﻫﺬﺍ ﺳﻴﻐﻀﺐ ﺍﻹﺩﺍﺭﺓ.",
+        text: "ﺃﻋﺪﺕ ﺍﻟﺮﺳﺎﻟﺔ ﻣﻐﻠﻘﺔ ﺇﻟﻰ ﺁﻣﻨﺔ؛ ﺣﻔﻈﺖ ﺣﺪﻭﺩﻱ، ﻟﻜﻦ ﺍﻹﺩﺍﺭﺓ ﺑﺪﺃﺕ ﺗﺸﻚ ﻓﻲ ﻭﻻﺋﻲ ﻭﺗﺸﺪﺩ ﺍﻟﺤﺼﺎﺭ ﻋﻠﻰ ﺍﻟﻌﻴﺎﺩﺓ ﻭﻋﻠﻰ ﻣﻠﻔﻲ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ.",
     }, // j_s13_2
     JournalDef {
         header: "ﺪﻳﺮﺒﻟﺍ ﺐﺘﻜﻣ : 15 ﻡﻮﻴﻟﺍ",
-        text: "ﺃﺣﺮﻗﺖ ﺍﻟﺮﺳﺎﻟﺔ ﻓﻲ ﺻﻤﺖ. ﺃﺧﻔﻴﺖ ﺳﺮﺍ ﻻ ﺃﻣﻠﻜﻪ ﻭﺗﺼﺮﻓﺖ ﻛﺄﻧﻨﻲ ﻭﺻﻲ ﻋﻠﻰ ﺍﻟﻨﺎﺱ.",
+        text: "ﺃﺣﺮﻗﺖ ﺍﻟﺮﺳﺎﻟﺔ ﻓﻲ ﺻﻤﺖ؛ ﻇﻨﻨﺖ ﺃﻧﻨﻲ ﺃﺣﻤﻲ ﺁﻣﻨﺔ، ﻟﻜﻨﻨﻲ ﺣﺮﻣﺘﻬﺎ ﺣﻘﻬﺎ ﻓﻲ ﻣﻌﺮﻓﺔ ﻣﺎ ﻳﺨﺺ ﺃﺑﺎﻫﺎ.",
     }, // j_s13_3
     JournalDef {
         header: "ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ : 16 ﻡﻮﻴﻟﺍ",
@@ -2161,11 +2386,11 @@ pub static JOURNALS: [JournalDef; 74] = [
     }, // j_s15_2
     JournalDef {
         header: "ﺓﺩﺎﻴﻌﻟﺍﻭ ﺐﺘﻜﻤﻟﺍ : 19 ﻡﻮﻴﻟﺍ",
-        text: "ﺍﻧﺪﻓﻌﺖ ﺇﻟﻰ ﺍﻟﻌﻴﺎﺩﺓ ﻭﺃﻧﻘﺬﺕ ﺍﻟﻤﺮﻳﺾ ﻭﻃﺎﺭﻕ. ﺍﺣﺘﺮﻕ ﺩﻓﺘﺮ ﺍﻟﺠﺮﺩ ﻭﺗﻘﺎﺭﻳﺮﻱ ﺍﻟﺮﺳﻤﻴﺔ، ﻟﻜﻨﻨﻲ ﺷﻌﺮﺕ ﺑﺤﺮﻳﺔ ﺣﻘﻴﻘﻴﺔ.",
+        text: "ﺍﻧﺪﻓﻌﺖ ﺇﻟﻰ ﺍﻟﻌﻴﺎﺩﺓ ﻓﺄﻧﻘﺬﺕ ﻃﺎﺭﻗﺎ ﻭﺍﻟﻤﺮﻳﺾ؛ ﺍﺣﺘﺮﻗﺖ ﺍﻷﻭﺭﺍﻕ ﺍﻟﺘﻲ ﺗﺤﻤﻲ ﻣﺴﺘﻘﺒﻠﻲ، ﻭﺑﻘﻴﺖ ﺑﻜﻠﻤﺔ ﺃﻣﺎﻡ ﺍﻟﻠﺠﻨﺔ.",
     }, // j_s16_1
     JournalDef {
         header: "ﺓﺩﺎﻴﻌﻟﺍﻭ ﺐﺘﻜﻤﻟﺍ : 19 ﻡﻮﻴﻟﺍ",
-        text: "ﺃﻧﻘﺬﺕ ﻣﻠﻔﺎﺕ ﺍﻟﻤﺨﺰﻥ ﻭﺗﻘﺮﻳﺮﻱ ﺃﻭﻻ. ﺭﺃﻳﺖ ﻧﻈﺮﺓ ﻃﺎﺭﻕ ﻭﺳﻂ ﺍﻟﺪﺧﺎﻥ، ﻭﻟﻢ ﺃﺳﺘﻄﻊ ﺍﻟﻨﻮﻡ ﺑﻌﺪﻫﺎ.",
+        text: "ﺃﻧﻘﺬﺕ ﺍﻟﺼﻨﺪﻭﻕ ﺍﻟﺤﺪﻳﺪﻱ ﺑﻔﻮﺍﺗﻴﺮ ﺍﻟﺘﻮﺭﻳﺪ ﺍﻟﺘﻲ ﺗﺜﺒﺖ ﻧﺰﺍﻫﺔ ﺳﺎﻟﻢ ﻭﺍﻟﻌﻤﺎﻝ ﻭﻧﺰﺍﻫﺘﻲ؛ ﻟﻜﻨﻨﻲ ﺗﺮﻛﺖ ﻃﺎﺭﻗﺎ ﻳﺨﺘﻨﻖ ﻓﻲ ﺍﻟﺪﺧﺎﻥ.",
     }, // j_s16_2
     JournalDef {
         header: "ﺔﻄﺤﻤﻟﺍ ﺔﺣﺎﺳ : 20 ﻡﻮﻴﻟﺍ",
@@ -2233,16 +2458,124 @@ pub static JOURNALS: [JournalDef; 74] = [
     }, // j_s14b_3
     JournalDef {
         header: "ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ : 19 ﻡﻮﻴﻟﺍ",
-        text: "ﺍﺳﺘﺠﻮﺑﻨﺎ ﺍﻟﻔﺎﻋﻞ ﺑﺮﻓﻖ ﺑﻌﺪ ﺗﻮﻗﻴﻔﻪ ﻓﺎﻋﺘﺮﻑ ﺑﻜﻞ ﺷﻲﺀ. ﺑﻘﻴﺖ ﺍﻷﻭﺭﺍﻕ ﺳﻠﻴﻤﺔ ﻭﻟﻢ ﻳﺼﺐ ﺃﺣﺪ ﺑﺄﺫﻯ.",
+        text: "ﺍﺳﺘﺠﻮﺑﻨﺎ ﺍﻟﻤﺨﺮﺏ ﺑﺮﻓﻖ ﻓﺎﻋﺘﺮﻑ ﺑﻜﻞ ﺷﻲﺀ؛ ﻟﻜﻨﻪ ﻓﻲ ﺍﻟﺼﺒﺎﺡ ﺗﺮﺍﺟﻊ ﻋﻦ ﺷﻬﺎﺩﺗﻪ ﺧﻮﻓﺎ ﻣﻦ ﺭﺟﺎﻝ ﺭﺳﺘﻢ، ﻓﻀﻌﻔﺖ ﺣﺠﺘﻨﺎ ﺃﻣﺎﻡ ﺍﻟﻠﺠﻨﺔ.",
     }, // j_s16b_1
     JournalDef {
         header: "ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ : 19 ﻡﻮﻴﻟﺍ",
-        text: "ﺃﻭﻗﻔﻨﺎﻩ ﻋﻠﻨﺎ ﺃﻣﺎﻡ ﺍﻟﻌﻤﺎﻝ ﻟﺮﺩﻉ ﺃﻱ ﺗﺨﺮﻳﺐ ﺁﺧﺮ. ﺃﺣﻜﻤﻨﺎ ﺍﻷﻣﻦ، ﻟﻜﻦ ﺍﻟﺨﻮﻑ ﺣﻞ ﻣﺤﻞ ﺍﻟﺜﻘﺔ.",
+        text: "ﺃﻭﻗﻔﻨﺎﻩ ﻋﻠﻨﺎ ﺃﻣﺎﻡ ﺍﻟﻌﻤﺎﻝ ﻟﺮﺩﻉ ﺃﻱ ﺗﺨﺮﻳﺐ؛ ﺿﻤﻨﺎ ﺑﻘﺎﺀ ﺍﻟﺸﺎﻫﺪ ﻭﺍﻟﺪﻟﻴﻞ، ﻟﻜﻦ ﺍﻟﺨﻮﻑ ﺯﺭﻉ ﺟﺬﻭﺭﻩ ﻓﻲ ﺍﻟﻤﺤﻄﺔ.",
     }, // j_s16b_2
     JournalDef {
         header: "ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ : 19 ﻡﻮﻴﻟﺍ",
         text: "ﺍﺣﺘﻔﻈﻨﺎ ﺑﺎﻋﺘﺮﺍﻓﻪ ﻛﻮﺭﻗﺔ ﺿﻐﻂ ﻋﻠﻰ ﺭﺳﺘﻢ. ﺃﺣﺒﻄﻨﺎ ﺍﻟﺤﺮﻳﻖ، ﻟﻜﻨﻨﻲ ﻋﺪﺕ ﻷﺳﻠﻮﺏ ﺍﻟﺼﻔﻘﺎﺕ.",
     }, // j_s16b_3
+    JournalDef {
+        header: "ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﻰﻟﺇ ﺓﺮﻫﺎﻘﻟﺍ ﺭﺎﻄﻗ : 00 ﻡﻮﻴﻟﺍ",
+        text: "ﺃﻧﺎ ﻳﻮﺳﻒ ﺍﻟﻤﻨﻴﺎﻭﻱ، ﺗﺴﻌﺔ ﻭﻋﺸﺮﻭﻥ ﻋﺎﻣﺎ. ﻓﻲ ﺟﻴﺒﻲ ﻣﻠﻒ ﺗﻈﻠﻤﻲ ﻭﻣﻈﺮﻭﻑ ﺃﻣﻲ؛ ﻋﺪﺕ ﻧﻔﺴﻲ ﺃﻥ ﺃﻋﻮﺩ ﺑﺘﻘﺮﻳﺮ ﻳﺤﻔﻆ ﺑﻴﺘﻨﺎ.",
+    }, // j_s0_family
+    JournalDef {
+        header: "ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﻰﻟﺇ ﺓﺮﻫﺎﻘﻟﺍ ﺭﺎﻄﻗ : 00 ﻡﻮﻴﻟﺍ",
+        text: "ﺃﻧﺎ ﻳﻮﺳﻒ ﺍﻟﻤﻨﻴﺎﻭﻱ، ﺗﺴﻌﺔ ﻭﻋﺸﺮﻭﻥ ﻋﺎﻣﺎ. ﻧﻘﻠﺖ ﺗﺄﺩﻳﺒﻴﺎ ﺑﻌﺪ ﺗﻠﻔﻴﻖ ﻣﺨﺎﻟﻔﺔ ﻣﺎﻟﻴﺔ ﺿﺪﻱ؛ ﻟﻦ ﺃﺳﻤﺢ ﻷﺣﺪ ﺃﻥ ﻳﻜﺴﺮﻧﻲ ﺛﺎﻧﻴﺔ.",
+    }, // j_s0_honor
+    JournalDef {
+        header: "ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﻰﻟﺇ ﺓﺮﻫﺎﻘﻟﺍ ﺭﺎﻄﻗ : 00 ﻡﻮﻴﻟﺍ",
+        text: "ﺃﻧﺎ ﻳﻮﺳﻒ ﺍﻟﻤﻨﻴﺎﻭﻱ، ﺗﺴﻌﺔ ﻭﻋﺸﺮﻭﻥ ﻋﺎﻣﺎ. ﺗﺮﻛﺖ ﺻﺮﺍﻋﺎﺕ ﺍﻟﻤﻜﺎﺗﺐ ﻭﺟﺌﺖ ﺃﺑﺤﺚ ﻋﻦ ﻋﻤﻞ ﺷﺮﻳﻒ ﻭﻫﺪﻭﺀ ﺻﺎﺩﻕ ﺑﻌﻴﺪﺍ ﻋﻦ ﺍﻟﺼﻔﻘﺎﺕ.",
+    }, // j_s0_peace
+    JournalDef {
+        header: "ﺭﻮﻣﺄﻤﻟﺍ ﺐﺘﻜﻣ : 10 ﻡﻮﻴﻟﺍ",
+        text: "ﻭﻗﻌﺖ ﻋﺮﺽ ﺭﺳﺘﻢ. ﻋﻮﺩﺓ ﻧﻈﻴﻔﺔ ﺑﺘﺮﻗﻴﺔ ﺗﻌﻨﻲ ﺃﻥ ﺃﻣﻲ ﺳﺘﻨﺎﻡ ﻣﻄﻤﺌﻨﺔ ﻭﺑﺄﻥ ﻣﻌﺎﺷﻨﺎ ﻟﻦ ﻳﻨﻘﻄﻊ؛ ﺃﻗﻨﻌﺖ ﻧﻔﺴﻲ ﺃﻧﻨﻲ ﺳﺄﺻﻠﺢ ﻣﺎ ﺃﺳﺘﻄﻴﻊ ﻣﻦ ﻫﻨﺎﻙ.",
+    }, // j_s9_1_family
+    JournalDef {
+        header: "ﺭﻮﻣﺄﻤﻟﺍ ﺐﺘﻜﻣ : 10 ﻡﻮﻴﻟﺍ",
+        text: "ﻗﺒﻠﺖ ﺍﻟﻌﺮﺽ ﻷﻥ ﺍﻟﻌﻮﺩﺓ ﺑﺎﻟﺘﺮﻗﻴﺔ ﺗﺸﺒﻪ ﺍﻧﺘﻘﺎﻣﺎ ﺃﻧﻴﻘﺎ ﻣﻤﻦ ﻛﺴﺮﻭﻧﻲ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ؛ ﻟﻜﻨﻨﻲ ﺃﺷﻌﺮ ﺃﻥ ﺭﺳﺘﻢ ﻳﻌﺮﻑ ﺑﺎﻟﻀﺒﻂ ﻣﻦ ﺃﻳﻦ ﻳﺸﺘﺮﻱ ﺻﻤﺘﻲ.",
+    }, // j_s9_1_honor
+    JournalDef {
+        header: "ﺭﻮﻣﺄﻤﻟﺍ ﺐﺘﻜﻣ : 10 ﻡﻮﻴﻟﺍ",
+        text: "ﻗﺒﻠﺖ ﺍﻟﻌﺮﺽ ﻻ ﻃﻤﻌﺎ ﻓﻲ ﻣﻨﺼﺐ، ﺑﻞ ﻷﺧﺮﺝ ﻣﻦ ﻫﺬﺍ ﺍﻟﻀﺠﻴﺞ؛ ﺃﺧﺸﻰ ﺃﻧﻨﻲ ﺃﺷﺘﺮﻱ ﻫﺪﻭﺀﺍ ﺑﺜﻤﻦ ﺳﺄﺩﻓﻌﻪ ﻓﻲ ﺿﻤﻴﺮﻱ.",
+    }, // j_s9_1_peace
+    JournalDef {
+        header: "ﺭﻮﻣﺄﻤﻟﺍ ﺐﺘﻜﻣ : 10 ﻡﻮﻴﻟﺍ",
+        text: "ﺗﺮﻛﺖ ﺍﻟﻮﺭﻗﺔ ﻋﻠﻰ ﻣﻜﺘﺒﻪ ﺭﻏﻢ ﺍﻟﺨﻮﻑ ﻋﻠﻰ ﺑﻴﺘﻲ؛ ﺭﺑﻤﺎ ﻳﻜﻮﻥ ﺗﻘﺮﻳﺮ ﻧﻈﻴﻒ ﻭﺍﺣﺪ ﻃﺮﻳﻘﺎ ﻹﻧﻘﺎﺫ ﺃﻫﻠﻲ ﺩﻭﻥ ﺃﻥ ﺃﺑﻴﻊ ﺃﺣﺪﺍ ﻫﻨﺎ.",
+    }, // j_s9_3_family
+    JournalDef {
+        header: "ﺭﻮﻣﺄﻤﻟﺍ ﺐﺘﻜﻣ : 10 ﻡﻮﻴﻟﺍ",
+        text: "ﺭﻓﻀﺖ ﺃﻥ ﺃﺷﺘﺮﻱ ﻛﺮﺍﻣﺘﻲ ﻣﻦ ﻳﺪ ﺭﺳﺘﻢ؛ ﺃﺭﻳﺪ ﺃﻥ ﺃﺳﺘﻌﻴﺪﻫﺎ ﺑﺎﻟﺤﻖ ﻻ ﺑﺘﺮﻗﻴﺔ ﻳﻤﻦ ﺑﻬﺎ ﻋﻠﻲ ﻣﻦ ﻇﻠﻤﻨﻲ.",
+    }, // j_s9_3_honor
+    JournalDef {
+        header: "ﺭﻮﻣﺄﻤﻟﺍ ﺐﺘﻜﻣ : 10 ﻡﻮﻴﻟﺍ",
+        text: "ﺗﺮﻛﺖ ﻭﺭﻗﺔ ﺍﻟﻨﻘﻞ ﻭﺧﺮﺟﺖ ﺑﺨﻄﻮﺍﺕ ﺛﻘﻴﻠﺔ؛ ﺭﺑﻤﺎ ﻳﺒﺪﺃ ﺍﻟﺴﻼﻡ ﺍﻟﺤﻘﻴﻘﻲ ﺑﺨﻄﻮﺓ ﺻﻐﻴﺮﺓ ﻻ ﺗﻠﻮﺙ ﺍﻟﻴﺪ ﻭﻻ ﺗﻮﻗﻊ ﻋﻠﻰ ﺻﻤﺖ ﺍﻵﺧﺮﻳﻦ.",
+    }, // j_s9_3_peace
+    JournalDef {
+        header: "ﺭﻮﻣﺄﻤﻟﺍ ﺐﺘﻜﻣ : 10 ﻡﻮﻴﻟﺍ",
+        text: "ﻟﻮﺣﺖ ﻟﻪ ﺑﻮﺭﻗﺔ ﺍﻟﻤﺨﺰﻥ ﻷﻧﻨﻲ ﻟﻢ ﺃﻋﺪ ﺃﺣﺘﻤﻞ؛ ﻟﻜﻨﻲ ﺧﺮﺟﺖ ﻭﺃﻧﺎ ﺃﺧﺸﻰ ﺃﻥ ﻳﺪﻓﻊ ﺑﻴﺘﻲ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ ﺛﻤﻦ ﻏﻀﺒﻲ ﻫﺬﺍ.",
+    }, // j_s9_2_family
+    JournalDef {
+        header: "ﺭﻮﻣﺄﻤﻟﺍ ﺐﺘﻜﻣ : 10 ﻡﻮﻴﻟﺍ",
+        text: "ﻭﺍﺟﻬﺘﻪ ﺑﻤﺎ ﺃﻋﺮﻑ؛ ﺃﺧﻴﺮﺍ ﻭﺟﺪﺕ ﺳﻼﺣﺎ ﺃﻭﺍﺟﻪ ﺑﻪ ﺍﻟﺮﺟﻞ ﺍﻟﺬﻱ ﻳﻈﻦ ﻧﻔﺴﻪ ﻓﻮﻕ ﺍﻟﺠﻤﻴﻊ، ﻭﻟﻮ ﻛﻠﻔﻨﻲ ﺫﻟﻚ ﻣﻌﺮﻛﺘﻪ ﻛﻠﻬﺎ.",
+    }, // j_s9_2_honor
+    JournalDef {
+        header: "ﺭﻮﻣﺄﻤﻟﺍ ﺐﺘﻜﻣ : 10 ﻡﻮﻴﻟﺍ",
+        text: "ﻓﺎﺟﺄﻧﻲ ﺻﻮﺗﻲ ﺣﻴﻦ ﺍﺭﺗﻔﻊ؛ ﺃﺭﺩﺕ ﺃﻥ ﻳﺴﻜﺖ ﻫﺬﺍ ﺍﻟﻀﺠﻴﺞ، ﻟﻜﻨﻨﻲ ﺧﺮﺟﺖ ﻭﺃﻧﺎ ﺃﻋﺮﻑ ﺃﻧﻨﻲ ﺯﺩﺕ ﺍﻟﻨﺎﺭ ﻭﻗﻮﺩﺍ.",
+    }, // j_s9_2_peace
+    JournalDef {
+        header: "ﺓﺩﺎﻴﻌﻟﺍﻭ ﺐﺘﻜﻤﻟﺍ : 19 ﻡﻮﻴﻟﺍ",
+        text: "ﺃﻧﻘﺬﺕ ﺍﻟﺼﻨﺪﻭﻕ ﺍﻟﺤﺪﻳﺪﻱ ﻭﺍﻟﻔﻮﺍﺗﻴﺮ ﺍﻟﺘﻲ ﺗﺤﻤﻲ ﺑﻴﺘﻲ؛ ﻟﻜﻦ ﺻﺮﺧﺔ ﻃﺎﺭﻕ ﻭﺳﻂ ﺍﻟﺪﺧﺎﻥ ﻟﻦ ﺗﻔﺎﺭﻗﻨﻲ.",
+    }, // j_s16_2_family
+    JournalDef {
+        header: "ﺓﺩﺎﻴﻌﻟﺍﻭ ﺐﺘﻜﻤﻟﺍ : 19 ﻡﻮﻴﻟﺍ",
+        text: "ﺃﻧﻘﺬﺕ ﺍﻟﺪﻟﻴﻞ ﺍﻟﺬﻱ ﻳﺜﺒﺖ ﻧﺰﺍﻫﺔ ﺍﻟﻌﻤﺎﻝ ﻭﻧﺰﺍﻫﺘﻲ؛ ﻟﻜﻨﻨﻲ ﺧﺮﺟﺖ ﻣﻦ ﺍﻟﺪﺧﺎﻥ ﻭﻛﺮﺍﻣﺘﻲ ﺧﺴﺮﺕ ﺷﻴﺌﺎ ﻻ ﻳﺸﺘﺮﻯ.",
+    }, // j_s16_2_honor
+    JournalDef {
+        header: "ﺓﺩﺎﻴﻌﻟﺍﻭ ﺐﺘﻜﻤﻟﺍ : 19 ﻡﻮﻴﻟﺍ",
+        text: "ﺃﻣﺴﻜﺖ ﺑﺎﻟﺼﻨﺪﻭﻕ ﻷﻧﻨﻲ ﻇﻨﻨﺖ ﺃﻥ ﺣﻔﻆ ﺍﻷﻭﺭﺍﻕ ﻳﺤﻔﻆ ﺍﻟﻨﻈﺎﻡ؛ ﻟﻜﻦ ﻫﺪﻭﺀﻱ ﻛﺎﻥ ﺛﻘﻴﻼ ﻛﺄﻧﻨﻲ ﺗﺮﻛﺖ ﺇﻧﺴﺎﻧﺎ ﻳﻤﻮﺕ.",
+    }, // j_s16_2_peace
+    JournalDef {
+        header: "ﺓﺩﺎﻴﻌﻟﺍﻭ ﺐﺘﻜﻤﻟﺍ : 19 ﻡﻮﻴﻟﺍ",
+        text: "ﺍﻧﺪﻓﻌﺖ ﺇﻟﻰ ﺍﻟﻌﻴﺎﺩﺓ ﻓﺄﻧﻘﺬﺕ ﻃﺎﺭﻗﺎ ﻭﺍﻟﻤﺮﻳﺾ؛ ﺍﺣﺘﺮﻗﺖ ﺃﻭﺭﺍﻗﻲ ﺍﻟﺘﻲ ﻛﻨﺖ ﺃﺣﺴﺒﻬﺎ ﺃﻣﺎﻥ ﺑﻴﺘﻲ.",
+    }, // j_s16_1_family
+    JournalDef {
+        header: "ﺓﺩﺎﻴﻌﻟﺍﻭ ﺐﺘﻜﻤﻟﺍ : 19 ﻡﻮﻴﻟﺍ",
+        text: "ﺃﻧﻘﺬﺕ ﺍﻟﺮﻭﺣﻴﻦ ﻗﺒﻞ ﺍﻷﻭﺭﺍﻕ؛ ﺭﺑﻤﺎ ﻳﻈﻦ ﺍﻟﻨﺎﺱ ﺃﻧﻨﻲ ﺧﺴﺮﺕ ﺍﻟﺪﻟﻴﻞ، ﻟﻜﻨﻨﻲ ﺭﺑﺤﺖ ﻣﻮﻗﻔﺎ ﻻ ﺗﻮﻗﻌﻪ ﻟﻲ ﺻﻔﺔ ﻭﻇﻴﻔﻴﺔ ﻭﻻ ﻣﻨﺼﺐ.",
+    }, // j_s16_1_honor
+    JournalDef {
+        header: "ﺓﺩﺎﻴﻌﻟﺍﻭ ﺐﺘﻜﻤﻟﺍ : 19 ﻡﻮﻴﻟﺍ",
+        text: "ﺃﺧﺮﺟﺖ ﻃﺎﺭﻗﺎ ﻭﺍﻟﻤﺮﻳﺾ ﻣﻦ ﺍﻟﺪﺧﺎﻥ ﻓﺸﻌﺮﺕ ﺃﻧﻨﻲ ﺃﻓﻌﻞ ﺷﻴﺌﺎ ﺻﺎﺩﻗﺎ؛ ﺍﺣﺘﺮﻗﺖ ﺍﻷﻭﺭﺍﻕ ﻭﺑﻘﻲ ﻫﺪﻭﺀ ﻓﻲ ﺻﺪﺭﻱ.",
+    }, // j_s16_1_peace
+    JournalDef {
+        header: "ﺔﻄﺤﻤﻟﺍ ﻒﻴﺻﺭ : 21 ﻡﻮﻴﻟﺍ",
+        text: "ﻭﺿﻌﺖ ﺍﺳﺘﻘﺎﻟﺘﻲ ﻭﺍﻟﻤﻠﻒ ﻣﻔﺘﻮﺡ ﻋﻠﻰ ﺃﻣﻲ؛ ﺃﺧﺎﻑ ﺃﻥ ﺁﻛﻞ ﺑﻴﺘﻲ ﺑﻴﺪﻱ، ﻟﻜﻨﻨﻲ ﻟﻢ ﺃﺳﺘﻄﻊ ﺃﻥ ﺃﻋﻄﻲ ﺍﻟﻠﺠﻨﺔ ﺷﻬﺎﺩﺓ ﻧﻈﻴﻔﺔ ﻭﺃﻧﺎ ﺃﺧﻔﻲ ﻋﻨﻬﺎ ﻇﻠﻤﺎ ﻋﺮﻓﺘﻪ.",
+    }, // j_s19_3_family
+    JournalDef {
+        header: "ﺔﻄﺤﻤﻟﺍ ﻒﻴﺻﺭ : 21 ﻡﻮﻴﻟﺍ",
+        text: "ﻗﻠﺖ ﺍﻟﺤﻘﻴﻘﺔ ﻛﺎﻣﻠﺔ ﻭﻟﻮ ﻛﻠﻔﺘﻨﻲ ﻭﻇﻴﻔﺘﻲ؛ ﻟﻴﺴﺖ ﺍﻟﻜﺮﺍﻣﺔ ﺃﻥ ﺗﻌﻮﺩ ﺑﻤﻨﺼﺐ، ﺑﻞ ﺃﻥ ﺗﻘﻒ ﺃﻣﺎﻡ ﻣﻦ ﻇﻠﻤﻮﻙ ﻭﻻ ﺗﻨﺤﻨﻲ.",
+    }, // j_s19_3_honor
+    JournalDef {
+        header: "ﺔﻄﺤﻤﻟﺍ ﻒﻴﺻﺭ : 21 ﻡﻮﻴﻟﺍ",
+        text: "ﺃﻋﻠﻨﺖ ﺍﻟﻮﻗﺎﺋﻊ ﻭﻭﺿﻌﺖ ﺍﺳﺘﻘﺎﻟﺘﻲ؛ ﺃﺧﻴﺮﺍ ﺳﻜﺖ ﺍﻟﻀﺠﻴﺞ ﻓﻲ ﺻﺪﺭﻱ، ﺣﺘﻰ ﻟﻮ ﺑﺪﺃ ﺿﺠﻴﺞ ﺟﺪﻳﺪ ﻓﻲ ﺣﻴﺎﺗﻲ ﻛﻠﻬﺎ.",
+    }, // j_s19_3_peace
+    JournalDef {
+        header: "ﺔﻄﺤﻤﻟﺍ ﻒﻴﺻﺭ : 21 ﻡﻮﻴﻟﺍ",
+        text: "ﺃﻏﻠﻘﺖ ﺍﻟﻤﻠﻒ ﺑﺸﻬﺎﺩﺓ ﻫﺎﺩﺋﺔ؛ ﺃﺑﻘﻴﺖ ﻋﻠﻰ ﻭﻇﻴﻔﺘﻲ ﻭﻣﺎ ﻳﺴﺘﻄﻴﻊ ﺑﻴﺘﻲ ﺃﻥ ﻳﺄﻛﻠﻪ، ﻭﺃﻧﺎ ﺃﻋﺮﻑ ﺃﻥ ﺛﻤﻨﺎ ﻣﺎ ﺩﻓﻊ ﻣﻦ ﻛﺮﺍﻣﺘﻲ.",
+    }, // j_s19_1_family
+    JournalDef {
+        header: "ﺔﻄﺤﻤﻟﺍ ﻒﻴﺻﺭ : 21 ﻡﻮﻴﻟﺍ",
+        text: "ﻗﺪﻣﺖ ﺃﻗﻞ ﻣﻤﺎ ﺃﻋﺮﻑ؛ ﺧﺮﺟﺖ ﻣﻦ ﺍﻟﻘﺎﻋﺔ ﺳﺎﻟﻤﺎ، ﻟﻜﻨﻨﻲ ﺷﻌﺮﺕ ﺃﻥ ﺃﺣﺪﺍ ﻟﻢ ﻳﻜﺴﺮﻧﻲ ﺑﻘﺪﺭ ﻣﺎ ﻛﺴﺮﺕ ﻧﻔﺴﻲ.",
+    }, // j_s19_1_honor
+    JournalDef {
+        header: "ﺔﻄﺤﻤﻟﺍ ﻒﻴﺻﺭ : 21 ﻡﻮﻴﻟﺍ",
+        text: "ﺍﺧﺘﺮﺕ ﺍﻟﺴﻜﻮﺕ ﻛﻤﺎ ﺍﺧﺘﺮﺕ ﺍﻟﻬﺪﻭﺀ؛ ﻟﻜﻦ ﺍﻟﻬﺪﻭﺀ ﺍﻟﺬﻱ ﻳﺸﺘﺮﻯ ﺑﺎﻟﺼﻤﺖ ﻻ ﻳﺪﻭﻡ ﻃﻮﻳﻼ.",
+    }, // j_s19_1_peace
+    JournalDef {
+        header: "ﺔﻄﺤﻤﻟﺍ ﻒﻴﺻﺭ : 21 ﻡﻮﻴﻟﺍ",
+        text: "ﺃﺩﻧﺖ ﺍﻟﺠﻤﻴﻊ ﻛﺄﻧﻨﻲ ﺃﺭﻣﻲ ﺍﻟﻨﺎﺭ ﻋﻠﻰ ﻣﻦ ﻳﻬﺪﺩ ﺑﻴﺘﻲ؛ ﻟﻢ ﺃﻋﺪ ﺃﻓﺮﻕ ﺑﻴﻦ ﻣﻦ ﻇﻠﻤﻨﻲ ﻭﻣﻦ ﻛﺎﻥ ﻳﺴﺘﺠﻴﺮ ﺑﻲ.",
+    }, // j_s19_2_family
+    JournalDef {
+        header: "ﺔﻄﺤﻤﻟﺍ ﻒﻴﺻﺭ : 21 ﻡﻮﻴﻟﺍ",
+        text: "ﺃﻋﻠﻨﺖ ﺍﻟﺤﺮﺏ ﻋﻠﻰ ﺍﻟﻜﻞ؛ ﺃﺭﺩﺕ ﺃﻥ ﺗﻨﻜﺴﺮ ﻛﻞ ﺍﻟﻮﺟﻮﻩ ﺍﻟﺘﻲ ﺭﺃﺗﻨﻲ ﻣﻬﺰﻭﻣﺎ، ﻭﻟﻮ ﺗﺤﻤﻞ ﻣﻌﻬﻢ ﺃﺑﺮﻳﺎﺀ ﻟﻢ ﻳﻤﻠﻜﻮﺍ ﺫﻧﺒﺎ.",
+    }, // j_s19_2_honor
+    JournalDef {
+        header: "ﺔﻄﺤﻤﻟﺍ ﻒﻴﺻﺭ : 21 ﻡﻮﻴﻟﺍ",
+        text: "ﺍﻧﻔﺠﺮﺕ ﻓﻲ ﻭﺟﻪ ﺍﻟﺠﻤﻴﻊ؛ ﻟﻢ ﻳﺒﻖ ﻓﻲ ﺻﺪﺭﻱ ﻣﻜﺎﻥ ﻟﻠﺴﻼﻡ، ﻭﻭﺟﺪﺕ ﻧﻔﺴﻲ ﺃﺻﺮﺥ ﺑﺼﻮﺕ ﻻ ﺃﻋﺮﻓﻪ.",
+    }, // j_s19_2_peace
 ];
 
 pub struct ThresholdDef {
@@ -2320,14 +2653,17 @@ pub struct Effects {
     pub mansour: i8,
     pub ruler: u8,
     pub tariq: u8,
-    pub set_flags: u16,
-    pub clear_flags: u16,
+    pub motive: u8,
+    pub set_flags: u32,
+    pub clear_flags: u32,
 }
 pub struct ChoiceDef {
     pub label: &'static str,
     pub requires_took_deal: bool,
+    pub requires_motive: u8,
     pub effects: Effects,
     pub journal: u8,
+    pub journal_by_motive: [u8; 4],
     pub char_updates: &'static [(u8, u8)],
 }
 pub struct BeatDef {
@@ -2363,7 +2699,159 @@ pub static S01_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "any",
+        text: "ﺧﺮﻳﻒ 1966. ﻓﻲ ﺁﺧﺮ ﻋﺮﺑﺔ ﻣﻦ ﻗﻄﺎﺭ ﻣﺘﺠﻪ ﺇﻟﻰ ﻣﺤﻄﺔ ﻭﺍﺩﻱ ﺍﻟﻤﻠﺢ، ﻳﺠﻠﺲ ﺷﺎﺏ ﺛﻼﺛﻴﻨﻲ ﻭﺣﺪﻩ ﺑﻴﻨﻤﺎ ﺗﺘﺮﺍﻗﺺ ﺃﺿﻮﺍﺀ ﺍﻟﻐﺮﻭﺏ ﻋﻠﻰ ﺯﺟﺎﺝ ﺍﻟﻨﺎﻓﺬﺓ ﺍﻟﻤﻠﺒﺪﺓ ﺑﺎﻟﻐﻴﻮﻡ.",
+    },
+    BeatDef {
+        speaker: "yusuf",
+        portrait: "yusuf",
+        expr: 0,
+        variant: "any",
+        text: "ﺍﺳﻤﻲ ﻳﻮﺳﻒ ﺍﻟﻤﻨﻴﺎﻭﻱ، ﺗﺴﻌﺔ ﻭﻋﺸﺮﻭﻥ ﻋﺎﻣﺎ، ﻣﻮﻇﻒ ﺣﻜﻮﻣﻲ ﻧﻘﻞ ﺗﺄﺩﻳﺒﻴﺎ ﻣﻦ ﺍﻟﻘﺎﻫﺮﺓ ﺑﻌﺪ ﺧﻼﻑ ﻣﻊ ﻣﺪﻳﺮﻱ ﺍﻟﺴﺎﺑﻖ. ﺃﺧﺮﺝ ﻣﻦ ﺟﻴﺒﻲ ﻣﻈﺮﻭﻓﺎ ﺭﻗﻴﻘﺎ ﻭﺃﺗﺄﻣﻞ ﻣﺎ ﻳﺤﻤﻠﻪ ﺇﻟﻲ.",
+    },
+    BeatDef {
+        speaker: "yusuf",
+        portrait: "yusuf",
+        expr: 2,
+        variant: "motive_family",
+        text: "ﺃﻟﻤﻠﻢ ﺃﻭﺭﺍﻕ ﺍﻟﺘﻈﻠﻢ ﻭﺃﺗﺬﻛﺮ ﻭﺟﻪ ﺃﻣﻲ ﺍﻟﻤﺮﻳﻀﺔ: ﻟﺠﻨﺔ ﺍﻟﺘﻈﻠﻢ ﺑﺎﻟﻘﺎﻫﺮﺓ ﺗﻨﺘﻈﺮ ﺗﻘﺮﻳﺮ ﺍﻟﻤﺄﻣﻮﺭ ﺧﻼﻝ ﺛﻼﺛﺔ ﺃﺳﺎﺑﻴﻊ؛ ﺗﻘﺮﻳﺮ ﻭﺍﺣﺪ ﺳﻴﺊ ﻳﻌﻨﻲ ﻓﺼﻠﻲ ﻭﺍﻧﻬﻴﺎﺭ ﺑﻴﺘﻨﺎ.",
+    },
+    BeatDef {
+        speaker: "yusuf",
+        portrait: "yusuf",
+        expr: 1,
+        variant: "motive_honor",
+        text: "ﺃﻗﻠﺐ ﻧﺴﺨﺔ ﺍﻟﻤﺨﺎﻟﻔﺔ ﺍﻟﻤﻠﻔﻘﺔ ﺍﻟﺘﻲ ﻛﺘﺒﻬﺎ ﻣﺪﻳﺮﻱ ﺍﻟﺴﺎﺑﻖ: ﺭﻗﻲ ﻣﺆﻗﺘﺎ ﻭﻳﺮﺳﻞ ﻣﻦ ﻳﺮﺍﻗﺒﻨﻲ ﺣﺘﻰ ﻫﻨﺎ؛ ﻟﻦ ﺃﺳﻤﺢ ﻟﺼﺎﺣﺐ ﺳﻠﻄﺔ ﺃﻥ ﻳﻜﺴﺮﻧﻲ ﻣﺮﺓ ﺃﺧﺮﻯ.",
+    },
+    BeatDef {
+        speaker: "yusuf",
+        portrait: "yusuf",
+        expr: 0,
+        variant: "motive_peace",
+        text: "ﺃﻃﻮﻱ ﻣﻠﻒ ﺍﻟﻨﻘﻞ ﻭﺃﺗﻨﻔﺲ ﺑﻌﻤﻖ: ﺗﺮﻛﺖ ﺿﺠﻴﺞ ﺍﻟﻤﻜﺎﺗﺐ ﻭﺍﻟﺼﻔﻘﺎﺕ ﺧﻠﻔﻲ ﻭﺟﺌﺖ ﺇﻟﻰ ﻭﺍﺩﻱ ﺍﻟﻤﻠﺢ ﺭﻏﺒﺔ ﻓﻲ ﻋﻤﻞ ﺷﺮﻳﻒ ﻭﻫﺪﻭﺀ ﺻﺎﺩﻕ.",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "any",
+        text: "ﺗﻬﺘﺰ ﺍﻟﻌﺮﺑﺔ ﻓﻮﻕ ﺟﺴﺮ ﺣﺪﻳﺪﻱ ﻭﺣﻴﺪ ﻳﻌﺒﺮ ﺍﻟﻮﺍﺩﻱ. ﻳﺨﻔﻖ ﻗﻠﺒﻲ ﻟﺼﻮﺕ ﺍﻟﻌﺠﻼﺕ ﻓﻮﻕ ﺍﻟﻔﺮﺍﻍ، ﺛﻢ ﻳﺨﺘﻔﻲ ﺍﻟﺠﺴﺮ ﺧﻠﻒ ﺍﻟﻐﺒﺎﺭ ﻭﻧﺤﻦ ﻧﻨﺰﻝ ﺇﻟﻰ ﺍﻟﻤﺤﻄﺔ.",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "any",
+        text: "ﻓﻲ ﻣﺤﻄﺔ ﻭﺍﺩﻱ ﺍﻟﻤﻠﺢ ﻳﻨﺘﻈﺮﻧﻲ ﻣﺼﻴﺮ ﺟﺪﻳﺪ. ﻋﻠﻲ ﺃﻥ ﺃﺣﺴﻢ ﺍﻵﻥ ﻣﺎ ﺍﻟﺬﻱ ﻳﺸﻐﻠﻨﻲ ﺣﻘﺎ ﻗﺒﻞ ﺃﻥ ﺗﺒﺪﺃ ﺍﻷﻳﺎﻡ ﺍﻟﻮﺍﺣﺪ ﻭﺍﻟﻌﺸﺮﻭﻥ.",
+    },
+];
+pub static S01_CHOICES: &[ChoiceDef] = &[
+    ChoiceDef {
+        label: "ﺓﺮﻫﺎﻘﻟﺍ ﻲﻓ ﻲﻣﺃﻭ ﻲﺘﻴﺑ ﻲﻤﺣﺃ",
+        requires_took_deal: false,
+        requires_motive: 0,
+        effects: Effects {
+            justice: 0,
+            insight: 0,
+            boundaries: 0,
+            human: 0,
+            kamal: 0,
+            mansour: 0,
+            ruler: 0,
+            tariq: 0,
+            motive: 1,
+            set_flags: 0,
+            clear_flags: 0,
+        },
+        journal: 75,
+        journal_by_motive: [0, 0, 0, 0],
+        char_updates: &[],
+    },
+    ChoiceDef {
+        label: "ﻲﻨﻤﻠﻇ ﻦﻤﻣ ﻲﺘﻣﺍﺮﻛ ﺩﺮﺘﺳﺃ",
+        requires_took_deal: false,
+        requires_motive: 0,
+        effects: Effects {
+            justice: 0,
+            insight: 0,
+            boundaries: 0,
+            human: 0,
+            kamal: 0,
+            mansour: 0,
+            ruler: 0,
+            tariq: 0,
+            motive: 2,
+            set_flags: 0,
+            clear_flags: 0,
+        },
+        journal: 76,
+        journal_by_motive: [0, 0, 0, 0],
+        char_updates: &[],
+    },
+    ChoiceDef {
+        label: "ﺍﺀﻭﺪﻫﻭ ﺎﻔﻳﺮﺷ ﻼﻤﻋ ﺎﻨﻫ ﺪﺟﺃ",
+        requires_took_deal: false,
+        requires_motive: 0,
+        effects: Effects {
+            justice: 0,
+            insight: 0,
+            boundaries: 0,
+            human: 0,
+            kamal: 0,
+            mansour: 0,
+            ruler: 0,
+            tariq: 0,
+            motive: 3,
+            set_flags: 0,
+            clear_flags: 0,
+        },
+        journal: 77,
+        journal_by_motive: [0, 0, 0, 0],
+        char_updates: &[],
+    },
+];
+
+pub static S02_BEATS: &[BeatDef] = &[
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "any",
         text: "ﺧﺮﻳﻒ 1966. ﻓﻲ ﻗﻠﺐ ﺍﻟﺼﺤﺮﺍﺀ ﺗﻘﻊ ﻣﺤﻄﺔ ﻭﺍﺩﻱ ﺍﻟﻤﻠﺢ، ﻳﺮﺑﻄﻬﺎ ﺑﺎﻟﻌﺎﻟﻢ ﺟﺴﺮ ﺣﺪﻳﺪﻱ ﻭﺣﻴﺪ ﻓﻮﻕ ﻣﺠﺮﻯ ﺍﻟﺴﻴﻞ.",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "any",
+        text: "ﻗﺒﻞ ﺍﻧﻬﻴﺎﺭ ﺍﻟﺠﺴﺮ ﺑﻠﺤﻈﺎﺕ، ﻳﻠﺘﻘﻂ ﻣﻜﺘﺐ ﺍﻟﺘﻠﻐﺮﺍﻑ ﺑﺮﻗﻴﺔ ﺃﺧﻴﺮﺓ ﻣﺒﺘﻮﺭﺓ ﻗﺒﻞ ﺃﻥ ﺗﻨﻘﻄﻊ ﺍﻷﺳﻼﻙ ﺗﻤﺎﻣﺎ:",
+    },
+    BeatDef {
+        speaker: "yusuf",
+        portrait: "yusuf",
+        expr: 2,
+        variant: "motive_family",
+        text: "«ﻟﺠﻨﺔ ﺍﻟﺘﻈﻠﻢ ﺑﺎﻟﻘﺎﻫﺮﺓ ﺗﻄﻠﺐ ﺗﻘﺮﻳﺮ ﺍﻟﻤﺄﻣﻮﺭ ﻋﻨﻚ ﺧﻼﻝ ﺛﻼﺛﺔ ﺃﺳﺎﺑﻴﻊ ﻭﺇﻻ ﺍﻋﺘﻤﺪ ﻓﺼﻠﻚ.» ﺃﻃﻮﻱ ﺍﻟﺒﺮﻗﻴﺔ ﻭﻳﺪﻱ ﺗﺮﺗﺠﻒ؛ ﻻ ﻭﻗﺖ ﻟﻠﺘﺮﺩﺩ.",
+    },
+    BeatDef {
+        speaker: "yusuf",
+        portrait: "yusuf",
+        expr: 1,
+        variant: "motive_honor",
+        text: "«ﻣﺪﻳﺮﻙ ﺍﻟﺴﺎﺑﻖ ﺭﻗﻲ ﻣﺆﻗﺘﺎ، ﻭﻳﺮﺳﻞ ﻣﻦ ﻳﺘﺎﺑﻊ ﺳﻠﻮﻛﻚ ﻓﻲ ﻭﺍﺩﻱ ﺍﻟﻤﻠﺢ.» ﺃﺷﻌﻞ ﺍﻟﻮﺭﻗﺔ ﻓﻲ ﺻﺪﺭﻱ ﺻﻤﺘﺎ؛ ﻟﻦ ﻳﻬﺰﻣﻨﻲ ﻣﺮﺗﻴﻦ.",
+    },
+    BeatDef {
+        speaker: "yusuf",
+        portrait: "yusuf",
+        expr: 0,
+        variant: "motive_peace",
+        text: "«ﻣﻠﻒ ﻧﻘﻠﻚ ﻣﻔﺘﻮﺡ ﻟﻠﺘﻘﻴﻴﻢ، ﻭﺑﻘﺎﺅﻙ ﻫﺎﺩﺋﺎ ﻣﺮﻫﻮﻥ ﺑﺘﻘﺮﻳﺮ ﺍﻟﻤﺤﻄﺔ.» ﺃﺗﻨﻔﺲ ﺍﻟﺼﻌﺪﺍﺀ؛ ﺭﺑﻤﺎ ﻳﻜﻮﻥ ﺍﻟﻬﺪﻭﺀ ﺃﺧﻴﺮﺍ ﻣﻤﻜﻨﺎ.",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "any",
+        text: "ﺗﺴﻘﻂ ﺍﻟﺒﺮﻗﻴﺔ ﻣﻦ ﻳﺪﻱ ﻣﻊ ﺃﻭﻝ ﻗﻄﺮﺍﺕ ﺍﻟﻤﻄﺮ. ﻭﻓﻲ ﺗﻠﻚ ﺍﻟﻠﺤﻈﺔ ﻳﻬﺘﺰ ﺍﻟﺮﺻﻴﻒ ﺗﺤﺖ ﻗﺪﻣﻲ.",
     },
     BeatDef {
         speaker: "yusuf",
@@ -2415,10 +2903,11 @@ pub static S01_BEATS: &[BeatDef] = &[
         text: "ﻳﺸﺘﺪ ﺍﻟﻤﻄﺮ ﻓﻮﻕ ﺍﻟﺮﺻﻴﻒ ﺍﻟﻤﻈﻠﻢ. ﻛﻤﺎﻝ ﻳﻨﺘﻈﺮ ﻋﻨﺪ ﺑﺎﺏ ﺍﻟﻤﺨﺰﻥ، ﻭﻣﻨﺼﻮﺭ ﻳﺸﻴﺮ ﺇﻟﻰ ﻣﻜﺘﺒﻪ، ﻭﺳﺎﻟﻢ ﻳﺮﻓﻊ ﻓﺎﻧﻮﺳﻪ ﻧﺤﻮ ﺑﻴﻮﺕ ﺍﻟﻌﻤﺎﻝ.",
     },
 ];
-pub static S01_CHOICES: &[ChoiceDef] = &[
+pub static S02_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻝﺎﻤﻌﻟﺍ ﺕﻮﻴﺑ ﺪﻘﻔﺘﻟ ﻢﻟﺎﺳ ﻊﻣ ﻝﺰﻧﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 1,
@@ -2428,15 +2917,18 @@ pub static S01_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 11,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(3, 42)],
     },
     ChoiceDef {
         label: "ﺔﻠﻴﻠﻟﺍ ﻥﺰﺨﻤﻟﺍ ﺪﻘﻔﺘﻟ ﻝﺎﻤﻛ ﻖﻓﺍﺭﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 0,
@@ -2446,15 +2938,18 @@ pub static S01_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 9,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(0, 1)],
     },
     ChoiceDef {
         label: "ﺢﺋﺍﻮﻠﻟﺍ ﺔﻌﺟﺍﺮﻤﻟ ﺭﻮﺼﻨﻣ ﺐﺘﻜﻣ ﻞﺧﺩﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 0,
@@ -2464,15 +2959,17 @@ pub static S01_CHOICES: &[ChoiceDef] = &[
             mansour: 2,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 10,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(1, 16), (0, 2)],
     },
 ];
 
-pub static S02_BEATS: &[BeatDef] = &[
+pub static S03_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -2522,11 +3019,19 @@ pub static S02_BEATS: &[BeatDef] = &[
         variant: "any",
         text: "ﺗﻌﻠﻮ ﺧﻄﻮﺍﺕ ﺣﺎﺭﺱ ﺭﺳﺘﻢ ﻓﻲ ﺍﻟﻤﻤﺮ ﺍﻟﺨﺎﺭﺟﻲ. ﺑﺎﺏ ﺍﻟﻤﻜﺘﺐ ﺑﻼ ﻗﻔﻞ، ﻭﻭﺭﻗﺔ ﺍﻟﺤﺴﺎﺏ ﻭﺍﻟﺪﻓﺘﺮ ﺍﻟﺮﺳﻤﻲ ﻣﺎ ﺯﺍﻻ ﻣﻔﺘﻮﺣﻴﻦ ﺃﻣﺎﻣﻲ.",
     },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "any",
+        text: "ﻫﻤﺲ ﺩﺍﺧﻠﻲ: ﺇﻥ ﺃﻏﻀﺒﺖ ﺭﺳﺘﻢ ﺍﻵﻥ ﻓﺴﻴﻜﺘﺐ ﺗﻘﺮﻳﺮﻩ ﻋﻨﻲ ﻗﺒﻞ ﺃﻥ ﻳﺠﻒ ﺣﺒﺮ ﺍﻟﺒﺮﻗﻴﺔ؛ ﺇﺛﺒﺎﺕ ﺍﻟﻨﻘﺺ ﻟﻪ ﺛﻤﻨﻪ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ.",
+    },
 ];
-pub static S02_CHOICES: &[ChoiceDef] = &[
+pub static S03_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺎﻴﻧﺎﺛ ﺍﺪﻫﺎﺷ ﻥﻮﻜﻴﻟ ﻪﻴﻠﻋ ﻝﺎﻤﻛ ﻊﻠﻃﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: -1,
             insight: 0,
@@ -2536,15 +3041,18 @@ pub static S02_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 13,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(0, 3)],
     },
     ChoiceDef {
         label: "ﺔﻧﺍﺰﺨﻠﻟ ﻩﺪﻴﻋﺃﻭ ﺎﻴﻤﺳﺭ ﺺﻘﻨﻟﺍ ﺖﺒﺛﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 2,
             insight: 1,
@@ -2554,15 +3062,18 @@ pub static S02_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
-            set_flags: 0,
+            motive: 0,
+            set_flags: 4096,
             clear_flags: 0,
         },
         journal: 14,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(2, 31)],
     },
     ChoiceDef {
-        label: "ﻪﻋﺎﻴﺿ ﺔﻴﺸﺧ ﻲﺘﺒﻴﻘﺤﺑ ﺮﺘﻓﺪﻟﺍ ﻲﻔﺧﺃ",
+        label: "ﻲﺘﺒﻴﻘﺣ ﻲﻓ ﺏﺎﺴﺤﻟﺍ ﺔﻗﺭﻭ ﻲﻔﺧﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: -2,
             insight: 0,
@@ -2572,15 +3083,17 @@ pub static S02_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
-            set_flags: 0,
+            motive: 0,
+            set_flags: 524288,
             clear_flags: 0,
         },
         journal: 12,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(2, 32)],
     },
 ];
 
-pub static S03_BEATS: &[BeatDef] = &[
+pub static S04_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -2614,7 +3127,7 @@ pub static S03_BEATS: &[BeatDef] = &[
         portrait: "mansour",
         expr: 0,
         variant: "any",
-        text: "ﺍﻟﺮﻃﻮﺑﺔ ﻫﻲ ﺍﻟﺘﻲ ﻓﻜﺖ ﺻﻤﻎ ﺍﻟﻈﺮﻓﻴﻦ ﻻ ﻧﺤﻦ ﻳﺎ ﻳﻮﺳﻒ. ﺍﻷﻭﻝ ﺑﺨﻂ ﺭﺳﺘﻢ ﻭﻣﻮﺟﻪ ﺇﻟﻰ ﺗﺎﺟﺮ ﺣﺒﻮﺏ ﻓﻲ ﺍﻟﻤﺪﻳﻨﺔ، ﻭﺭﺑﻤﺎ ﻓﻴﻪ ﺳﺮ ﺍﻟﺪﻗﻴﻖ؛ ﻭﺍﻟﺜﺎﻧﻲ ﻇﺮﻑ ﺷﺨﺼﻲ ﺑﺎﺳﻢ ﺇﺣﺪﻯ ﻧﺴﺎﺀ ﺍﻟﻤﺤﻄﺔ.",
+        text: "ﺍﻟﺮﻃﻮﺑﺔ ﻓﻜﺖ ﺻﻤﻎ ﺍﻟﻈﺮﻓﻴﻦ ﻻ ﻧﺤﻦ ﻳﺎ ﻳﻮﺳﻒ. ﺍﻷﻭﻝ ﺑﺨﻂ ﺭﺳﺘﻢ ﺇﻟﻰ ﺗﺎﺟﺮ ﺣﺒﻮﺏ، ﻭﻓﻴﻪ ﻣﻮﻗﻊ ﻣﺨﺰﻥ ﺍﻟﺼﻨﺎﺩﻳﻖ ﺍﻟﻤﺴﺮﻭﻗﺔ ﺑﻤﺎ ﻓﻴﻬﺎ ﺷﺤﻨﺔ ﺩﻭﺍﺀ ﺍﻟﺤﻤﻰ ﺍﻟﺘﻲ ﺳﺘﺤﺘﺎﺟﻬﺎ ﺍﻟﻌﻴﺎﺩﺓ ﻗﺮﻳﺒﺎ؛ ﻭﺍﻟﺜﺎﻧﻲ ﻇﺮﻑ ﺷﺨﺼﻲ ﺑﺎﺳﻢ ﺇﺣﺪﻯ ﻧﺴﺎﺀ ﺍﻟﻤﺤﻄﺔ.",
     },
     BeatDef {
         speaker: "mansour",
@@ -2624,46 +3137,53 @@ pub static S03_BEATS: &[BeatDef] = &[
         text: "ﻣﻦ ﻻ ﻳﻌﺮﻑ ﻣﺎ ﻳﺪﻭﺭ ﻓﻲ ﻣﻜﺎﻥ ﻣﺤﺎﺻﺮ ﻳﻐﺪﺭ ﺑﻪ ﻳﺎ ﻳﻮﺳﻒ. ﺍﻟﻤﻈﺮﻭﻓﺎﻥ ﻣﻔﻜﻮﻛﺎ ﺍﻟﺼﻤﻎ ﺃﻣﺎﻣﻚ، ﻭﺍﻟﺸﻤﻊ ﺟﺎﻫﺰ، ﻭﻃﺎﺭﻕ ﻳﻘﻒ ﺑﺼﻤﺖ ﻳﺮﺍﻗﺐ.",
     },
 ];
-pub static S03_CHOICES: &[ChoiceDef] = &[
+pub static S04_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺎﻤﻬﺗﺀﺍﺮﻗ ﻥﻭﺩ ﻦﻴﻓﻭﺮﻈﻤﻟﺍ ﻢﺘﺧ ﺪﻴﻋﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
-            insight: 0,
+            insight: -1,
             boundaries: 3,
             human: 0,
             kamal: 0,
             mansour: -1,
             ruler: 0,
             tariq: 3,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 17,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(1, 18), (6, 64)],
     },
     ChoiceDef {
         label: "ﺎﻨﻫ ﻱﺮﺠﻳ ﺎﻣ ﻑﺮﻋﻷ ﻦﻴﺘﻟﺎﺳﺮﻟﺍ ﺃﺮﻗﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
-            insight: 0,
+            insight: 1,
             boundaries: -3,
             human: 0,
             kamal: 0,
             mansour: 2,
             ruler: 0,
             tariq: 2,
-            set_flags: 128,
+            motive: 0,
+            set_flags: 8320,
             clear_flags: 0,
         },
         journal: 15,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(1, 17), (6, 65)],
     },
     ChoiceDef {
         label: "ﻯﺮﺧﻷﺍ ﻖﻠﻏﺃﻭ ﺮﺟﺎﺘﻟﺍ ﺔﻟﺎﺳﺭ ﺃﺮﻗﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 0,
@@ -2673,15 +3193,17 @@ pub static S03_CHOICES: &[ChoiceDef] = &[
             mansour: 1,
             ruler: 0,
             tariq: 0,
-            set_flags: 128,
+            motive: 0,
+            set_flags: 8320,
             clear_flags: 0,
         },
         journal: 16,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(1, 17), (6, 65)],
     },
 ];
 
-pub static S04_BEATS: &[BeatDef] = &[
+pub static S05_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -2711,6 +3233,20 @@ pub static S04_BEATS: &[BeatDef] = &[
         text: "ﺃﺳﺮﻉ ﺇﻟﻰ ﺍﻟﻌﻴﺎﺩﺓ ﻋﻠﻰ ﺻﻮﺕ ﺑﻜﺎﺀ ﺃﻡ. ﻃﻔﻠﻬﺎ ﺍﻟﺼﻐﻴﺮ ﻳﺮﺗﺠﻒ ﻣﻦ ﺍﻟﺤﻤﻰ، ﻭﺁﻣﻨﺔ ﺗﻀﻊ ﻣﻨﺸﻔﺔ ﻣﺒﻠﻠﺔ ﻋﻠﻰ ﺟﺒﻴﻨﻪ ﺑﻴﺪ ﻣﺮﺗﺠﻔﺔ.",
     },
     BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "flag_rustum_alerted",
+        text: "ﻣﻨﺬ ﺃﻥ ﺳﺠﻠﺖ ﺍﻟﻨﻘﺺ ﺭﺳﻤﻴﺎ ﺃﻣﺲ، ﺃﻏﻠﻖ ﺭﺳﺘﻢ ﺍﻟﺨﺰﺍﺋﻦ ﻣﺒﻜﺮﺍ ﻭﻭﺿﻊ ﺣﺮﺍﺳﺔ ﻣﺸﺪﺩﺓ ﻋﻠﻰ ﺍﻟﻌﻬﺪﺓ؛ ﻣﻄﻠﺒﻲ ﺍﻟﺮﺳﻤﻲ ﺍﻟﻴﻮﻡ ﺳﻴﺼﻄﺪﻡ ﺑﺠﺪﺍﺭ ﻣﻦ ﺍﻷﺧﺘﺎﻡ.",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "flag_knows_secret_cache",
+        text: "ﺃﻋﺮﻑ ﻣﻦ ﺭﺳﺎﻟﺔ ﺍﻟﺘﺎﺟﺮ ﺃﻥ ﺭﺳﺘﻢ ﻳﺨﺒﺊ ﺷﺤﻨﺔ ﺩﻭﺍﺀ ﺇﺿﺎﻓﻴﺔ ﺑﻌﻴﺪﺍ ﻋﻦ ﺍﻟﺨﺰﺍﻧﺔ ﺍﻟﺮﺳﻤﻴﺔ؛ ﻏﻀﺒﻲ ﻳﺘﻀﺎﻋﻒ ﺃﻣﺎﻡ ﻣﻤﺎﻃﻠﺘﻪ ﺍﻟﻤﻘﺼﻮﺩﺓ.",
+    },
+    BeatDef {
         speaker: "amina",
         portrait: "amina",
         expr: 2,
@@ -2732,64 +3268,73 @@ pub static S04_BEATS: &[BeatDef] = &[
         text: "ﺇﻥ ﻛﺴﺮﺗﻢ ﺍﻟﻘﻔﻞ ﺳﻴﺸﺘﻜﻴﻜﻢ ﺭﺳﺘﻢ ﻓﻮﺭ ﻭﺻﻮﻝ ﺍﻟﻘﻄﺎﺭ ﻳﺎ ﻳﻮﺳﻒ. ﺳﺄﺩﺧﻞ ﺇﻟﻴﻪ ﻭﺃﺣﻀﺮ ﻟﻚ ﺍﻟﺪﻭﺍﺀ ﻓﻲ ﺩﻗﺎﺋﻖ ﻣﻘﺎﺑﻞ ﺗﺄﺟﻴﻞ ﺍﻟﺠﺮﺩ ﺃﺳﺒﻮﻋﺎ.",
     },
 ];
-pub static S04_CHOICES: &[ChoiceDef] = &[
+pub static S05_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺎﻌﻳﺮﺳ ﺀﺍﻭﺪﻟﺍ ﻞﺼﻴﻟ ﺭﻮﺼﻨﻣ ﺔﻳﻮﺴﺗ ﻞﺒﻗﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
-            justice: 0,
+            justice: -1,
             insight: 0,
             boundaries: -2,
-            human: 0,
+            human: 1,
             kamal: 0,
             mansour: 2,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 19,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(1, 19), (5, 58)],
     },
     ChoiceDef {
         label: "ﻢﺘﺳﺭ ﺐﺘﻜﻣ ﻰﻟﺇ ﺎﻴﻤﺳﺭ ﺍﺮﻀﺤﻣ ﻞﻤﺣﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 2,
             insight: 0,
-            boundaries: 0,
-            human: 2,
+            boundaries: 1,
+            human: -1,
             kamal: 0,
             mansour: 0,
             ruler: 0,
             tariq: 0,
-            set_flags: 0,
+            motive: 0,
+            set_flags: 16384,
             clear_flags: 0,
         },
         journal: 20,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(2, 34), (5, 57)],
     },
     ChoiceDef {
         label: "ﻞﻔﻄﻟﺍ ﺫﺎﻘﻧﻹ ﻝﺎﻤﻛ ﻊﻣ ﺔﻧﺍﺰﺨﻟﺍ ﺢﺘﻓﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: -1,
             insight: 0,
-            boundaries: 0,
-            human: 1,
+            boundaries: -1,
+            human: 2,
             kamal: 3,
             mansour: 0,
             ruler: 0,
             tariq: 0,
-            set_flags: 0,
+            motive: 0,
+            set_flags: 32768,
             clear_flags: 0,
         },
         journal: 18,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(0, 4), (2, 33), (5, 57)],
     },
 ];
 
-pub static S05_BEATS: &[BeatDef] = &[
+pub static S06_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -2815,6 +3360,13 @@ pub static S05_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
+        variant: "flag_clinic_delayed",
+        text: "ﻣﺎ ﺯﺍﻝ ﺑﻜﺎﺀ ﺃﻡ ﺍﻟﻄﻔﻞ ﻳﺮﻥ ﻓﻲ ﻣﺴﻤﻌﻲ؛ ﻟﻴﻠﺔ ﻛﺎﻣﻠﺔ ﻛﺎﺩ ﻓﻴﻬﺎ ﻳﻤﻮﺕ ﺑﻴﻨﻤﺎ ﻛﻨﺖ ﺃﻧﺘﻈﺮ ﺃﺧﺘﺎﻡ ﺭﺳﺘﻢ ﺣﺘﻰ ﺍﻟﻔﺠﺮ.",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
         variant: "any",
         text: "ﺃﺻﻌﺪ ﻋﻨﺪ ﺍﻟﻐﺮﻭﺏ ﺇﻟﻰ ﻏﺮﻓﺔ ﺍﻟﺸﻴﺦ ﺣﺴﻦ ﺃﺳﻔﻞ ﺑﺮﺝ ﺍﻟﻤﻴﺎﻩ ﻷﺻﻠﺢ ﺳﺎﻋﺘﻲ ﺍﻟﺘﻲ ﺗﻮﻗﻔﺖ ﻟﻴﻠﺔ ﺍﻟﺴﻴﻞ. ﺳﺎﻋﺎﺗﻪ ﺍﻟﻘﺪﻳﻤﺔ ﺗﺪﻕ ﺑﻬﺪﻭﺀ.",
     },
@@ -2833,10 +3385,11 @@ pub static S05_BEATS: &[BeatDef] = &[
         text: "ﺳﻴﺼﻠﺢ ﺍﻟﺠﺴﺮ ﺑﻌﺪ ﺃﻳﺎﻡ ﻭﻳﻌﻮﺩ ﺍﻟﻘﻄﺎﺭ ﻳﺎ ﻳﻮﺳﻒ. ﺣﻴﻦ ﺗﺼﻌﺪ ﺇﻟﻴﻪ، ﻣﺎ ﺍﻟﺬﻱ ﺗﻨﺘﻈﺮﻩ ﺣﻘﺎ ﻣﻦ ﻫﺬﻩ ﺍﻟﺮﺣﻠﺔ؟",
     },
 ];
-pub static S05_CHOICES: &[ChoiceDef] = &[
+pub static S06_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻞﻀﻓﺃ ﻝﺎﺣ ﻲﻓ ﺔﻄﺤﻤﻟﺍ ﻙﺮﺗﺃ ﻥﺃ ﺪﻳﺭﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 1,
@@ -2846,15 +3399,18 @@ pub static S05_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 23,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(4, 54)],
     },
     ChoiceDef {
         label: "ﺓﺮﻫﺎﻘﻟﺍ ﻲﻓ ﻲﻤﺳﺍﻭ ﻲﻠﻤﻋ ﺩﺍﺩﺮﺘﺳﺍ ﺪﻳﺭﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: -1,
             insight: -2,
@@ -2864,15 +3420,18 @@ pub static S05_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 21,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(4, 52)],
     },
     ChoiceDef {
         label: "ﺮﺧﺁ ﻰﻟﺇ ﻥﺎﻜﻣ ﻦﻣ ﺏﺮﻫﺃ ﻲﻨﻧﺃ ﻰﺸﺧﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 2,
@@ -2882,15 +3441,17 @@ pub static S05_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 22,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(4, 53)],
     },
 ];
 
-pub static S06_BEATS: &[BeatDef] = &[
+pub static S07_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -2934,10 +3495,11 @@ pub static S06_BEATS: &[BeatDef] = &[
         text: "ﻳﺠﻠﺲ ﻓﺮﺝ ﻋﻠﻰ ﺍﻷﺭﺽ ﻳﻐﻄﻲ ﻭﺟﻬﻪ ﺑﻴﺪﻳﻪ، ﻭﺍﻟﺠﻮﺍﻝ ﻣﻔﺘﻮﺡ ﻋﻨﺪ ﻗﺪﻣﻴﻪ. ﺧﻄﻮﺍﺕ ﺍﻟﺤﺮﺱ ﺗﻘﺘﺮﺏ ﻣﻦ ﺍﻟﻔﻨﺎﺀ، ﻭﻟﻢ ﻳﺒﻖ ﺇﻻ ﻟﺤﻈﺎﺕ.",
     },
 ];
-pub static S06_CHOICES: &[ChoiceDef] = &[
+pub static S07_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺎﻘﺣﻻ ﻖﻴﻗﺪﻟﺍ ﺩﺮﻴﻟ ﻪﻨﻣ ﺍﺭﺍﺮﻗﺇ ﺬﺧﺁ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 0,
@@ -2947,51 +3509,59 @@ pub static S06_CHOICES: &[ChoiceDef] = &[
             mansour: 2,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 26,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(1, 20)],
     },
     ChoiceDef {
         label: "ﻝﺎﻤﻛ ﻎﻠﺑﺃﻭ ﻖﻴﻘﺤﺘﻠﻟ ﺔﻌﻗﺍﻮﻟﺍ ﻞﻴﺣﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 0,
-            boundaries: 0,
+            boundaries: 1,
             human: -2,
             kamal: 2,
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 24,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(0, 5), (3, 44)],
     },
     ChoiceDef {
         label: "ﻲﺘﻧﻭﺆﻣ ﺝﺮﻓ ﻢﺳﺎﻗﺃﻭ ﻝﺍﻮﺠﻟﺍ ﺪﻴﻋﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 1,
             insight: 0,
-            boundaries: 1,
+            boundaries: 0,
             human: 2,
             kamal: 0,
             mansour: 0,
             ruler: 0,
             tariq: 0,
-            set_flags: 0,
+            motive: 0,
+            set_flags: 65536,
             clear_flags: 0,
         },
         journal: 25,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(3, 43)],
     },
 ];
 
-pub static S07_BEATS: &[BeatDef] = &[
+pub static S08_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -3012,6 +3582,20 @@ pub static S07_BEATS: &[BeatDef] = &[
         expr: 0,
         variant: "prev_0",
         text: "ﺇﻗﺮﺍﺭ ﻓﺮﺝ ﺍﻟﻤﻮﻗﻊ ﻣﺎ ﺯﺍﻝ ﻓﻲ ﺩﺭﺟﻲ ﻣﻨﺬ ﻳﻮﻣﻴﻦ. ﻭﻫﺬﺍ ﺍﻟﻤﺴﺎﺀ ﻳﺪﻋﻮﻧﻲ ﻣﻨﺼﻮﺭ ﺇﻟﻰ ﻛﻮﺏ ﺷﺎﻱ ﻭﺩﻭﺭ ﺷﻄﺮﻧﺞ ﺑﻬﺪﻭﺀ.",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "flag_shared_own_ration",
+        text: "ﻣﻨﺬ ﻗﺎﺳﻤﺖ ﻓﺮﺝ ﻣﺆﻭﻧﺘﻲ، ﺍﻧﺘﺸﺮ ﺧﺒﺮ ﺗﻌﺎﻃﻔﻲ ﺑﻴﻦ ﺍﻟﺒﻴﻮﺕ ﺍﻟﺠﺎﺋﻌﺔ؛ ﺻﺎﺭﺕ ﺍﻷﺳﺮ ﺗﻄﺮﻕ ﺑﺎﺑﻲ ﺳﺮﺍ، ﻭﻟﻢ ﻳﻌﺪ ﻋﻨﺪﻱ ﻣﺎ ﻳﻜﻔﻴﻨﻲ ﺃﻭ ﻳﻜﻔﻴﻬﻢ.",
+    },
+    BeatDef {
+        speaker: "yusuf",
+        portrait: "yusuf",
+        expr: 1,
+        variant: "flag_knows_secret_cache",
+        text: "ﺃﻋﺮﻑ ﻣﻦ ﺭﺳﺎﻟﺔ ﺍﻟﺘﺎﺟﺮ ﺃﻥ ﺭﺳﺘﻢ ﻳﺨﻔﻲ ﺍﻟﺼﻨﺎﺩﻳﻖ ﻓﻲ ﺍﻟﻤﺨﺰﻥ ﺍﻟﺨﻠﻔﻲ؛ ﻣﻨﺼﻮﺭ ﻳﺘﺤﺪﺙ ﻋﻦ ﺍﻷﻭﺭﺍﻕ ﻭﻛﺄﻧﻪ ﻻ ﻳﺪﺭﻱ ﺃﻧﻨﻲ ﺃﺣﻤﻞ ﺍﻟﺴﺮ ﺃﺻﻼ.",
     },
     BeatDef {
         speaker: "",
@@ -3042,10 +3626,11 @@ pub static S07_BEATS: &[BeatDef] = &[
         text: "ﻳﺤﺮﻙ ﻣﻨﺼﻮﺭ ﻗﻄﻌﺔ ﻋﻠﻰ ﺍﻟﺮﻗﻌﺔ ﻭﻳﺘﺮﻙ ﺩﺭﺝ ﺍﻟﺨﺰﺍﻧﺔ ﻣﻔﺘﻮﺣﺎ ﻗﻠﻴﻼ، ﺣﻴﺚ ﺗﻈﻬﺮ ﻣﻠﻔﺎﺕ ﺑﺄﺳﻤﺎﺀ ﺃﻫﻞ ﺍﻟﻤﺤﻄﺔ. ﻳﻨﺘﻈﺮ ﻗﺮﺍﺭﻱ.",
     },
 ];
-pub static S07_CHOICES: &[ChoiceDef] = &[
+pub static S08_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺕﺎﻔﻠﻤﻟﺍ ﺏﺎﺑ ﻖﻠﻏﺃﻭ ﺖﻌﻤﺳ ﺎﻤﺑ ﻲﻔﺘﻛﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 2,
@@ -3055,15 +3640,18 @@ pub static S07_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 28,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(1, 22)],
     },
     ChoiceDef {
         label: "ﻪﻨﻋ ﺭﻮﺼﻨﻣ ﻪﻟﺎﻗ ﺎﻤﺑ ﻝﺎﻤﻛ ﻪﺟﺍﻭﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: -2,
@@ -3073,15 +3661,18 @@ pub static S07_CHOICES: &[ChoiceDef] = &[
             mansour: -3,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 29,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(0, 6), (1, 23)],
     },
     ChoiceDef {
         label: "ﺔﻄﺤﻤﻟﺍ ﺕﺎﻔﻠﻣ ﺔﻴﻘﺑ ﻰﻠﻋ ﻉﻼﻃﻻﺍ ﺐﻠﻃﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 0,
@@ -3091,15 +3682,17 @@ pub static S07_CHOICES: &[ChoiceDef] = &[
             mansour: 3,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 27,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(1, 21), (0, 7)],
     },
 ];
 
-pub static S07_ALT_BEATS: &[BeatDef] = &[
+pub static S08_ALT_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -3129,10 +3722,11 @@ pub static S07_ALT_BEATS: &[BeatDef] = &[
         text: "ﺍﻟﻮﺭﺷﺔ ﺷﺒﻪ ﻣﻈﻠﻤﺔ ﻭﺻﺪﻯ ﺍﻟﺨﻄﻮﺍﺕ ﻳﺘﺮﺩﺩ ﻓﻮﻕ ﺍﻟﺮﺻﻴﻒ. ﻛﻤﺎﻝ ﻳﻨﺘﻈﺮ ﺇﺷﺎﺭﺓ ﺍﻟﻤﻮﺍﺟﻬﺔ، ﻭﺳﺎﻟﻢ ﻳﻤﺴﻚ ﻓﺎﻧﻮﺳﻪ ﻣﺴﺘﻌﺪﺍ ﻷﻱ ﻗﺮﺍﺭ.",
     },
 ];
-pub static S07_ALT_CHOICES: &[ChoiceDef] = &[
+pub static S08_ALT_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻢﺘﺳﺭ ﻪﺟﺍﻭﺃﻭ ﺔﻠﻴﻠﻟﺍ ﻥﺰﺨﻤﻟﺍ ﻢﻫﺍﺩﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: -1,
             insight: 0,
@@ -3142,15 +3736,18 @@ pub static S07_ALT_CHOICES: &[ChoiceDef] = &[
             mansour: -1,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 2048,
             clear_flags: 0,
         },
         journal: 63,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(0, 8), (3, 45), (2, 35), (1, 24)],
     },
     ChoiceDef {
         label: "ﺮﺟﺎﺘﻟﺍ ﻒﺸﻜﻟ ﺍﺮﺳ ﻖﻳﺩﺎﻨﺼﻟﺍ ﻊﺒﺘﺗﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 1,
             insight: 2,
@@ -3160,15 +3757,18 @@ pub static S07_ALT_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 2048,
             clear_flags: 0,
         },
         journal: 64,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(3, 45), (2, 36), (1, 24)],
     },
     ChoiceDef {
         label: "ﻞﻴﻟﺪﻟﺍ ﺮﻈﺘﻧﺃﻭ ﻦﻳﺪﻫﺎﺸﺑ ﺔﻌﻗﺍﻮﻟﺍ ﻥﻭﺩﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 2,
             insight: 1,
@@ -3178,23 +3778,25 @@ pub static S07_ALT_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 2048,
             clear_flags: 0,
         },
         journal: 65,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(3, 45), (0, 8), (1, 24)],
     },
 ];
 
-pub static S07_ALT: SceneAltDef = SceneAltDef {
+pub static S08_ALT: SceneAltDef = SceneAltDef {
     title: "ﻲﻠﻴﻠﻟﺍ ﺔﺷﺭﻮﻟﺍ ﻉﺎﻤﺘﺟﺍ",
     bg: "bg_locomotive_shed",
     location: "ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ",
-    beats: S07_ALT_BEATS,
-    choices: S07_ALT_CHOICES,
+    beats: S08_ALT_BEATS,
+    choices: S08_ALT_CHOICES,
 };
 
-pub static S08_BEATS: &[BeatDef] = &[
+pub static S09_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -3245,10 +3847,11 @@ pub static S08_BEATS: &[BeatDef] = &[
         text: "ﺍﻟﻜﻼﻡ ﺟﻤﻴﻞ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ، ﻟﻜﻦ ﺇﻥ ﺃﻣﺴﻚ ﺃﺣﺪﻫﻢ ﺑﺎﻟﻤﻔﺘﺎﺡ ﺑﻼ ﺿﺎﺑﻂ ﻭﻻ ﺣﺴﺎﺏ، ﻓﺴﻨﻨﺪﻡ ﻏﺪﺍ.",
     },
 ];
-pub static S08_CHOICES: &[ChoiceDef] = &[
+pub static S09_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺮﺗﺎﻓﺪﻟﺍ ﺔﻌﺟﺍﺮﻣﻭ ﺀﺎﻨﻔﻟﺍ ﺔﺋﺪﻬﺘﻟ ﻮﻋﺩﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: -1,
@@ -3258,15 +3861,18 @@ pub static S08_CHOICES: &[ChoiceDef] = &[
             mansour: 2,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 32,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(1, 25)],
     },
     ChoiceDef {
         label: "ﺓﺭﺍﺩﻹﺍ ﺔﻨﺠﻟ ﺪﻳﺅﺃﻭ ﻝﺎﻤﻛ ﺐﻧﺎﺠﺑ ﺪﻌﺻﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 0,
@@ -3276,15 +3882,18 @@ pub static S08_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 1,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 30,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(0, 9), (6, 66)],
     },
     ChoiceDef {
         label: "ﻝﺎﻤﻌﻟﺍﻭ ﻢﻟﺎﺳ ﻊﻣ ﺎﻛﺮﺘﺸﻣ ﺎﺴﻠﺠﻣ ﺡﺮﺘﻗﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 2,
             insight: 0,
@@ -3294,15 +3903,17 @@ pub static S08_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 31,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(3, 46), (0, 10)],
     },
 ];
 
-pub static S09_BEATS: &[BeatDef] = &[
+pub static S10_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -3345,13 +3956,56 @@ pub static S09_BEATS: &[BeatDef] = &[
         variant: "any",
         text: "ﺃﺧﻒ ﻭﺭﻗﺔ ﺣﺴﺎﺏ ﺍﻟﻤﺨﺰﻥ ﻭﺃﻏﻠﻖ ﻣﺤﻀﺮ ﺍﻟﻨﻘﺺ. ﻭﻣﺎ ﺇﻥ ﻳﺼﻞ ﺍﻟﻘﻄﺎﺭ، ﺃﻋﻴﺪﻙ ﻓﻮﺭﺍ ﺇﻟﻰ ﺍﻟﻘﺎﻫﺮﺓ ﺑﺴﺠﻞ ﻧﻈﻴﻒ ﻭﺗﺮﻗﻴﺔ ﻣﻀﻤﻮﻧﺔ.",
     },
+    BeatDef {
+        speaker: "rustum",
+        portrait: "rustum",
+        expr: 0,
+        variant: "motive_family",
+        text: "ﻳﻀﻊ ﺭﺳﺘﻢ ﺧﻄﺎﺏ ﺗﻈﻠﻤﻚ ﻣﻊ ﺷﻬﺎﺩﺓ ﺣﺴﻦ ﺳﻴﺮ ﻣﻮﻗﻌﺔ ﻭﺟﺎﻫﺰﺓ ﻟﻠﺨﺘﻢ: «ﺑﻤﺠﺮﺩ ﺗﻮﻗﻴﻌﻚ ﻳﻐﻠﻖ ﻣﻠﻒ ﻓﺼﻠﻚ، ﻭﻳﺴﺘﻤﺮ ﻣﻌﺎﺵ ﺑﻴﺘﻚ ﻭﻋﻼﺝ ﺃﻣﻚ ﺩﻭﻥ ﺍﻧﻘﻄﺎﻉ.»",
+    },
+    BeatDef {
+        speaker: "rustum",
+        portrait: "rustum",
+        expr: 1,
+        variant: "motive_honor",
+        text: "ﻳﻀﻊ ﺭﺳﺘﻢ ﻣﻠﻔﺎﺕ ﺇﺩﺍﻧﺔ ﺭﺳﻤﻴﺔ ﺗﺨﺺ ﻣﺪﻳﺮﻙ ﺍﻟﺴﺎﺑﻖ: «ﻭﻗﻊ ﻣﻌﻲ، ﻭﺳﺄﻋﻴﺪﻙ ﻟﻠﻘﺎﻫﺮﺓ ﻣﺮﻓﻮﻉ ﺍﻟﺮﺃﺱ ﺑﻴﻨﻤﺎ ﻳﺤﺎﻝ ﻣﻦ ﻇﻠﻤﻚ ﻟﻠﺘﺤﻘﻴﻖ.»",
+    },
+    BeatDef {
+        speaker: "rustum",
+        portrait: "rustum",
+        expr: 0,
+        variant: "motive_peace",
+        text: "ﻳﻀﻊ ﺭﺳﺘﻢ ﺃﻣﺮ ﻧﻘﻞ ﻫﺎﺩﺉ ﻟﻤﻜﺘﺐ ﺑﻌﻴﺪ ﻋﻠﻰ ﺍﻟﺒﺤﺮ: «ﺗﺨﺮﺝ ﻣﻦ ﻫﺬﻩ ﺍﻟﻤﺤﺮﻗﺔ ﺑﻀﻤﻴﺮ ﻫﺎﺩﺉ ﻭﺗﺘﺮﻛﻬﻢ ﻳﺄﻛﻠﻮﻥ ﺑﻌﻀﻬﻢ.»",
+    },
+    BeatDef {
+        speaker: "rustum",
+        portrait: "rustum",
+        expr: 1,
+        variant: "flag_official_charge_filed",
+        text: "ﻳﺮﻓﻊ ﺭﺳﺘﻢ ﻣﺤﻀﺮ «ﺍﻟﺘﻌﺪﻱ ﻋﻠﻰ ﻋﻬﺪﺓ ﺣﻜﻮﻣﻴﺔ» ﺍﻟﺬﻱ ﺣﺮﺭﻩ ﺿﺪﻙ: «ﻫﺬﺍ ﻭﺣﺪﻩ ﻳﻜﻔﻲ ﻹﻧﻬﺎﺀ ﻣﻠﻔﻚ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ ﺇﻟﻰ ﺍﻷﺑﺪ ﺇﻥ ﺭﻓﻀﺖ ﻋﺮﺿﻲ.»",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "flag_kept_ledger_sheet",
+        text: "ﺃﺗﺤﺴﺲ ﻭﺭﻗﺔ ﺍﻟﺤﺴﺎﺏ ﺍﻟﻤﺨﺒﺄﺓ ﻓﻲ ﺣﻘﻴﺒﺘﻲ؛ ﻫﻲ ﺩﻟﻴﻠﻲ ﺍﻟﻮﺣﻴﺪ ﺍﻟﺬﻱ ﻻ ﻳﺴﺘﻄﻴﻊ ﺭﺳﺘﻢ ﻃﻤﺴﻪ.",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "any",
+        text: "ﻫﻤﺲ ﺩﺍﺧﻠﻲ: ﺍﻟﺮﻓﺾ ﻫﻨﺎ ﻟﻴﺲ ﻛﻠﻤﺔ ﺷﺠﺎﻋﺔ ﺳﻬﻠﺔ؛ ﺇﻧﻬﺎ ﻣﺨﺎﻃﺮﺓ ﺑﻜﻞ ﻣﺎ ﺟﺌﺖ ﻣﻦ ﺃﺟﻠﻪ، ﻭﺑﺎﻟﺒﻴﺖ ﻭﺍﻻﺳﻢ ﻭﺍﻟﻤﻠﻒ ﺍﻟﺬﻱ ﻳﻨﺘﻈﺮﻧﻲ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ.",
+    },
 ];
-pub static S09_CHOICES: &[ChoiceDef] = &[
+pub static S10_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺓﺮﻫﺎﻘﻟﺎﺑ ﻲﻠﻤﻋ ﺪﻴﻌﺘﺳﺃﻭ ﺽﺮﻌﻟﺍ ﻞﺒﻗﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
-            justice: -4,
+            justice: -3,
             insight: -3,
             boundaries: 0,
             human: 0,
@@ -3359,17 +4013,20 @@ pub static S09_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 2,
             clear_flags: 0,
         },
         journal: 33,
+        journal_by_motive: [0, 78, 79, 80],
         char_updates: &[(2, 37)],
     },
     ChoiceDef {
         label: "ﻥﺰﺨﻤﻟﺍ ﺮﻳﺮﻘﺗ ﻞﻤﻛﺃﻭ ﺔﻗﺭﻮﻟﺍ ﻙﺮﺗﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
-            justice: 4,
+            justice: 3,
             insight: 2,
             boundaries: 0,
             human: 0,
@@ -3377,15 +4034,18 @@ pub static S09_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 35,
+        journal_by_motive: [0, 81, 82, 83],
         char_updates: &[(2, 39)],
     },
     ChoiceDef {
         label: "ﻥﺰﺨﻤﻟﺍ ﺺﻘﻧ ﻒﺸﻜﺑ ﻪﻟ ﺡﻮﻟﺃﻭ ﺾﻓﺭﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: -2,
             insight: 0,
@@ -3395,15 +4055,17 @@ pub static S09_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 34,
+        journal_by_motive: [0, 84, 85, 86],
         char_updates: &[(2, 38)],
     },
 ];
 
-pub static S10_BEATS: &[BeatDef] = &[
+pub static S11_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -3433,10 +4095,11 @@ pub static S10_BEATS: &[BeatDef] = &[
         text: "ﺍﻟﺠﻤﻴﻊ ﻳﻨﻈﺮ ﺇﻟﻴﻚ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ. ﺍﻟﻘﺮﺍﺭ ﺑﻴﺪﻙ ﺍﻵﻥ، ﻟﻜﻦ ﺗﺬﻛﺮ ﺃﻥ ﻣﻦ ﻳﻤﺴﻚ ﻣﻔﺘﺎﺡ ﻫﺬﺍ ﺍﻟﻤﺨﺰﻥ ﺍﻟﻠﻴﻠﺔ ﺳﻴﺤﻜﻢ ﺍﻟﻤﺤﻄﺔ ﺣﺘﻰ ﻳﺼﻞ ﺍﻟﻘﻄﺎﺭ.",
     },
 ];
-pub static S10_CHOICES: &[ChoiceDef] = &[
+pub static S11_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺔﻨﻣﺁﻭ ﻢﻟﺎﺳ ﻢﻀﻳ ﺓﺭﺍﺩﺇ ﺲﻠﺠﻣ ﻞﻜﺷﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 1,
             insight: 0,
@@ -3446,15 +4109,18 @@ pub static S10_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 3,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 38,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(3, 47), (5, 59)],
     },
     ChoiceDef {
         label: "ﺭﻮﺼﻨﻣ ﻑﺍﺮﺷﻹ ﺡﺎﺘﻔﻤﻟﺍﻭ ﺩﺮﺠﻟﺍ ﻢﻠﺳﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 0,
@@ -3464,15 +4130,18 @@ pub static S10_CHOICES: &[ChoiceDef] = &[
             mansour: 2,
             ruler: 2,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 37,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(1, 26)],
     },
     ChoiceDef {
         label: "ﻝﺎﻤﻛ ﺔﻨﺠﻠﻟ ﻥﺰﺨﻤﻟﺍ ﺓﺭﺍﺩﺇ ﻢﻠﺳﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 0,
@@ -3482,15 +4151,18 @@ pub static S10_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 1,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 36,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(0, 11)],
     },
     ChoiceDef {
         label: "ﺔﻨﺠﻠﻟﺍ ﻝﻮﺻﻭ ﻰﺘﺣ ﻪﻌﻗﻮﻣ ﻲﻓ ﻢﺘﺳﺭ ﻲﻘﺑﺃ",
         requires_took_deal: true,
+        requires_motive: 0,
         effects: Effects {
             justice: -2,
             insight: 0,
@@ -3500,15 +4172,17 @@ pub static S10_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 4,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 39,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(2, 40)],
     },
 ];
 
-pub static S11_BEATS: &[BeatDef] = &[
+pub static S12_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -3556,14 +4230,14 @@ pub static S11_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "ruler_council",
-        text: "ﺗﻀﺮﺏ ﺍﻟﻤﺤﻄﺔ ﺃﺯﻣﺔ ﻭﻗﻮﺩ ﺣﻘﻴﻘﻴﺔ، ﻭﺑﻴﻨﻤﺎ ﻧﺤﺎﻭﻝ ﺗﻮﺯﻳﻊ ﺍﻟﺪﻗﻴﻖ ﻭﺍﻟﺪﻭﺍﺀ ﺑﺎﻟﻌﺪﻝ، ﻳﺘﺤﺮﻙ ﺃﻧﺼﺎﺭ ﻛﻤﺎﻝ ﻭﻣﻨﺼﻮﺭ ﺳﺮﺍ ﻟﺘﺄﻟﻴﺐ ﺍﻟﻌﻤﺎﻝ ﻋﻠﻰ ﺍﻟﻤﺠﻠﺲ.",
+        text: "ﺗﻀﺮﺏ ﺍﻟﻤﺤﻄﺔ ﺃﺯﻣﺔ ﻭﻗﻮﺩ ﺣﻘﻴﻘﻴﺔ؛ ﺍﻟﻮﻗﻮﺩ ﻳﻜﺎﺩ ﻳﻨﻔﺪ، ﻭﻣﺤﺎﻭﻻﺕ ﺳﺮﻗﺔ ﻟﻠﻤﺨﺰﻥ ﺗﺤﺪﺙ ﻟﻴﻼ، ﺑﻴﻨﻤﺎ ﻛﻤﺎﻝ ﻭﻣﻨﺼﻮﺭ ﻳﺤﺮﺿﺎﻥ ﺍﻟﻨﺎﺱ ﻋﻠﻰ «ﺑﻂﺀ ﺍﻟﻤﺠﻠﺲ ﻭﺿﻌﻔﻪ».",
     },
     BeatDef {
         speaker: "salem",
         portrait: "salem",
         expr: 2,
         variant: "ruler_council",
-        text: "ﺇﻧﻬﻢ ﻳﺪﻓﻌﻮﻧﻨﺎ ﻻﻋﺘﻤﺎﺩ ﻻﺋﺤﺔ ﺣﺼﺺ ﺍﺳﺘﺜﻨﺎﺋﻴﺔ ﺗﻤﻨﺢ ﺍﻟﺤﺮﺍﺱ ﺣﺼﺔ ﻣﻀﺎﻋﻔﺔ ﻭﻳﻘﻮﻟﻮﻥ ﺇﻥ ﺍﻟﻤﺠﻠﺲ ﺑﻄﻲﺀ ﻭﻋﺎﺟﺰ. ﺍﻟﺸﺎﺋﻌﺎﺕ ﺗﻤﻸ ﺍﻟﺒﻴﻮﺕ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ.",
+        text: "ﺑﻌﺾ ﺍﻟﺤﺮﺍﺱ ﻳﺮﻓﻀﻮﻥ ﺍﻟﺴﻬﺮ ﻋﻠﻰ ﺍﻟﻤﺨﺰﻥ ﺩﻭﻥ ﺣﺼﺔ ﺇﺿﺎﻓﻴﺔ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ، ﻭﻛﻤﺎﻝ ﻭﻣﻨﺼﻮﺭ ﻳﻘﻨﻌﻮﻥ ﺍﻟﻨﺎﺱ ﺃﻥ ﺍﻟﻤﺠﻠﺲ ﻋﺎﺟﺰ. ﺇﻥ ﺍﻧﻬﺎﺭﺕ ﺍﻟﺤﺮﺍﺳﺔ ﺍﻟﻠﻴﻠﺔ ﺿﺎﻉ ﻣﺎ ﺑﻘﻲ.",
     },
     BeatDef {
         speaker: "",
@@ -3587,28 +4261,32 @@ pub static S11_BEATS: &[BeatDef] = &[
         text: "ﺍﻟﻼﺋﺤﺔ ﻣﻔﺮﻭﺩﺓ ﺃﻣﺎﻣﻲ ﻭﺍﻟﻘﻠﻢ ﻓﻮﻗﻬﺎ. ﺍﻟﻮﻗﻮﺩ ﺑﺎﻟﻜﺎﺩ ﻳﻜﻔﻲ ﺃﺭﺑﻌﺔ ﺃﻳﺎﻡ، ﻭﺍﻟﻌﻤﺎﻝ ﻓﻲ ﺍﻟﺨﺎﺭﺝ ﻳﻨﺘﻈﺮﻭﻥ ﺍﻟﻘﺮﺍﺭ.",
     },
 ];
-pub static S11_CHOICES: &[ChoiceDef] = &[
+pub static S12_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺓﺍﻭﺎﺴﻤﻟﺎﺑ ﺐﻟﺎﻃﺃﻭ ﺺﺼﺤﻟﺍ ﺔﻔﻋﺎﻀﻣ ﺾﻓﺭﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 2,
             insight: 0,
             boundaries: 0,
-            human: 3,
+            human: 2,
             kamal: 0,
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 41,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[],
     },
     ChoiceDef {
         label: "ﻞﺧﺪﺗ ﻥﻭﺩ ﺩﺮﺠﻟﺍ ﻲﻓ ﻲﻠﻤﻋ ﻰﻠﻋ ﺮﺼﺘﻗﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: -2,
@@ -3618,33 +4296,45 @@ pub static S11_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 42,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[],
     },
     ChoiceDef {
         label: "ﻥﻵﺍ ﺔﻄﺤﻤﻟﺍ ﺭﺍﺮﻘﺘﺳﻻ ﺔﺤﺋﻼﻟﺍ ﻊﻗﻭﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
-            justice: 0,
+            justice: -1,
             insight: -2,
             boundaries: 0,
-            human: -3,
+            human: -2,
             kamal: 0,
             mansour: 0,
             ruler: 0,
             tariq: 0,
-            set_flags: 0,
+            motive: 0,
+            set_flags: 131072,
             clear_flags: 0,
         },
         journal: 40,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[],
     },
 ];
 
-pub static S12_BEATS: &[BeatDef] = &[
+pub static S13_BEATS: &[BeatDef] = &[
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "flag_council_guarded_privileges",
+        text: "ﻣﻨﺬ ﺃﻥ ﻭﻗﻌﺖ ﺣﺼﺔ ﺍﻟﺤﺮﺍﺱ ﺍﻟﻤﻀﺎﻋﻔﺔ، ﺻﺎﺭ ﺑﻌﻀﻬﻢ ﻳﺪﺍﻓﻊ ﻋﻦ ﺍﻻﻣﺘﻴﺎﺯ ﻻ ﻋﻦ ﺍﻟﻤﺨﺰﻥ، ﻭﺑﺪﺃ ﺍﻟﻌﻤﺎﻝ ﻳﻨﻈﺮﻭﻥ ﺇﻟﻰ ﺍﻟﻤﺠﻠﺲ ﺑﻌﻴﻦ ﺍﻟﺸﻚ.",
+    },
     BeatDef {
         speaker: "",
         portrait: "",
@@ -3730,10 +4420,11 @@ pub static S12_BEATS: &[BeatDef] = &[
         text: "ﻳﻘﻒ ﻃﺎﺭﻕ ﺃﻣﺎﻣﻲ ﻣﻤﺴﻜﺎ ﺑﺎﻟﻮﺭﻕ، ﻭﻋﻴﻨﺎﻩ ﻣﻌﻠﻘﺘﺎﻥ ﺑﻮﺟﻬﻲ ﻳﻨﺘﻈﺮ ﺣﻜﻤﻲ ﻋﻠﻴﻪ.",
     },
 ];
-pub static S12_CHOICES: &[ChoiceDef] = &[
+pub static S13_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻪﻓﺮﺼﺗ ﻲﻓ ﺭﺬﺤﻟﺍﻭ ﻱﻭﺮﺘﻟﺍ ﻪﻨﻣ ﺐﻠﻃﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 0,
@@ -3743,15 +4434,18 @@ pub static S12_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 44,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(6, 68)],
     },
     ChoiceDef {
         label: "ﺔﻨﺘﻔﻠﻟ ﺎﻌﻨﻣ ﺐﺘﻜﻤﻟﺎﺑ ﻞﻤﻌﻟﺍ ﻦﻋ ﻪﻔﻗﻭﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: -2,
             insight: 0,
@@ -3761,15 +4455,18 @@ pub static S12_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 4,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 45,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(6, 69)],
     },
     ChoiceDef {
         label: "ﻢﻬﻣﺎﻣﺃ ﺔﻴﻟﻭﺆﺴﻤﻟﺍ ﻞﻤﺤﺗﺃﻭ ﻪﻌﻣ ﻒﻗﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 2,
             insight: 3,
@@ -3779,15 +4476,17 @@ pub static S12_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 3,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 43,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(6, 67)],
     },
 ];
 
-pub static S13_BEATS: &[BeatDef] = &[
+pub static S14_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -3845,28 +4544,32 @@ pub static S13_BEATS: &[BeatDef] = &[
         text: "ﻣﺼﺒﺎﺡ ﺍﻟﻌﻴﺎﺩﺓ ﻣﺎ ﺯﺍﻝ ﻣﻀﺎﺀ ﻋﺒﺮ ﺍﻟﻔﻨﺎﺀ. ﺍﻟﺮﺳﺎﻟﺔ ﻣﺎ ﺯﺍﻟﺖ ﻣﻐﻠﻘﺔ ﺃﻣﺎﻣﻲ، ﻭﻣﻨﺪﻭﺏ ﺍﻹﺩﺍﺭﺓ ﻳﻨﺘﻈﺮ ﺭﺩﻱ ﻓﻲ ﺍﻟﻤﻤﺮ.",
     },
 ];
-pub static S13_CHOICES: &[ChoiceDef] = &[
+pub static S14_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺪﺣﺃ ﺎﻫﺃﺮﻘﻳ ﻻ ﻲﻛ ﺍﺭﻮﻓ ﺔﻟﺎﺳﺮﻟﺍ ﻒﻠﺗﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: -1,
-            boundaries: 1,
+            boundaries: 0,
             human: 0,
             kamal: 0,
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 48,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(5, 62), (1, 27)],
     },
     ChoiceDef {
         label: "ﺔﻨﻣﺁ ﺔﺋﺪﻬﺘﻟ ﺎﻬﺑ ﺡﻮﻟﺃﻭ ﺔﻟﺎﺳﺮﻟﺍ ﺃﺮﻗﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 0,
@@ -3876,33 +4579,38 @@ pub static S13_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 1,
             clear_flags: 0,
         },
         journal: 46,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(5, 61), (1, 27)],
     },
     ChoiceDef {
         label: "ﺎﻴﺼﺨﺷ ﺔﻨﻣﺁ ﻰﻟﺇ ﺔﻘﻠﻐﻣ ﺔﻟﺎﺳﺮﻟﺍ ﺪﻴﻋﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 0,
-            boundaries: 4,
+            boundaries: 3,
             human: 2,
             kamal: 0,
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 47,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(5, 60)],
     },
 ];
 
-pub static S13_ALT_BEATS: &[BeatDef] = &[
+pub static S14_ALT_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -3931,11 +4639,33 @@ pub static S13_ALT_BEATS: &[BeatDef] = &[
         variant: "any",
         text: "ﻳﻤﺘﻠﺊ ﺍﻟﻤﻤﺮ ﺑﺼﻮﺕ ﺍﻟﺴﻌﺎﻝ ﻭﻫﻤﺴﺎﺕ ﺍﻷﺳﺮ ﺍﻟﻘﻠﻘﺔ. ﺻﻨﺪﻭﻕ ﺍﻟﺪﻭﺍﺀ ﺍﻟﺼﻐﻴﺮ ﻣﻔﺘﻮﺡ ﻋﻠﻰ ﺍﻟﻤﻨﻀﺪﺓ، ﻭﺁﻣﻨﺔ ﻭﻛﻤﺎﻝ ﻳﻨﺘﻈﺮﺍﻥ ﺍﻟﻜﻠﻤﺔ ﺍﻷﺧﻴﺮﺓ.",
     },
+    BeatDef {
+        speaker: "yusuf",
+        portrait: "yusuf",
+        expr: 2,
+        variant: "motive_family",
+        text: "ﻫﻤﺲ ﺩﺍﺧﻠﻲ: ﺇﻥ ﺧﺴﺮﺕ ﺍﻟﻌﻤﺎﻟﺔ ﺃﻭ ﺗﺄﺧﺮ ﺍﻟﺪﻭﺍﺀ ﻓﻘﺪ ﻳﻤﺘﺪ ﺍﻟﺸﻠﻞ ﺇﻟﻰ ﺍﻟﻤﺤﻄﺔ ﻛﻠﻬﺎ، ﻭﺣﻴﻨﻬﺎ ﺳﻴﺼﻞ ﺗﻘﺮﻳﺮ ﺳﻴﺊ ﺇﻟﻰ ﺍﻟﻘﺎﻫﺮﺓ.",
+    },
+    BeatDef {
+        speaker: "yusuf",
+        portrait: "yusuf",
+        expr: 1,
+        variant: "motive_honor",
+        text: "ﻫﻤﺲ ﺩﺍﺧﻠﻲ: ﻣﻦ ﻳﻤﻠﻚ ﻗﺮﺍﺭ ﺍﻟﺪﻭﺍﺀ ﺍﻟﻠﻴﻠﺔ ﻳﻤﻠﻚ ﺍﻋﺘﺮﺍﻑ ﺍﻟﻨﺎﺱ ﺑﻪ؛ ﻻ ﺃﺭﻳﺪ ﺃﻥ ﺃﻛﻮﻥ ﺍﻟﺮﺟﻞ ﺍﻟﺬﻱ ﻳﺨﻔﺾ ﻋﻴﻨﻴﻪ ﺃﻣﺎﻡ ﻛﻤﺎﻝ.",
+    },
+    BeatDef {
+        speaker: "yusuf",
+        portrait: "yusuf",
+        expr: 0,
+        variant: "motive_peace",
+        text: "ﻫﻤﺲ ﺩﺍﺧﻠﻲ: ﻻ ﺃﺭﻳﺪ ﺳﺠﺎﻻ ﻭﻻ ﺑﻄﻮﻟﺔ؛ ﺃﺭﻳﺪ ﺃﻗﻞ ﻋﺪﺩ ﻣﻦ ﺍﻷﺟﺴﺎﺩ ﺍﻟﺘﻲ ﺗﺴﻘﻂ ﺣﺘﻰ ﻳﻌﻮﺩ ﺍﻟﻘﻄﺎﺭ.",
+    },
 ];
-pub static S13_ALT_CHOICES: &[ChoiceDef] = &[
+pub static S14_ALT_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻻﻭﺃ ﻦﺴﻟﺍ ﺭﺎﺒﻛﻭ ﻝﺎﻔﻃﻸﻟ ﺀﺍﻭﺪﻟﺍ ﻲﻄﻋﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 1,
             insight: 1,
@@ -3945,15 +4675,18 @@ pub static S13_ALT_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 256,
             clear_flags: 0,
         },
         journal: 66,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(5, 63), (0, 12)],
     },
     ChoiceDef {
         label: "ﻰﺿﺮﻤﻟﺍ ﻰﻠﻋ ﻱﻭﺎﺴﺘﻟﺎﺑ ﺕﺎﻋﺮﺠﻟﺍ ﻢﺴﻗﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 2,
             insight: 0,
@@ -3963,17 +4696,20 @@ pub static S13_ALT_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 256,
             clear_flags: 0,
         },
         journal: 67,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(5, 63), (0, 12)],
     },
     ChoiceDef {
         label: "ﻦﻴﻴﺳﺎﺳﻷﺍ ﻞﻴﻐﺸﺘﻟﺍ ﻝﺎﻤﻌﻟ ﺀﺍﻭﺪﻟﺍ ﺺﺼﺧﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
-            justice: -1,
+            justice: 0,
             insight: 1,
             boundaries: 0,
             human: -2,
@@ -3981,23 +4717,25 @@ pub static S13_ALT_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 256,
             clear_flags: 0,
         },
         journal: 68,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(5, 63), (0, 12)],
     },
 ];
 
-pub static S13_ALT: SceneAltDef = SceneAltDef {
+pub static S14_ALT: SceneAltDef = SceneAltDef {
     title: "ﺓﺩﺎﻴﻌﻟﺍ ﻲﻓ ﺀﺍﻭﺪﻟﺍ ﺔﻣﺯﺃ",
     bg: "bg_clinic",
     location: "ﺔﻄﺤﻤﻟﺍ ﺓﺩﺎﻴﻋ",
-    beats: S13_ALT_BEATS,
-    choices: S13_ALT_CHOICES,
+    beats: S14_ALT_BEATS,
+    choices: S14_ALT_CHOICES,
 };
 
-pub static S14_BEATS: &[BeatDef] = &[
+pub static S15_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -4055,10 +4793,11 @@ pub static S14_BEATS: &[BeatDef] = &[
         text: "ﺃﻳﻦ ﺃﻧﺖ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ؟ ﺟﺌﺖ ﺇﻟﻰ ﻫﻨﺎ ﺷﺎﻫﺪﺍ ﻋﻠﻰ ﺍﻟﺤﻖ، ﻭﺍﻟﻴﻮﻡ ﺗﺼﻤﺖ ﻭﺍﻟﻮﺭﻗﺔ ﺃﻣﺎﻣﻚ؟",
     },
 ];
-pub static S14_CHOICES: &[ChoiceDef] = &[
+pub static S15_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺔﻄﺤﻤﻟﺍ ﻡﺎﻈﻧ ﻰﻠﻋ ﺎﻇﺎﻔﺣ ﺮﻀﺤﻤﻟﺍ ﻊﻗﻭﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 0,
@@ -4068,15 +4807,18 @@ pub static S14_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 4,
             clear_flags: 0,
         },
         journal: 51,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(3, 49)],
     },
     ChoiceDef {
         label: "ﻢﻟﺎﺳ ﺐﻧﺎﺟ ﻰﻟﺇ ﻒﻗﺃﻭ ﺮﻀﺤﻤﻟﺍ ﺾﻓﺭﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 0,
@@ -4086,15 +4828,18 @@ pub static S14_CHOICES: &[ChoiceDef] = &[
             mansour: -3,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 4,
         },
         journal: 49,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(3, 48)],
     },
     ChoiceDef {
         label: "ﺔﺋﺪﻬﺘﻠﻟ ﺎﺘﻗﺆﻣ ﻪﺘﻴﺒﻟ ﻩﺩﺎﻌﺑﺇ ﺡﺮﺘﻗﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: -1,
             insight: 0,
@@ -4104,15 +4849,17 @@ pub static S14_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 4,
             clear_flags: 0,
         },
         journal: 50,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(3, 49)],
     },
 ];
 
-pub static S14_ALT_BEATS: &[BeatDef] = &[
+pub static S15_ALT_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -4142,10 +4889,11 @@ pub static S14_ALT_BEATS: &[BeatDef] = &[
         text: "ﺍﻟﻌﻤﺎﻝ ﻳﻄﺮﻗﻮﻥ ﺍﻷﺩﻭﺍﺕ ﻋﻠﻰ ﺍﻟﺤﺪﻳﺪ ﺍﺣﺘﺠﺎﺟﺎ، ﻭﺑﺎﺏ ﺍﻟﻮﺭﺷﺔ ﻳﺰﺩﺣﻢ ﺑﺎﻟﻮﺟﻮﻩ ﺍﻟﻐﺎﺿﺒﺔ. ﺍﻟﻜﻞ ﻳﻨﺘﻈﺮ ﻗﺮﺍﺭﻱ ﺍﻵﻥ.",
     },
 ];
-pub static S14_ALT_CHOICES: &[ChoiceDef] = &[
+pub static S15_ALT_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻢﻬﻌﻣ ﺭﻭﺎﺤﺗﺃﻭ ﺩﻮﻗﻮﻟﺍ ﺮﺗﺎﻓﺩ ﺢﺘﻓﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 2,
             insight: 2,
@@ -4155,15 +4903,18 @@ pub static S14_ALT_CHOICES: &[ChoiceDef] = &[
             mansour: -2,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 512,
             clear_flags: 4,
         },
         journal: 69,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(3, 50), (0, 13), (1, 28)],
     },
     ChoiceDef {
         label: "ﺔﺷﺭﻮﻟﺍ ﺏﺎﺑ ﻖﻠﻏﺃﻭ ﺎﺘﻗﺆﻣ ﺍﺮﻈﺣ ﺽﺮﻓﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: -1,
             insight: 0,
@@ -4173,15 +4924,18 @@ pub static S14_ALT_CHOICES: &[ChoiceDef] = &[
             mansour: 1,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 512,
             clear_flags: 4,
         },
         journal: 70,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(3, 50), (0, 13), (1, 28)],
     },
     ChoiceDef {
         label: "ﻝﺎﻤﻌﻟﺍ ﻥﺎﻬﺟﺍﻮﻳ ﺭﻮﺼﻨﻣﻭ ﻝﺎﻤﻛ ﻙﺮﺗﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: -1,
@@ -4191,23 +4945,25 @@ pub static S14_ALT_CHOICES: &[ChoiceDef] = &[
             mansour: -1,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 512,
             clear_flags: 4,
         },
         journal: 71,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(3, 50), (0, 13), (1, 28)],
     },
 ];
 
-pub static S14_ALT: SceneAltDef = SceneAltDef {
+pub static S15_ALT: SceneAltDef = SceneAltDef {
     title: "ﺏﻼﻘﻧﻻﺍ ﺔﻟﻭﺎﺤﻣﻭ ﻝﺎﻤﻌﻟﺍ ﺏﺍﺮﺿﺇ",
     bg: "bg_locomotive_shed",
     location: "ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ",
-    beats: S14_ALT_BEATS,
-    choices: S14_ALT_CHOICES,
+    beats: S15_ALT_BEATS,
+    choices: S15_ALT_CHOICES,
 };
 
-pub static S15_BEATS: &[BeatDef] = &[
+pub static S16_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -4234,6 +4990,48 @@ pub static S15_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "any",
+        text: "ﻗﺒﻞ ﺃﻥ ﻳﺼﻞ ﺍﻟﺼﻴﺎﺩ، ﻳﺒﻠﻐﻨﻲ ﺃﺣﺪ ﺍﻟﻌﻤﺎﻝ ﺃﻥ ﺍﻟﻘﻄﺎﺭ ﺍﻟﻘﺎﺩﻡ ﻳﺤﻤﻞ ﺭﺋﻴﺲ ﻟﺠﻨﺔ ﺗﻔﺘﻴﺶ ﺻﺪﻳﻘﺎ ﻗﺪﻳﻤﺎ ﻟﻤﺪﻳﺮﻱ ﺍﻟﺴﺎﺑﻖ ﻭﻟﺮﺳﺘﻢ.",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "flag_official_charge_filed",
+        text: "ﻭﻳﻀﻴﻒ ﺍﻟﻬﻤﺲ ﺃﻥ ﺍﻟﻤﺤﻀﺮ ﺍﻟﺮﺳﻤﻲ ﺍﻟﻤﻮﻗﻊ ﺿﺪﻙ ﺳﻴﻜﻮﻥ ﺃﻭﻝ ﻣﺎ ﻳﻔﺘﺤﻪ ﺭﺋﻴﺲ ﺍﻟﻠﺠﻨﺔ ﻋﻨﺪ ﻧﺰﻭﻟﻪ.",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "flag_took_deal",
+        text: "ﻭﻳﻘﻮﻝ ﺁﺧﺮﻭﻥ ﺇﻥ ﻭﺭﻗﺔ ﺍﻟﻨﻘﻞ ﺍﻟﺘﻲ ﻭﻗﻌﺘﻬﺎ ﻣﻊ ﺭﺳﺘﻢ ﻗﺪ ﺗﻜﻮﻥ ﺃﻭﻝ ﻣﺎ ﻳﻔﺘﺢ ﻟﻠﺘﺤﻘﻴﻖ ﺇﻥ ﺍﻧﻜﺸﻒ ﺃﻣﺮﻫﺎ.",
+    },
+    BeatDef {
+        speaker: "yusuf",
+        portrait: "yusuf",
+        expr: 2,
+        variant: "motive_family",
+        text: "ﻫﻤﺲ ﺩﺍﺧﻠﻲ: ﺑﻤﻮﺍﺟﻬﺔ ﻟﺠﻨﺔ ﺻﺪﻳﻘﺔ ﻟﺮﺳﺘﻢ ﻗﺪ ﺃﻓﺼﻞ ﻧﻬﺎﺋﻴﺎ ﻭﻳﺤﺮﻕ ﺑﻴﺘﻲ؛ ﺍﻟﻘﺎﺭﺏ ﺭﺑﻤﺎ ﻳﻜﻮﻥ ﺁﺧﺮ ﻓﺮﺻﺔ ﻹﻧﻘﺎﺫ ﺃﻣﻲ.",
+    },
+    BeatDef {
+        speaker: "yusuf",
+        portrait: "yusuf",
+        expr: 1,
+        variant: "motive_honor",
+        text: "ﻫﻤﺲ ﺩﺍﺧﻠﻲ: ﺇﻥ ﻫﺮﺑﺖ ﻓﺴﺄﻫﺮﺏ ﻣﻦ ﺍﻟﻤﻌﺮﻛﺔ ﺍﻟﺘﻲ ﺟﺌﺖ ﻷﺛﺒﺖ ﻓﻴﻬﺎ ﺃﻧﻨﻲ ﻟﻢ ﺃﻛﺴﺮ؛ ﻭﺍﻟﻌﻮﺩﺓ ﻟﻤﻮﺍﺟﻬﺔ ﺍﻟﻠﺠﻨﺔ ﺷﺠﺎﻋﺔ ﻣﻜﻠﻔﺔ ﺣﻘﺎ.",
+    },
+    BeatDef {
+        speaker: "yusuf",
+        portrait: "yusuf",
+        expr: 0,
+        variant: "motive_peace",
+        text: "ﻫﻤﺲ ﺩﺍﺧﻠﻲ: ﺭﺑﻤﺎ ﻳﻜﻮﻥ ﺍﻻﺑﺘﻌﺎﺩ ﺍﻟﻠﻴﻠﺔ ﻫﻮ ﺍﻟﻄﺮﻳﻖ ﺍﻟﻮﺣﻴﺪ ﻟﺴﻜﻴﻨﺔ ﻻ ﻳﺸﻮﺑﻬﺎ ﺩﻡ ﻫﺬﻩ ﺍﻟﻤﺤﻄﺔ.",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "any",
         text: "ﻓﻲ ﻟﻴﻠﺔ ﺑﺎﺭﺩﺓ ﻋﻨﺪ ﺍﻟﺘﺮﻋﺔ، ﻭﺑﻌﺪﻣﺎ ﻫﺪﺃ ﺗﻴﺎﺭ ﺍﻟﺴﻴﻞ ﺍﻟﻠﻴﻠﺔ ﻷﻭﻝ ﻣﺮﺓ، ﻳﻘﺘﺮﺏ ﺻﻴﺎﺩ ﺑﻘﺎﺭﺏ ﺻﻐﻴﺮ ﻭﻳﻌﺮﺽ ﺃﻥ ﻳﺄﺧﺬﻧﻲ ﺳﺮﺍ ﻗﺒﻞ ﻭﺻﻮﻝ ﺍﻟﻘﻄﺎﺭ ﺑﻌﺪ ﻳﻮﻣﻴﻦ، ﻷﺗﺮﻙ ﺍﻟﻤﺤﻄﺔ ﻛﻠﻬﺎ ﻭﺭﺍﺋﻲ.",
     },
     BeatDef {
@@ -4251,10 +5049,11 @@ pub static S15_BEATS: &[BeatDef] = &[
         text: "ﺍﻟﺼﻴﺎﺩ ﻳﺮﺑﻂ ﺍﻟﺤﺒﻞ ﻭﻳﺸﻴﺮ ﺃﻥ ﺍﻟﻀﺒﺎﺏ ﻳﺸﺘﺪ. ﺣﻘﻴﺒﺘﻲ ﻋﻨﺪ ﻗﺪﻣﻲ، ﻭﻓﻲ ﺍﻟﻤﻜﺘﺐ ﺃﻭﺭﺍﻕ ﻟﻢ ﺗﺤﺴﻢ ﺑﻌﺪ.",
     },
 ];
-pub static S15_CHOICES: &[ChoiceDef] = &[
+pub static S16_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺔﻄﺤﻤﻟﺍ ﻰﻟﺇ ﺩﻮﻋﺃﻭ ﻲﺘﺒﻴﻘﺣ ﻞﻤﺣﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 1,
             insight: 4,
@@ -4264,15 +5063,18 @@ pub static S15_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 53,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(4, 55)],
     },
     ChoiceDef {
         label: "ﺔﻠﻴﻠﻟﺍ ﺔﻄﺤﻤﻟﺍ ﺭﺩﺎﻏﺃﻭ ﺏﺭﺎﻘﻟﺍ ﺐﻛﺭﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: -4,
@@ -4282,15 +5084,17 @@ pub static S15_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 16,
             clear_flags: 0,
         },
         journal: 52,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(4, 56)],
     },
 ];
 
-pub static S16_BEATS: &[BeatDef] = &[
+pub static S17_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -4310,40 +5114,51 @@ pub static S16_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "any",
-        text: "ﺩﻗﻴﻘﺘﺎﻥ ﻓﻘﻂ ﻗﺒﻞ ﺃﻥ ﻳﻨﻬﺎﺭ ﺍﻟﺴﻘﻒ ﺍﻟﺨﺸﺒﻲ. ﻓﻲ ﺍﻟﻤﻜﺘﺐ ﺩﻓﺘﺮ ﺍﻟﺠﺮﺩ ﻭﺗﻘﺎﺭﻳﺮﻱ ﺍﻟﺮﺳﻤﻴﺔ؛ ﻭﻓﻲ ﺍﻟﻌﻴﺎﺩﺓ ﻣﺮﻳﺾ ﻣﺴﻦ ﻭﻃﺎﺭﻕ ﻣﺤﺎﺻﺮﺍﻥ ﺑﺎﻟﺪﺧﺎﻥ!",
+        text: "ﺩﻗﻴﻘﺘﺎﻥ ﻓﻘﻂ ﻗﺒﻞ ﺃﻥ ﻳﻨﻬﺎﺭ ﺍﻟﺴﻘﻒ ﺍﻟﺨﺸﺒﻲ. ﻓﻲ ﺍﻟﻤﻜﺘﺐ ﺻﻨﺪﻭﻕ ﺣﺪﻳﺪﻱ ﻓﻴﻪ ﻓﻮﺍﺗﻴﺮ ﺍﻟﺘﻮﺭﻳﺪ ﺍﻟﻤﺨﺘﻮﻣﺔ ﺍﻟﺘﻲ ﺗﺜﺒﺖ ﻧﺰﺍﻫﺔ ﺳﺎﻟﻢ ﻭﺍﻟﻌﻤﺎﻝ ﻭﻧﺰﺍﻫﺘﻚ.",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 2,
+        variant: "any",
+        text: "ﻭﻓﻲ ﺍﻟﻌﻴﺎﺩﺓ ﻃﺎﺭﻕ ﻭﻣﺮﻳﺾ ﻣﺴﻦ ﻣﺤﺎﺻﺮﺍﻥ ﺑﺎﻟﺪﺧﺎﻥ، ﻭﺻﻮﺕ ﻃﺎﺭﻕ ﻳﺼﺮﺥ ﻣﻦ ﺧﻠﻒ ﺍﻟﻠﻬﺐ: ﺃﻧﻘﺬﻧﻲ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ!",
     },
     BeatDef {
         speaker: "yusuf",
         portrait: "yusuf",
         expr: 1,
         variant: "any",
-        text: "ﻛﻞ ﻣﺎ ﻳﺜﺒﺖ ﺍﻟﺤﻘﻴﻘﺔ ﻭﺗﻘﺎﺭﻳﺮﻱ ﺩﺍﺧﻞ ﺍﻟﺼﻨﺪﻭﻕ ﺍﻟﺤﺪﻳﺪﻱ، ﻭﺻﻮﺕ ﻃﺎﺭﻕ ﻳﺼﺮﺥ ﻣﻦ ﺍﻟﻌﻴﺎﺩﺓ: ﺃﻧﻘﺬﻧﻲ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ!",
+        text: "ﻛﻞ ﻣﺎ ﻳﺜﺒﺖ ﻧﺰﺍﻫﺔ ﺳﺎﻟﻢ ﻭﺍﻟﻌﻤﺎﻝ ﻭﻧﺰﺍﻫﺘﻲ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ ﺩﺍﺧﻞ ﺍﻟﺼﻨﺪﻭﻕ ﺍﻟﺤﺪﻳﺪﻱ، ﻭﻃﺎﺭﻕ ﻳﺼﺮﺥ ﻣﻦ ﺍﻟﻌﻴﺎﺩﺓ!",
     },
 ];
-pub static S16_CHOICES: &[ChoiceDef] = &[
+pub static S17_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
-        label: "ﻕﺍﺭﻭﻷﺍﻭ ﺮﺘﻓﺪﻟﺍ ﺫﺎﻘﻧﻹ ﺐﺘﻜﻤﻠﻟ ﻊﻓﺪﻧﺃ",
+        label: "ﻱﺪﻳﺪﺤﻟﺍ ﻕﻭﺪﻨﺼﻟﺍ ﺫﺎﻘﻧﻹ ﺐﺘﻜﻤﻠﻟ ﻊﻓﺪﻧﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
-            justice: -4,
-            insight: 0,
+            justice: -2,
+            insight: 1,
             boundaries: 0,
             human: -4,
             kamal: 0,
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 8,
         },
         journal: 55,
+        journal_by_motive: [0, 87, 88, 89],
         char_updates: &[(6, 71)],
     },
     ChoiceDef {
         label: "ﺾﻳﺮﻤﻟﺍﻭ ﻕﺭﺎﻃ ﺫﺎﻘﻧﻹ ﺓﺩﺎﻴﻌﻠﻟ ﻊﻓﺪﻧﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
-            justice: 3,
+            justice: 2,
             insight: 0,
             boundaries: 0,
             human: 4,
@@ -4351,15 +5166,17 @@ pub static S16_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 8,
             clear_flags: 0,
         },
         journal: 54,
+        journal_by_motive: [0, 90, 91, 92],
         char_updates: &[(6, 70)],
     },
 ];
 
-pub static S16_ALT_BEATS: &[BeatDef] = &[
+pub static S17_ALT_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -4389,46 +5206,53 @@ pub static S16_ALT_BEATS: &[BeatDef] = &[
         text: "ﺍﻟﻤﻜﺘﺐ ﺳﻠﻴﻢ ﻭﺍﻷﻭﺭﺍﻕ ﻛﻠﻬﺎ ﻣﺤﻔﻮﻇﺔ ﻭﺍﻟﻌﻴﺎﺩﺓ ﻫﺎﺩﺋﺔ. ﻟﻜﻦ ﺍﻟﻘﺮﺍﺭ ﺃﻣﺎﻣﻲ ﺍﻵﻥ: ﻛﻴﻒ ﺃﺗﻌﺎﻣﻞ ﻣﻊ ﺍﻟﻔﺎﻋﻞ ﻭﻣﻊ ﻣﻦ ﺃﺭﺳﻠﻪ؟",
     },
 ];
-pub static S16_ALT_CHOICES: &[ChoiceDef] = &[
+pub static S17_ALT_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻪﻠﺳﺭﺃ ﻦﻣ ﻒﺸﻜﻟ ﻪﺑﻮﺠﺘﺳﺃﻭ ﻪﻤﺣﺭﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
-            justice: 3,
-            insight: 2,
-            boundaries: 2,
+            justice: 1,
+            insight: 0,
+            boundaries: 1,
             human: 3,
             kamal: 0,
             mansour: 0,
             ruler: 0,
             tariq: 0,
-            set_flags: 1032,
+            motive: 0,
+            set_flags: 263176,
             clear_flags: 0,
         },
         journal: 72,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(6, 72), (2, 41), (3, 51)],
     },
     ChoiceDef {
         label: "ﺐﻳﺮﺨﺗ ﻱﺃ ﻉﺩﺮﻟ ﺎﻨﻠﻋ ﻪﺴﺒﺣﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
-            justice: 0,
-            insight: 0,
+            justice: 1,
+            insight: 1,
             boundaries: 0,
             human: -2,
             kamal: 1,
             mansour: 1,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 1032,
             clear_flags: 0,
         },
         journal: 73,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(6, 72), (2, 41), (3, 51)],
     },
     ChoiceDef {
         label: "ﻢﺘﺳﺭ ﺪﺿ ﻂﻐﺿ ﺔﻗﺭﻭ ﻪﻓﺍﺮﺘﻋﺎﺑ ﻆﻔﺘﺣﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: -2,
             insight: 0,
@@ -4438,23 +5262,25 @@ pub static S16_ALT_CHOICES: &[ChoiceDef] = &[
             mansour: 2,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 1032,
             clear_flags: 0,
         },
         journal: 74,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(6, 72), (2, 41), (3, 51)],
     },
 ];
 
-pub static S16_ALT: SceneAltDef = SceneAltDef {
+pub static S17_ALT: SceneAltDef = SceneAltDef {
     title: "ﺔﻠﺷﺎﻓ ﻕﺍﺮﺣﺇ ﺔﻟﻭﺎﺤﻣ",
     bg: "bg_audit_office",
     location: "ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ",
-    beats: S16_ALT_BEATS,
-    choices: S16_ALT_CHOICES,
+    beats: S17_ALT_BEATS,
+    choices: S17_ALT_CHOICES,
 };
 
-pub static S17_BEATS: &[BeatDef] = &[
+pub static S18_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -4512,10 +5338,11 @@ pub static S17_BEATS: &[BeatDef] = &[
         text: "ﻳﻤﺪ ﻛﻤﺎﻝ ﻳﺪﻩ ﺑﺎﻟﻤﺬﻛﺮﺓ ﺍﻟﻤﺸﺘﺮﻛﺔ، ﻭﺃﺻﻮﺍﺕ ﺇﺻﻼﺡ ﺍﻟﺠﺴﺮ ﺗﻘﺘﺮﺏ. ﺍﻟﻘﻄﺎﺭ ﺳﻴﺼﻞ ﻋﻨﺪ ﺍﻟﻔﺠﺮ، ﻭﻟﻦ ﺗﺒﻘﻰ ﻓﺮﺻﺔ ﺛﺎﻧﻴﺔ.",
     },
 ];
-pub static S17_CHOICES: &[ChoiceDef] = &[
+pub static S18_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﺔﻨﺠﻠﻟ ﻲﺘﻳﺍﻭﺮﺑ ﻚﺴﻤﺗﺃﻭ ﻪﺗﺮﻛﺬﻣ ﺾﻓﺭﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 2,
@@ -4525,15 +5352,18 @@ pub static S17_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 57,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(0, 15)],
     },
     ChoiceDef {
         label: "ﺔﻨﺠﻠﻟ ﻙﺮﺘﺸﻤﻟﺍ ﺮﻳﺮﻘﺘﻟﺍ ﻰﻠﻋ ﻖﻓﺍﻭﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: -3,
             insight: 0,
@@ -4543,15 +5373,17 @@ pub static S17_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 56,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(0, 14)],
     },
 ];
 
-pub static S18_BEATS: &[BeatDef] = &[
+pub static S19_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -4602,10 +5434,11 @@ pub static S18_BEATS: &[BeatDef] = &[
         text: "ﻋﻨﺪﻱ ﻧﺴﺨﺔ ﻛﺎﻣﻠﺔ ﻣﻦ ﻛﺸﻒ ﻧﻘﺺ ﺍﻟﻤﺨﺰﻥ، ﻭﻣﻌﻬﺎ ﻣﻠﻒ ﻧﻘﻞ ﻛﻤﺎﻝ ﺍﻟﺘﺄﺩﻳﺒﻲ. ﺧﺬﻫﺎ ﻭﺍﺻﻌﺪ ﺑﻬﺎ ﺇﻟﻰ ﺍﻟﻘﻄﺎﺭ، ﻭﺍﺳﺘﻌﺪ ﺑﻬﺎ ﻣﺴﺘﻘﺒﻠﻚ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ.",
     },
 ];
-pub static S18_CHOICES: &[ChoiceDef] = &[
+pub static S19_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻲﻘﺣ ﻥﺎﻤﻀﻟ ﺔﻴﻃﺎﻴﺘﺣﻻﺍ ﺔﺨﺴﻨﻟﺍ ﺬﺧﺁ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: -2,
             insight: 0,
@@ -4615,15 +5448,18 @@ pub static S18_CHOICES: &[ChoiceDef] = &[
             mansour: 4,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 58,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(1, 29)],
     },
     ChoiceDef {
         label: "ﺞﻧﺮﻄﺸﻟﺍ ﺔﻌﻗﺭ ﻰﻠﻋ ﺔﺨﺴﻨﻟﺍ ﻙﺮﺗﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 0,
             insight: 3,
@@ -4633,15 +5469,17 @@ pub static S18_CHOICES: &[ChoiceDef] = &[
             mansour: -2,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 59,
+        journal_by_motive: [0, 0, 0, 0],
         char_updates: &[(1, 30)],
     },
 ];
 
-pub static S19_BEATS: &[BeatDef] = &[
+pub static S20_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -4667,14 +5505,71 @@ pub static S19_BEATS: &[BeatDef] = &[
         speaker: "",
         portrait: "",
         expr: 0,
+        variant: "flag_evidence_fragile",
+        text: "ﺍﻟﻤﺨﺮﺏ ﺍﻟﺬﻱ ﺍﺳﺘﺠﻮﺑﺘﻪ ﺑﺮﻓﻖ ﺗﺮﺍﺟﻊ ﻓﻲ ﺍﻟﺼﺒﺎﺡ ﻋﻦ ﺷﻬﺎﺩﺗﻪ ﺧﻮﻓﺎ ﻣﻦ ﺭﺟﺎﻝ ﺭﺳﺘﻢ؛ ﺣﺠﺘﻚ ﺍﻟﺮﺳﻤﻴﺔ ﺗﻀﻌﻒ ﻭﺃﻧﺖ ﺗﺮﻯ ﻋﻴﻮﻥ ﺍﻟﻠﺠﻨﺔ ﺗﺒﺤﺚ ﻋﻦ ﺩﻟﻴﻞ ﻣﻜﺘﻮﺏ.",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "flag_saved_actual_fire",
+        text: "ﺍﻹﻳﺼﺎﻻﺕ ﺍﺣﺘﺮﻗﺖ ﻓﻲ ﺍﻟﻨﺎﺭ ﻭﺃﻧﺖ ﺗﻨﻘﺬ ﻃﺎﺭﻗﺎ ﻭﺍﻟﻤﺮﻳﺾ؛ ﺷﻬﺎﺩﺗﻚ ﻭﺣﺪﻫﺎ ﻫﻲ ﻣﺎ ﺗﻤﻠﻜﻪ ﺍﻵﻥ ﺿﺪ ﺧﺼﻮﻡ ﻳﻤﻠﻜﻮﻥ ﺍﻟﻨﻔﻮﺫ ﻭﺍﻟﻤﻠﻔﺎﺕ.",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "flag_files_fire",
+        text: "ﺍﻟﺼﻨﺪﻭﻕ ﺍﻟﺤﺪﻳﺪﻱ ﻭﺍﻹﻳﺼﺎﻻﺕ ﻓﻲ ﻳﺪﻙ، ﻟﻜﻦ ﺻﺮﺧﺔ ﻃﺎﺭﻕ ﻭﺳﻂ ﺍﻟﺪﺧﺎﻥ ﻣﺎ ﺯﺍﻟﺖ ﻓﻲ ﺃﺫﻧﻚ ﻭﺃﻧﺖ ﺗﻘﻒ ﺃﻣﺎﻡ ﺍﻟﻠﺠﻨﺔ؛ ﻣﺎﺫﺍ ﺳﻴﻘﻮﻝ ﺍﻟﻨﺎﺱ ﺍﻟﺬﻳﻦ ﺗﺮﻛﺘﻬﻢ ﺧﻠﻔﻚ؟",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "flag_s16_prevented",
+        text: "ﺍﻷﻭﺭﺍﻕ ﻭﺍﻹﻳﺼﺎﻻﺕ ﻛﻠﻬﺎ ﺳﺎﻟﻤﺔ ﺑﻔﻀﻞ ﻳﻘﻈﺘﻚ، ﻟﻜﻦ ﺛﻤﻦ ﺫﻟﻚ ﻣﺎ ﺯﺍﻝ ﻳﺤﺴﺐ ﻋﻠﻰ ﻣﻴﺰﺍﻥ ﺛﻘﺘﻚ ﺑﺎﻟﻨﺎﺱ.",
+    },
+    BeatDef {
+        speaker: "yusuf",
+        portrait: "yusuf",
+        expr: 2,
+        variant: "motive_family",
+        text: "ﻫﻤﺲ ﺩﺍﺧﻠﻲ: ﺇﻥ ﻗﺪﻣﺖ ﺍﻟﺸﻬﺎﺩﺓ ﻛﺎﻣﻠﺔ ﻭﻭﺿﻌﺖ ﺍﺳﺘﻘﺎﻟﺘﻲ، ﺳﻴﻐﻠﻖ ﻣﻠﻒ ﺗﻈﻠﻤﻲ ﻭﺳﺘﺮﺗﻔﻊ ﻋﻨﻲ ﺣﻤﺎﻳﺔ ﺃﻣﻲ؛ ﻫﺬﺍ ﺍﻟﺜﻤﻦ ﺃﻗﺴﻰ ﻣﻤﺎ ﺗﺨﻴﻠﺖ.",
+    },
+    BeatDef {
+        speaker: "yusuf",
+        portrait: "yusuf",
+        expr: 1,
+        variant: "motive_honor",
+        text: "ﻫﻤﺲ ﺩﺍﺧﻠﻲ: ﺍﻟﺸﻬﺎﺩﺓ ﺍﻟﻜﺎﻣﻠﺔ ﻭﺍﻻﺳﺘﻘﺎﻟﺔ ﺗﻌﻨﻴﺎﻥ ﺧﺴﺎﺭﺓ ﻛﻞ ﻣﺎ ﺑﻨﻴﺘﻪ ﻟﺮﺩ ﺍﻋﺘﺒﺎﺭﻱ، ﻟﻜﻨﻬﻦ ﻳﻌﻨﻴﺎﻥ ﺃﻳﻀﺎ ﺃﻥ ﺃﻗﻒ ﺃﻣﺎﻡ ﺍﻟﻠﺠﻨﺔ ﻧﻈﻴﻔﺎ.",
+    },
+    BeatDef {
+        speaker: "yusuf",
+        portrait: "yusuf",
+        expr: 2,
+        variant: "motive_peace",
+        text: "ﻫﻤﺲ ﺩﺍﺧﻠﻲ: ﺍﻟﺸﻬﺎﺩﺓ ﺍﻟﻜﺎﻣﻠﺔ ﺳﺘﻔﺘﺢ ﺃﺑﻮﺍﺑﺎ ﻣﻦ ﺍﻟﺘﺤﻘﻴﻖ ﻭﺍﻟﻀﺠﻴﺞ ﻋﻠﻰ ﻫﺬﻩ ﺍﻟﻤﺤﻄﺔ؛ ﻫﻞ ﻳﺴﺘﺤﻖ ﺍﻟﺴﻼﻡ ﺃﻥ ﺃﻓﺘﺢ ﻛﻞ ﻫﺬﺍ ﺍﻟﻮﺟﻊ ﺍﻵﻥ؟",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
+        variant: "any",
+        text: "ﺃﻧﻈﺮ ﺇﻟﻰ ﺍﻟﻮﺟﻮﻩ ﻣﻦ ﺣﻮﻟﻲ: ﻣﻦ ﺳﺎﻭﻡ، ﻭﻣﻦ ﺻﻤﺖ، ﻭﻣﻦ ﺧﺎﻥ؛ ﻟﻢ ﻳﺒﻖ ﺃﺣﺪ ﺃﻧﻈﺮ ﺇﻟﻴﻪ ﺑﺜﻘﺔ. ﺷﻲﺀ ﻓﻲ ﺻﺪﺭﻱ ﻳﺮﻳﺪ ﺃﻥ ﻳﻨﻔﺠﺮ ﻓﻲ ﻭﺟﻪ ﺍﻟﺠﻤﻴﻊ.",
+    },
+    BeatDef {
+        speaker: "",
+        portrait: "",
+        expr: 0,
         variant: "any",
         text: "ﻳﻄﻠﺐ ﺭﺋﻴﺲ ﺍﻟﻠﺠﻨﺔ ﺷﻬﺎﺩﺗﻲ ﻋﻦ ﻣﺨﺰﻥ ﺍﻟﻤﺆﻭﻧﺔ ﻭﺗﺼﺮﻓﺎﺕ ﺭﺳﺘﻢ ﻭﺍﻹﺩﺍﺭﺓ ﺍﻟﺠﺪﻳﺪﺓ ﻭﻣﺎ ﺟﺮﻯ ﻓﻲ ﺍﻟﻤﻜﺘﺐ ﺍﻟﻠﻴﻠﺔ ﺍﻟﻤﺎﺿﻴﺔ. ﻛﻤﺎﻝ ﻳﺒﺘﺴﻢ ﺑﺜﻘﺔ، ﻭﺳﺎﻟﻢ ﻭﺁﻣﻨﺔ ﻭﻃﺎﺭﻕ ﻳﻨﺘﻈﺮﻭﻥ.",
     },
 ];
-pub static S19_CHOICES: &[ChoiceDef] = &[
+pub static S20_CHOICES: &[ChoiceDef] = &[
     ChoiceDef {
         label: "ﻲﺘﻟﺎﻘﺘﺳﺍ ﻊﺿﺃﻭ ﺔﻠﻣﺎﻛ ﻊﺋﺎﻗﻮﻟﺍ ﺽﺮﻋﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: 3,
             insight: 2,
@@ -4684,15 +5579,18 @@ pub static S19_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 32,
             clear_flags: 0,
         },
         journal: 62,
+        journal_by_motive: [0, 93, 94, 95],
         char_updates: &[],
     },
     ChoiceDef {
         label: "ﺀﻭﺪﻬﺑ ﻒﻠﻤﻟﺍ ﻖﻠﻐﺗ ﺔﺒﻀﺘﻘﻣ ﺓﺩﺎﻬﺷ ﻡﺪﻗﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: -2,
             insight: -1,
@@ -4702,15 +5600,18 @@ pub static S19_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         },
         journal: 60,
+        journal_by_motive: [0, 96, 97, 98],
         char_updates: &[],
     },
     ChoiceDef {
         label: "ﺔﻳﺭﻮﻓ ﺔﺒﺳﺎﺤﻤﺑ ﺐﻟﺎﻃﺃﻭ ﻊﻴﻤﺠﻟﺍ ﻦﻳﺩﺃ",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: Effects {
             justice: -3,
             insight: 0,
@@ -4720,15 +5621,17 @@ pub static S19_CHOICES: &[ChoiceDef] = &[
             mansour: 0,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 64,
             clear_flags: 0,
         },
         journal: 61,
+        journal_by_motive: [0, 99, 100, 101],
         char_updates: &[],
     },
 ];
 
-pub static S20_BEATS: &[BeatDef] = &[
+pub static S21_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "",
@@ -4765,9 +5668,10 @@ pub static S20_BEATS: &[BeatDef] = &[
         text: "ﻳﻨﻄﻠﻖ ﺍﻟﻘﻄﺎﺭ ﺃﺧﻴﺮﺍ، ﻟﺘﻜﺸﻒ ﺍﻷﺷﻬﺮ ﺍﻟﻘﺎﺩﻣﺔ ﺛﻤﺮﺓ ﻛﻞ ﻗﺮﺍﺭ.",
     },
 ];
-pub static S20_CHOICES: &[ChoiceDef] = &[ChoiceDef {
+pub static S21_CHOICES: &[ChoiceDef] = &[ChoiceDef {
     label: "ﺔﻤﺗﺎﺨﻟﺍ ﺪﻬﺸﻣ ﻊﺑﺎﺗﺃ",
     requires_took_deal: false,
+    requires_motive: 0,
     effects: Effects {
         justice: 0,
         insight: 0,
@@ -4777,14 +5681,28 @@ pub static S20_CHOICES: &[ChoiceDef] = &[ChoiceDef {
         mansour: 0,
         ruler: 0,
         tariq: 0,
+        motive: 0,
         set_flags: 0,
         clear_flags: 0,
     },
     journal: 0,
+    journal_by_motive: [0, 0, 0, 0],
     char_updates: &[],
 }];
 
-pub static SCENES: [SceneDef; 20] = [
+pub static SCENES: [SceneDef; 21] = [
+    SceneDef {
+        id: "scene_00",
+        title: "ﺮﻴﺧﻷﺍ ﺭﺎﻄﻘﻟﺍ :ﻞﻴﺴﻟﺍ ﻞﺒﻗ",
+        day: 0,
+        act: 1,
+        bg: "bg_locomotive_shed",
+        location: "ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﻰﻟﺇ ﺓﺮﻫﺎﻘﻟﺍ ﺭﺎﻄﻗ",
+        ending_trigger: false,
+        beats: S01_BEATS,
+        choices: S01_CHOICES,
+        alt: None,
+    },
     SceneDef {
         id: "scene_01",
         title: "ﻉﻮﻄﻘﻤﻟﺍ ﺮﺴﺠﻟﺍ ﺔﻠﻴﻟ",
@@ -4793,8 +5711,8 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_station_rain",
         location: "ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﺔﻄﺤﻣ ﻒﻴﺻﺭ",
         ending_trigger: false,
-        beats: S01_BEATS,
-        choices: S01_CHOICES,
+        beats: S02_BEATS,
+        choices: S02_CHOICES,
         alt: None,
     },
     SceneDef {
@@ -4805,8 +5723,8 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_audit_office",
         location: "ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ",
         ending_trigger: false,
-        beats: S02_BEATS,
-        choices: S02_CHOICES,
+        beats: S03_BEATS,
+        choices: S03_CHOICES,
         alt: None,
     },
     SceneDef {
@@ -4817,8 +5735,8 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_audit_office",
         location: "ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ",
         ending_trigger: false,
-        beats: S03_BEATS,
-        choices: S03_CHOICES,
+        beats: S04_BEATS,
+        choices: S04_CHOICES,
         alt: None,
     },
     SceneDef {
@@ -4829,8 +5747,8 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_clinic",
         location: "ﺔﻄﺤﻤﻟﺍ ﺓﺩﺎﻴﻋ",
         ending_trigger: false,
-        beats: S04_BEATS,
-        choices: S04_CHOICES,
+        beats: S05_BEATS,
+        choices: S05_CHOICES,
         alt: None,
     },
     SceneDef {
@@ -4841,8 +5759,8 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_water_tower",
         location: "ﻦﺴﺣ ﺦﻴﺸﻟﺍ ﺔﻓﺮﻏ",
         ending_trigger: false,
-        beats: S05_BEATS,
-        choices: S05_CHOICES,
+        beats: S06_BEATS,
+        choices: S06_CHOICES,
         alt: None,
     },
     SceneDef {
@@ -4853,8 +5771,8 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_locomotive_shed",
         location: "ﺔﻧﻭﺆﻤﻟﺍ ﻥﺰﺨﻣ",
         ending_trigger: false,
-        beats: S06_BEATS,
-        choices: S06_CHOICES,
+        beats: S07_BEATS,
+        choices: S07_CHOICES,
         alt: None,
     },
     SceneDef {
@@ -4865,9 +5783,9 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_audit_office",
         location: "ﺭﻮﺼﻨﻣ ﺔﻓﺮﻏ",
         ending_trigger: false,
-        beats: S07_BEATS,
-        choices: S07_CHOICES,
-        alt: Some(&S07_ALT),
+        beats: S08_BEATS,
+        choices: S08_CHOICES,
+        alt: Some(&S08_ALT),
     },
     SceneDef {
         id: "scene_08",
@@ -4877,8 +5795,8 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_courtyard",
         location: "ﺔﻄﺤﻤﻟﺍ ﺀﺎﻨﻓ",
         ending_trigger: false,
-        beats: S08_BEATS,
-        choices: S08_CHOICES,
+        beats: S09_BEATS,
+        choices: S09_CHOICES,
         alt: None,
     },
     SceneDef {
@@ -4889,8 +5807,8 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_director_office",
         location: "ﺭﻮﻣﺄﻤﻟﺍ ﺐﺘﻜﻣ",
         ending_trigger: false,
-        beats: S09_BEATS,
-        choices: S09_CHOICES,
+        beats: S10_BEATS,
+        choices: S10_CHOICES,
         alt: None,
     },
     SceneDef {
@@ -4901,8 +5819,8 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_courtyard",
         location: "ﻲﺴﻴﺋﺮﻟﺍ ﻰﻨﺒﻤﻟﺍ",
         ending_trigger: false,
-        beats: S10_BEATS,
-        choices: S10_CHOICES,
+        beats: S11_BEATS,
+        choices: S11_CHOICES,
         alt: None,
     },
     SceneDef {
@@ -4913,8 +5831,8 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_director_office",
         location: "ﺓﺭﺍﺩﻹﺍ ﺐﺘﻜﻣ",
         ending_trigger: false,
-        beats: S11_BEATS,
-        choices: S11_CHOICES,
+        beats: S12_BEATS,
+        choices: S12_CHOICES,
         alt: None,
     },
     SceneDef {
@@ -4925,8 +5843,8 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_mail_room",
         location: "ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ",
         ending_trigger: false,
-        beats: S12_BEATS,
-        choices: S12_CHOICES,
+        beats: S13_BEATS,
+        choices: S13_CHOICES,
         alt: None,
     },
     SceneDef {
@@ -4937,9 +5855,9 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_audit_office",
         location: "ﺪﻳﺮﺒﻟﺍ ﺐﺘﻜﻣ",
         ending_trigger: false,
-        beats: S13_BEATS,
-        choices: S13_CHOICES,
-        alt: Some(&S13_ALT),
+        beats: S14_BEATS,
+        choices: S14_CHOICES,
+        alt: Some(&S14_ALT),
     },
     SceneDef {
         id: "scene_14",
@@ -4949,9 +5867,9 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_locomotive_shed",
         location: "ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ",
         ending_trigger: false,
-        beats: S14_BEATS,
-        choices: S14_CHOICES,
-        alt: Some(&S14_ALT),
+        beats: S15_BEATS,
+        choices: S15_CHOICES,
+        alt: Some(&S15_ALT),
     },
     SceneDef {
         id: "scene_15",
@@ -4961,8 +5879,8 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_canal_night",
         location: "ﺔﻋﺮﺘﻟﺍ ﺊﻃﺎﺷ",
         ending_trigger: false,
-        beats: S15_BEATS,
-        choices: S15_CHOICES,
+        beats: S16_BEATS,
+        choices: S16_CHOICES,
         alt: None,
     },
     SceneDef {
@@ -4973,9 +5891,9 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_fire_archive",
         location: "ﺓﺩﺎﻴﻌﻟﺍﻭ ﺐﺘﻜﻤﻟﺍ",
         ending_trigger: false,
-        beats: S16_BEATS,
-        choices: S16_CHOICES,
-        alt: Some(&S16_ALT),
+        beats: S17_BEATS,
+        choices: S17_CHOICES,
+        alt: Some(&S17_ALT),
     },
     SceneDef {
         id: "scene_17",
@@ -4985,8 +5903,8 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_courtyard",
         location: "ﺔﻄﺤﻤﻟﺍ ﺔﺣﺎﺳ",
         ending_trigger: false,
-        beats: S17_BEATS,
-        choices: S17_CHOICES,
+        beats: S18_BEATS,
+        choices: S18_CHOICES,
         alt: None,
     },
     SceneDef {
@@ -4997,8 +5915,8 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_audit_office",
         location: "ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ",
         ending_trigger: false,
-        beats: S18_BEATS,
-        choices: S18_CHOICES,
+        beats: S19_BEATS,
+        choices: S19_CHOICES,
         alt: None,
     },
     SceneDef {
@@ -5009,8 +5927,8 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_station_rain",
         location: "ﺔﻄﺤﻤﻟﺍ ﻒﻴﺻﺭ",
         ending_trigger: false,
-        beats: S19_BEATS,
-        choices: S19_CHOICES,
+        beats: S20_BEATS,
+        choices: S20_CHOICES,
         alt: None,
     },
     SceneDef {
@@ -5021,8 +5939,8 @@ pub static SCENES: [SceneDef; 20] = [
         bg: "bg_canal_night",
         location: "ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﻒﻴﺻﺭ",
         ending_trigger: true,
-        beats: S20_BEATS,
-        choices: S20_CHOICES,
+        beats: S21_BEATS,
+        choices: S21_CHOICES,
         alt: None,
     },
 ];
@@ -5066,9 +5984,9 @@ pub fn scene_variant_matches_state(variant: &str, state: &crate::state::GameStat
     }
     let last_choice = state.history.last().map(|&h| (h & 0x0f) as u8);
     match variant {
-        "prev_0" => last_choice == Some(0) && !(state.scene == 7 && state.flag(FLAG_S07_WORKSHOP)),
-        "prev_1" => last_choice == Some(1) && !(state.scene == 7 && state.flag(FLAG_S07_WORKSHOP)),
-        "prev_2" => last_choice == Some(2) && !(state.scene == 7 && state.flag(FLAG_S07_WORKSHOP)),
+        "prev_0" => last_choice == Some(0) && !(state.scene == 8 && state.flag(FLAG_S07_WORKSHOP)),
+        "prev_1" => last_choice == Some(1) && !(state.scene == 8 && state.flag(FLAG_S07_WORKSHOP)),
+        "prev_2" => last_choice == Some(2) && !(state.scene == 8 && state.flag(FLAG_S07_WORKSHOP)),
         "prev_3" => last_choice == Some(3),
         "flag_took_deal" => state.flag(FLAG_TOOK_CAIRO_DEAL),
         "flag_no_deal" => !state.flag(FLAG_TOOK_CAIRO_DEAL),
@@ -5088,22 +6006,47 @@ pub fn scene_variant_matches_state(variant: &str, state: &crate::state::GameStat
         "flag_files_fire" => !state.flag(FLAG_SAVED_PEOPLE_FIRE) && !state.flag(FLAG_S16_PREVENTED),
         "trust_kamal_high" => state.trust.kamal >= state.trust.mansour && state.trust.kamal > 0,
         "trust_mansour_high" => state.trust.mansour > state.trust.kamal && state.trust.mansour > 0,
+        "motive_family" => state.motive == 1,
+        "motive_honor" => state.motive == 2,
+        "motive_peace" => state.motive == 3,
+        "flag_rustum_alerted" => state.flag(FLAG_RUSTUM_ALERTED),
+        "flag_knows_secret_cache" => state.flag(FLAG_KNOWS_SECRET_CACHE),
+        "flag_clinic_delayed" => state.flag(FLAG_CLINIC_DELAYED),
+        "flag_official_charge_filed" => state.flag(FLAG_OFFICIAL_CHARGE_FILED),
+        "flag_shared_own_ration" => state.flag(FLAG_SHARED_OWN_RATION),
+        "flag_council_guarded_privileges" => state.flag(FLAG_COUNCIL_GUARDED_PRIVILEGES),
+        "flag_evidence_fragile" => state.flag(FLAG_EVIDENCE_FRAGILE),
+        "flag_kept_ledger_sheet" => state.flag(FLAG_KEPT_LEDGER_SHEET),
+        "flag_not_rustum_alerted" => !state.flag(FLAG_RUSTUM_ALERTED),
+        "flag_not_knows_secret_cache" => !state.flag(FLAG_KNOWS_SECRET_CACHE),
+        "flag_not_clinic_delayed" => !state.flag(FLAG_CLINIC_DELAYED),
+        "flag_not_official_charge_filed" => !state.flag(FLAG_OFFICIAL_CHARGE_FILED),
+        "flag_not_shared_own_ration" => !state.flag(FLAG_SHARED_OWN_RATION),
+        "flag_not_evidence_fragile" => !state.flag(FLAG_EVIDENCE_FRAGILE),
         _ => false,
     }
 }
 
-pub const FLAG_OPENED_AMINA: u16 = 1 << 0;
-pub const FLAG_TOOK_CAIRO_DEAL: u16 = 1 << 1;
-pub const FLAG_SALEM_ARRESTED: u16 = 1 << 2;
-pub const FLAG_SAVED_PEOPLE_FIRE: u16 = 1 << 3;
-pub const FLAG_ESCAPE_NIGHT: u16 = 1 << 4;
-pub const FLAG_HONEST_TESTIMONY: u16 = 1 << 5;
-pub const FLAG_VENGEFUL_TESTIMONY: u16 = 1 << 6;
-pub const FLAG_OPENED_LETTER_S03: u16 = 1 << 7;
-pub const FLAG_S13_CLINIC: u16 = 1 << 8;
-pub const FLAG_S14_STRIKE: u16 = 1 << 9;
-pub const FLAG_S16_PREVENTED: u16 = 1 << 10;
-pub const FLAG_S07_WORKSHOP: u16 = 1 << 11;
+pub const FLAG_OPENED_AMINA: u32 = 1 << 0;
+pub const FLAG_TOOK_CAIRO_DEAL: u32 = 1 << 1;
+pub const FLAG_SALEM_ARRESTED: u32 = 1 << 2;
+pub const FLAG_SAVED_PEOPLE_FIRE: u32 = 1 << 3;
+pub const FLAG_ESCAPE_NIGHT: u32 = 1 << 4;
+pub const FLAG_HONEST_TESTIMONY: u32 = 1 << 5;
+pub const FLAG_VENGEFUL_TESTIMONY: u32 = 1 << 6;
+pub const FLAG_OPENED_LETTER_S03: u32 = 1 << 7;
+pub const FLAG_S13_CLINIC: u32 = 1 << 8;
+pub const FLAG_S14_STRIKE: u32 = 1 << 9;
+pub const FLAG_S16_PREVENTED: u32 = 1 << 10;
+pub const FLAG_S07_WORKSHOP: u32 = 1 << 11;
+pub const FLAG_RUSTUM_ALERTED: u32 = 1 << 12;
+pub const FLAG_KNOWS_SECRET_CACHE: u32 = 1 << 13;
+pub const FLAG_CLINIC_DELAYED: u32 = 1 << 14;
+pub const FLAG_OFFICIAL_CHARGE_FILED: u32 = 1 << 15;
+pub const FLAG_SHARED_OWN_RATION: u32 = 1 << 16;
+pub const FLAG_COUNCIL_GUARDED_PRIVILEGES: u32 = 1 << 17;
+pub const FLAG_EVIDENCE_FRAGILE: u32 = 1 << 18;
+pub const FLAG_KEPT_LEDGER_SHEET: u32 = 1 << 19;
 
 pub fn threshold_journal(state: &crate::state::GameState, mask: u8) -> Option<(u8, u8)> {
     for t in THRESHOLDS.iter() {

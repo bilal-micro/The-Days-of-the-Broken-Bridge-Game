@@ -269,11 +269,68 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         "UI_ENDING_GLOSSARY_TITLE": meta["ending_glossary_title"],
         "UI_ENDING_PREV": meta["ending_prev"],
         "UI_ENDING_NEXT": meta["ending_next"],
+        "UI_MOTIVE_LABEL": meta["motive_label"],
+        "UI_MOTIVE_DOSSIER_TITLE": meta["motive_dossier_title"],
+        "UI_ENDING_MOTIVE_TITLE": meta["ending_motive_title"],
+        "UI_ENDING_MOTIVE_STARTED": meta["ending_motive_started"],
+        "UI_ENDING_TENSION_LABEL": meta["ending_tension_label"],
         "UI_EXIT_BTN": "خروج",
     }
     for name, text in ui_single.items():
         vis = shaper.single(text, name, max_lines=1)
         w(f"pub const {name}: &str = {rs(vis)};")
+
+    # Foundational motives and 3x6 ending reflections
+    motive_id_map = {"": 0, "family": 1, "honor": 2, "peace": 3}
+    motives = story.get("motives", [])
+    w(f"pub const MOTIVE_COUNT: usize = {len(motives)};")
+    w("pub struct MotiveDef {")
+    w("    pub id: &'static str,")
+    w("    pub title: &'static str,")
+    w("    pub summary: &'static str,")
+    w("    pub whisper_tag: &'static str,")
+    w("}")
+    w(f"pub static MOTIVES: [MotiveDef; {len(motives)}] = [")
+    for mi, m in enumerate(motives):
+        mtitle = shaper.single(m["title"], f"motive[{mi}] title", 1, max_bytes=MAX_WORLD_BYTES)
+        msummary = shaper.logical(m["summary"], f"motive[{mi}] summary")
+        mwhisper = shaper.logical(m["whisper_tag"], f"motive[{mi}] whisper")
+        w(
+            f"    MotiveDef {{ id: {rs(m['id'])}, title: {rs(mtitle)}, "
+            f"summary: {rs(msummary)}, whisper_tag: {rs(mwhisper)} }},"
+        )
+    w("];")
+    w("pub fn motive_def(motive: u8) -> Option<&'static MotiveDef> {")
+    w("    if motive == 0 { return None; }")
+    w("    MOTIVES.get((motive - 1) as usize)")
+    w("}")
+    w("pub fn motive_index(id: &str) -> u8 {")
+    w("    match id {")
+    w('        "family" => 1,')
+    w('        "honor" => 2,')
+    w('        "peace" => 3,')
+    w("        _ => 0,")
+    w("    }")
+    w("}")
+    w("")
+    reflections = story.get("motive_reflections", [])
+    w("pub struct MotiveReflectionDef { pub motive: u8, pub ending: u8, pub text: &'static str }")
+    w(f"pub static MOTIVE_REFLECTIONS: [MotiveReflectionDef; {len(reflections)}] = [")
+    for ri, r in enumerate(reflections):
+        rtext = shaper.logical(r["text"], f"motive_reflection[{ri}]")
+        w(
+            f"    MotiveReflectionDef {{ motive: {motive_id_map[r['motive']]}, "
+            f"ending: {r['ending']}, text: {rs(rtext)} }},"
+        )
+    w("];")
+    w("pub fn motive_reflection(motive: u8, ending: u8) -> &'static str {")
+    w("    MOTIVE_REFLECTIONS")
+    w("        .iter()")
+    w("        .find(|r| r.motive == motive && r.ending == ending)")
+    w("        .map(|r| r.text)")
+    w("        .unwrap_or(\"\")")
+    w("}")
+    w("")
 
     # Logical-order shaped connectors for dynamic Ending Page 2 explanations
     w(f"pub const UI_AXIS_REASON_PREFIX: &str = {rs(shaper.logical('لأنك', 'axis reason prefix'))};")
@@ -281,6 +338,7 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
 
     # Notification toast & fresh-entry badge strings (reusing existing baked MSDF glyphs)
     w(f"pub const UI_BADGE_NEW: &str = {rs(shaper.single('جديد', 'badge new'))};")
+    w(f"pub const UI_MOTIVE_UNKNOWN: &str = {rs(shaper.logical('لم يُحسم الدافع بعد.', 'motive unknown'))};")
     w(f"pub const UI_NOTIFY_JOURNAL_ONE: &str = {rs(shaper.logical('تدوين جديد في المفكرة', 'notify journal one'))};")
     w(f"pub const UI_NOTIFY_JOURNAL_PREFIX: &str = {rs(shaper.logical('تدوين جديد في المفكرة:', 'notify journal prefix'))};")
     w(f"pub const UI_NOTIFY_PERSON_ONE: &str = {rs(shaper.logical('تحديث ملف:', 'notify person one'))};")
@@ -418,12 +476,15 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     # Dynamic Ending Page 2 explanation clauses derived from recorded choices
     axis_id_map = {"justice": 0, "insight": 1, "boundaries": 2, "human": 3}
     axis_reasons = story.get("axis_reasons", [])
-    w("pub struct AxisReasonDef { pub scene: u8, pub is_alt: bool, pub choice: u8, pub axis: u8, pub delta: i8, pub text: &'static str }")
+    w("pub struct AxisReasonDef { pub scene_id: &'static str, pub is_alt: bool, pub choice: u8, pub axis: u8, pub delta: i8, pub text: &'static str }")
     w(f"pub static AXIS_REASONS: [AxisReasonDef; {len(axis_reasons)}] = [")
     for ri, r in enumerate(axis_reasons):
         rtext = shaper.logical(r["text"], f"axis_reason[{ri}]")
+        scene_id = r.get("scene_id")
+        if not scene_id:
+            scene_id = scenes[int(r["scene"])]["id"]
         w(
-            f"    AxisReasonDef {{ scene: {r['scene']}, is_alt: {'true' if r['alt'] else 'false'}, "
+            f"    AxisReasonDef {{ scene_id: {rs(scene_id)}, is_alt: {'true' if r['alt'] else 'false'}, "
             f"choice: {r['choice']}, axis: {axis_id_map[r['axis']]}, delta: {r['delta']}, text: {rs(rtext)} }},"
         )
     w("];")
@@ -540,18 +601,25 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
 
     # Build journal key -> scene header map (اليوم XX : [المكان])
     journal_scene_header: dict[str, str] = {}
+
+    def register_journals(choices_data: list, hdr: str) -> None:
+        for ch in choices_data:
+            keys = []
+            if ch.get("journal"):
+                keys.append(ch["journal"])
+            jbm = ch.get("journal_by_motive") or {}
+            if isinstance(jbm, dict):
+                keys.extend(jbm.values())
+            for jk in keys:
+                if jk:
+                    journal_scene_header[jk] = hdr
+
     for sc in scenes:
         hdr = f"اليوم {sc['day']:02d} : {sc['location']}"
-        for ch in sc["choices"]:
-            jk = ch.get("journal")
-            if jk:
-                journal_scene_header[jk] = hdr
+        register_journals(sc["choices"], hdr)
         if "alt" in sc:
             ahdr = f"اليوم {sc['day']:02d} : {sc['alt']['location']}"
-            for ch in sc["alt"]["choices"]:
-                jk = ch.get("journal")
-                if jk:
-                    journal_scene_header[jk] = ahdr
+            register_journals(sc["alt"]["choices"], ahdr)
 
     # Journal entries: ids assigned 1..N in dict order
     journal_total = len(journals)
@@ -585,11 +653,13 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("pub struct Effects {")
     w("    pub justice: i8, pub insight: i8, pub boundaries: i8, pub human: i8,")
     w("    pub kamal: i8, pub mansour: i8,")
-    w("    pub ruler: u8, pub tariq: u8, pub set_flags: u16, pub clear_flags: u16,")
+    w("    pub ruler: u8, pub tariq: u8, pub motive: u8,")
+    w("    pub set_flags: u32, pub clear_flags: u32,")
     w("}")
     w("pub struct ChoiceDef {")
-    w("    pub label: &'static str, pub requires_took_deal: bool, pub effects: Effects,")
-    w("    pub journal: u8, pub char_updates: &'static [(u8, u8)],")
+    w("    pub label: &'static str, pub requires_took_deal: bool, pub requires_motive: u8,")
+    w("    pub effects: Effects, pub journal: u8, pub journal_by_motive: [u8; 4],")
+    w("    pub char_updates: &'static [(u8, u8)],")
     w("}")
     w("pub struct BeatDef { pub speaker: &'static str, pub portrait: &'static str, pub expr: u8, pub variant: &'static str, pub text: &'static str }")
     w("pub struct SceneAltDef {")
@@ -616,6 +686,14 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         "s14_strike": 1 << 9,
         "s16_prevented": 1 << 10,
         "s07_workshop": 1 << 11,
+        "rustum_alerted": 1 << 12,
+        "knows_secret_cache": 1 << 13,
+        "clinic_delayed": 1 << 14,
+        "official_charge_filed": 1 << 15,
+        "shared_own_ration": 1 << 16,
+        "council_guarded_privileges": 1 << 17,
+        "evidence_fragile": 1 << 18,
+        "kept_ledger_sheet": 1 << 19,
     }
     ruler_ids = {"": 0, "kamal_committee": 1, "mansour_shadow": 2, "balanced_council": 3, "rustum_retained": 4}
     tariq_ids = {"": 0, "zealot": 1, "spy": 2, "principled": 3, "broken": 4}
@@ -643,21 +721,41 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
             for name in fx.get("clear", []):
                 clear_bits |= flag_bits[name]
             jid = journal_ids[ch["journal"]] if ch.get("journal") else 0
+            jbm = ch.get("journal_by_motive") or {}
+            assert isinstance(jbm, dict), f"journal_by_motive must be dict in {label_prefix}"
+            jbm_ids = [0, 0, 0, 0]
+            for mk, jk in jbm.items():
+                if mk not in motive_id_map or mk == "":
+                    raise SystemExit(f"unknown motive key {mk!r} in journal_by_motive")
+                if jk not in journal_ids:
+                    raise SystemExit(f"unknown journal key {jk!r} in journal_by_motive")
+                jbm_ids[motive_id_map[mk]] = journal_ids[jk]
             req = ch.get("requires", "")
-            if req not in ("", "took_cairo_deal"):
+            requires_deal = req == "took_cairo_deal"
+            requires_motive = 0
+            if req == "" or req == "took_cairo_deal":
+                pass
+            elif req in ("motive_family", "motive_honor", "motive_peace"):
+                requires_motive = motive_id_map[req.removeprefix("motive_")]
+            else:
                 raise SystemExit(f"unknown requires {req!r}")
-            cu = ch.get("char_updates", {})
+            motive_id = fx.get("motive", "")
+            if motive_id not in motive_id_map:
+                raise SystemExit(f"unknown effect motive {motive_id!r}")
+            cu = ch.get("char_updates", {}) or {}
             cu_pairs = ", ".join(f"({npc_idx[k]}, {note_ids[v]})" for k, v in cu.items())
             cu_rs = f"&[{cu_pairs}]" if cu_pairs else "&[]"
             w(
                 "    ChoiceDef { "
-                f"label: {rs(label)}, requires_took_deal: {'true' if req == 'took_cairo_deal' else 'false'}, "
+                f"label: {rs(label)}, requires_took_deal: {'true' if requires_deal else 'false'}, "
+                f"requires_motive: {requires_motive}, "
                 "effects: Effects { "
                 f"justice: {fx['justice']}, insight: {fx['insight']}, boundaries: {fx['boundaries']}, human: {fx['human']}, "
                 f"kamal: {fx['kamal']}, mansour: {fx['mansour']}, "
                 f"ruler: {ruler_ids[fx['ruler']]}, tariq: {tariq_ids[fx['tariq']]}, "
+                f"motive: {motive_id_map[motive_id]}, "
                 f"set_flags: {set_bits}, clear_flags: {clear_bits} }}, "
-                f"journal: {jid}, char_updates: {cu_rs} }},"
+                f"journal: {jid}, journal_by_motive: {jbm_ids}, char_updates: {cu_rs} }},"
             )
         w("];")
         w("")
@@ -679,7 +777,7 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
             )
             w("")
 
-    w("pub static SCENES: [SceneDef; 20] = [")
+    w(f"pub static SCENES: [SceneDef; {len(scenes)}] = [")
     for si, sc in enumerate(scenes):
         var = f"S{si + 1:02d}"
         location = shaper.single(sc["location"], f"{sc['id']} location", 1)
@@ -733,9 +831,9 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("    }")
     w("    let last_choice = state.history.last().map(|&h| (h & 0x0f) as u8);")
     w("    match variant {")
-    w("        \"prev_0\" => last_choice == Some(0) && !(state.scene == 7 && state.flag(FLAG_S07_WORKSHOP)),")
-    w("        \"prev_1\" => last_choice == Some(1) && !(state.scene == 7 && state.flag(FLAG_S07_WORKSHOP)),")
-    w("        \"prev_2\" => last_choice == Some(2) && !(state.scene == 7 && state.flag(FLAG_S07_WORKSHOP)),")
+    w("        \"prev_0\" => last_choice == Some(0) && !(state.scene == 8 && state.flag(FLAG_S07_WORKSHOP)),")
+    w("        \"prev_1\" => last_choice == Some(1) && !(state.scene == 8 && state.flag(FLAG_S07_WORKSHOP)),")
+    w("        \"prev_2\" => last_choice == Some(2) && !(state.scene == 8 && state.flag(FLAG_S07_WORKSHOP)),")
     w("        \"prev_3\" => last_choice == Some(3),")
     w("        \"flag_took_deal\" => state.flag(FLAG_TOOK_CAIRO_DEAL),")
     w("        \"flag_no_deal\" => !state.flag(FLAG_TOOK_CAIRO_DEAL),")
@@ -753,22 +851,47 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("        \"flag_files_fire\" => !state.flag(FLAG_SAVED_PEOPLE_FIRE) && !state.flag(FLAG_S16_PREVENTED),")
     w("        \"trust_kamal_high\" => state.trust.kamal >= state.trust.mansour && state.trust.kamal > 0,")
     w("        \"trust_mansour_high\" => state.trust.mansour > state.trust.kamal && state.trust.mansour > 0,")
+    w("        \"motive_family\" => state.motive == 1,")
+    w("        \"motive_honor\" => state.motive == 2,")
+    w("        \"motive_peace\" => state.motive == 3,")
+    w("        \"flag_rustum_alerted\" => state.flag(FLAG_RUSTUM_ALERTED),")
+    w("        \"flag_knows_secret_cache\" => state.flag(FLAG_KNOWS_SECRET_CACHE),")
+    w("        \"flag_clinic_delayed\" => state.flag(FLAG_CLINIC_DELAYED),")
+    w("        \"flag_official_charge_filed\" => state.flag(FLAG_OFFICIAL_CHARGE_FILED),")
+    w("        \"flag_shared_own_ration\" => state.flag(FLAG_SHARED_OWN_RATION),")
+    w("        \"flag_council_guarded_privileges\" => state.flag(FLAG_COUNCIL_GUARDED_PRIVILEGES),")
+    w("        \"flag_evidence_fragile\" => state.flag(FLAG_EVIDENCE_FRAGILE),")
+    w("        \"flag_kept_ledger_sheet\" => state.flag(FLAG_KEPT_LEDGER_SHEET),")
+    w("        \"flag_not_rustum_alerted\" => !state.flag(FLAG_RUSTUM_ALERTED),")
+    w("        \"flag_not_knows_secret_cache\" => !state.flag(FLAG_KNOWS_SECRET_CACHE),")
+    w("        \"flag_not_clinic_delayed\" => !state.flag(FLAG_CLINIC_DELAYED),")
+    w("        \"flag_not_official_charge_filed\" => !state.flag(FLAG_OFFICIAL_CHARGE_FILED),")
+    w("        \"flag_not_shared_own_ration\" => !state.flag(FLAG_SHARED_OWN_RATION),")
+    w("        \"flag_not_evidence_fragile\" => !state.flag(FLAG_EVIDENCE_FRAGILE),")
     w("        _ => false,")
     w("    }")
     w("}")
     w("")
-    w("pub const FLAG_OPENED_AMINA: u16 = 1 << 0;")
-    w("pub const FLAG_TOOK_CAIRO_DEAL: u16 = 1 << 1;")
-    w("pub const FLAG_SALEM_ARRESTED: u16 = 1 << 2;")
-    w("pub const FLAG_SAVED_PEOPLE_FIRE: u16 = 1 << 3;")
-    w("pub const FLAG_ESCAPE_NIGHT: u16 = 1 << 4;")
-    w("pub const FLAG_HONEST_TESTIMONY: u16 = 1 << 5;")
-    w("pub const FLAG_VENGEFUL_TESTIMONY: u16 = 1 << 6;")
-    w("pub const FLAG_OPENED_LETTER_S03: u16 = 1 << 7;")
-    w("pub const FLAG_S13_CLINIC: u16 = 1 << 8;")
-    w("pub const FLAG_S14_STRIKE: u16 = 1 << 9;")
-    w("pub const FLAG_S16_PREVENTED: u16 = 1 << 10;")
-    w("pub const FLAG_S07_WORKSHOP: u16 = 1 << 11;")
+    w("pub const FLAG_OPENED_AMINA: u32 = 1 << 0;")
+    w("pub const FLAG_TOOK_CAIRO_DEAL: u32 = 1 << 1;")
+    w("pub const FLAG_SALEM_ARRESTED: u32 = 1 << 2;")
+    w("pub const FLAG_SAVED_PEOPLE_FIRE: u32 = 1 << 3;")
+    w("pub const FLAG_ESCAPE_NIGHT: u32 = 1 << 4;")
+    w("pub const FLAG_HONEST_TESTIMONY: u32 = 1 << 5;")
+    w("pub const FLAG_VENGEFUL_TESTIMONY: u32 = 1 << 6;")
+    w("pub const FLAG_OPENED_LETTER_S03: u32 = 1 << 7;")
+    w("pub const FLAG_S13_CLINIC: u32 = 1 << 8;")
+    w("pub const FLAG_S14_STRIKE: u32 = 1 << 9;")
+    w("pub const FLAG_S16_PREVENTED: u32 = 1 << 10;")
+    w("pub const FLAG_S07_WORKSHOP: u32 = 1 << 11;")
+    w("pub const FLAG_RUSTUM_ALERTED: u32 = 1 << 12;")
+    w("pub const FLAG_KNOWS_SECRET_CACHE: u32 = 1 << 13;")
+    w("pub const FLAG_CLINIC_DELAYED: u32 = 1 << 14;")
+    w("pub const FLAG_OFFICIAL_CHARGE_FILED: u32 = 1 << 15;")
+    w("pub const FLAG_SHARED_OWN_RATION: u32 = 1 << 16;")
+    w("pub const FLAG_COUNCIL_GUARDED_PRIVILEGES: u32 = 1 << 17;")
+    w("pub const FLAG_EVIDENCE_FRAGILE: u32 = 1 << 18;")
+    w("pub const FLAG_KEPT_LEDGER_SHEET: u32 = 1 << 19;")
     w("")
     w("pub fn threshold_journal(state: &crate::state::GameState, mask: u8) -> Option<(u8, u8)> {")
     w("    for t in THRESHOLDS.iter() {")
@@ -801,6 +924,8 @@ def build_baked(story: dict, shaper: Shaper) -> dict:
         "to_title", "ending_choose", "title_hint",
         "ending_analysis_title", "ending_analysis_btn", "ending_summary_btn",
         "ending_glossary_title", "ending_prev", "ending_next",
+        "motive_label", "motive_dossier_title", "ending_motive_title",
+        "ending_motive_started", "ending_tension_label",
     ]
     out: dict = {"ui": {}, "about_lines": [], "axes": [], "endings": {}, "scenes": []}
     for k in ui_keys:
@@ -836,15 +961,15 @@ def build_baked(story: dict, shaper: Shaper) -> dict:
         "الفصل الرابع: جرد الحساب",
     ]]
     out["progress"] = [shaper.single(f"النهايات المكتشفة: {n} من 6", "baked progress") for n in range(0, 7)]
-    for si, sc in enumerate(story["scenes"]):
+    def bake_branch(prefix: str, beats_data: list, choices_data: list) -> tuple[list, list]:
         beats = []
-        for bi, beat in enumerate(sc["beats"]):
+        for bi, beat in enumerate(beats_data):
             beats.append({
                 "speaker": beat["speaker"], "portrait": beat["portrait"], "expr": beat["expr"],
                 "variant": beat["variant"],
                 "lines": shaper.wrap(
                     beat["text"],
-                    f"baked {sc['id']} beat {bi}",
+                    f"{prefix} beat {bi}",
                     MAX_DIALOGUE_LINES,
                     max_bytes=MAX_WORLD_BYTES,
                     max_px=DIALOGUE_WRAP_PX,
@@ -852,18 +977,35 @@ def build_baked(story: dict, shaper: Shaper) -> dict:
                 ),
             })
         choices = []
-        for ci, ch in enumerate(sc["choices"]):
+        for ci, ch in enumerate(choices_data):
             choices.append({
-                "label": shaper.single(ch["label"], f"baked {sc['id']} choice {ci}", MAX_CHOICE_LINES),
+                "label": shaper.single(ch["label"], f"{prefix} choice {ci}", MAX_CHOICE_LINES),
                 "requires": ch.get("requires", ""),
+                "effects": ch.get("effects", {}),
+                "journal_by_motive": ch.get("journal_by_motive") or {},
             })
-        out["scenes"].append({
+        return beats, choices
+
+    for si, sc in enumerate(story["scenes"]):
+        beats, choices = bake_branch(f"baked {sc['id']}", sc["beats"], sc["choices"])
+        scene_out = {
             "id": sc["id"], "title": shaper.single(sc["title"], "baked scene title"),
             "day": sc["day"], "act": sc["act"], "bg": sc["bg"],
             "location": shaper.single(sc["location"], "baked scene loc", 1),
             "ending_trigger": bool(sc.get("ending_trigger")),
             "beats": beats, "choices": choices,
-        })
+        }
+        if "alt" in sc:
+            alt = sc["alt"]
+            alt_beats, alt_choices = bake_branch(f"baked {sc['id']}.alt", alt["beats"], alt["choices"])
+            scene_out["alt"] = {
+                "title": shaper.single(alt["title"], f"baked {sc['id']}.alt title"),
+                "bg": alt["bg"],
+                "location": shaper.single(alt["location"], f"baked {sc['id']}.alt loc", 1),
+                "beats": alt_beats,
+                "choices": alt_choices,
+            }
+        out["scenes"].append(scene_out)
     return out
 
 

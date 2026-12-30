@@ -114,8 +114,8 @@ const CLIMAX_BASS: [f32; 4] = [146.83, 110.00, 116.54, 0.0];
 
 fn mood_for_scene(scene_idx: usize) -> MusicMood {
     match scene_idx {
-        0..=5 | 18.. => MusicMood::Calm,
-        15 | 17 => MusicMood::Climax,
+        0..=6 | 19.. => MusicMood::Calm,
+        16 | 18 => MusicMood::Climax,
         _ => MusicMood::Tension,
     }
 }

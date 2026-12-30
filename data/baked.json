@@ -38,7 +38,12 @@
   "ending_summary_btn": "ﺔﻳﺎﻬﻨﻟﺍ ﺺﺨﻠﻣ",
   "ending_glossary_title": "ﻢﻴﻫﺎﻔﻤﻟﺍ ﻞﻴﻟﺩ",
   "ending_prev": "ﺔﻘﺑﺎﺴﻟﺍ",
-  "ending_next": "ﺔﻴﻟﺎﺘﻟﺍ"
+  "ending_next": "ﺔﻴﻟﺎﺘﻟﺍ",
+  "motive_label": "ﻲﺼﺨﺸﻟﺍ ﻊﻓﺍﺪﻟﺍ",
+  "motive_dossier_title": "ﻙﺭﺪﺻ ﻲﻓ ﻪﻠﻤﺤﺗ ﺎﻣ",
+  "ending_motive_title": "ﺖﻠﺻﻭ ﻦﻳﺃ ﻰﻟﺇﻭ ﺕﺃﺪﺑ ﻦﻳﺃ ﻦﻣ",
+  "ending_motive_started": "ﺔﻄﺤﻤﻟﺍ ﻪﺑ ﺖﻠﺧﺩ ﻱﺬﻟﺍ ﻊﻓﺍﺪﻟﺍ",
+  "ending_tension_label": "ﻚﺗﺍﺭﺍﺮﻗ ﻦﻤﺛ"
  },
  "about_lines": [
   "ﻱﺪﻳﺪﺤﻟﺍ ﺮﺴﺠﻟﺍ ﻒﻴﻨﻋ ﻞﻴﺳ ﺮﻣﺪﻳ .1966 ﻒﻳﺮﺧ",
@@ -50,9 +55,9 @@
   "ﻖﻠﻐﻤﻟﺍ ﺀﺍﻭﺪﻟﺍﻭ ﺔﻧﻭﺆﻤﻟﺍ ﻥﺰﺨﻣ ﻦﻴﺑ",
   "،ﻞﺋﺎﺳﺮﻟﺎﺑ ﺔﺳﺪﻜﻤﻟﺍ ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏﻭ",
   ".ﺓﺮﻫﺎﻇ ﺲﻴﻳﺎﻘﻣ ﻼﺑ ﻡﻮﻳ ﻞﻛ ﻚﺗﺍﺭﺍﺮﻗ ﺬﺨﺘﺗ",
-  ".ﺕﺎﻳﺎﻬﻧ ﺖﺳﻭ ﻝﻮﺼﻓ ﺔﻌﺑﺭﺃﻭ ﺍﺪﻬﺸﻣ ﻥﻭﺮﺸﻋ",
-  "ﻞﻫﺃ ﻲﻓ ﺎﻴﻘﻴﻘﺣ ﺍﺮﺛﺃ ﻙﺮﺘﻳ ﺭﺍﺮﻗ ﻞﻛ",
-  ".ﻚﺗﺮﻜﻔﻣ ﻲﻓﻭ ﺔﻄﺤﻤﻟﺍ",
+  "ﺖﺳﻭ ﻝﻮﺼﻓ ﺔﻌﺑﺭﺃﻭ ﺍﺪﻬﺸﻣ ﻥﻭﺮﺸﻋﻭ ﺪﺣﺍﻭ",
+  "ﻲﻓ ﺎﻴﻘﻴﻘﺣ ﺍﺮﺛﺃ ﻙﺮﺘﻳ ﺭﺍﺮﻗ ﻞﻛ .ﺕﺎﻳﺎﻬﻧ",
+  ".ﻚﺗﺮﻜﻔﻣ ﻲﻓﻭ ﺔﻄﺤﻤﻟﺍ ﻞﻫﺃ",
   "ﻂﻐﺿﺍ :ﺓﺭﺄﻔﻟﺍ ﻭﺃ ﺲﻤﻠﻟﺎﺑ ﺐﻌﻠﻟﺍ",
   "ﻦﻴﺣ ﻚﻔﻗﻮﻣ ﺮﺘﺧﺍﻭ ،ﺭﺍﻮﺤﻟﺍ ﺔﻌﺑﺎﺘﻤﻟ",
   ".ﺖﻗﻮﻟﺍ ﻦﻴﺤﻳ"
@@ -224,6 +229,152 @@
  },
  "scenes": [
   {
+   "id": "scene_00",
+   "title": "ﺮﻴﺧﻷﺍ ﺭﺎﻄﻘﻟﺍ :ﻞﻴﺴﻟﺍ ﻞﺒﻗ",
+   "day": 0,
+   "act": 1,
+   "bg": "bg_locomotive_shed",
+   "location": "ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﻰﻟﺇ ﺓﺮﻫﺎﻘﻟﺍ ﺭﺎﻄﻗ",
+   "ending_trigger": false,
+   "beats": [
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "any",
+     "lines": [
+      "ﻰﻟﺇ ﻪﺠﺘﻣ ﺭﺎﻄﻗ ﻦﻣ ﺔﺑﺮﻋ ﺮﺧﺁ ﻲﻓ .1966 ﻒﻳﺮﺧ",
+      "ﺎﻤﻨﻴﺑ ﻩﺪﺣﻭ ﻲﻨﻴﺛﻼﺛ ﺏﺎﺷ ﺲﻠﺠﻳ ،ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﺔﻄﺤﻣ",
+      "ﺓﺪﺒﻠﻤﻟﺍ ﺓﺬﻓﺎﻨﻟﺍ ﺝﺎﺟﺯ ﻰﻠﻋ ﺏﻭﺮﻐﻟﺍ ﺀﺍﻮﺿﺃ ﺺﻗﺍﺮﺘﺗ",
+      ".ﻡﻮﻴﻐﻟﺎﺑ"
+     ]
+    },
+    {
+     "speaker": "yusuf",
+     "portrait": "yusuf",
+     "expr": "neutral",
+     "variant": "any",
+     "lines": [
+      "ﻒﻇﻮﻣ ،ﺎﻣﺎﻋ ﻥﻭﺮﺸﻋﻭ ﺔﻌﺴﺗ ،ﻱﻭﺎﻴﻨﻤﻟﺍ ﻒﺳﻮﻳ ﻲﻤﺳﺍ",
+      "ﻱﺮﻳﺪﻣ ﻊﻣ ﻑﻼﺧ ﺪﻌﺑ ﺓﺮﻫﺎﻘﻟﺍ ﻦﻣ ﺎﻴﺒﻳﺩﺄﺗ ﻞﻘﻧ ﻲﻣﻮﻜﺣ",
+      "ﺎﻣ ﻞﻣﺄﺗﺃﻭ ﺎﻘﻴﻗﺭ ﺎﻓﻭﺮﻈﻣ ﻲﺒﻴﺟ ﻦﻣ ﺝﺮﺧﺃ .ﻖﺑﺎﺴﻟﺍ",
+      ".ﻲﻟﺇ ﻪﻠﻤﺤﻳ"
+     ]
+    },
+    {
+     "speaker": "yusuf",
+     "portrait": "yusuf",
+     "expr": "troubled",
+     "variant": "motive_family",
+     "lines": [
+      "ﺔﻨﺠﻟ :ﺔﻀﻳﺮﻤﻟﺍ ﻲﻣﺃ ﻪﺟﻭ ﺮﻛﺬﺗﺃﻭ ﻢﻠﻈﺘﻟﺍ ﻕﺍﺭﻭﺃ ﻢﻠﻤﻟﺃ",
+      "ﺔﺛﻼﺛ ﻝﻼﺧ ﺭﻮﻣﺄﻤﻟﺍ ﺮﻳﺮﻘﺗ ﺮﻈﺘﻨﺗ ﺓﺮﻫﺎﻘﻟﺎﺑ ﻢﻠﻈﺘﻟﺍ",
+      ".ﺎﻨﺘﻴﺑ ﺭﺎﻴﻬﻧﺍﻭ ﻲﻠﺼﻓ ﻲﻨﻌﻳ ﺊﻴﺳ ﺪﺣﺍﻭ ﺮﻳﺮﻘﺗ ؛ﻊﻴﺑﺎﺳﺃ"
+     ]
+    },
+    {
+     "speaker": "yusuf",
+     "portrait": "yusuf",
+     "expr": "intense",
+     "variant": "motive_honor",
+     "lines": [
+      "ﻱﺮﻳﺪﻣ ﺎﻬﺒﺘﻛ ﻲﺘﻟﺍ ﺔﻘﻔﻠﻤﻟﺍ ﺔﻔﻟﺎﺨﻤﻟﺍ ﺔﺨﺴﻧ ﺐﻠﻗﺃ",
+      "ﻦﻟ ؛ﺎﻨﻫ ﻰﺘﺣ ﻲﻨﺒﻗﺍﺮﻳ ﻦﻣ ﻞﺳﺮﻳﻭ ﺎﺘﻗﺆﻣ ﻲﻗﺭ :ﻖﺑﺎﺴﻟﺍ",
+      ".ﻯﺮﺧﺃ ﺓﺮﻣ ﻲﻧﺮﺴﻜﻳ ﻥﺃ ﺔﻄﻠﺳ ﺐﺣﺎﺼﻟ ﺢﻤﺳﺃ"
+     ]
+    },
+    {
+     "speaker": "yusuf",
+     "portrait": "yusuf",
+     "expr": "neutral",
+     "variant": "motive_peace",
+     "lines": [
+      "ﺞﻴﺠﺿ ﺖﻛﺮﺗ :ﻖﻤﻌﺑ ﺲﻔﻨﺗﺃﻭ ﻞﻘﻨﻟﺍ ﻒﻠﻣ ﻱﻮﻃﺃ",
+      "ﺔﺒﻏﺭ ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﻰﻟﺇ ﺖﺌﺟﻭ ﻲﻔﻠﺧ ﺕﺎﻘﻔﺼﻟﺍﻭ ﺐﺗﺎﻜﻤﻟﺍ",
+      ".ﻕﺩﺎﺻ ﺀﻭﺪﻫﻭ ﻒﻳﺮﺷ ﻞﻤﻋ ﻲﻓ"
+     ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "any",
+     "lines": [
+      ".ﻱﺩﺍﻮﻟﺍ ﺮﺒﻌﻳ ﺪﻴﺣﻭ ﻱﺪﻳﺪﺣ ﺮﺴﺟ ﻕﻮﻓ ﺔﺑﺮﻌﻟﺍ ﺰﺘﻬﺗ",
+      "ﻲﻔﺘﺨﻳ ﻢﺛ ،ﻍﺍﺮﻔﻟﺍ ﻕﻮﻓ ﺕﻼﺠﻌﻟﺍ ﺕﻮﺼﻟ ﻲﺒﻠﻗ ﻖﻔﺨﻳ",
+      ".ﺔﻄﺤﻤﻟﺍ ﻰﻟﺇ ﻝﺰﻨﻧ ﻦﺤﻧﻭ ﺭﺎﺒﻐﻟﺍ ﻒﻠﺧ ﺮﺴﺠﻟﺍ"
+     ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "any",
+     "lines": [
+      "ﻥﺃ ﻲﻠﻋ .ﺪﻳﺪﺟ ﺮﻴﺼﻣ ﻲﻧﺮﻈﺘﻨﻳ ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﺔﻄﺤﻣ ﻲﻓ",
+      "ﻡﺎﻳﻷﺍ ﺃﺪﺒﺗ ﻥﺃ ﻞﺒﻗ ﺎﻘﺣ ﻲﻨﻠﻐﺸﻳ ﻱﺬﻟﺍ ﺎﻣ ﻥﻵﺍ ﻢﺴﺣﺃ",
+      ".ﻥﻭﺮﺸﻌﻟﺍﻭ ﺪﺣﺍﻮﻟﺍ"
+     ]
+    }
+   ],
+   "choices": [
+    {
+     "label": "ﺓﺮﻫﺎﻘﻟﺍ ﻲﻓ ﻲﻣﺃﻭ ﻲﺘﻴﺑ ﻲﻤﺣﺃ",
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 0,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "motive": "family",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
+    },
+    {
+     "label": "ﻲﻨﻤﻠﻇ ﻦﻤﻣ ﻲﺘﻣﺍﺮﻛ ﺩﺮﺘﺳﺃ",
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 0,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "motive": "honor",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
+    },
+    {
+     "label": "ﺍﺀﻭﺪﻫﻭ ﺎﻔﻳﺮﺷ ﻼﻤﻋ ﺎﻨﻫ ﺪﺟﺃ",
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 0,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "motive": "peace",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
+    }
+   ]
+  },
+  {
    "id": "scene_01",
    "title": "ﻉﻮﻄﻘﻤﻟﺍ ﺮﺴﺠﻟﺍ ﺔﻠﻴﻟ",
    "day": 1,
@@ -241,6 +392,59 @@
       "ﻱﺩﺍﻭ ﺔﻄﺤﻣ ﻊﻘﺗ ﺀﺍﺮﺤﺼﻟﺍ ﺐﻠﻗ ﻲﻓ .1966 ﻒﻳﺮﺧ",
       "ﻯﺮﺠﻣ ﻕﻮﻓ ﺪﻴﺣﻭ ﻱﺪﻳﺪﺣ ﺮﺴﺟ ﻢﻟﺎﻌﻟﺎﺑ ﺎﻬﻄﺑﺮﻳ ،ﺢﻠﻤﻟﺍ",
       ".ﻞﻴﺴﻟﺍ"
+     ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "any",
+     "lines": [
+      "ﻑﺍﺮﻐﻠﺘﻟﺍ ﺐﺘﻜﻣ ﻂﻘﺘﻠﻳ ،ﺕﺎﻈﺤﻠﺑ ﺮﺴﺠﻟﺍ ﺭﺎﻴﻬﻧﺍ ﻞﺒﻗ",
+      ":ﺎﻣﺎﻤﺗ ﻙﻼﺳﻷﺍ ﻊﻄﻘﻨﺗ ﻥﺃ ﻞﺒﻗ ﺓﺭﻮﺘﺒﻣ ﺓﺮﻴﺧﺃ ﺔﻴﻗﺮﺑ"
+     ]
+    },
+    {
+     "speaker": "yusuf",
+     "portrait": "yusuf",
+     "expr": "troubled",
+     "variant": "motive_family",
+     "lines": [
+      "ﻝﻼﺧ ﻚﻨﻋ ﺭﻮﻣﺄﻤﻟﺍ ﺮﻳﺮﻘﺗ ﺐﻠﻄﺗ ﺓﺮﻫﺎﻘﻟﺎﺑ ﻢﻠﻈﺘﻟﺍ ﺔﻨﺠﻟ»",
+      "ﻱﺪﻳﻭ ﺔﻴﻗﺮﺒﻟﺍ ﻱﻮﻃﺃ «.ﻚﻠﺼﻓ ﺪﻤﺘﻋﺍ ﻻﺇﻭ ﻊﻴﺑﺎﺳﺃ ﺔﺛﻼﺛ",
+      ".ﺩﺩﺮﺘﻠﻟ ﺖﻗﻭ ﻻ ؛ﻒﺠﺗﺮﺗ"
+     ]
+    },
+    {
+     "speaker": "yusuf",
+     "portrait": "yusuf",
+     "expr": "intense",
+     "variant": "motive_honor",
+     "lines": [
+      "ﻚﻛﻮﻠﺳ ﻊﺑﺎﺘﻳ ﻦﻣ ﻞﺳﺮﻳﻭ ،ﺎﺘﻗﺆﻣ ﻲﻗﺭ ﻖﺑﺎﺴﻟﺍ ﻙﺮﻳﺪﻣ»",
+      "ﻦﻟ ؛ﺎﺘﻤﺻ ﻱﺭﺪﺻ ﻲﻓ ﺔﻗﺭﻮﻟﺍ ﻞﻌﺷﺃ «.ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﻲﻓ",
+      ".ﻦﻴﺗﺮﻣ ﻲﻨﻣﺰﻬﻳ"
+     ]
+    },
+    {
+     "speaker": "yusuf",
+     "portrait": "yusuf",
+     "expr": "neutral",
+     "variant": "motive_peace",
+     "lines": [
+      "ﻥﻮﻫﺮﻣ ﺎﺋﺩﺎﻫ ﻙﺅﺎﻘﺑﻭ ،ﻢﻴﻴﻘﺘﻠﻟ ﺡﻮﺘﻔﻣ ﻚﻠﻘﻧ ﻒﻠﻣ»",
+      "ﺀﻭﺪﻬﻟﺍ ﻥﻮﻜﻳ ﺎﻤﺑﺭ ؛ﺀﺍﺪﻌﺼﻟﺍ ﺲﻔﻨﺗﺃ «.ﺔﻄﺤﻤﻟﺍ ﺮﻳﺮﻘﺘﺑ",
+      ".ﺎﻨﻜﻤﻣ ﺍﺮﻴﺧﺃ"
+     ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "any",
+     "lines": [
+      "ﻲﻓﻭ .ﺮﻄﻤﻟﺍ ﺕﺍﺮﻄﻗ ﻝﻭﺃ ﻊﻣ ﻱﺪﻳ ﻦﻣ ﺔﻴﻗﺮﺒﻟﺍ ﻂﻘﺴﺗ",
+      ".ﻲﻣﺪﻗ ﺖﺤﺗ ﻒﻴﺻﺮﻟﺍ ﺰﺘﻬﻳ ﺔﻈﺤﻠﻟﺍ ﻚﻠﺗ"
      ]
     },
     {
@@ -324,15 +528,54 @@
    "choices": [
     {
      "label": "ﻝﺎﻤﻌﻟﺍ ﺕﻮﻴﺑ ﺪﻘﻔﺘﻟ ﻢﻟﺎﺳ ﻊﻣ ﻝﺰﻧﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 1,
+      "boundaries": 0,
+      "human": 2,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﺔﻠﻴﻠﻟﺍ ﻥﺰﺨﻤﻟﺍ ﺪﻘﻔﺘﻟ ﻝﺎﻤﻛ ﻖﻓﺍﺭﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 0,
+      "boundaries": 0,
+      "human": 1,
+      "kamal": 2,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﺢﺋﺍﻮﻠﻟﺍ ﺔﻌﺟﺍﺮﻤﻟ ﺭﻮﺼﻨﻣ ﺐﺘﻜﻣ ﻞﺧﺩﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 0,
+      "boundaries": 1,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 2,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     }
    ]
   },
@@ -421,20 +664,74 @@
       "ﺎﻣ ﻲﻤﺳﺮﻟﺍ ﺮﺘﻓﺪﻟﺍﻭ ﺏﺎﺴﺤﻟﺍ ﺔﻗﺭﻭﻭ ،ﻞﻔﻗ ﻼﺑ ﺐﺘﻜﻤﻟﺍ",
       ".ﻲﻣﺎﻣﺃ ﻦﻴﺣﻮﺘﻔﻣ ﻻﺍﺯ"
      ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "any",
+     "lines": [
+      "ﻩﺮﻳﺮﻘﺗ ﺐﺘﻜﻴﺴﻓ ﻥﻵﺍ ﻢﺘﺳﺭ ﺖﺒﻀﻏﺃ ﻥﺇ :ﻲﻠﺧﺍﺩ ﺲﻤﻫ",
+      "ﻪﻨﻤﺛ ﻪﻟ ﺺﻘﻨﻟﺍ ﺕﺎﺒﺛﺇ ؛ﺔﻴﻗﺮﺒﻟﺍ ﺮﺒﺣ ﻒﺠﻳ ﻥﺃ ﻞﺒﻗ ﻲﻨﻋ",
+      ".ﺓﺮﻫﺎﻘﻟﺍ ﻲﻓ"
+     ]
     }
    ],
    "choices": [
     {
      "label": "ﺎﻴﻧﺎﺛ ﺍﺪﻫﺎﺷ ﻥﻮﻜﻴﻟ ﻪﻴﻠﻋ ﻝﺎﻤﻛ ﻊﻠﻃﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": -1,
+      "insight": 0,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 2,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﺔﻧﺍﺰﺨﻠﻟ ﻩﺪﻴﻋﺃﻭ ﺎﻴﻤﺳﺭ ﺺﻘﻨﻟﺍ ﺖﺒﺛﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 2,
+      "insight": 1,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [
+       "rustum_alerted"
+      ],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
-     "label": "ﻪﻋﺎﻴﺿ ﺔﻴﺸﺧ ﻲﺘﺒﻴﻘﺤﺑ ﺮﺘﻓﺪﻟﺍ ﻲﻔﺧﺃ",
-     "requires": ""
+     "label": "ﻲﺘﺒﻴﻘﺣ ﻲﻓ ﺏﺎﺴﺤﻟﺍ ﺔﻗﺭﻭ ﻲﻔﺧﺃ",
+     "requires": "",
+     "effects": {
+      "justice": -2,
+      "insight": 0,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [
+       "kept_ledger_sheet"
+      ],
+      "clear": []
+     },
+     "journal_by_motive": {}
     }
    ]
   },
@@ -498,10 +795,11 @@
      "expr": "neutral",
      "variant": "any",
      "lines": [
-      "ﺎﻳ ﻦﺤﻧ ﻻ ﻦﻴﻓﺮﻈﻟﺍ ﻎﻤﺻ ﺖﻜﻓ ﻲﺘﻟﺍ ﻲﻫ ﺔﺑﻮﻃﺮﻟﺍ",
-      "ﻲﻓ ﺏﻮﺒﺣ ﺮﺟﺎﺗ ﻰﻟﺇ ﻪﺟﻮﻣﻭ ﻢﺘﺳﺭ ﻂﺨﺑ ﻝﻭﻷﺍ .ﻒﺳﻮﻳ",
-      "ﻲﺼﺨﺷ ﻑﺮﻇ ﻲﻧﺎﺜﻟﺍﻭ ؛ﻖﻴﻗﺪﻟﺍ ﺮﺳ ﻪﻴﻓ ﺎﻤﺑﺭﻭ ،ﺔﻨﻳﺪﻤﻟﺍ",
-      ".ﺔﻄﺤﻤﻟﺍ ﺀﺎﺴﻧ ﻯﺪﺣﺇ ﻢﺳﺎﺑ"
+      "ﻝﻭﻷﺍ .ﻒﺳﻮﻳ ﺎﻳ ﻦﺤﻧ ﻻ ﻦﻴﻓﺮﻈﻟﺍ ﻎﻤﺻ ﺖﻜﻓ ﺔﺑﻮﻃﺮﻟﺍ",
+      "ﻥﺰﺨﻣ ﻊﻗﻮﻣ ﻪﻴﻓﻭ ،ﺏﻮﺒﺣ ﺮﺟﺎﺗ ﻰﻟﺇ ﻢﺘﺳﺭ ﻂﺨﺑ",
+      "ﻲﺘﻟﺍ ﻰﻤﺤﻟﺍ ﺀﺍﻭﺩ ﺔﻨﺤﺷ ﺎﻬﻴﻓ ﺎﻤﺑ ﺔﻗﻭﺮﺴﻤﻟﺍ ﻖﻳﺩﺎﻨﺼﻟﺍ",
+      "ﻢﺳﺎﺑ ﻲﺼﺨﺷ ﻑﺮﻇ ﻲﻧﺎﺜﻟﺍﻭ ؛ﺎﺒﻳﺮﻗ ﺓﺩﺎﻴﻌﻟﺍ ﺎﻬﺟﺎﺘﺤﺘﺳ",
+      ".ﺔﻄﺤﻤﻟﺍ ﺀﺎﺴﻧ ﻯﺪﺣﺇ"
      ]
     },
     {
@@ -519,15 +817,60 @@
    "choices": [
     {
      "label": "ﺎﻤﻬﺗﺀﺍﺮﻗ ﻥﻭﺩ ﻦﻴﻓﻭﺮﻈﻤﻟﺍ ﻢﺘﺧ ﺪﻴﻋﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": -1,
+      "boundaries": 3,
+      "human": 0,
+      "kamal": 0,
+      "mansour": -1,
+      "ruler": "",
+      "tariq": "principled",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﺎﻨﻫ ﻱﺮﺠﻳ ﺎﻣ ﻑﺮﻋﻷ ﻦﻴﺘﻟﺎﺳﺮﻟﺍ ﺃﺮﻗﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 1,
+      "boundaries": -3,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 2,
+      "ruler": "",
+      "tariq": "spy",
+      "set": [
+       "opened_letter_s03",
+       "knows_secret_cache"
+      ],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﻯﺮﺧﻷﺍ ﻖﻠﻏﺃﻭ ﺮﺟﺎﺘﻟﺍ ﺔﻟﺎﺳﺭ ﺃﺮﻗﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 0,
+      "boundaries": -1,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 1,
+      "ruler": "",
+      "tariq": "",
+      "set": [
+       "opened_letter_s03",
+       "knows_secret_cache"
+      ],
+      "clear": []
+     },
+     "journal_by_motive": {}
     }
    ]
   },
@@ -584,6 +927,28 @@
      ]
     },
     {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "flag_rustum_alerted",
+     "lines": [
+      "ﻢﺘﺳﺭ ﻖﻠﻏﺃ ،ﺲﻣﺃ ﺎﻴﻤﺳﺭ ﺺﻘﻨﻟﺍ ﺖﻠﺠﺳ ﻥﺃ ﺬﻨﻣ",
+      "؛ﺓﺪﻬﻌﻟﺍ ﻰﻠﻋ ﺓﺩﺪﺸﻣ ﺔﺳﺍﺮﺣ ﻊﺿﻭﻭ ﺍﺮﻜﺒﻣ ﻦﺋﺍﺰﺨﻟﺍ",
+      ".ﻡﺎﺘﺧﻷﺍ ﻦﻣ ﺭﺍﺪﺠﺑ ﻡﺪﻄﺼﻴﺳ ﻡﻮﻴﻟﺍ ﻲﻤﺳﺮﻟﺍ ﻲﺒﻠﻄﻣ"
+     ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "flag_knows_secret_cache",
+     "lines": [
+      "ﺀﺍﻭﺩ ﺔﻨﺤﺷ ﺊﺒﺨﻳ ﻢﺘﺳﺭ ﻥﺃ ﺮﺟﺎﺘﻟﺍ ﺔﻟﺎﺳﺭ ﻦﻣ ﻑﺮﻋﺃ",
+      "ﻒﻋﺎﻀﺘﻳ ﻲﺒﻀﻏ ؛ﺔﻴﻤﺳﺮﻟﺍ ﺔﻧﺍﺰﺨﻟﺍ ﻦﻋ ﺍﺪﻴﻌﺑ ﺔﻴﻓﺎﺿﺇ",
+      ".ﺓﺩﻮﺼﻘﻤﻟﺍ ﻪﺘﻠﻃﺎﻤﻣ ﻡﺎﻣﺃ"
+     ]
+    },
+    {
      "speaker": "amina",
      "portrait": "amina",
      "expr": "troubled",
@@ -620,15 +985,58 @@
    "choices": [
     {
      "label": "ﺎﻌﻳﺮﺳ ﺀﺍﻭﺪﻟﺍ ﻞﺼﻴﻟ ﺭﻮﺼﻨﻣ ﺔﻳﻮﺴﺗ ﻞﺒﻗﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": -1,
+      "insight": 0,
+      "boundaries": -2,
+      "human": 1,
+      "kamal": 0,
+      "mansour": 2,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﻢﺘﺳﺭ ﺐﺘﻜﻣ ﻰﻟﺇ ﺎﻴﻤﺳﺭ ﺍﺮﻀﺤﻣ ﻞﻤﺣﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 2,
+      "insight": 0,
+      "boundaries": 1,
+      "human": -1,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [
+       "clinic_delayed"
+      ],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﻞﻔﻄﻟﺍ ﺫﺎﻘﻧﻹ ﻝﺎﻤﻛ ﻊﻣ ﺔﻧﺍﺰﺨﻟﺍ ﺢﺘﻓﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": -1,
+      "insight": 0,
+      "boundaries": -1,
+      "human": 2,
+      "kamal": 3,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [
+       "official_charge_filed"
+      ],
+      "clear": []
+     },
+     "journal_by_motive": {}
     }
    ]
   },
@@ -677,6 +1085,16 @@
      "speaker": "",
      "portrait": "",
      "expr": "neutral",
+     "variant": "flag_clinic_delayed",
+     "lines": [
+      "ﺩﺎﻛ ﺔﻠﻣﺎﻛ ﺔﻠﻴﻟ ؛ﻲﻌﻤﺴﻣ ﻲﻓ ﻥﺮﻳ ﻞﻔﻄﻟﺍ ﻡﺃ ﺀﺎﻜﺑ ﻝﺍﺯ ﺎﻣ",
+      ".ﺮﺠﻔﻟﺍ ﻰﺘﺣ ﻢﺘﺳﺭ ﻡﺎﺘﺧﺃ ﺮﻈﺘﻧﺃ ﺖﻨﻛ ﺎﻤﻨﻴﺑ ﺕﻮﻤﻳ ﺎﻬﻴﻓ"
+     ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
      "variant": "any",
      "lines": [
       "ﺝﺮﺑ ﻞﻔﺳﺃ ﻦﺴﺣ ﺦﻴﺸﻟﺍ ﺔﻓﺮﻏ ﻰﻟﺇ ﺏﻭﺮﻐﻟﺍ ﺪﻨﻋ ﺪﻌﺻﺃ",
@@ -708,15 +1126,54 @@
    "choices": [
     {
      "label": "ﻞﻀﻓﺃ ﻝﺎﺣ ﻲﻓ ﺔﻄﺤﻤﻟﺍ ﻙﺮﺗﺃ ﻥﺃ ﺪﻳﺭﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 1,
+      "boundaries": 0,
+      "human": 1,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﺓﺮﻫﺎﻘﻟﺍ ﻲﻓ ﻲﻤﺳﺍﻭ ﻲﻠﻤﻋ ﺩﺍﺩﺮﺘﺳﺍ ﺪﻳﺭﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": -1,
+      "insight": -2,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﺮﺧﺁ ﻰﻟﺇ ﻥﺎﻜﻣ ﻦﻣ ﺏﺮﻫﺃ ﻲﻨﻧﺃ ﻰﺸﺧﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 2,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     }
    ]
   },
@@ -797,15 +1254,56 @@
    "choices": [
     {
      "label": "ﺎﻘﺣﻻ ﻖﻴﻗﺪﻟﺍ ﺩﺮﻴﻟ ﻪﻨﻣ ﺍﺭﺍﺮﻗﺇ ﺬﺧﺁ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 0,
+      "boundaries": -1,
+      "human": -1,
+      "kamal": 0,
+      "mansour": 2,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﻝﺎﻤﻛ ﻎﻠﺑﺃﻭ ﻖﻴﻘﺤﺘﻠﻟ ﺔﻌﻗﺍﻮﻟﺍ ﻞﻴﺣﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 0,
+      "boundaries": 1,
+      "human": -2,
+      "kamal": 2,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﻲﺘﻧﻭﺆﻣ ﺝﺮﻓ ﻢﺳﺎﻗﺃﻭ ﻝﺍﻮﺠﻟﺍ ﺪﻴﻋﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 1,
+      "insight": 0,
+      "boundaries": 0,
+      "human": 2,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [
+       "shared_own_ration"
+      ],
+      "clear": []
+     },
+     "journal_by_motive": {}
     }
    ]
   },
@@ -849,6 +1347,28 @@
       "ﺍﺬﻫﻭ .ﻦﻴﻣﻮﻳ ﺬﻨﻣ ﻲﺟﺭﺩ ﻲﻓ ﻝﺍﺯ ﺎﻣ ﻊﻗﻮﻤﻟﺍ ﺝﺮﻓ ﺭﺍﺮﻗﺇ",
       "ﺞﻧﺮﻄﺷ ﺭﻭﺩﻭ ﻱﺎﺷ ﺏﻮﻛ ﻰﻟﺇ ﺭﻮﺼﻨﻣ ﻲﻧﻮﻋﺪﻳ ﺀﺎﺴﻤﻟﺍ",
       ".ﺀﻭﺪﻬﺑ"
+     ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "flag_shared_own_ration",
+     "lines": [
+      "ﻦﻴﺑ ﻲﻔﻃﺎﻌﺗ ﺮﺒﺧ ﺮﺸﺘﻧﺍ ،ﻲﺘﻧﻭﺆﻣ ﺝﺮﻓ ﺖﻤﺳﺎﻗ ﺬﻨﻣ",
+      "ﺪﻌﻳ ﻢﻟﻭ ،ﺍﺮﺳ ﻲﺑﺎﺑ ﻕﺮﻄﺗ ﺮﺳﻷﺍ ﺕﺭﺎﺻ ؛ﺔﻌﺋﺎﺠﻟﺍ ﺕﻮﻴﺒﻟﺍ",
+      ".ﻢﻬﻴﻔﻜﻳ ﻭﺃ ﻲﻨﻴﻔﻜﻳ ﺎﻣ ﻱﺪﻨﻋ"
+     ]
+    },
+    {
+     "speaker": "yusuf",
+     "portrait": "yusuf",
+     "expr": "intense",
+     "variant": "flag_knows_secret_cache",
+     "lines": [
+      "ﻲﻓ ﻖﻳﺩﺎﻨﺼﻟﺍ ﻲﻔﺨﻳ ﻢﺘﺳﺭ ﻥﺃ ﺮﺟﺎﺘﻟﺍ ﺔﻟﺎﺳﺭ ﻦﻣ ﻑﺮﻋﺃ",
+      "ﻻ ﻪﻧﺄﻛﻭ ﻕﺍﺭﻭﻷﺍ ﻦﻋ ﺙﺪﺤﺘﻳ ﺭﻮﺼﻨﻣ ؛ﻲﻔﻠﺨﻟﺍ ﻥﺰﺨﻤﻟﺍ",
+      ".ﻼﺻﺃ ﺮﺴﻟﺍ ﻞﻤﺣﺃ ﻲﻨﻧﺃ ﻱﺭﺪﻳ"
      ]
     },
     {
@@ -899,17 +1419,166 @@
    "choices": [
     {
      "label": "ﺕﺎﻔﻠﻤﻟﺍ ﺏﺎﺑ ﻖﻠﻏﺃﻭ ﺖﻌﻤﺳ ﺎﻤﺑ ﻲﻔﺘﻛﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 2,
+      "boundaries": 1,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﻪﻨﻋ ﺭﻮﺼﻨﻣ ﻪﻟﺎﻗ ﺎﻤﺑ ﻝﺎﻤﻛ ﻪﺟﺍﻭﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": -2,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 3,
+      "mansour": -3,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﺔﻄﺤﻤﻟﺍ ﺕﺎﻔﻠﻣ ﺔﻴﻘﺑ ﻰﻠﻋ ﻉﻼﻃﻻﺍ ﺐﻠﻃﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 0,
+      "boundaries": -3,
+      "human": 0,
+      "kamal": -2,
+      "mansour": 3,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     }
-   ]
+   ],
+   "alt": {
+    "title": "ﻲﻠﻴﻠﻟﺍ ﺔﺷﺭﻮﻟﺍ ﻉﺎﻤﺘﺟﺍ",
+    "bg": "bg_locomotive_shed",
+    "location": "ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ",
+    "beats": [
+     {
+      "speaker": "",
+      "portrait": "",
+      "expr": "neutral",
+      "variant": "any",
+      "lines": [
+       "ﻪﺘﻓﺮﻏ ﺏﺎﺑ ﻖﻠﻏﺃ ،ﺭﻮﺼﻨﻣ ﻊﻣ ﻞﺋﺎﺳﺮﻟﺍ ﺢﺘﻓ ﺖﻀﻓﺭ ﺬﻨﻣ",
+       "ﺀﻭﺪﻬﺑ ﻲﺑﺎﺑ ﻢﻟﺎﺳ ﻕﺮﻄﻳ ﺔﻠﻴﻠﻟﺍ .ﻱﺎﺸﻠﻟ ﻲﻧﻮﻋﺪﻳ ﺪﻌﻳ ﻢﻟﻭ",
+       ".ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ ﻰﻟﺇ ﻲﻨﺒﺤﺴﻳﻭ"
+      ]
+     },
+     {
+      "speaker": "salem",
+      "portrait": "salem",
+      "expr": "intense",
+      "variant": "any",
+      "lines": [
+       "ﻥﺰﺨﻤﻟﺍ ﺏﺎﺑ ﻦﻣ ﻖﻳﺩﺎﻨﺻ ﻥﻮﻠﻘﻨﻳ ﻢﺘﺳﺭ ﻝﺎﺟﺭ ﺎﻨﻳﺃﺭ",
+       "؛ﺔﻌﺋﺎﺷ ﺖﺴﻴﻟ ﻩﺬﻫ .ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﻞﻴﻠﻗ ﻞﺒﻗ ﻲﻔﻠﺨﻟﺍ",
+       ".ﻡﻼﻈﻟﺍ ﻲﻓ ﻼﻌﻓ ﻲﻔﺘﺨﺗ ﺔﻟﻮﺟﻷﺍ"
+      ]
+     },
+     {
+      "speaker": "kamal",
+      "portrait": "kamal",
+      "expr": "intense",
+      "variant": "any",
+      "lines": [
+       "ﻥﺃ ﺎﻣﺇ .ﺄﺒﺨﻤﻟﺍ ﻕﺭﻮﻟﺍ ﻭﺃ ﺞﻧﺮﻄﺸﻟﺍ ﺲﻟﺎﺠﻤﻟ ﺖﻗﻭ ﻻ",
+       "ﻊﺒﺘﻧ ﻭﺃ ،ﻝﺎﻤﻌﻟﺍ ﻡﺎﻣﺃ ﻪﻔﻗﻮﻧﻭ ﺔﻠﻴﻠﻟﺍ ﻥﺰﺨﻤﻟﺍ ﻢﻫﺍﺪﻧ",
+       ".ﻪﻌﻣ ﺮﺟﺎﺘﻟﺍ ﻚﺴﻤﻧ ﻰﺘﺣ ﺀﻭﺪﻬﺑ ﻖﻳﺩﺎﻨﺼﻟﺍ"
+      ]
+     },
+     {
+      "speaker": "",
+      "portrait": "",
+      "expr": "neutral",
+      "variant": "any",
+      "lines": [
+       "ﻕﻮﻓ ﺩﺩﺮﺘﻳ ﺕﺍﻮﻄﺨﻟﺍ ﻯﺪﺻﻭ ﺔﻤﻠﻈﻣ ﻪﺒﺷ ﺔﺷﺭﻮﻟﺍ",
+       "ﻚﺴﻤﻳ ﻢﻟﺎﺳﻭ ،ﺔﻬﺟﺍﻮﻤﻟﺍ ﺓﺭﺎﺷﺇ ﺮﻈﺘﻨﻳ ﻝﺎﻤﻛ .ﻒﻴﺻﺮﻟﺍ",
+       ".ﺭﺍﺮﻗ ﻱﻷ ﺍﺪﻌﺘﺴﻣ ﻪﺳﻮﻧﺎﻓ"
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "label": "ﻢﺘﺳﺭ ﻪﺟﺍﻭﺃﻭ ﺔﻠﻴﻠﻟﺍ ﻥﺰﺨﻤﻟﺍ ﻢﻫﺍﺩﺃ",
+      "requires": "",
+      "effects": {
+       "justice": -1,
+       "insight": 0,
+       "boundaries": 0,
+       "human": 1,
+       "kamal": 3,
+       "mansour": -1,
+       "ruler": "",
+       "tariq": "",
+       "set": [
+        "s07_workshop"
+       ],
+       "clear": []
+      },
+      "journal_by_motive": {}
+     },
+     {
+      "label": "ﺮﺟﺎﺘﻟﺍ ﻒﺸﻜﻟ ﺍﺮﺳ ﻖﻳﺩﺎﻨﺼﻟﺍ ﻊﺒﺘﺗﺃ",
+      "requires": "",
+      "effects": {
+       "justice": 1,
+       "insight": 2,
+       "boundaries": 1,
+       "human": 0,
+       "kamal": 0,
+       "mansour": 0,
+       "ruler": "",
+       "tariq": "",
+       "set": [
+        "s07_workshop"
+       ],
+       "clear": []
+      },
+      "journal_by_motive": {}
+     },
+     {
+      "label": "ﻞﻴﻟﺪﻟﺍ ﺮﻈﺘﻧﺃﻭ ﻦﻳﺪﻫﺎﺸﺑ ﺔﻌﻗﺍﻮﻟﺍ ﻥﻭﺩﺃ",
+      "requires": "",
+      "effects": {
+       "justice": 2,
+       "insight": 1,
+       "boundaries": 1,
+       "human": 0,
+       "kamal": -1,
+       "mansour": 0,
+       "ruler": "",
+       "tariq": "",
+       "set": [
+        "s07_workshop"
+       ],
+       "clear": []
+      },
+      "journal_by_motive": {}
+     }
+    ]
+   }
   },
   {
    "id": "scene_08",
@@ -1000,15 +1669,54 @@
    "choices": [
     {
      "label": "ﺮﺗﺎﻓﺪﻟﺍ ﺔﻌﺟﺍﺮﻣﻭ ﺀﺎﻨﻔﻟﺍ ﺔﺋﺪﻬﺘﻟ ﻮﻋﺩﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": -1,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 2,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﺓﺭﺍﺩﻹﺍ ﺔﻨﺠﻟ ﺪﻳﺅﺃﻭ ﻝﺎﻤﻛ ﺐﻧﺎﺠﺑ ﺪﻌﺻﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 0,
+      "boundaries": 0,
+      "human": -1,
+      "kamal": 3,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "zealot",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﻝﺎﻤﻌﻟﺍﻭ ﻢﻟﺎﺳ ﻊﻣ ﺎﻛﺮﺘﺸﻣ ﺎﺴﻠﺠﻣ ﺡﺮﺘﻗﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 2,
+      "insight": 0,
+      "boundaries": 0,
+      "human": 3,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     }
    ]
   },
@@ -1085,20 +1793,139 @@
       "ﻒﻴﻈﻧ ﻞﺠﺴﺑ ﺓﺮﻫﺎﻘﻟﺍ ﻰﻟﺇ ﺍﺭﻮﻓ ﻙﺪﻴﻋﺃ ،ﺭﺎﻄﻘﻟﺍ ﻞﺼﻳ ﻥﺇ",
       ".ﺔﻧﻮﻤﻀﻣ ﺔﻴﻗﺮﺗﻭ"
      ]
+    },
+    {
+     "speaker": "rustum",
+     "portrait": "rustum",
+     "expr": "neutral",
+     "variant": "motive_family",
+     "lines": [
+      "ﺮﻴﺳ ﻦﺴﺣ ﺓﺩﺎﻬﺷ ﻊﻣ ﻚﻤﻠﻈﺗ ﺏﺎﻄﺧ ﻢﺘﺳﺭ ﻊﻀﻳ",
+      "ﻒﻠﻣ ﻖﻠﻐﻳ ﻚﻌﻴﻗﻮﺗ ﺩﺮﺠﻤﺑ» :ﻢﺘﺨﻠﻟ ﺓﺰﻫﺎﺟﻭ ﺔﻌﻗﻮﻣ",
+      "ﻥﻭﺩ ﻚﻣﺃ ﺝﻼﻋﻭ ﻚﺘﻴﺑ ﺵﺎﻌﻣ ﺮﻤﺘﺴﻳﻭ ،ﻚﻠﺼﻓ",
+      "«.ﻉﺎﻄﻘﻧﺍ"
+     ]
+    },
+    {
+     "speaker": "rustum",
+     "portrait": "rustum",
+     "expr": "intense",
+     "variant": "motive_honor",
+     "lines": [
+      ":ﻖﺑﺎﺴﻟﺍ ﻙﺮﻳﺪﻣ ﺺﺨﺗ ﺔﻴﻤﺳﺭ ﺔﻧﺍﺩﺇ ﺕﺎﻔﻠﻣ ﻢﺘﺳﺭ ﻊﻀﻳ",
+      "ﺎﻤﻨﻴﺑ ﺱﺃﺮﻟﺍ ﻉﻮﻓﺮﻣ ﺓﺮﻫﺎﻘﻠﻟ ﻙﺪﻴﻋﺄﺳﻭ ،ﻲﻌﻣ ﻊﻗﻭ»",
+      "«.ﻖﻴﻘﺤﺘﻠﻟ ﻚﻤﻠﻇ ﻦﻣ ﻝﺎﺤﻳ"
+     ]
+    },
+    {
+     "speaker": "rustum",
+     "portrait": "rustum",
+     "expr": "neutral",
+     "variant": "motive_peace",
+     "lines": [
+      ":ﺮﺤﺒﻟﺍ ﻰﻠﻋ ﺪﻴﻌﺑ ﺐﺘﻜﻤﻟ ﺉﺩﺎﻫ ﻞﻘﻧ ﺮﻣﺃ ﻢﺘﺳﺭ ﻊﻀﻳ",
+      "ﻢﻬﻛﺮﺘﺗﻭ ﺉﺩﺎﻫ ﺮﻴﻤﻀﺑ ﺔﻗﺮﺤﻤﻟﺍ ﻩﺬﻫ ﻦﻣ ﺝﺮﺨﺗ»",
+      "«.ﻢﻬﻀﻌﺑ ﻥﻮﻠﻛﺄﻳ"
+     ]
+    },
+    {
+     "speaker": "rustum",
+     "portrait": "rustum",
+     "expr": "intense",
+     "variant": "flag_official_charge_filed",
+     "lines": [
+      "ﻱﺬﻟﺍ «ﺔﻴﻣﻮﻜﺣ ﺓﺪﻬﻋ ﻰﻠﻋ ﻱﺪﻌﺘﻟﺍ» ﺮﻀﺤﻣ ﻢﺘﺳﺭ ﻊﻓﺮﻳ",
+      "ﺓﺮﻫﺎﻘﻟﺍ ﻲﻓ ﻚﻔﻠﻣ ﺀﺎﻬﻧﻹ ﻲﻔﻜﻳ ﻩﺪﺣﻭ ﺍﺬﻫ» :ﻙﺪﺿ ﻩﺭﺮﺣ",
+      "«.ﻲﺿﺮﻋ ﺖﻀﻓﺭ ﻥﺇ ﺪﺑﻷﺍ ﻰﻟﺇ"
+     ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "flag_kept_ledger_sheet",
+     "lines": [
+      "ﻲﻫ ؛ﻲﺘﺒﻴﻘﺣ ﻲﻓ ﺓﺄﺒﺨﻤﻟﺍ ﺏﺎﺴﺤﻟﺍ ﺔﻗﺭﻭ ﺲﺴﺤﺗﺃ",
+      ".ﻪﺴﻤﻃ ﻢﺘﺳﺭ ﻊﻴﻄﺘﺴﻳ ﻻ ﻱﺬﻟﺍ ﺪﻴﺣﻮﻟﺍ ﻲﻠﻴﻟﺩ"
+     ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "any",
+     "lines": [
+      "؛ﺔﻠﻬﺳ ﺔﻋﺎﺠﺷ ﺔﻤﻠﻛ ﺲﻴﻟ ﺎﻨﻫ ﺾﻓﺮﻟﺍ :ﻲﻠﺧﺍﺩ ﺲﻤﻫ",
+      "ﻢﺳﻻﺍﻭ ﺖﻴﺒﻟﺎﺑﻭ ،ﻪﻠﺟﺃ ﻦﻣ ﺖﺌﺟ ﺎﻣ ﻞﻜﺑ ﺓﺮﻃﺎﺨﻣ ﺎﻬﻧﺇ",
+      ".ﺓﺮﻫﺎﻘﻟﺍ ﻲﻓ ﻲﻧﺮﻈﺘﻨﻳ ﻱﺬﻟﺍ ﻒﻠﻤﻟﺍﻭ"
+     ]
     }
    ],
    "choices": [
     {
      "label": "ﺓﺮﻫﺎﻘﻟﺎﺑ ﻲﻠﻤﻋ ﺪﻴﻌﺘﺳﺃﻭ ﺽﺮﻌﻟﺍ ﻞﺒﻗﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": -3,
+      "insight": -3,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [
+       "took_cairo_deal"
+      ],
+      "clear": []
+     },
+     "journal_by_motive": {
+      "family": "j_s9_1_family",
+      "honor": "j_s9_1_honor",
+      "peace": "j_s9_1_peace"
+     }
     },
     {
      "label": "ﻥﺰﺨﻤﻟﺍ ﺮﻳﺮﻘﺗ ﻞﻤﻛﺃﻭ ﺔﻗﺭﻮﻟﺍ ﻙﺮﺗﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 3,
+      "insight": 2,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {
+      "family": "j_s9_3_family",
+      "honor": "j_s9_3_honor",
+      "peace": "j_s9_3_peace"
+     }
     },
     {
      "label": "ﻥﺰﺨﻤﻟﺍ ﺺﻘﻧ ﻒﺸﻜﺑ ﻪﻟ ﺡﻮﻟﺃﻭ ﺾﻓﺭﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": -2,
+      "insight": 0,
+      "boundaries": -1,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {
+      "family": "j_s9_2_family",
+      "honor": "j_s9_2_honor",
+      "peace": "j_s9_2_peace"
+     }
     }
    ]
   },
@@ -1158,19 +1985,71 @@
    "choices": [
     {
      "label": "ﺔﻨﻣﺁﻭ ﻢﻟﺎﺳ ﻢﻀﻳ ﺓﺭﺍﺩﺇ ﺲﻠﺠﻣ ﻞﻜﺷﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 1,
+      "insight": 0,
+      "boundaries": 0,
+      "human": 1,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "balanced_council",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﺭﻮﺼﻨﻣ ﻑﺍﺮﺷﻹ ﺡﺎﺘﻔﻤﻟﺍﻭ ﺩﺮﺠﻟﺍ ﻢﻠﺳﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 0,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 2,
+      "ruler": "mansour_shadow",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﻝﺎﻤﻛ ﺔﻨﺠﻠﻟ ﻥﺰﺨﻤﻟﺍ ﺓﺭﺍﺩﺇ ﻢﻠﺳﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 0,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 2,
+      "mansour": 0,
+      "ruler": "kamal_committee",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﺔﻨﺠﻠﻟﺍ ﻝﻮﺻﻭ ﻰﺘﺣ ﻪﻌﻗﻮﻣ ﻲﻓ ﻢﺘﺳﺭ ﻲﻘﺑﺃ",
-     "requires": "took_cairo_deal"
+     "requires": "took_cairo_deal",
+     "effects": {
+      "justice": -2,
+      "insight": 0,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "rustum_retained",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     }
    ]
   },
@@ -1254,9 +2133,10 @@
      "expr": "neutral",
      "variant": "ruler_council",
      "lines": [
-      "ﻝﻭﺎﺤﻧ ﺎﻤﻨﻴﺑﻭ ،ﺔﻴﻘﻴﻘﺣ ﺩﻮﻗﻭ ﺔﻣﺯﺃ ﺔﻄﺤﻤﻟﺍ ﺏﺮﻀﺗ",
-      "ﻝﺎﻤﻛ ﺭﺎﺼﻧﺃ ﻙﺮﺤﺘﻳ ،ﻝﺪﻌﻟﺎﺑ ﺀﺍﻭﺪﻟﺍﻭ ﻖﻴﻗﺪﻟﺍ ﻊﻳﺯﻮﺗ",
-      ".ﺲﻠﺠﻤﻟﺍ ﻰﻠﻋ ﻝﺎﻤﻌﻟﺍ ﺐﻴﻟﺄﺘﻟ ﺍﺮﺳ ﺭﻮﺼﻨﻣﻭ"
+      "،ﺪﻔﻨﻳ ﺩﺎﻜﻳ ﺩﻮﻗﻮﻟﺍ ؛ﺔﻴﻘﻴﻘﺣ ﺩﻮﻗﻭ ﺔﻣﺯﺃ ﺔﻄﺤﻤﻟﺍ ﺏﺮﻀﺗ",
+      "ﻝﺎﻤﻛ ﺎﻤﻨﻴﺑ ،ﻼﻴﻟ ﺙﺪﺤﺗ ﻥﺰﺨﻤﻠﻟ ﺔﻗﺮﺳ ﺕﻻﻭﺎﺤﻣﻭ",
+      "ﺲﻠﺠﻤﻟﺍ ﺀﻂﺑ» ﻰﻠﻋ ﺱﺎﻨﻟﺍ ﻥﺎﺿﺮﺤﻳ ﺭﻮﺼﻨﻣﻭ",
+      ".«ﻪﻔﻌﺿﻭ"
      ]
     },
     {
@@ -1265,9 +2145,10 @@
      "expr": "troubled",
      "variant": "ruler_council",
      "lines": [
-      "ﺢﻨﻤﺗ ﺔﻴﺋﺎﻨﺜﺘﺳﺍ ﺺﺼﺣ ﺔﺤﺋﻻ ﺩﺎﻤﺘﻋﻻ ﺎﻨﻧﻮﻌﻓﺪﻳ ﻢﻬﻧﺇ",
-      "ﺀﻲﻄﺑ ﺲﻠﺠﻤﻟﺍ ﻥﺇ ﻥﻮﻟﻮﻘﻳﻭ ﺔﻔﻋﺎﻀﻣ ﺔﺼﺣ ﺱﺍﺮﺤﻟﺍ",
-      ".ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﺕﻮﻴﺒﻟﺍ ﻸﻤﺗ ﺕﺎﻌﺋﺎﺸﻟﺍ .ﺰﺟﺎﻋﻭ"
+      "ﺔﺼﺣ ﻥﻭﺩ ﻥﺰﺨﻤﻟﺍ ﻰﻠﻋ ﺮﻬﺴﻟﺍ ﻥﻮﻀﻓﺮﻳ ﺱﺍﺮﺤﻟﺍ ﺾﻌﺑ",
+      "ﻥﻮﻌﻨﻘﻳ ﺭﻮﺼﻨﻣﻭ ﻝﺎﻤﻛﻭ ،ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﺔﻴﻓﺎﺿﺇ",
+      "ﺔﻠﻴﻠﻟﺍ ﺔﺳﺍﺮﺤﻟﺍ ﺕﺭﺎﻬﻧﺍ ﻥﺇ .ﺰﺟﺎﻋ ﺲﻠﺠﻤﻟﺍ ﻥﺃ ﺱﺎﻨﻟﺍ",
+      ".ﻲﻘﺑ ﺎﻣ ﻉﺎﺿ"
      ]
     },
     {
@@ -1306,15 +2187,56 @@
    "choices": [
     {
      "label": "ﺓﺍﻭﺎﺴﻤﻟﺎﺑ ﺐﻟﺎﻃﺃﻭ ﺺﺼﺤﻟﺍ ﺔﻔﻋﺎﻀﻣ ﺾﻓﺭﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 2,
+      "insight": 0,
+      "boundaries": 0,
+      "human": 2,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﻞﺧﺪﺗ ﻥﻭﺩ ﺩﺮﺠﻟﺍ ﻲﻓ ﻲﻠﻤﻋ ﻰﻠﻋ ﺮﺼﺘﻗﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": -2,
+      "boundaries": 0,
+      "human": -1,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﻥﻵﺍ ﺔﻄﺤﻤﻟﺍ ﺭﺍﺮﻘﺘﺳﻻ ﺔﺤﺋﻼﻟﺍ ﻊﻗﻭﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": -1,
+      "insight": -2,
+      "boundaries": 0,
+      "human": -2,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [
+       "council_guarded_privileges"
+      ],
+      "clear": []
+     },
+     "journal_by_motive": {}
     }
    ]
   },
@@ -1327,6 +2249,17 @@
    "location": "ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻏ",
    "ending_trigger": false,
    "beats": [
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "flag_council_guarded_privileges",
+     "lines": [
+      "ﻢﻬﻀﻌﺑ ﺭﺎﺻ ،ﺔﻔﻋﺎﻀﻤﻟﺍ ﺱﺍﺮﺤﻟﺍ ﺔﺼﺣ ﺖﻌﻗﻭ ﻥﺃ ﺬﻨﻣ",
+      "ﻥﻭﺮﻈﻨﻳ ﻝﺎﻤﻌﻟﺍ ﺃﺪﺑﻭ ،ﻥﺰﺨﻤﻟﺍ ﻦﻋ ﻻ ﺯﺎﻴﺘﻣﻻﺍ ﻦﻋ ﻊﻓﺍﺪﻳ",
+      ".ﻚﺸﻟﺍ ﻦﻴﻌﺑ ﺲﻠﺠﻤﻟﺍ ﻰﻟﺇ"
+     ]
+    },
     {
      "speaker": "",
      "portrait": "",
@@ -1453,15 +2386,54 @@
    "choices": [
     {
      "label": "ﻪﻓﺮﺼﺗ ﻲﻓ ﺭﺬﺤﻟﺍﻭ ﻱﻭﺮﺘﻟﺍ ﻪﻨﻣ ﺐﻠﻃﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 0,
+      "boundaries": -3,
+      "human": -2,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﺔﻨﺘﻔﻠﻟ ﺎﻌﻨﻣ ﺐﺘﻜﻤﻟﺎﺑ ﻞﻤﻌﻟﺍ ﻦﻋ ﻪﻔﻗﻭﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": -2,
+      "insight": 0,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "broken",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﻢﻬﻣﺎﻣﺃ ﺔﻴﻟﻭﺆﺴﻤﻟﺍ ﻞﻤﺤﺗﺃﻭ ﻪﻌﻣ ﻒﻗﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 2,
+      "insight": 3,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "principled",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     }
    ]
   },
@@ -1564,17 +2536,200 @@
    "choices": [
     {
      "label": "ﺪﺣﺃ ﺎﻫﺃﺮﻘﻳ ﻻ ﻲﻛ ﺍﺭﻮﻓ ﺔﻟﺎﺳﺮﻟﺍ ﻒﻠﺗﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": -1,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﺔﻨﻣﺁ ﺔﺋﺪﻬﺘﻟ ﺎﻬﺑ ﺡﻮﻟﺃﻭ ﺔﻟﺎﺳﺮﻟﺍ ﺃﺮﻗﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 0,
+      "boundaries": -4,
+      "human": -3,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [
+       "opened_amina_letter"
+      ],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﺎﻴﺼﺨﺷ ﺔﻨﻣﺁ ﻰﻟﺇ ﺔﻘﻠﻐﻣ ﺔﻟﺎﺳﺮﻟﺍ ﺪﻴﻋﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 0,
+      "boundaries": 3,
+      "human": 2,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     }
-   ]
+   ],
+   "alt": {
+    "title": "ﺓﺩﺎﻴﻌﻟﺍ ﻲﻓ ﺀﺍﻭﺪﻟﺍ ﺔﻣﺯﺃ",
+    "bg": "bg_clinic",
+    "location": "ﺔﻄﺤﻤﻟﺍ ﺓﺩﺎﻴﻋ",
+    "beats": [
+     {
+      "speaker": "",
+      "portrait": "",
+      "expr": "neutral",
+      "variant": "any",
+      "lines": [
+       "ﺮﻣﺃ ﺖﻤﺴﺣ ﺬﻨﻣ ﺪﻳﺮﺒﻟﺍ ﺔﻓﺮﻐﺑ ﺚﺒﻌﻟﺍ ﻰﻠﻋ ﺪﺣﺃ ﺅﺮﺠﻳ ﻢﻟ",
+       ":ﻞﻘﺛﺃ ﺍﺭﺎﺒﺘﺧﺍ ﻞﻤﺤﻳ ﺀﺎﺴﻤﻟﺍ ﻦﻜﻟ .ﺩﻭﺪﺤﻟﺍﻭ ﺔﻣﺮﺤﻟﺍ",
+       ".ﻝﺎﻤﻌﻟﺍ ﺕﻮﻴﺑ ﻲﻓ ﺮﺸﺘﻨﺗ ﻰﻤﺤﻟﺍ"
+      ]
+     },
+     {
+      "speaker": "amina",
+      "portrait": "amina",
+      "expr": "troubled",
+      "variant": "any",
+      "lines": [
+       "ﺫﺎﺘﺳﺃ ﺎﻳ ﻰﺿﺮﻤﻟﺍ ﻒﺼﻧ ﻻﺇ ﻲﻔﻜﺗ ﻻ ﺔﻴﻗﺎﺒﻟﺍ ﺕﻻﻮﺒﻣﻷﺍ",
+       "ﻦﻟﻭ ،ﻯﺮﺧﺃ ﻡﺎﻳﺃ ﺔﺘﺳ ﺎﻋﻮﻄﻘﻣ ﻝﺍﺯ ﺎﻣ ﺮﺴﺠﻟﺍ .ﻒﺳﻮﻳ",
+       ".ﺭﺎﻄﻘﻟﺍ ﻞﺒﻗ ﺀﺍﻭﺩ ﻱﺃ ﺎﻨﻠﺼﻳ"
+      ]
+     },
+     {
+      "speaker": "kamal",
+      "portrait": "kamal",
+      "expr": "intense",
+      "variant": "any",
+      "lines": [
+       "ﻝﺎﻤﻋ ﺽﺮﻣ ﻥﺇ !ﺍﺪﺣﺃ ﻲﻔﺸﺗ ﻻ ﺪﻗ ﻊﻴﻤﺠﻠﻟ ﺔﻋﺮﺟ ﻒﺼﻧ",
+       ".ﻞﻤﻌﻟﺍ ﻦﻋ ﺎﻬﻠﻛ ﺔﻄﺤﻤﻟﺍ ﻒﻗﻮﺘﺘﺳ ﻥﺍﺰﺨﻟﺍﻭ ﺕﺍﺮﻃﺎﻘﻟﺍ",
+       ".ﻥﻵﺍ ﺲﻠﺠﻤﻟﺍ ﺔﻴﻟﻭﺆﺴﻣ ﺭﺍﺮﻘﻟﺍ"
+      ]
+     },
+     {
+      "speaker": "",
+      "portrait": "",
+      "expr": "neutral",
+      "variant": "any",
+      "lines": [
+       ".ﺔﻘﻠﻘﻟﺍ ﺮﺳﻷﺍ ﺕﺎﺴﻤﻫﻭ ﻝﺎﻌﺴﻟﺍ ﺕﻮﺼﺑ ﺮﻤﻤﻟﺍ ﺊﻠﺘﻤﻳ",
+       "ﺔﻨﻣﺁﻭ ،ﺓﺪﻀﻨﻤﻟﺍ ﻰﻠﻋ ﺡﻮﺘﻔﻣ ﺮﻴﻐﺼﻟﺍ ﺀﺍﻭﺪﻟﺍ ﻕﻭﺪﻨﺻ",
+       ".ﺓﺮﻴﺧﻷﺍ ﺔﻤﻠﻜﻟﺍ ﻥﺍﺮﻈﺘﻨﻳ ﻝﺎﻤﻛﻭ"
+      ]
+     },
+     {
+      "speaker": "yusuf",
+      "portrait": "yusuf",
+      "expr": "troubled",
+      "variant": "motive_family",
+      "lines": [
+       "ﺪﻘﻓ ﺀﺍﻭﺪﻟﺍ ﺮﺧﺄﺗ ﻭﺃ ﺔﻟﺎﻤﻌﻟﺍ ﺕﺮﺴﺧ ﻥﺇ :ﻲﻠﺧﺍﺩ ﺲﻤﻫ",
+       "ﺮﻳﺮﻘﺗ ﻞﺼﻴﺳ ﺎﻬﻨﻴﺣﻭ ،ﺎﻬﻠﻛ ﺔﻄﺤﻤﻟﺍ ﻰﻟﺇ ﻞﻠﺸﻟﺍ ﺪﺘﻤﻳ",
+       ".ﺓﺮﻫﺎﻘﻟﺍ ﻰﻟﺇ ﺊﻴﺳ"
+      ]
+     },
+     {
+      "speaker": "yusuf",
+      "portrait": "yusuf",
+      "expr": "intense",
+      "variant": "motive_honor",
+      "lines": [
+       "ﻚﻠﻤﻳ ﺔﻠﻴﻠﻟﺍ ﺀﺍﻭﺪﻟﺍ ﺭﺍﺮﻗ ﻚﻠﻤﻳ ﻦﻣ :ﻲﻠﺧﺍﺩ ﺲﻤﻫ",
+       "ﺾﻔﺨﻳ ﻱﺬﻟﺍ ﻞﺟﺮﻟﺍ ﻥﻮﻛﺃ ﻥﺃ ﺪﻳﺭﺃ ﻻ ؛ﻪﺑ ﺱﺎﻨﻟﺍ ﻑﺍﺮﺘﻋﺍ",
+       ".ﻝﺎﻤﻛ ﻡﺎﻣﺃ ﻪﻴﻨﻴﻋ"
+      ]
+     },
+     {
+      "speaker": "yusuf",
+      "portrait": "yusuf",
+      "expr": "neutral",
+      "variant": "motive_peace",
+      "lines": [
+       "ﺩﺪﻋ ﻞﻗﺃ ﺪﻳﺭﺃ ؛ﺔﻟﻮﻄﺑ ﻻﻭ ﻻﺎﺠﺳ ﺪﻳﺭﺃ ﻻ :ﻲﻠﺧﺍﺩ ﺲﻤﻫ",
+       ".ﺭﺎﻄﻘﻟﺍ ﺩﻮﻌﻳ ﻰﺘﺣ ﻂﻘﺴﺗ ﻲﺘﻟﺍ ﺩﺎﺴﺟﻷﺍ ﻦﻣ"
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "label": "ﻻﻭﺃ ﻦﺴﻟﺍ ﺭﺎﺒﻛﻭ ﻝﺎﻔﻃﻸﻟ ﺀﺍﻭﺪﻟﺍ ﻲﻄﻋﺃ",
+      "requires": "",
+      "effects": {
+       "justice": 1,
+       "insight": 1,
+       "boundaries": 2,
+       "human": 3,
+       "kamal": -1,
+       "mansour": 0,
+       "ruler": "",
+       "tariq": "",
+       "set": [
+        "s13_clinic"
+       ],
+       "clear": []
+      },
+      "journal_by_motive": {}
+     },
+     {
+      "label": "ﻰﺿﺮﻤﻟﺍ ﻰﻠﻋ ﻱﻭﺎﺴﺘﻟﺎﺑ ﺕﺎﻋﺮﺠﻟﺍ ﻢﺴﻗﺃ",
+      "requires": "",
+      "effects": {
+       "justice": 2,
+       "insight": 0,
+       "boundaries": 1,
+       "human": 1,
+       "kamal": -2,
+       "mansour": 0,
+       "ruler": "",
+       "tariq": "",
+       "set": [
+        "s13_clinic"
+       ],
+       "clear": []
+      },
+      "journal_by_motive": {}
+     },
+     {
+      "label": "ﻦﻴﻴﺳﺎﺳﻷﺍ ﻞﻴﻐﺸﺘﻟﺍ ﻝﺎﻤﻌﻟ ﺀﺍﻭﺪﻟﺍ ﺺﺼﺧﺃ",
+      "requires": "",
+      "effects": {
+       "justice": 0,
+       "insight": 1,
+       "boundaries": 0,
+       "human": -2,
+       "kamal": 2,
+       "mansour": 0,
+       "ruler": "",
+       "tariq": "",
+       "set": [
+        "s13_clinic"
+       ],
+       "clear": []
+      },
+      "journal_by_motive": {}
+     }
+    ]
+   }
   },
   {
    "id": "scene_14",
@@ -1673,17 +2828,178 @@
    "choices": [
     {
      "label": "ﺔﻄﺤﻤﻟﺍ ﻡﺎﻈﻧ ﻰﻠﻋ ﺎﻇﺎﻔﺣ ﺮﻀﺤﻤﻟﺍ ﻊﻗﻭﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 0,
+      "boundaries": 0,
+      "human": -4,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [
+       "salem_arrested"
+      ],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﻢﻟﺎﺳ ﺐﻧﺎﺟ ﻰﻟﺇ ﻒﻗﺃﻭ ﺮﻀﺤﻤﻟﺍ ﺾﻓﺭﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 0,
+      "boundaries": 0,
+      "human": 4,
+      "kamal": -3,
+      "mansour": -3,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": [
+       "salem_arrested"
+      ]
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﺔﺋﺪﻬﺘﻠﻟ ﺎﺘﻗﺆﻣ ﻪﺘﻴﺒﻟ ﻩﺩﺎﻌﺑﺇ ﺡﺮﺘﻗﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": -1,
+      "insight": 0,
+      "boundaries": 0,
+      "human": -2,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [
+       "salem_arrested"
+      ],
+      "clear": []
+     },
+     "journal_by_motive": {}
     }
-   ]
+   ],
+   "alt": {
+    "title": "ﺏﻼﻘﻧﻻﺍ ﺔﻟﻭﺎﺤﻣﻭ ﻝﺎﻤﻌﻟﺍ ﺏﺍﺮﺿﺇ",
+    "bg": "bg_locomotive_shed",
+    "location": "ﺕﺍﺮﻃﺎﻘﻟﺍ ﺔﺷﺭﻭ",
+    "beats": [
+     {
+      "speaker": "",
+      "portrait": "",
+      "expr": "neutral",
+      "variant": "any",
+      "lines": [
+       "ﻂﺳﻭ ﻲﺒﻧﺎﺟ ﻰﻟﺇ ﻒﻘﻳ ﻞﺑ ،ﻡﻮﻴﻟﺍ ﺎﻤﻬﺘﻣ ﺲﻴﻟ ﻢﻟﺎﺳ",
+       "ﻒﻗﻮﺘﻳ ،ﺩﺎﺤﻟﺍ ﺩﻮﻗﻮﻟﺍ ﺺﻘﻧ ﺐﺒﺴﺑ .ﺔﺷﺭﻮﻟﺍ ﺞﻴﺠﺿ",
+       ".ﻦﻴﺒﺿﺎﻏ ﻥﻮﻌﻤﺠﺘﻳﻭ ﻞﻤﻌﻟﺍ ﻦﻋ ﻝﺎﻤﻌﻟﺍ"
+      ]
+     },
+     {
+      "speaker": "salem",
+      "portrait": "salem",
+      "expr": "troubled",
+      "variant": "any",
+      "lines": [
+       "ﺲﻠﺠﻤﻟﺍ ﻥﺃ ﺱﺎﻨﻟﺍ ﻦﻴﺑ ﻥﺎﺴﻤﻬﻳ ﺭﻮﺼﻨﻣﻭ ﻝﺎﻤﻛ",
+       "ﺏﺎﺒﺸﻟﺍ ﺾﻌﺑ .ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﺀﻲﻄﺑﻭ ﺰﺟﺎﻋ ﻙﺮﺘﺸﻤﻟﺍ",
+       ".ﺀﺎﺴﻤﻟﺍ ﻞﺒﻗ ﺡﺎﺘﻔﻤﻟﺍ ﺎﻤﻬﻤﻴﻠﺴﺗ ﻥﻭﺪﻳﺮﻳ"
+      ]
+     },
+     {
+      "speaker": "kamal",
+      "portrait": "kamal",
+      "expr": "intense",
+      "variant": "any",
+      "lines": [
+       "ﻥﺇ !ﻒﺳﻮﻳ ﺎﻳ ﺔﺣﻮﺘﻔﻣ ﺢﺋﺍﻮﻟﻭ ﺕﺎﻋﺎﻤﺘﺟﺍ ﻞﻛﺄﺗ ﻻ ﺱﺎﻨﻟﺍ",
+       "ﺭﻮﻣﻷﺍ ﺝﺮﺨﺗﻭ ﻊﻴﻤﺠﻟﺍ ﻕﺮﻔﺘﻴﺳ ،ﻡﻮﻴﻟﺍ ﻡﺰﺤﺑ ﻙﺮﺤﺘﺗ ﻢﻟ",
+       ".ﺓﺮﻄﻴﺴﻟﺍ ﻦﻋ"
+      ]
+     },
+     {
+      "speaker": "",
+      "portrait": "",
+      "expr": "neutral",
+      "variant": "any",
+      "lines": [
+       "ﺏﺎﺑﻭ ،ﺎﺟﺎﺠﺘﺣﺍ ﺪﻳﺪﺤﻟﺍ ﻰﻠﻋ ﺕﺍﻭﺩﻷﺍ ﻥﻮﻗﺮﻄﻳ ﻝﺎﻤﻌﻟﺍ",
+       "ﻱﺭﺍﺮﻗ ﺮﻈﺘﻨﻳ ﻞﻜﻟﺍ .ﺔﺒﺿﺎﻐﻟﺍ ﻩﻮﺟﻮﻟﺎﺑ ﻢﺣﺩﺰﻳ ﺔﺷﺭﻮﻟﺍ",
+       ".ﻥﻵﺍ"
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "label": "ﻢﻬﻌﻣ ﺭﻭﺎﺤﺗﺃﻭ ﺩﻮﻗﻮﻟﺍ ﺮﺗﺎﻓﺩ ﺢﺘﻓﺃ",
+      "requires": "",
+      "effects": {
+       "justice": 2,
+       "insight": 2,
+       "boundaries": 1,
+       "human": 3,
+       "kamal": -2,
+       "mansour": -2,
+       "ruler": "",
+       "tariq": "",
+       "set": [
+        "s14_strike"
+       ],
+       "clear": [
+        "salem_arrested"
+       ]
+      },
+      "journal_by_motive": {}
+     },
+     {
+      "label": "ﺔﺷﺭﻮﻟﺍ ﺏﺎﺑ ﻖﻠﻏﺃﻭ ﺎﺘﻗﺆﻣ ﺍﺮﻈﺣ ﺽﺮﻓﺃ",
+      "requires": "",
+      "effects": {
+       "justice": -1,
+       "insight": 0,
+       "boundaries": 0,
+       "human": -2,
+       "kamal": 1,
+       "mansour": 1,
+       "ruler": "",
+       "tariq": "",
+       "set": [
+        "s14_strike"
+       ],
+       "clear": [
+        "salem_arrested"
+       ]
+      },
+      "journal_by_motive": {}
+     },
+     {
+      "label": "ﻝﺎﻤﻌﻟﺍ ﻥﺎﻬﺟﺍﻮﻳ ﺭﻮﺼﻨﻣﻭ ﻝﺎﻤﻛ ﻙﺮﺗﺃ",
+      "requires": "",
+      "effects": {
+       "justice": 0,
+       "insight": -1,
+       "boundaries": 0,
+       "human": -1,
+       "kamal": -1,
+       "mansour": -1,
+       "ruler": "",
+       "tariq": "",
+       "set": [
+        "s14_strike"
+       ],
+       "clear": [
+        "salem_arrested"
+       ]
+      },
+      "journal_by_motive": {}
+     }
+    ]
+   }
   },
   {
    "id": "scene_15",
@@ -1732,6 +3048,69 @@
      "expr": "neutral",
      "variant": "any",
      "lines": [
+      "ﺭﺎﻄﻘﻟﺍ ﻥﺃ ﻝﺎﻤﻌﻟﺍ ﺪﺣﺃ ﻲﻨﻐﻠﺒﻳ ،ﺩﺎﻴﺼﻟﺍ ﻞﺼﻳ ﻥﺃ ﻞﺒﻗ",
+      "ﻱﺮﻳﺪﻤﻟ ﺎﻤﻳﺪﻗ ﺎﻘﻳﺪﺻ ﺶﻴﺘﻔﺗ ﺔﻨﺠﻟ ﺲﻴﺋﺭ ﻞﻤﺤﻳ ﻡﺩﺎﻘﻟﺍ",
+      ".ﻢﺘﺳﺮﻟﻭ ﻖﺑﺎﺴﻟﺍ"
+     ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "flag_official_charge_filed",
+     "lines": [
+      "ﻙﺪﺿ ﻊﻗﻮﻤﻟﺍ ﻲﻤﺳﺮﻟﺍ ﺮﻀﺤﻤﻟﺍ ﻥﺃ ﺲﻤﻬﻟﺍ ﻒﻴﻀﻳﻭ",
+      ".ﻪﻟﻭﺰﻧ ﺪﻨﻋ ﺔﻨﺠﻠﻟﺍ ﺲﻴﺋﺭ ﻪﺤﺘﻔﻳ ﺎﻣ ﻝﻭﺃ ﻥﻮﻜﻴﺳ"
+     ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "flag_took_deal",
+     "lines": [
+      "ﻢﺘﺳﺭ ﻊﻣ ﺎﻬﺘﻌﻗﻭ ﻲﺘﻟﺍ ﻞﻘﻨﻟﺍ ﺔﻗﺭﻭ ﻥﺇ ﻥﻭﺮﺧﺁ ﻝﻮﻘﻳﻭ",
+      ".ﺎﻫﺮﻣﺃ ﻒﺸﻜﻧﺍ ﻥﺇ ﻖﻴﻘﺤﺘﻠﻟ ﺢﺘﻔﻳ ﺎﻣ ﻝﻭﺃ ﻥﻮﻜﺗ ﺪﻗ"
+     ]
+    },
+    {
+     "speaker": "yusuf",
+     "portrait": "yusuf",
+     "expr": "troubled",
+     "variant": "motive_family",
+     "lines": [
+      "ﻞﺼﻓﺃ ﺪﻗ ﻢﺘﺳﺮﻟ ﺔﻘﻳﺪﺻ ﺔﻨﺠﻟ ﺔﻬﺟﺍﻮﻤﺑ :ﻲﻠﺧﺍﺩ ﺲﻤﻫ",
+      "ﺔﺻﺮﻓ ﺮﺧﺁ ﻥﻮﻜﻳ ﺎﻤﺑﺭ ﺏﺭﺎﻘﻟﺍ ؛ﻲﺘﻴﺑ ﻕﺮﺤﻳﻭ ﺎﻴﺋﺎﻬﻧ",
+      ".ﻲﻣﺃ ﺫﺎﻘﻧﻹ"
+     ]
+    },
+    {
+     "speaker": "yusuf",
+     "portrait": "yusuf",
+     "expr": "intense",
+     "variant": "motive_honor",
+     "lines": [
+      "ﻲﺘﻟﺍ ﺔﻛﺮﻌﻤﻟﺍ ﻦﻣ ﺏﺮﻫﺄﺴﻓ ﺖﺑﺮﻫ ﻥﺇ :ﻲﻠﺧﺍﺩ ﺲﻤﻫ",
+      "ﺔﻬﺟﺍﻮﻤﻟ ﺓﺩﻮﻌﻟﺍﻭ ؛ﺮﺴﻛﺃ ﻢﻟ ﻲﻨﻧﺃ ﺎﻬﻴﻓ ﺖﺒﺛﻷ ﺖﺌﺟ",
+      ".ﺎﻘﺣ ﺔﻔﻠﻜﻣ ﺔﻋﺎﺠﺷ ﺔﻨﺠﻠﻟﺍ"
+     ]
+    },
+    {
+     "speaker": "yusuf",
+     "portrait": "yusuf",
+     "expr": "neutral",
+     "variant": "motive_peace",
+     "lines": [
+      "ﻖﻳﺮﻄﻟﺍ ﻮﻫ ﺔﻠﻴﻠﻟﺍ ﺩﺎﻌﺘﺑﻻﺍ ﻥﻮﻜﻳ ﺎﻤﺑﺭ :ﻲﻠﺧﺍﺩ ﺲﻤﻫ",
+      ".ﺔﻄﺤﻤﻟﺍ ﻩﺬﻫ ﻡﺩ ﺎﻬﺑﻮﺸﻳ ﻻ ﺔﻨﻴﻜﺴﻟ ﺪﻴﺣﻮﻟﺍ"
+     ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "any",
+     "lines": [
       "ﻞﻴﺴﻟﺍ ﺭﺎﻴﺗ ﺃﺪﻫ ﺎﻣﺪﻌﺑﻭ ،ﺔﻋﺮﺘﻟﺍ ﺪﻨﻋ ﺓﺩﺭﺎﺑ ﺔﻠﻴﻟ ﻲﻓ",
       "ﻥﺃ ﺽﺮﻌﻳﻭ ﺮﻴﻐﺻ ﺏﺭﺎﻘﺑ ﺩﺎﻴﺻ ﺏﺮﺘﻘﻳ ،ﺓﺮﻣ ﻝﻭﻷ ﺔﻠﻴﻠﻟﺍ",
       "ﻙﺮﺗﻷ ،ﻦﻴﻣﻮﻳ ﺪﻌﺑ ﺭﺎﻄﻘﻟﺍ ﻝﻮﺻﻭ ﻞﺒﻗ ﺍﺮﺳ ﻲﻧﺬﺧﺄﻳ",
@@ -1763,11 +3142,39 @@
    "choices": [
     {
      "label": "ﺔﻄﺤﻤﻟﺍ ﻰﻟﺇ ﺩﻮﻋﺃﻭ ﻲﺘﺒﻴﻘﺣ ﻞﻤﺣﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 1,
+      "insight": 4,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﺔﻠﻴﻠﻟﺍ ﺔﻄﺤﻤﻟﺍ ﺭﺩﺎﻏﺃﻭ ﺏﺭﺎﻘﻟﺍ ﺐﻛﺭﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": -4,
+      "boundaries": 0,
+      "human": -2,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [
+       "escape_night"
+      ],
+      "clear": []
+     },
+     "journal_by_motive": {}
     }
    ]
   },
@@ -1808,8 +3215,19 @@
      "variant": "any",
      "lines": [
       "ﻲﻓ .ﻲﺒﺸﺨﻟﺍ ﻒﻘﺴﻟﺍ ﺭﺎﻬﻨﻳ ﻥﺃ ﻞﺒﻗ ﻂﻘﻓ ﻥﺎﺘﻘﻴﻗﺩ",
-      "ﺓﺩﺎﻴﻌﻟﺍ ﻲﻓﻭ ؛ﺔﻴﻤﺳﺮﻟﺍ ﻱﺮﻳﺭﺎﻘﺗﻭ ﺩﺮﺠﻟﺍ ﺮﺘﻓﺩ ﺐﺘﻜﻤﻟﺍ",
-      "!ﻥﺎﺧﺪﻟﺎﺑ ﻥﺍﺮﺻﺎﺤﻣ ﻕﺭﺎﻃﻭ ﻦﺴﻣ ﺾﻳﺮﻣ"
+      "ﺔﻣﻮﺘﺨﻤﻟﺍ ﺪﻳﺭﻮﺘﻟﺍ ﺮﻴﺗﺍﻮﻓ ﻪﻴﻓ ﻱﺪﻳﺪﺣ ﻕﻭﺪﻨﺻ ﺐﺘﻜﻤﻟﺍ",
+      ".ﻚﺘﻫﺍﺰﻧﻭ ﻝﺎﻤﻌﻟﺍﻭ ﻢﻟﺎﺳ ﺔﻫﺍﺰﻧ ﺖﺒﺜﺗ ﻲﺘﻟﺍ"
+     ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "troubled",
+     "variant": "any",
+     "lines": [
+      "،ﻥﺎﺧﺪﻟﺎﺑ ﻥﺍﺮﺻﺎﺤﻣ ﻦﺴﻣ ﺾﻳﺮﻣﻭ ﻕﺭﺎﻃ ﺓﺩﺎﻴﻌﻟﺍ ﻲﻓﻭ",
+      "ﺫﺎﺘﺳﺃ ﺎﻳ ﻲﻧﺬﻘﻧﺃ :ﺐﻬﻠﻟﺍ ﻒﻠﺧ ﻦﻣ ﺥﺮﺼﻳ ﻕﺭﺎﻃ ﺕﻮﺻﻭ",
+      "!ﻒﺳﻮﻳ"
      ]
     },
     {
@@ -1818,22 +3236,172 @@
      "expr": "intense",
      "variant": "any",
      "lines": [
-      "ﻕﻭﺪﻨﺼﻟﺍ ﻞﺧﺍﺩ ﻱﺮﻳﺭﺎﻘﺗﻭ ﺔﻘﻴﻘﺤﻟﺍ ﺖﺒﺜﻳ ﺎﻣ ﻞﻛ",
-      "ﺎﻳ ﻲﻧﺬﻘﻧﺃ :ﺓﺩﺎﻴﻌﻟﺍ ﻦﻣ ﺥﺮﺼﻳ ﻕﺭﺎﻃ ﺕﻮﺻﻭ ،ﻱﺪﻳﺪﺤﻟﺍ",
-      "!ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ"
+      "ﺓﺮﻫﺎﻘﻟﺍ ﻲﻓ ﻲﺘﻫﺍﺰﻧﻭ ﻝﺎﻤﻌﻟﺍﻭ ﻢﻟﺎﺳ ﺔﻫﺍﺰﻧ ﺖﺒﺜﻳ ﺎﻣ ﻞﻛ",
+      "!ﺓﺩﺎﻴﻌﻟﺍ ﻦﻣ ﺥﺮﺼﻳ ﻕﺭﺎﻃﻭ ،ﻱﺪﻳﺪﺤﻟﺍ ﻕﻭﺪﻨﺼﻟﺍ ﻞﺧﺍﺩ"
      ]
     }
    ],
    "choices": [
     {
-     "label": "ﻕﺍﺭﻭﻷﺍﻭ ﺮﺘﻓﺪﻟﺍ ﺫﺎﻘﻧﻹ ﺐﺘﻜﻤﻠﻟ ﻊﻓﺪﻧﺃ",
-     "requires": ""
+     "label": "ﻱﺪﻳﺪﺤﻟﺍ ﻕﻭﺪﻨﺼﻟﺍ ﺫﺎﻘﻧﻹ ﺐﺘﻜﻤﻠﻟ ﻊﻓﺪﻧﺃ",
+     "requires": "",
+     "effects": {
+      "justice": -2,
+      "insight": 1,
+      "boundaries": 0,
+      "human": -4,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": [
+       "saved_people_in_fire"
+      ]
+     },
+     "journal_by_motive": {
+      "family": "j_s16_2_family",
+      "honor": "j_s16_2_honor",
+      "peace": "j_s16_2_peace"
+     }
     },
     {
      "label": "ﺾﻳﺮﻤﻟﺍﻭ ﻕﺭﺎﻃ ﺫﺎﻘﻧﻹ ﺓﺩﺎﻴﻌﻠﻟ ﻊﻓﺪﻧﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 2,
+      "insight": 0,
+      "boundaries": 0,
+      "human": 4,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [
+       "saved_people_in_fire"
+      ],
+      "clear": []
+     },
+     "journal_by_motive": {
+      "family": "j_s16_1_family",
+      "honor": "j_s16_1_honor",
+      "peace": "j_s16_1_peace"
+     }
     }
-   ]
+   ],
+   "alt": {
+    "title": "ﺔﻠﺷﺎﻓ ﻕﺍﺮﺣﺇ ﺔﻟﻭﺎﺤﻣ",
+    "bg": "bg_audit_office",
+    "location": "ﺩﺮﺠﻟﺍ ﺐﺘﻜﻣ",
+    "beats": [
+     {
+      "speaker": "",
+      "portrait": "",
+      "expr": "neutral",
+      "variant": "any",
+      "lines": [
+       "ﺔﺳﺍﺮﺣ ؛ﻖﻳﺮﺣ ﻼﺑ ﺮﻤﺗ ﺭﺎﻄﻘﻟﺍ ﻝﻮﺻﻭ ﻖﺒﺴﺗ ﻲﺘﻟﺍ ﺔﻠﻴﻠﻟﺍ",
+       "ﺕﺍﻮﻄﺧ ﻦﻜﻟ .ﺐﺘﻜﻤﻟﺍ ﺎﻈﻔﺣ ﺮﺗﺎﻓﺪﻟﺍ ﺡﻮﺿﻭﻭ ﻝﺎﻤﻌﻟﺍ",
+       ".ﺏﺎﺒﻟﺍ ﻒﻠﺧ ﻊﻤﺴﺗ ﺔﻠﻠﺴﺘﻣ"
+      ]
+     },
+     {
+      "speaker": "tariq",
+      "portrait": "tariq",
+      "expr": "intense",
+      "variant": "any",
+      "lines": [
+       "ﻦﻴﺳﻭﺮﻴﻛ ﺡﺎﺒﺼﻣ ﻞﻤﺤﻳ ﻥﺎﻛ !ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﻩﺎﻨﻜﺴﻣﺃ",
+       "!ﺍﺪﺣﺍﻭ ﺍﺩﻮﻋ ﻞﻌﺸﻳ ﻥﺃ ﻞﺒﻗ ﺮﺗﺎﻓﺪﻟﺍ ﺔﻧﺍﺰﺧ ﺪﻨﻋ ﺔﻗﺮﺧﻭ"
+      ]
+     },
+     {
+      "speaker": "yusuf",
+      "portrait": "yusuf",
+      "expr": "neutral",
+      "variant": "any",
+      "lines": [
+       "ﺱﺍﺮﺣ ﺪﺣﺃ ﻪﻧﺇ ؛ﺔﻳﻭﺍﺰﻟﺍ ﻲﻓ ﻒﺠﺗﺮﻳ ﻞﺟﺮﻟﺍ ﺲﻠﺠﻳ",
+       "ﻑﻮﺨﻟﺍ ﻥﺃ ﺖﻓﺎﺧ ﺕﻮﺼﺑ ﻑﺮﺘﻌﻳ .ﻰﻣﺍﺪﻘﻟﺍ ﻢﺘﺳﺭ",
+       ".ﺮﻣﻷﺍ ﺬﻴﻔﻨﺘﻟ ﻩﺎﻌﻓﺩ ﺔﺟﺎﺤﻟﺍﻭ"
+      ]
+     },
+     {
+      "speaker": "",
+      "portrait": "",
+      "expr": "neutral",
+      "variant": "any",
+      "lines": [
+       ".ﺔﺋﺩﺎﻫ ﺓﺩﺎﻴﻌﻟﺍﻭ ﺔﻇﻮﻔﺤﻣ ﺎﻬﻠﻛ ﻕﺍﺭﻭﻷﺍﻭ ﻢﻴﻠﺳ ﺐﺘﻜﻤﻟﺍ",
+       "ﻦﻣ ﻊﻣﻭ ﻞﻋﺎﻔﻟﺍ ﻊﻣ ﻞﻣﺎﻌﺗﺃ ﻒﻴﻛ :ﻥﻵﺍ ﻲﻣﺎﻣﺃ ﺭﺍﺮﻘﻟﺍ ﻦﻜﻟ",
+       "؟ﻪﻠﺳﺭﺃ"
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "label": "ﻪﻠﺳﺭﺃ ﻦﻣ ﻒﺸﻜﻟ ﻪﺑﻮﺠﺘﺳﺃﻭ ﻪﻤﺣﺭﺃ",
+      "requires": "",
+      "effects": {
+       "justice": 1,
+       "insight": 0,
+       "boundaries": 1,
+       "human": 3,
+       "kamal": 0,
+       "mansour": 0,
+       "ruler": "",
+       "tariq": "",
+       "set": [
+        "saved_people_in_fire",
+        "s16_prevented",
+        "evidence_fragile"
+       ],
+       "clear": []
+      },
+      "journal_by_motive": {}
+     },
+     {
+      "label": "ﺐﻳﺮﺨﺗ ﻱﺃ ﻉﺩﺮﻟ ﺎﻨﻠﻋ ﻪﺴﺒﺣﺃ",
+      "requires": "",
+      "effects": {
+       "justice": 1,
+       "insight": 1,
+       "boundaries": 0,
+       "human": -2,
+       "kamal": 1,
+       "mansour": 1,
+       "ruler": "",
+       "tariq": "",
+       "set": [
+        "saved_people_in_fire",
+        "s16_prevented"
+       ],
+       "clear": []
+      },
+      "journal_by_motive": {}
+     },
+     {
+      "label": "ﻢﺘﺳﺭ ﺪﺿ ﻂﻐﺿ ﺔﻗﺭﻭ ﻪﻓﺍﺮﺘﻋﺎﺑ ﻆﻔﺘﺣﺃ",
+      "requires": "",
+      "effects": {
+       "justice": -2,
+       "insight": 0,
+       "boundaries": -2,
+       "human": 0,
+       "kamal": 0,
+       "mansour": 2,
+       "ruler": "",
+       "tariq": "",
+       "set": [
+        "saved_people_in_fire",
+        "s16_prevented"
+       ],
+       "clear": []
+      },
+      "journal_by_motive": {}
+     }
+    ]
+   }
   },
   {
    "id": "scene_17",
@@ -1934,11 +3502,37 @@
    "choices": [
     {
      "label": "ﺔﻨﺠﻠﻟ ﻲﺘﻳﺍﻭﺮﺑ ﻚﺴﻤﺗﺃﻭ ﻪﺗﺮﻛﺬﻣ ﺾﻓﺭﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 2,
+      "boundaries": 0,
+      "human": 3,
+      "kamal": -4,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﺔﻨﺠﻠﻟ ﻙﺮﺘﺸﻤﻟﺍ ﺮﻳﺮﻘﺘﻟﺍ ﻰﻠﻋ ﻖﻓﺍﻭﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": -3,
+      "insight": 0,
+      "boundaries": 0,
+      "human": -4,
+      "kamal": 4,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     }
    ]
   },
@@ -2031,11 +3625,37 @@
    "choices": [
     {
      "label": "ﻲﻘﺣ ﻥﺎﻤﻀﻟ ﺔﻴﻃﺎﻴﺘﺣﻻﺍ ﺔﺨﺴﻨﻟﺍ ﺬﺧﺁ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": -2,
+      "insight": 0,
+      "boundaries": -4,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 4,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     },
     {
      "label": "ﺞﻧﺮﻄﺸﻟﺍ ﺔﻌﻗﺭ ﻰﻠﻋ ﺔﺨﺴﻨﻟﺍ ﻙﺮﺗﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 3,
+      "boundaries": 3,
+      "human": 0,
+      "kamal": 0,
+      "mansour": -2,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     }
    ]
   },
@@ -2084,6 +3704,93 @@
      "speaker": "",
      "portrait": "",
      "expr": "neutral",
+     "variant": "flag_evidence_fragile",
+     "lines": [
+      "ﻦﻋ ﺡﺎﺒﺼﻟﺍ ﻲﻓ ﻊﺟﺍﺮﺗ ﻖﻓﺮﺑ ﻪﺘﺑﻮﺠﺘﺳﺍ ﻱﺬﻟﺍ ﺏﺮﺨﻤﻟﺍ",
+      "ﻒﻌﻀﺗ ﺔﻴﻤﺳﺮﻟﺍ ﻚﺘﺠﺣ ؛ﻢﺘﺳﺭ ﻝﺎﺟﺭ ﻦﻣ ﺎﻓﻮﺧ ﻪﺗﺩﺎﻬﺷ",
+      ".ﺏﻮﺘﻜﻣ ﻞﻴﻟﺩ ﻦﻋ ﺚﺤﺒﺗ ﺔﻨﺠﻠﻟﺍ ﻥﻮﻴﻋ ﻯﺮﺗ ﺖﻧﺃﻭ"
+     ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "flag_saved_actual_fire",
+     "lines": [
+      "ﺎﻗﺭﺎﻃ ﺬﻘﻨﺗ ﺖﻧﺃﻭ ﺭﺎﻨﻟﺍ ﻲﻓ ﺖﻗﺮﺘﺣﺍ ﺕﻻﺎﺼﻳﻹﺍ",
+      "ﺪﺿ ﻥﻵﺍ ﻪﻜﻠﻤﺗ ﺎﻣ ﻲﻫ ﺎﻫﺪﺣﻭ ﻚﺗﺩﺎﻬﺷ ؛ﺾﻳﺮﻤﻟﺍﻭ",
+      ".ﺕﺎﻔﻠﻤﻟﺍﻭ ﺫﻮﻔﻨﻟﺍ ﻥﻮﻜﻠﻤﻳ ﻡﻮﺼﺧ"
+     ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "flag_files_fire",
+     "lines": [
+      "ﺔﺧﺮﺻ ﻦﻜﻟ ،ﻙﺪﻳ ﻲﻓ ﺕﻻﺎﺼﻳﻹﺍﻭ ﻱﺪﻳﺪﺤﻟﺍ ﻕﻭﺪﻨﺼﻟﺍ",
+      "ﻡﺎﻣﺃ ﻒﻘﺗ ﺖﻧﺃﻭ ﻚﻧﺫﺃ ﻲﻓ ﺖﻟﺍﺯ ﺎﻣ ﻥﺎﺧﺪﻟﺍ ﻂﺳﻭ ﻕﺭﺎﻃ",
+      "؟ﻚﻔﻠﺧ ﻢﻬﺘﻛﺮﺗ ﻦﻳﺬﻟﺍ ﺱﺎﻨﻟﺍ ﻝﻮﻘﻴﺳ ﺍﺫﺎﻣ ؛ﺔﻨﺠﻠﻟﺍ"
+     ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "flag_s16_prevented",
+     "lines": [
+      "ﻦﻜﻟ ،ﻚﺘﻈﻘﻳ ﻞﻀﻔﺑ ﺔﻤﻟﺎﺳ ﺎﻬﻠﻛ ﺕﻻﺎﺼﻳﻹﺍﻭ ﻕﺍﺭﻭﻷﺍ",
+      ".ﺱﺎﻨﻟﺎﺑ ﻚﺘﻘﺛ ﻥﺍﺰﻴﻣ ﻰﻠﻋ ﺐﺴﺤﻳ ﻝﺍﺯ ﺎﻣ ﻚﻟﺫ ﻦﻤﺛ"
+     ]
+    },
+    {
+     "speaker": "yusuf",
+     "portrait": "yusuf",
+     "expr": "troubled",
+     "variant": "motive_family",
+     "lines": [
+      "ﺖﻌﺿﻭﻭ ﺔﻠﻣﺎﻛ ﺓﺩﺎﻬﺸﻟﺍ ﺖﻣﺪﻗ ﻥﺇ :ﻲﻠﺧﺍﺩ ﺲﻤﻫ",
+      "ﺔﻳﺎﻤﺣ ﻲﻨﻋ ﻊﻔﺗﺮﺘﺳﻭ ﻲﻤﻠﻈﺗ ﻒﻠﻣ ﻖﻠﻐﻴﺳ ،ﻲﺘﻟﺎﻘﺘﺳﺍ",
+      ".ﺖﻠﻴﺨﺗ ﺎﻤﻣ ﻰﺴﻗﺃ ﻦﻤﺜﻟﺍ ﺍﺬﻫ ؛ﻲﻣﺃ"
+     ]
+    },
+    {
+     "speaker": "yusuf",
+     "portrait": "yusuf",
+     "expr": "intense",
+     "variant": "motive_honor",
+     "lines": [
+      "ﻥﺎﻴﻨﻌﺗ ﺔﻟﺎﻘﺘﺳﻻﺍﻭ ﺔﻠﻣﺎﻜﻟﺍ ﺓﺩﺎﻬﺸﻟﺍ :ﻲﻠﺧﺍﺩ ﺲﻤﻫ",
+      "ﻥﺃ ﺎﻀﻳﺃ ﻥﺎﻴﻨﻌﻳ ﻦﻬﻨﻜﻟ ،ﻱﺭﺎﺒﺘﻋﺍ ﺩﺮﻟ ﻪﺘﻴﻨﺑ ﺎﻣ ﻞﻛ ﺓﺭﺎﺴﺧ",
+      ".ﺎﻔﻴﻈﻧ ﺔﻨﺠﻠﻟﺍ ﻡﺎﻣﺃ ﻒﻗﺃ"
+     ]
+    },
+    {
+     "speaker": "yusuf",
+     "portrait": "yusuf",
+     "expr": "troubled",
+     "variant": "motive_peace",
+     "lines": [
+      "ﻦﻣ ﺎﺑﺍﻮﺑﺃ ﺢﺘﻔﺘﺳ ﺔﻠﻣﺎﻜﻟﺍ ﺓﺩﺎﻬﺸﻟﺍ :ﻲﻠﺧﺍﺩ ﺲﻤﻫ",
+      "ﻖﺤﺘﺴﻳ ﻞﻫ ؛ﺔﻄﺤﻤﻟﺍ ﻩﺬﻫ ﻰﻠﻋ ﺞﻴﺠﻀﻟﺍﻭ ﻖﻴﻘﺤﺘﻟﺍ",
+      "؟ﻥﻵﺍ ﻊﺟﻮﻟﺍ ﺍﺬﻫ ﻞﻛ ﺢﺘﻓﺃ ﻥﺃ ﻡﻼﺴﻟﺍ"
+     ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
+     "variant": "any",
+     "lines": [
+      "،ﺖﻤﺻ ﻦﻣﻭ ،ﻡﻭﺎﺳ ﻦﻣ :ﻲﻟﻮﺣ ﻦﻣ ﻩﻮﺟﻮﻟﺍ ﻰﻟﺇ ﺮﻈﻧﺃ",
+      "ﻲﻓ ﺀﻲﺷ .ﺔﻘﺜﺑ ﻪﻴﻟﺇ ﺮﻈﻧﺃ ﺪﺣﺃ ﻖﺒﻳ ﻢﻟ ؛ﻥﺎﺧ ﻦﻣﻭ",
+      ".ﻊﻴﻤﺠﻟﺍ ﻪﺟﻭ ﻲﻓ ﺮﺠﻔﻨﻳ ﻥﺃ ﺪﻳﺮﻳ ﻱﺭﺪﺻ"
+     ]
+    },
+    {
+     "speaker": "",
+     "portrait": "",
+     "expr": "neutral",
      "variant": "any",
      "lines": [
       "ﺔﻧﻭﺆﻤﻟﺍ ﻥﺰﺨﻣ ﻦﻋ ﻲﺗﺩﺎﻬﺷ ﺔﻨﺠﻠﻟﺍ ﺲﻴﺋﺭ ﺐﻠﻄﻳ",
@@ -2096,15 +3803,70 @@
    "choices": [
     {
      "label": "ﻲﺘﻟﺎﻘﺘﺳﺍ ﻊﺿﺃﻭ ﺔﻠﻣﺎﻛ ﻊﺋﺎﻗﻮﻟﺍ ﺽﺮﻋﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 3,
+      "insight": 2,
+      "boundaries": 1,
+      "human": 3,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [
+       "honest_testimony"
+      ],
+      "clear": []
+     },
+     "journal_by_motive": {
+      "family": "j_s19_3_family",
+      "honor": "j_s19_3_honor",
+      "peace": "j_s19_3_peace"
+     }
     },
     {
      "label": "ﺀﻭﺪﻬﺑ ﻒﻠﻤﻟﺍ ﻖﻠﻐﺗ ﺔﺒﻀﺘﻘﻣ ﺓﺩﺎﻬﺷ ﻡﺪﻗﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": -2,
+      "insight": -1,
+      "boundaries": 0,
+      "human": -3,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {
+      "family": "j_s19_1_family",
+      "honor": "j_s19_1_honor",
+      "peace": "j_s19_1_peace"
+     }
     },
     {
      "label": "ﺔﻳﺭﻮﻓ ﺔﺒﺳﺎﺤﻤﺑ ﺐﻟﺎﻃﺃﻭ ﻊﻴﻤﺠﻟﺍ ﻦﻳﺩﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": -3,
+      "insight": 0,
+      "boundaries": 0,
+      "human": -2,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [
+       "vengeful_testimony"
+      ],
+      "clear": []
+     },
+     "journal_by_motive": {
+      "family": "j_s19_2_family",
+      "honor": "j_s19_2_honor",
+      "peace": "j_s19_2_peace"
+     }
     }
    ]
   },
@@ -2173,7 +3935,20 @@
    "choices": [
     {
      "label": "ﺔﻤﺗﺎﺨﻟﺍ ﺪﻬﺸﻣ ﻊﺑﺎﺗﺃ",
-     "requires": ""
+     "requires": "",
+     "effects": {
+      "justice": 0,
+      "insight": 0,
+      "boundaries": 0,
+      "human": 0,
+      "kamal": 0,
+      "mansour": 0,
+      "ruler": "",
+      "tariq": "",
+      "set": [],
+      "clear": []
+     },
+     "journal_by_motive": {}
     }
    ]
   }

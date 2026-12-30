@@ -522,11 +522,146 @@ pub fn apply_journal_page(
     }
 }
 
+/// Render the foundational motive dossier page shown before NPC cards.
+fn apply_motive_dossier_page(
+    app: &mut GameApp,
+    motive: u8,
+    body_size: f32,
+    s: f32,
+) {
+    let hdr_gap = 54.0 + 26.0 * s;
+    let body_gap = 48.0 + 22.0 * s;
+    let mut y = 330.0f32;
+
+    if let Ok(mut tr) = app
+        .world_mut()
+        .get::<&mut Transform>(StableId::new(ENTITY_JOURNAL_HDRS[0]))
+    {
+        tr.x = NOTEBOOK_TEXT_X;
+        tr.y = y;
+    }
+    set_text(
+        app,
+        ENTITY_JOURNAL_HDRS[0],
+        story::UI_MOTIVE_DOSSIER_TITLE,
+        COL_SPEAKER,
+    );
+    y += hdr_gap + 18.0;
+
+    let Some(def) = story::motive_def(motive) else {
+        if let Ok(mut t) = app
+            .world_mut()
+            .get::<&mut TextMsdf>(StableId::new(ENTITY_JOURNAL_BODIES[0]))
+        {
+            t.size = body_size;
+        }
+        if let Ok(mut tr) = app
+            .world_mut()
+            .get::<&mut Transform>(StableId::new(ENTITY_JOURNAL_BODIES[0]))
+        {
+            tr.x = NOTEBOOK_TEXT_X;
+            tr.y = y;
+        }
+        set_text(app, ENTITY_JOURNAL_BODIES[0], story::UI_MOTIVE_UNKNOWN, COL_MUTED);
+        return;
+    };
+
+    if let Ok(mut t) = app
+        .world_mut()
+        .get::<&mut TextMsdf>(StableId::new(ENTITY_JOURNAL_BODIES[0]))
+    {
+        t.size = body_size;
+    }
+    if let Ok(mut tr) = app
+        .world_mut()
+        .get::<&mut Transform>(StableId::new(ENTITY_JOURNAL_BODIES[0]))
+    {
+        tr.x = NOTEBOOK_TEXT_X;
+        tr.y = y;
+    }
+    set_text(app, ENTITY_JOURNAL_BODIES[0], story::UI_MOTIVE_LABEL, COL_MUTED);
+    y += body_gap;
+
+    if let Ok(mut tr) = app
+        .world_mut()
+        .get::<&mut Transform>(StableId::new(ENTITY_JOURNAL_HDRS[1]))
+    {
+        tr.x = NOTEBOOK_TEXT_X;
+        tr.y = y;
+    }
+    set_text(app, ENTITY_JOURNAL_HDRS[1], def.title, COL_POS);
+    y += hdr_gap + 12.0;
+
+    if let Ok(mut tr) = app
+        .world_mut()
+        .get::<&mut Transform>(StableId::new(ENTITY_JOURNAL_DIVS[0]))
+    {
+        tr.x = 540.0;
+        tr.y = y;
+    }
+    if let Ok(mut shape) = app
+        .world_mut()
+        .get::<&mut ShapeSdf>(StableId::new(ENTITY_JOURNAL_DIVS[0]))
+    {
+        shape.fill[3] = 0.75;
+    }
+    y += 58.0;
+
+    let mut slot = 1usize;
+    let summary_lines = rtl::wrap_rtl_for_width(def.summary, NOTEBOOK_MAX_WIDTH, body_size);
+    for line in summary_lines.iter().take(5) {
+        if slot >= ENTITY_JOURNAL_BODIES.len() {
+            break;
+        }
+        let bid = ENTITY_JOURNAL_BODIES[slot];
+        slot += 1;
+        if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(bid)) {
+            tr.x = NOTEBOOK_TEXT_X;
+            tr.y = y;
+        }
+        set_text(app, bid, line, COL_INK);
+        y += body_gap;
+    }
+    y += 18.0;
+
+    if let Ok(mut tr) = app
+        .world_mut()
+        .get::<&mut Transform>(StableId::new(ENTITY_JOURNAL_DIVS[1]))
+    {
+        tr.x = 540.0;
+        tr.y = y;
+    }
+    if let Ok(mut shape) = app
+        .world_mut()
+        .get::<&mut ShapeSdf>(StableId::new(ENTITY_JOURNAL_DIVS[1]))
+    {
+        shape.fill[3] = 0.75;
+    }
+    y += 62.0;
+
+    let whisper_lines = rtl::wrap_rtl_for_width(def.whisper_tag, NOTEBOOK_MAX_WIDTH, body_size);
+    for line in whisper_lines.iter().take(3) {
+        if slot >= ENTITY_JOURNAL_BODIES.len() {
+            break;
+        }
+        let bid = ENTITY_JOURNAL_BODIES[slot];
+        slot += 1;
+        if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(bid)) {
+            tr.x = NOTEBOOK_TEXT_X;
+            tr.y = y;
+        }
+        set_text(app, bid, line, COL_SPEAKER);
+        y += body_gap;
+    }
+}
+
 /// Render NPC dossier cards inside the shared parchment frame:
-/// 4 cards/page at <= 100%, dynamically switching to 3 cards/page at >= 115%.
+/// page 0 is the foundational motive dossier, then 4 cards/page at <= 100%
+/// and 3 cards/page at >= 115%.
 pub fn apply_dossier_page(
     app: &mut GameApp,
     updates: &[u8; 7],
+    motive: u8,
     page: usize,
     font_scale_pct: u8,
     fresh_mask: u8,
@@ -555,7 +690,12 @@ pub fn apply_dossier_page(
         set_text(app, id, ".", COL_EMPTY);
     }
 
-    let start = page * per_page;
+    if page == 0 {
+        apply_motive_dossier_page(app, motive, body_size, s);
+        return;
+    }
+
+    let start = (page - 1) * per_page;
     let end = (start + per_page).min(story::DOSSIER_COUNT);
     let (mut y, hdr_gap, body_gap, div_pad, after_div) = if per_page == 3 {
         (320.0f32, 72.0f32, 66.0f32, 34.0f32, 96.0f32)
@@ -636,7 +776,136 @@ pub fn apply_dossier_page(
     }
 }
 
-/// Render Ending Page 2 (`تحليل القياسات`) inside the shared parchment notebook frame:
+/// Render the ending motive reflection page (`من أين بدأت وإلى أين وصلت`).
+pub fn apply_ending_motive_page(
+    app: &mut GameApp,
+    state: &crate::state::GameState,
+    ending_num: u8,
+    font_scale_pct: u8,
+) {
+    let s = (font_scale_pct.clamp(85, 130) as f32) / 100.0;
+    let hdr_size = NOTEBOOK_HDR_BASE_SIZE * s;
+    let body_size = ENDING_BODY_BASE_SIZE * s;
+    clear_notebook_slots(app, hdr_size, body_size);
+
+    let line_step = 52.0 + 22.0 * s;
+    let para_gap = 24.0 + 14.0 * s;
+    let hdr_gap = 48.0 + 18.0 * s;
+    let mut y = 314.0f32;
+    let mut body_slot = 0usize;
+
+    if let Ok(mut tr) = app
+        .world_mut()
+        .get::<&mut Transform>(StableId::new(ENTITY_JOURNAL_HDRS[0]))
+    {
+        tr.x = NOTEBOOK_TEXT_X;
+        tr.y = y;
+    }
+    set_text(
+        app,
+        ENTITY_JOURNAL_HDRS[0],
+        story::UI_ENDING_MOTIVE_STARTED,
+        COL_SPEAKER,
+    );
+    y += hdr_gap + 22.0;
+
+    let Some(def) = story::motive_def(state.motive) else {
+        for line in
+            rtl::wrap_rtl_for_width(story::UI_MOTIVE_UNKNOWN, NOTEBOOK_MAX_WIDTH, body_size)
+        {
+            if body_slot >= ENTITY_JOURNAL_BODIES.len() {
+                break;
+            }
+            let bid = ENTITY_JOURNAL_BODIES[body_slot];
+            body_slot += 1;
+            if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(bid)) {
+                tr.x = NOTEBOOK_TEXT_X;
+                tr.y = y;
+            }
+            set_text(app, bid, &line, COL_MUTED);
+            y += line_step;
+        }
+        return;
+    };
+
+    if let Ok(mut tr) = app
+        .world_mut()
+        .get::<&mut Transform>(StableId::new(ENTITY_JOURNAL_HDRS[1]))
+    {
+        tr.x = NOTEBOOK_TEXT_X;
+        tr.y = y;
+    }
+    set_text(app, ENTITY_JOURNAL_HDRS[1], def.title, COL_POS);
+    y += hdr_gap + 10.0;
+
+    for line in rtl::wrap_rtl_for_width(def.whisper_tag, NOTEBOOK_MAX_WIDTH, body_size)
+        .into_iter()
+        .take(2)
+    {
+        if body_slot >= ENTITY_JOURNAL_BODIES.len() {
+            break;
+        }
+        let bid = ENTITY_JOURNAL_BODIES[body_slot];
+        body_slot += 1;
+        if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(bid)) {
+            tr.x = NOTEBOOK_TEXT_X;
+            tr.y = y;
+        }
+        set_text(app, bid, &line, COL_MUTED);
+        y += line_step;
+    }
+    y += para_gap;
+
+    if let Ok(mut tr) = app
+        .world_mut()
+        .get::<&mut Transform>(StableId::new(ENTITY_JOURNAL_DIVS[0]))
+    {
+        tr.x = 540.0;
+        tr.y = y;
+    }
+    if let Ok(mut shape) = app
+        .world_mut()
+        .get::<&mut ShapeSdf>(StableId::new(ENTITY_JOURNAL_DIVS[0]))
+    {
+        shape.fill[3] = 0.85;
+    }
+    y += 74.0;
+
+    if let Ok(mut tr) = app
+        .world_mut()
+        .get::<&mut Transform>(StableId::new(ENTITY_JOURNAL_HDRS[2]))
+    {
+        tr.x = NOTEBOOK_TEXT_X;
+        tr.y = y;
+    }
+    set_text(
+        app,
+        ENTITY_JOURNAL_HDRS[2],
+        story::UI_ENDING_TENSION_LABEL,
+        COL_SPEAKER,
+    );
+    y += hdr_gap + 12.0;
+
+    let reflection = story::motive_reflection(state.motive, ending_num);
+    for line in rtl::wrap_rtl_for_width(reflection, NOTEBOOK_MAX_WIDTH, body_size)
+        .into_iter()
+        .take(6)
+    {
+        if body_slot >= ENTITY_JOURNAL_BODIES.len() {
+            break;
+        }
+        let bid = ENTITY_JOURNAL_BODIES[body_slot];
+        body_slot += 1;
+        if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(bid)) {
+            tr.x = NOTEBOOK_TEXT_X;
+            tr.y = y;
+        }
+        set_text(app, bid, &line, COL_INK);
+        y += line_step;
+    }
+}
+
+/// Render Ending Page 3 (`تحليل القياسات`) inside the shared parchment notebook frame:
 /// 4 stacked RTL blocks with axis header (right), short outcome badge (left),
 /// bipolar center-origin meter bar, and width-wrapped dynamic "why" explanation.
 pub fn apply_ending_analysis_page(

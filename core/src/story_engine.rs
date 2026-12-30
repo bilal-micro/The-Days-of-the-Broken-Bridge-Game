@@ -22,13 +22,13 @@ pub struct ActiveScene {
 pub fn use_alt_branch(scene_idx: usize, state: &GameState) -> bool {
     match scene_idx {
         // Day 8 (Scene 07): Workshop Meeting if rejected Mansour & kept S03 letters sealed
-        6 => state.trust.mansour < 0 && !state.flag(story::FLAG_OPENED_LETTER_S03),
+        7 => state.trust.mansour < 0 && !state.flag(story::FLAG_OPENED_LETTER_S03),
         // Day 15 (Scene 13): Clinic Medicine Crisis if protected mail & balanced council
-        12 => state.meters.boundaries_vs_intrusion >= 2 && state.ruler == 3,
+        13 => state.meters.boundaries_vs_intrusion >= 2 && state.ruler == 3,
         // Day 16 (Scene 14): Workers' Strike if balanced council
-        13 => state.ruler == 3,
+        14 => state.ruler == 3,
         // Day 19 (Scene 16): Prevented Sabotage if transparent & principled station
-        15 => {
+        16 => {
             state.ruler == 3
                 && !state.flag(story::FLAG_TOOK_CAIRO_DEAL)
                 && state.meters.justice_vs_ego >= 2
@@ -145,6 +145,9 @@ pub fn visible_choices(
         if choice.requires_took_deal && !state.flag(story::FLAG_TOOK_CAIRO_DEAL) {
             continue;
         }
+        if choice.requires_motive != 0 && state.motive != choice.requires_motive {
+            continue;
+        }
         out[slot] = Some(i);
         slot += 1;
     }
@@ -202,7 +205,7 @@ pub fn choose_with_outcome(state: &mut GameState, choice_pos: usize) -> ChoiceOu
     state.record_choice(scene_idx as u8, orig as u8);
     let journal_added = state.apply_choice_with_counts(choice);
     // In Scene 13 (main branch), cn_mansour_s13_press only applies when Mansour actually rules.
-    if scene_idx == 12
+    if scene_idx == 13
         && !scene.is_alt
         && state.ruler != 2
         && let Some(i) = mansour_idx
@@ -221,11 +224,11 @@ pub fn choose_with_outcome(state: &mut GameState, choice_pos: usize) -> ChoiceOu
         }
     }
     state.unread_persons_mask |= updated_npcs_mask;
-    if scene_idx == 15 && scene.is_alt {
+    if scene_idx == 16 && scene.is_alt {
         state.flags |= story::FLAG_SAVED_PEOPLE_FIRE | story::FLAG_S16_PREVENTED;
     }
     // Immediate early exit when the player boards the night boat at Scene 15.
-    if scene_idx == 14 && state.flag(story::FLAG_ESCAPE_NIGHT) {
+    if scene_idx == 15 && state.flag(story::FLAG_ESCAPE_NIGHT) {
         state.unlocked_endings |= 1 << 3;
         return ChoiceOutcome {
             flow: Flow::Ending(4),
@@ -367,10 +370,10 @@ pub fn axis_state_label(axis: u8, val: i8) -> &'static str {
 
 fn scene_was_alt(state: &GameState, scene: u8) -> bool {
     match scene {
-        6 => state.flag(story::FLAG_S07_WORKSHOP),
-        12 => state.flag(story::FLAG_S13_CLINIC),
-        13 => state.flag(story::FLAG_S14_STRIKE),
-        15 => state.flag(story::FLAG_S16_PREVENTED),
+        7 => state.flag(story::FLAG_S07_WORKSHOP),
+        13 => state.flag(story::FLAG_S13_CLINIC),
+        14 => state.flag(story::FLAG_S14_STRIKE),
+        16 => state.flag(story::FLAG_S16_PREVENTED),
         _ => false,
     }
 }
@@ -378,18 +381,24 @@ fn scene_was_alt(state: &GameState, scene: u8) -> bool {
 /// Build a concise logical-order shaped Arabic explanation naming up to 2 actual
 /// recorded decisions from `state.history` that drove this axis's outcome.
 pub fn axis_explanation(state: &GameState, axis: u8) -> String {
-    let mut matched: Vec<&'static story::AxisReasonDef> = Vec::new();
+    let mut matched: Vec<(u8, &'static story::AxisReasonDef)> = Vec::new();
     for &entry in state.history.iter().rev() {
         let scene = (entry >> 4) as u8;
         let choice = (entry & 0x0f) as u8;
         let is_alt = scene_was_alt(state, scene);
-        if matched.iter().any(|r| r.scene == scene) {
+        if matched.iter().any(|(s, _)| *s == scene) {
             continue;
         }
+        let Some(scene_def) = story::SCENES.get(scene as usize) else {
+            continue;
+        };
         if let Some(reason) = story::AXIS_REASONS.iter().find(|r| {
-            r.scene == scene && r.is_alt == is_alt && r.choice == choice && r.axis == axis
+            r.scene_id == scene_def.id
+                && r.is_alt == is_alt
+                && r.choice == choice
+                && r.axis == axis
         }) {
-            matched.push(reason);
+            matched.push((scene, reason));
         }
     }
 
@@ -398,27 +407,27 @@ pub fn axis_explanation(state: &GameState, axis: u8) -> String {
     }
 
     let val = state.meters.value(axis);
-    let mut chosen: Vec<&'static story::AxisReasonDef> = Vec::with_capacity(2);
+    let mut chosen: Vec<(u8, &'static story::AxisReasonDef)> = Vec::with_capacity(2);
     match axis_outcome_kind(val) {
         2 => {
-            let mut pos: Vec<_> = matched.iter().copied().filter(|r| r.delta > 0).collect();
-            pos.sort_by(|a, b| b.delta.cmp(&a.delta).then(b.scene.cmp(&a.scene)));
-            for r in pos.into_iter().take(2) {
-                chosen.push(r);
+            let mut pos: Vec<_> = matched.iter().copied().filter(|(_, r)| r.delta > 0).collect();
+            pos.sort_by(|(sa, a), (sb, b)| b.delta.cmp(&a.delta).then(sb.cmp(sa)));
+            for item in pos.into_iter().take(2) {
+                chosen.push(item);
             }
         }
         0 => {
-            let mut neg: Vec<_> = matched.iter().copied().filter(|r| r.delta < 0).collect();
-            neg.sort_by(|a, b| a.delta.cmp(&b.delta).then(b.scene.cmp(&a.scene)));
-            for r in neg.into_iter().take(2) {
-                chosen.push(r);
+            let mut neg: Vec<_> = matched.iter().copied().filter(|(_, r)| r.delta < 0).collect();
+            neg.sort_by(|(sa, a), (sb, b)| a.delta.cmp(&b.delta).then(sb.cmp(sa)));
+            for item in neg.into_iter().take(2) {
+                chosen.push(item);
             }
         }
         _ => {
-            let mut pos: Vec<_> = matched.iter().copied().filter(|r| r.delta > 0).collect();
-            let mut neg: Vec<_> = matched.iter().copied().filter(|r| r.delta < 0).collect();
-            pos.sort_by(|a, b| b.delta.cmp(&a.delta).then(b.scene.cmp(&a.scene)));
-            neg.sort_by(|a, b| a.delta.cmp(&b.delta).then(b.scene.cmp(&a.scene)));
+            let mut pos: Vec<_> = matched.iter().copied().filter(|(_, r)| r.delta > 0).collect();
+            let mut neg: Vec<_> = matched.iter().copied().filter(|(_, r)| r.delta < 0).collect();
+            pos.sort_by(|(sa, a), (sb, b)| b.delta.cmp(&a.delta).then(sb.cmp(sa)));
+            neg.sort_by(|(sa, a), (sb, b)| a.delta.cmp(&b.delta).then(sb.cmp(sa)));
             if let Some(p) = pos.first() {
                 chosen.push(*p);
             }
@@ -432,30 +441,30 @@ pub fn axis_explanation(state: &GameState, axis: u8) -> String {
         let mut rest: Vec<_> = matched
             .iter()
             .copied()
-            .filter(|r| !chosen.iter().any(|c| c.scene == r.scene))
+            .filter(|(s, _)| !chosen.iter().any(|(cs, _)| cs == s))
             .collect();
-        rest.sort_by(|a, b| {
+        rest.sort_by(|(sa, a), (sb, b)| {
             b.delta
                 .abs()
                 .cmp(&a.delta.abs())
-                .then(b.scene.cmp(&a.scene))
+                .then(sb.cmp(sa))
         });
-        for r in rest {
+        for item in rest {
             if chosen.len() >= 2 {
                 break;
             }
-            chosen.push(r);
+            chosen.push(item);
         }
     }
 
     // Use isolated Presentation Form-B waw (U+FEED) so every glyph exists in the baked MSDF font.
     match chosen.len() {
-        1 => format!("{} {}.", story::UI_AXIS_REASON_PREFIX, chosen[0].text),
+        1 => format!("{} {}.", story::UI_AXIS_REASON_PREFIX, chosen[0].1.text),
         _ => format!(
             "{} {}، \u{FEED}{}.",
             story::UI_AXIS_REASON_PREFIX,
-            chosen[0].text,
-            chosen[1].text
+            chosen[0].1.text,
+            chosen[1].1.text
         ),
     }
 }

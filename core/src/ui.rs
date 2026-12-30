@@ -294,11 +294,12 @@ fn sync_journal(app: &mut GameApp, rt: &Runtime) {
 
 fn sync_dossier(app: &mut GameApp, rt: &Runtime) {
     let per_page = world::dossier_per_page(rt.font_scale_pct);
-    let total_pages = story::DOSSIER_COUNT.div_ceil(per_page).max(1);
+    let total_pages = story::DOSSIER_COUNT.div_ceil(per_page) + 1;
     let page = rt.dossier_page.min(total_pages - 1);
     world::apply_dossier_page(
         app,
         &rt.state.character_updates,
+        rt.state.motive,
         page,
         rt.font_scale_pct,
         rt.dossier_fresh_mask,
@@ -312,16 +313,20 @@ fn sync_dossier(app: &mut GameApp, rt: &Runtime) {
 }
 
 fn sync_ending(app: &mut GameApp, rt: &Runtime) {
-    let page = (rt.ending_page as usize).min(2);
-    app.ui_set_label("ending_page_label", story::journal_page_label(page + 1, 3));
+    let page = (rt.ending_page as usize).min(3);
+    app.ui_set_label("ending_page_label", story::journal_page_label(page + 1, 4));
     app.ui_set_disabled("ending_prev_btn", page == 0);
-    app.ui_set_disabled("ending_next_btn", page >= 2);
+    app.ui_set_disabled("ending_next_btn", page >= 3);
     match page {
         1 => {
+            app.ui_set_label("ending_title", story::UI_ENDING_MOTIVE_TITLE);
+            world::apply_ending_motive_page(app, &rt.state, rt.ending, rt.font_scale_pct);
+        }
+        2 => {
             app.ui_set_label("ending_title", story::UI_ENDING_ANALYSIS_TITLE);
             world::apply_ending_analysis_page(app, &rt.state, rt.font_scale_pct);
         }
-        2 => {
+        3 => {
             app.ui_set_label("ending_title", story::UI_ENDING_GLOSSARY_TITLE);
             world::apply_ending_glossary_page(app, rt.font_scale_pct);
         }

@@ -532,7 +532,7 @@ impl Runtime {
             Action::DossierNext => {
                 if self.screen == Screen::Dossier {
                     let per_page = world::dossier_per_page(self.font_scale_pct);
-                    let total = story::DOSSIER_COUNT.div_ceil(per_page).max(1);
+                    let total = story::DOSSIER_COUNT.div_ceil(per_page) + 1;
                     if self.dossier_page + 1 < total {
                         self.dossier_page += 1;
                         self.audio.cue(app, Cue::Page, self.state.muted);
@@ -589,7 +589,7 @@ impl Runtime {
                 }
             }
             Action::EndingNext => {
-                if self.screen == Screen::Ending && self.ending_page < 2 {
+                if self.screen == Screen::Ending && self.ending_page < 3 {
                     self.ending_page += 1;
                     self.audio.cue(app, Cue::Page, self.state.muted);
                     self.ui_dirty = true;

@@ -80,7 +80,8 @@ pub struct GameState {
     pub trust: Trust,
     pub ruler: u8,
     pub tariq: u8,
-    pub flags: u16,
+    pub motive: u8,
+    pub flags: u32,
     pub journal: Vec<u8>,
     pub character_updates: [u8; 7],
     pub unread_journal: u8,
@@ -110,6 +111,7 @@ impl GameState {
             trust: Trust::default(),
             ruler: 0,
             tariq: 0,
+            motive: 0,
             flags: 0,
             journal: Vec::new(),
             character_updates: [0; 7],
@@ -134,8 +136,13 @@ impl GameState {
     }
 
     pub fn reconcile_after_load(&mut self) -> bool {
-        if self.scene == 0
-            && !self.current_scene_id.is_empty()
+        if self.scene == 0 {
+            if !self.current_scene_id.is_empty()
+                && let Some(idx) = story::scene_index(&self.current_scene_id)
+            {
+                self.scene = idx as u8;
+            }
+        } else if !self.current_scene_id.is_empty()
             && self.current_scene_id != story::SCENES[0].id
             && let Some(idx) = story::scene_index(&self.current_scene_id)
         {
@@ -163,7 +170,7 @@ impl GameState {
         *self = Self::new_run(unlocked, muted);
     }
 
-    pub fn flag(&self, bit: u16) -> bool {
+    pub fn flag(&self, bit: u32) -> bool {
         self.flags & bit != 0
     }
 
@@ -177,6 +184,9 @@ impl GameState {
         }
         if fx.tariq != 0 {
             self.tariq = fx.tariq;
+        }
+        if fx.motive != 0 {
+            self.motive = fx.motive;
         }
         self.flags = (self.flags | fx.set_flags) & !fx.clear_flags;
     }
@@ -207,7 +217,17 @@ impl GameState {
     /// Apply a choice and return how many new journal entries were appended.
     pub fn apply_choice_with_counts(&mut self, choice: &story::ChoiceDef) -> u8 {
         self.apply_effects(&choice.effects);
-        let mut added = u8::from(self.push_journal_tracked(choice.journal));
+        let motive_key = choice
+            .journal_by_motive
+            .get(self.motive as usize)
+            .copied()
+            .unwrap_or(0);
+        let journal_id = if motive_key != 0 {
+            motive_key
+        } else {
+            choice.journal
+        };
+        let mut added = u8::from(self.push_journal_tracked(journal_id));
         for &(npc_idx, note_id) in choice.char_updates {
             if let Some(slot) = self.character_updates.get_mut(npc_idx as usize) {
                 *slot = note_id;
@@ -317,6 +337,7 @@ mod internal_tests {
             mansour: -99,
             ruler: 0,
             tariq: 0,
+            motive: 0,
             set_flags: 0,
             clear_flags: 0,
         };

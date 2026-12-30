@@ -18,7 +18,7 @@ fn play_path(picks: &[usize]) -> (GameState, u8) {
                 assert_eq!(state.scene as usize, idx + 1, "scene advance at {idx}");
             }
             Flow::Ending(n) => {
-                let early_boat_exit = idx == 14 && n == 4 && state.flag(story::FLAG_ESCAPE_NIGHT);
+                let early_boat_exit = idx == 15 && n == 4 && state.flag(story::FLAG_ESCAPE_NIGHT);
                 assert!(
                     idx == story::TOTAL_SCENES - 1 || early_boat_exit,
                     "ending must resolve at scene 20 (or early boat exit at scene 15), got idx={idx} n={n}"
@@ -34,55 +34,48 @@ fn play_path(picks: &[usize]) -> (GameState, u8) {
 
 #[test]
 fn all_six_endings_are_reachable_through_choices() {
-    // Choice ordinals are visible-slot indices per scene (1..20).
-    let cases: [(&str, u8, [usize; 20]); 6] = [
-        (
-            "ending_06",
-            6,
-            [0, 1, 0, 1, 0, 2, 0, 2, 1, 0, 0, 2, 2, 1, 0, 1, 0, 1, 0, 0],
-        ),
-        (
-            "ending_01",
-            1,
-            [1, 2, 1, 2, 1, 1, 1, 1, 2, 2, 2, 2, 1, 0, 0, 0, 1, 1, 1, 0],
-        ),
-        (
-            "ending_02",
-            2,
-            [2, 2, 1, 0, 1, 0, 2, 0, 2, 1, 2, 2, 1, 0, 0, 0, 0, 0, 1, 0],
-        ),
-        (
-            "ending_03",
-            3,
-            [0, 2, 0, 2, 0, 1, 1, 2, 2, 0, 2, 1, 0, 0, 0, 0, 0, 1, 2, 0],
-        ),
-        (
-            "ending_04",
-            4,
-            [1, 2, 1, 2, 1, 1, 0, 0, 1, 0, 1, 0, 0, 2, 1, 1, 0, 1, 0, 0],
-        ),
-        (
-            "ending_05",
-            5,
-            [1, 2, 1, 2, 1, 1, 2, 1, 0, 2, 2, 2, 1, 1, 0, 1, 1, 0, 1, 0],
-        ),
+    // Choice ordinals are visible-slot indices per scene (1..21, including scene_00 motive).
+    let cases: [(&str, &str, u8, [usize; 21]); 18] = [
+        ("family", "ending_01", 1, [0, 2, 2, 1, 1, 1, 0, 0, 1, 2, 2, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0]),
+        ("family", "ending_02", 2, [0, 1, 0, 0, 2, 2, 2, 1, 2, 2, 1, 2, 1, 1, 0, 0, 1, 0, 0, 0, 0]),
+        ("family", "ending_03", 3, [0, 1, 0, 0, 0, 2, 2, 2, 1, 2, 1, 0, 1, 0, 1, 0, 1, 1, 1, 2, 0]),
+        ("family", "ending_04", 4, [0, 2, 1, 0, 1, 1, 2, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0]),
+        ("family", "ending_05", 5, [0, 1, 1, 2, 1, 0, 2, 1, 2, 0, 3, 0, 2, 1, 2, 0, 0, 0, 0, 2, 0]),
+        ("family", "ending_06", 6, [0, 1, 2, 0, 1, 1, 2, 1, 2, 1, 0, 0, 2, 1, 2, 0, 0, 0, 0, 0, 0]),
+        ("honor", "ending_01", 1, [1, 0, 0, 0, 2, 1, 1, 1, 1, 1, 2, 0, 2, 2, 2, 0, 0, 1, 1, 0, 0]),
+        ("honor", "ending_02", 2, [1, 2, 2, 2, 2, 1, 1, 2, 2, 2, 1, 2, 1, 0, 2, 0, 1, 1, 0, 2, 0]),
+        ("honor", "ending_03", 3, [1, 1, 2, 2, 2, 0, 1, 0, 2, 2, 0, 1, 1, 2, 2, 0, 0, 0, 1, 2, 0]),
+        ("honor", "ending_04", 4, [1, 0, 2, 2, 1, 1, 2, 1, 2, 1, 0, 1, 1, 0, 2, 0, 1, 0, 1, 1, 0]),
+        ("honor", "ending_05", 5, [1, 0, 0, 0, 1, 1, 1, 2, 1, 0, 2, 1, 0, 2, 1, 0, 0, 0, 0, 1, 0]),
+        ("honor", "ending_06", 6, [1, 2, 1, 2, 2, 2, 1, 1, 2, 1, 0, 2, 2, 2, 2, 0, 1, 0, 1, 0, 0]),
+        ("peace", "ending_01", 1, [2, 0, 2, 1, 2, 0, 1, 1, 2, 1, 2, 1, 2, 0, 2, 0, 1, 1, 0, 1, 0]),
+        ("peace", "ending_02", 2, [2, 2, 1, 2, 0, 0, 0, 2, 0, 2, 0, 1, 2, 2, 0, 0, 0, 0, 1, 1, 0]),
+        ("peace", "ending_03", 3, [2, 2, 2, 0, 2, 1, 0, 0, 2, 1, 2, 2, 0, 0, 2, 0, 0, 0, 0, 2, 0]),
+        ("peace", "ending_04", 4, [2, 1, 1, 0, 1, 1, 0, 1, 2, 1, 0, 1, 1, 1, 2, 0, 0, 0, 1, 2, 0]),
+        ("peace", "ending_05", 5, [2, 0, 0, 2, 1, 0, 0, 0, 2, 0, 0, 2, 1, 0, 0, 0, 0, 0, 0, 2, 0]),
+        ("peace", "ending_06", 6, [2, 2, 2, 2, 2, 2, 2, 0, 1, 1, 1, 1, 2, 2, 2, 0, 1, 0, 1, 0, 0]),
     ];
-    for (name, expected, picks) in cases {
+    for (motive, name, expected, picks) in cases {
         let (state, ending) = play_path(&picks);
         assert_eq!(
+            state.motive,
+            story::motive_index(motive),
+            "motive mismatch for {motive}/{name}"
+        );
+        assert_eq!(
             ending, expected,
-            "path {name} resolved to ending_{ending:02}"
+            "path {motive}/{name} resolved to ending_{ending:02}"
         );
         assert!(
             state.ending_unlocked(ending),
-            "ending bit must be set for {name}"
+            "ending bit must be set for {motive}/{name}"
         );
         assert_eq!(state.unlocked_count(), 1);
         assert_eq!(state.resolve_ending(), expected);
     }
 
     // Ending 4 is ALSO reachable at Scene 20 if the player stays at Scene 15 (pick 0).
-    let stay_e4: [usize; 20] = [0, 2, 2, 1, 1, 2, 1, 2, 2, 0, 2, 0, 0, 0, 0, 1, 0, 1, 1, 0];
+    let stay_e4: [usize; 21] = [0, 2, 1, 0, 1, 1, 2, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0];
     let (stay_state, stay_ending) = play_path(&stay_e4);
     assert_eq!(stay_state.scene as usize, story::TOTAL_SCENES - 1);
     assert!(!stay_state.flag(story::FLAG_ESCAPE_NIGHT));
@@ -137,7 +130,7 @@ fn random_200_run_ending_distribution_is_balanced() {
             let scene = story_engine::current_scene(&state);
             let count = story_engine::visible_choice_count(scene.choices, &state);
             assert!(count > 0);
-            let pick = if state.scene == 14 {
+            let pick = if state.scene == 15 {
                 0
             } else {
                 (next_u64(&mut rng) as usize) % count
@@ -185,7 +178,7 @@ fn random_200_run_ending_distribution_is_balanced() {
             let count = story_engine::visible_choice_count(scene.choices, &state);
             let pick = (next_u64(&mut rng) as usize) % count;
             if let Flow::Ending(n) = story_engine::choose(&mut state, pick) {
-                if state.scene == 14 {
+                if state.scene == 15 {
                     assert_eq!(n, 4);
                     assert!(state.flag(story::FLAG_ESCAPE_NIGHT));
                     early_escapes += 1;
@@ -204,46 +197,46 @@ fn random_200_run_ending_distribution_is_balanced() {
 fn conditional_branches_switch_scenes_and_backgrounds() {
     // S07: Mansour cold & letters sealed -> Workshop Meeting
     let mut s = GameState::new_run(0, false);
-    s.scene = 6;
-    assert!(!story_engine::use_alt_branch(6, &s));
+    s.scene = 7;
+    assert!(!story_engine::use_alt_branch(7, &s));
     assert_eq!(story_engine::current_scene(&s).bg, "bg_audit_office");
     s.trust.mansour = -1;
-    assert!(story_engine::use_alt_branch(6, &s));
+    assert!(story_engine::use_alt_branch(7, &s));
     assert_eq!(story_engine::current_scene(&s).bg, "bg_locomotive_shed");
     s.flags |= story::FLAG_OPENED_LETTER_S03;
-    assert!(!story_engine::use_alt_branch(6, &s));
+    assert!(!story_engine::use_alt_branch(7, &s));
 
     // S13: Protected mail + balanced council -> Clinic Medicine Crisis
     let mut s = GameState::new_run(0, false);
-    s.scene = 12;
-    assert!(!story_engine::use_alt_branch(12, &s));
+    s.scene = 13;
+    assert!(!story_engine::use_alt_branch(13, &s));
     assert_eq!(story_engine::current_scene(&s).bg, "bg_audit_office");
     s.meters.boundaries_vs_intrusion = 2;
     s.ruler = 3;
-    assert!(story_engine::use_alt_branch(12, &s));
+    assert!(story_engine::use_alt_branch(13, &s));
     assert_eq!(story_engine::current_scene(&s).bg, "bg_clinic");
 
     // S14: Balanced council -> Workers' Strike (not Salem's trial)
     let mut s = GameState::new_run(0, false);
-    s.scene = 13;
+    s.scene = 14;
     s.ruler = 1;
-    assert!(!story_engine::use_alt_branch(13, &s));
+    assert!(!story_engine::use_alt_branch(14, &s));
     s.ruler = 3;
-    assert!(story_engine::use_alt_branch(13, &s));
+    assert!(story_engine::use_alt_branch(14, &s));
     assert_ne!(
         story_engine::current_scene(&s).title,
-        story::SCENES[13].title
+        story::SCENES[14].title
     );
 
     // S16: Transparent & principled balanced council -> Prevented Sabotage
     let mut s = GameState::new_run(0, false);
-    s.scene = 15;
-    assert!(!story_engine::use_alt_branch(15, &s));
+    s.scene = 16;
+    assert!(!story_engine::use_alt_branch(16, &s));
     assert_eq!(story_engine::current_scene(&s).bg, "bg_fire_archive");
     s.ruler = 3;
     s.meters.justice_vs_ego = 2;
     s.meters.boundaries_vs_intrusion = 2;
-    assert!(story_engine::use_alt_branch(15, &s));
+    assert!(story_engine::use_alt_branch(16, &s));
     assert_eq!(story_engine::current_scene(&s).bg, "bg_audit_office");
     // Choosing any option in S16 alt preserves saved_people_in_fire = true
     assert_eq!(story_engine::choose(&mut s, 0), Flow::NextScene);
@@ -253,7 +246,7 @@ fn conditional_branches_switch_scenes_and_backgrounds() {
 
 #[test]
 fn scene_10_inversion_selects_distinct_act3_beats() {
-    let scene11 = &story::SCENES[10];
+    let scene11 = &story::SCENES[11];
     let kamal = BeatFilter::new(scene11, 1, 0);
     let mansour = BeatFilter::new(scene11, 2, 0);
     let council = BeatFilter::new(scene11, 3, 0);
@@ -278,12 +271,12 @@ fn scene_10_inversion_selects_distinct_act3_beats() {
 fn continuity_guards_for_scene_08_13_and_18() {
     // S08 suppresses prev_0/1/2 chess beats when flag_s07_workshop is active.
     let mut s8 = GameState::new_run(0, false);
-    s8.scene = 7;
-    s8.record_choice(6, 1);
+    s8.scene = 8;
+    s8.record_choice(7, 1);
     s8.flags |= story::FLAG_S07_WORKSHOP;
     let f8 = BeatFilter::for_beats(story_engine::current_scene(&s8).beats, &s8);
     let variants8: Vec<_> = (0..f8.len())
-        .filter_map(|i| f8.beat_from(story::SCENES[7].beats, i))
+        .filter_map(|i| f8.beat_from(story::SCENES[8].beats, i))
         .map(|b| b.variant)
         .collect();
     assert!(variants8.contains(&"flag_s07_workshop"));
@@ -295,14 +288,14 @@ fn continuity_guards_for_scene_08_13_and_18() {
         .position(|c| c.id == "mansour")
         .unwrap();
     let mut s13_k = GameState::new_run(0, false);
-    s13_k.scene = 12;
+    s13_k.scene = 13;
     s13_k.ruler = 1;
     s13_k.character_updates[mansour_idx] = 7;
     assert_eq!(story_engine::choose(&mut s13_k, 1), Flow::NextScene);
     assert_eq!(s13_k.character_updates[mansour_idx], 7);
 
     let mut s13_m = GameState::new_run(0, false);
-    s13_m.scene = 12;
+    s13_m.scene = 13;
     s13_m.ruler = 2;
     s13_m.character_updates[mansour_idx] = 7;
     assert_eq!(story_engine::choose(&mut s13_m, 1), Flow::NextScene);
@@ -310,21 +303,21 @@ fn continuity_guards_for_scene_08_13_and_18() {
 
     // S18 selects mutually exclusive opening beats based on s16_prevented.
     let mut s18_prev = GameState::new_run(0, false);
-    s18_prev.scene = 17;
+    s18_prev.scene = 18;
     s18_prev.flags |= story::FLAG_S16_PREVENTED;
-    let f18_prev = BeatFilter::for_beats(story::SCENES[17].beats, &s18_prev);
+    let f18_prev = BeatFilter::for_beats(story::SCENES[18].beats, &s18_prev);
     let v18_prev: Vec<_> = (0..f18_prev.len())
-        .filter_map(|i| f18_prev.beat_from(story::SCENES[17].beats, i))
+        .filter_map(|i| f18_prev.beat_from(story::SCENES[18].beats, i))
         .map(|b| b.variant)
         .collect();
     assert!(v18_prev.contains(&"flag_s16_prevented"));
     assert!(!v18_prev.contains(&"flag_not_s16_prevented"));
 
     let mut s18_fire = GameState::new_run(0, false);
-    s18_fire.scene = 17;
-    let f18_fire = BeatFilter::for_beats(story::SCENES[17].beats, &s18_fire);
+    s18_fire.scene = 18;
+    let f18_fire = BeatFilter::for_beats(story::SCENES[18].beats, &s18_fire);
     let v18_fire: Vec<_> = (0..f18_fire.len())
-        .filter_map(|i| f18_fire.beat_from(story::SCENES[17].beats, i))
+        .filter_map(|i| f18_fire.beat_from(story::SCENES[18].beats, i))
         .map(|b| b.variant)
         .collect();
     assert!(v18_fire.contains(&"flag_not_s16_prevented"));
@@ -333,7 +326,7 @@ fn continuity_guards_for_scene_08_13_and_18() {
 
 #[test]
 fn tariq_mirror_scene_12_reflects_path() {
-    let scene12 = &story::SCENES[11];
+    let scene12 = &story::SCENES[12];
     let variants_for = |tariq: u8| {
         let filter = BeatFilter::new(scene12, 0, tariq);
         (0..filter.len())
@@ -354,9 +347,9 @@ fn tariq_mirror_scene_12_reflects_path() {
 
 #[test]
 fn scene_10_fourth_choice_requires_cairo_deal() {
-    let scene10 = &story::SCENES[9];
+    let scene10 = &story::SCENES[10];
     let mut s = GameState::new_run(0, false);
-    s.scene = 9;
+    s.scene = 10;
     assert_eq!(story_engine::visible_choice_count(scene10.choices, &s), 3);
     s.flags |= story::FLAG_TOOK_CAIRO_DEAL;
     assert_eq!(story_engine::visible_choice_count(scene10.choices, &s), 4);
@@ -383,14 +376,17 @@ fn thresholds_record_reflections_once_and_cap_journal() {
         mansour: 0,
         ruler: 0,
         tariq: 0,
+        motive: 0,
         set_flags: 0,
         clear_flags: 0,
     };
     let choice = story::ChoiceDef {
         label: "test",
         requires_took_deal: false,
+        requires_motive: 0,
         effects: fx,
         journal: 1,
+        journal_by_motive: [0; 4],
         char_updates: &[],
     };
     s.apply_choice(&choice);
@@ -460,6 +456,7 @@ fn save_roundtrip_and_storage_meta_persist() {
     };
     state.ruler = 3;
     state.tariq = 3;
+    state.motive = 2;
     state.flags = story::FLAG_SAVED_PEOPLE_FIRE;
     state.push_journal(7);
 
@@ -469,6 +466,7 @@ fn save_roundtrip_and_storage_meta_persist() {
     assert_eq!(loaded.beat, 2);
     assert_eq!(loaded.meters, state.meters);
     assert_eq!(loaded.ruler, 3);
+    assert_eq!(loaded.motive, 2);
     assert_eq!(loaded.flags, state.flags);
     assert_eq!(loaded.journal, vec![7]);
 
@@ -494,7 +492,8 @@ fn mid_game_save_resume_roundtrip_scene7_beat2() {
     let mut app = GameApp::from_scene(scene(), 42).expect("build app");
     let mut rt = crate::runtime::Runtime::new(&mut app);
     rt.start_new_game(&mut app);
-    rt.state.scene = 6; // Scene 07 (Day 8)
+    rt.state.scene = 7; // Scene 07 (Day 8)
+    rt.state.motive = 1;
     rt.state.sync_scene_meta();
     rt.state.beat = 2;
     rt.state.max_beat_reached = 3;
@@ -518,7 +517,8 @@ fn mid_game_save_resume_roundtrip_scene7_beat2() {
 
     let encoded = storage::encode_save(&rt.state).expect("encode");
     let decoded = storage::decode_save(&encoded).expect("decode");
-    assert_eq!(decoded.scene, 6);
+    assert_eq!(decoded.scene, 7);
+    assert_eq!(decoded.motive, 1);
     assert_eq!(decoded.current_scene_id, "scene_07");
     assert_eq!(decoded.day, 8);
     assert_eq!(decoded.beat, 2);
@@ -534,7 +534,7 @@ fn mid_game_save_resume_roundtrip_scene7_beat2() {
     let mut rt2 = crate::runtime::Runtime::new(&mut app);
     assert!(rt2.continue_game(&mut app));
     assert_eq!(rt2.screen, crate::state::Screen::Game);
-    assert_eq!(rt2.state.scene, 6);
+    assert_eq!(rt2.state.scene, 7);
     assert_eq!(rt2.state.beat, 2);
     assert_eq!(rt2.state.max_beat_reached, 3);
     assert_eq!(rt2.state.meters, rt.state.meters);
@@ -550,9 +550,10 @@ fn mid_game_save_resume_roundtrip_scene7_beat2() {
     let legacy = br#"{"version":1,"data":{"scene":3,"beat":1,"meters":{"justice_vs_ego":1,"insight_vs_illusion":0,"boundaries_vs_intrusion":2,"human_vs_ideology":1},"trust":{"kamal":1,"mansour":0},"ruler":0,"tariq":0,"flags":0,"journal":[1],"threshold_mask":0,"history":[1],"unlocked_endings":0,"muted":false}}"#;
     let legacy_state = storage::decode_save(legacy).expect("legacy save must deserialize");
     assert_eq!(legacy_state.scene, 3);
-    assert_eq!(legacy_state.current_scene_id, "scene_04");
-    assert_eq!(legacy_state.day, 4);
+    assert_eq!(legacy_state.current_scene_id, "scene_03");
+    assert_eq!(legacy_state.day, 3);
     assert_eq!(legacy_state.beat, 1);
+    assert_eq!(legacy_state.motive, 0);
     assert_eq!(legacy_state.character_updates, [0; 7]);
 }
 
@@ -561,21 +562,39 @@ fn character_dossier_tracks_updates_and_closes_to_same_beat() {
     let mut app = GameApp::from_scene(scene(), 42).expect("build app");
     let mut rt = crate::runtime::Runtime::new(&mut app);
     rt.start_new_game(&mut app);
-    // Advance to end of scene 1 and pick choice 1 (Kamal)
-    for _ in 0..20 {
-        rt.beat_next(&mut app);
-    }
-    rt.choose_visible(&mut app, 1);
+    // Pick the foundational motive in scene_00 (peace) -> advances to scene_01.
+    rt.state.beat = (rt.beats.len() - 1) as u8;
+    rt.state.max_beat_reached = rt.state.beat as usize;
+    rt.beat_next(&mut app);
+    rt.choose_visible(&mut app, 2);
     assert_eq!(rt.state.scene, 1);
+    assert_eq!(rt.state.motive, 3, "peace motive selected in scene_00");
+
+    // Advance to end of scene_01 and pick choice 1 (Kamal) -> advances to scene_02.
+    rt.state.beat = (rt.beats.len() - 1) as u8;
+    rt.state.max_beat_reached = rt.state.beat as usize;
+    rt.beat_next(&mut app);
+    rt.choose_visible(&mut app, 1);
+    assert_eq!(rt.state.scene, 2);
     assert!(rt.state.character_updates[0] != 0, "kamal status updated");
 
     let saved_beat = rt.state.beat;
     rt.open_dossier(&mut app);
     assert_eq!(rt.screen, crate::state::Screen::Dossier);
+    assert_eq!(rt.dossier_page, 0);
     rt.tick(&mut app);
+    // First dossier page presents the chosen foundational motive.
+    {
+        let motive_hdr = app
+            .world()
+            .get::<&TextMsdf>(StableId::new(crate::world::ENTITY_JOURNAL_HDRS[0]))
+            .expect("motive header");
+        assert_eq!(motive_hdr.text, story::UI_MOTIVE_DOSSIER_TITLE);
+        assert!(motive_hdr.color[3] > 0.9);
+    }
     rt.close_dossier(&mut app);
     assert_eq!(rt.screen, crate::state::Screen::Game);
-    assert_eq!(rt.state.scene, 1);
+    assert_eq!(rt.state.scene, 2);
     assert_eq!(rt.state.beat, saved_beat);
 }
 
@@ -1122,7 +1141,7 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
     use crate::rtl::{measure_px, wrap_rtl_for_width};
     use crate::world::{
         AXIS_EXPLAIN_BASE_SIZE, AXIS_HDR_BASE_SIZE, AXIS_STATE_BASE_SIZE, ENTITY_AXIS_FILLS,
-        ENTITY_AXIS_STATES, ENTITY_JOURNAL_BODIES, NOTEBOOK_MAX_WIDTH,
+        ENTITY_AXIS_STATES, ENTITY_JOURNAL_BODIES, ENTITY_JOURNAL_HDRS, NOTEBOOK_MAX_WIDTH,
     };
 
     let mut app = GameApp::from_scene(scene(), 42).expect("build app");
@@ -1139,13 +1158,18 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
     let next_id = find_id(&app, "ending_next_btn");
     let title_id = find_id(&app, "ending_title_btn");
 
-    // Contrasting Run A: Principled Ending 6 path
-    let picks_good: [usize; 20] = [0, 1, 0, 1, 0, 2, 0, 2, 1, 0, 0, 2, 2, 1, 0, 1, 0, 1, 0, 0];
+    // Contrasting Run A: Principled Ending 6 path (family motive)
+    let picks_good: [usize; 21] = [
+        0, 0, 1, 0, 1, 0, 2, 0, 2, 1, 0, 0, 2, 2, 1, 0, 1, 0, 1, 0, 0,
+    ];
     let (state_good, end_good) = play_path(&picks_good);
     assert_eq!(end_good, 6);
+    assert_eq!(state_good.motive, 1);
 
-    // Contrasting Run B: Cairo deal / stay at S15 / papers in fire / clipped testimony path (Ending 5)
-    let picks_dark: [usize; 20] = [1, 2, 1, 0, 1, 1, 2, 1, 0, 3, 2, 1, 1, 0, 0, 0, 1, 0, 1, 0];
+    // Contrasting Run B: Cairo deal / stay at S15 / box saved / clipped testimony (Ending 5)
+    let picks_dark: [usize; 21] = [
+        0, 1, 2, 1, 0, 1, 1, 2, 1, 0, 3, 2, 1, 1, 0, 0, 0, 1, 0, 1, 0,
+    ];
     let (state_dark, end_dark) = play_path(&picks_dark);
     assert_eq!(end_dark, 5);
 
@@ -1186,7 +1210,7 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
         expl_good[0].contains(
             story::AXIS_REASONS
                 .iter()
-                .find(|r| r.scene == 8 && r.choice == 1 && r.axis == 0)
+                .find(|r| r.scene_id == "scene_09" && r.choice == 1 && r.axis == 0)
                 .unwrap()
                 .text
         )
@@ -1195,22 +1219,19 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
         expl_dark[0].contains(
             story::AXIS_REASONS
                 .iter()
-                .find(|r| r.scene == 8 && r.choice == 0 && r.axis == 0)
+                .find(|r| r.scene_id == "scene_09" && r.choice == 0 && r.axis == 0)
                 .unwrap()
                 .text
         )
     );
-    assert!(
-        expl_dark[0].contains(
-            story::AXIS_REASONS
-                .iter()
-                .find(|r| r.scene == 15 && r.choice == 0 && r.axis == 0)
-                .unwrap()
-                .text
-        )
-    );
+    let s16_justice = story::AXIS_REASONS
+        .iter()
+        .find(|r| r.scene_id == "scene_16" && r.choice == 0 && r.axis == 0)
+        .expect("scene_16 choice 0 justice reason");
+    assert_eq!(s16_justice.delta, -2);
+    assert!(!s16_justice.text.is_empty());
 
-    // Verify Page 1 <-> Page 2 <-> Page 3 navigation at max font_scale = 130.
+    // Verify Page 1 -> 2 -> 3 -> 4 navigation at max font_scale = 130.
     let click = |app: &mut GameApp, rt: &mut crate::runtime::Runtime, widget: u16| {
         app.ui_events_mut().clear();
         app.ui_events_mut().push(WidgetEvent::Click { widget });
@@ -1229,9 +1250,41 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
     click(&mut app, &mut rt, prev_id);
     assert_eq!(rt.ending_page, 0);
 
-    // Click التالية -> Page 2 (تحليل القياسات)
+    // Click التالية -> Page 2 (من أين بدأت وإلى أين وصلت)
     click(&mut app, &mut rt, next_id);
     assert_eq!(rt.ending_page, 1);
+    {
+        let motive_title = app
+            .world()
+            .get::<&TextMsdf>(StableId::new(ENTITY_JOURNAL_HDRS[1]))
+            .expect("motive title header");
+        assert_eq!(motive_title.text, story::MOTIVES[0].title);
+        assert!(motive_title.color[3] > 0.9);
+    }
+    let reflection = story::motive_reflection(1, 6);
+    assert!(!reflection.is_empty());
+    let reflection_lines = wrap_rtl_for_width(
+        reflection,
+        NOTEBOOK_MAX_WIDTH,
+        crate::world::ENDING_BODY_BASE_SIZE * 1.30,
+    );
+    let rendered_page2: Vec<String> = ENTITY_JOURNAL_BODIES
+        .iter()
+        .filter_map(|&id| {
+            let t = app.world().get::<&TextMsdf>(StableId::new(id)).unwrap();
+            (t.color[3] > 0.1).then(|| t.text.clone())
+        })
+        .collect();
+    for line in &reflection_lines {
+        assert!(
+            rendered_page2.contains(line),
+            "ending motive page missing reflection line {line:?}"
+        );
+    }
+
+    // Click التالية -> Page 3 (تحليل القياسات)
+    click(&mut app, &mut rt, next_id);
+    assert_eq!(rt.ending_page, 2);
 
     let (state_alpha, pos_justice_txt) = {
         let state_txt = app
@@ -1245,14 +1298,14 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
         .get::<&ShapeSdf>(StableId::new(ENTITY_AXIS_FILLS[0]))
         .expect("axis fill 0")
         .fill[3];
-    assert!(state_alpha > 0.9, "axis state visible on Page 2");
-    assert!(fill_alpha > 0.9, "bipolar fill visible on Page 2");
+    assert!(state_alpha > 0.9, "axis state visible on analysis page");
+    assert!(fill_alpha > 0.9, "bipolar fill visible on analysis page");
     assert_eq!(
         pos_justice_txt, "ﻲﺟﺭﺎﺧ ﻝﺪﻋ",
         "positive justice must render عدل خارجي"
     );
 
-    // Verify zero horizontal overflow on Ending Page 2 at font_scale = 130 across both runs.
+    // Verify zero horizontal overflow on analysis page at font_scale = 130 across both runs.
     let s = 1.30f32;
     let hdr_sz = AXIS_HDR_BASE_SIZE * s;
     let st_sz = AXIS_STATE_BASE_SIZE * s;
@@ -1287,15 +1340,15 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
         }
     }
 
-    // Verify actual rendered explanation entity on Page 2 is populated.
+    // Verify actual rendered explanation entity on analysis page is populated.
     let body_alpha = app
         .world()
         .get::<&TextMsdf>(StableId::new(ENTITY_JOURNAL_BODIES[0]))
         .expect("axis explanation line 0")
         .color[3];
-    assert!(body_alpha > 0.9, "explanation text visible on Page 2");
+    assert!(body_alpha > 0.9, "explanation text visible on analysis page");
 
-    // Verify negative justice run renders عدل داخلي on Page 2.
+    // Verify negative justice run renders عدل داخلي on analysis page.
     app.ui_events_mut().clear();
     rt.state = state_dark.clone();
     rt.ending = 5;
@@ -1312,27 +1365,29 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
         "negative justice must render عدل داخلي"
     );
 
-    // Click التالية -> Page 3 (دليل المفاهيم): bars hidden, 4 glossary headers + 3 dividers visible.
+    // Click التالية -> Page 4 (دليل المفاهيم): bars hidden, 4 glossary headers + 3 dividers visible.
     click(&mut app, &mut rt, next_id);
-    assert_eq!(rt.ending_page, 2);
-    let fill_alpha_p3 = app
+    assert_eq!(rt.ending_page, 3);
+    let fill_alpha_p4 = app
         .world()
         .get::<&ShapeSdf>(StableId::new(ENTITY_AXIS_FILLS[0]))
         .expect("axis fill 0")
         .fill[3];
-    assert_eq!(fill_alpha_p3, 0.0, "bipolar bars hidden on Page 3");
-    let body_alpha_p3 = app
+    assert_eq!(fill_alpha_p4, 0.0, "bipolar bars hidden on glossary page");
+    let body_alpha_p4 = app
         .world()
         .get::<&TextMsdf>(StableId::new(ENTITY_JOURNAL_BODIES[0]))
         .expect("glossary body 0")
         .color[3];
-    assert!(body_alpha_p3 > 0.9, "glossary text visible on Page 3");
+    assert!(body_alpha_p4 > 0.9, "glossary text visible on glossary page");
 
-    // Clicking التالية on Page 3 stays clamped at Page 3.
+    // Clicking التالية on Page 4 stays clamped at Page 4.
     click(&mut app, &mut rt, next_id);
-    assert_eq!(rt.ending_page, 2);
+    assert_eq!(rt.ending_page, 3);
 
-    // Navigate back Page 3 -> Page 2 -> Page 1 cleanly.
+    // Navigate back Page 4 -> 3 -> 2 -> 1 cleanly.
+    click(&mut app, &mut rt, prev_id);
+    assert_eq!(rt.ending_page, 2);
     click(&mut app, &mut rt, prev_id);
     assert_eq!(rt.ending_page, 1);
     click(&mut app, &mut rt, prev_id);
@@ -1342,12 +1397,13 @@ fn ending_pages_toggle_and_dynamic_explanations_match_history() {
         .get::<&ShapeSdf>(StableId::new(ENTITY_AXIS_FILLS[0]))
         .expect("axis fill 0")
         .fill[3];
-    assert_eq!(fill_alpha_after, 0.0, "bipolar bars hidden back on Page 1");
+    assert_eq!(fill_alpha_after, 0.0, "bipolar bars hidden back on summary page");
 
-    // Verify title button from Page 3 returns cleanly to Title with ending_page reset.
+    // Verify title button from Page 4 returns cleanly to Title with ending_page reset.
     click(&mut app, &mut rt, next_id);
     click(&mut app, &mut rt, next_id);
-    assert_eq!(rt.ending_page, 2);
+    click(&mut app, &mut rt, next_id);
+    assert_eq!(rt.ending_page, 3);
     click(&mut app, &mut rt, title_id);
     assert_eq!(rt.screen, crate::state::Screen::Title);
     assert_eq!(rt.ending_page, 0);
@@ -1380,15 +1436,15 @@ fn axis_terminology_glossary_and_unified_parchment_pages_at_130() {
 
     let s8_insight = story::AXIS_REASONS
         .iter()
-        .find(|r| r.scene == 8 && r.choice == 0 && r.axis == 1)
-        .expect("scene 8 insight reason");
+        .find(|r| r.scene_id == "scene_09" && r.choice == 0 && r.axis == 1)
+        .expect("scene 9 insight reason");
     let s14_insight = story::AXIS_REASONS
         .iter()
-        .find(|r| r.scene == 14 && r.choice == 1 && r.axis == 1)
-        .expect("scene 14 insight reason");
+        .find(|r| r.scene_id == "scene_15" && r.choice == 1 && r.axis == 1)
+        .expect("scene 15 insight reason");
     let mut e5_state = GameState::new_run(0, false);
-    e5_state.record_choice(8, 0);
-    e5_state.record_choice(14, 1);
+    e5_state.record_choice(9, 0);
+    e5_state.record_choice(15, 1);
     e5_state.meters.insight_vs_illusion = -7;
     let e5_expl = story_engine::axis_explanation(&e5_state, 1);
     assert!(e5_expl.contains(s8_insight.text));
@@ -1405,7 +1461,7 @@ fn axis_terminology_glossary_and_unified_parchment_pages_at_130() {
         "Ending 5 Axis 2 explanation must not repeat الهروب: {e5_expl}"
     );
 
-    // Glossary Page 3: 4 concepts, visual-order headers & body lines fit within NOTEBOOK_MAX_WIDTH at 130%.
+    // Glossary page: 4 concepts, visual-order headers & body lines fit within NOTEBOOK_MAX_WIDTH at 130%.
     let scale = 1.30f32;
     assert_eq!(story::CONCEPTS_GLOSSARY.len(), 4);
     assert_eq!(
@@ -1540,8 +1596,8 @@ fn axis_terminology_glossary_and_unified_parchment_pages_at_130() {
     assert!(tariq_hdr_a > 0.9);
     assert_eq!(fill0_a, 0.0, "axis bars must be hidden on Ending Page 1");
 
-    // Check Ending Page 3 (دليل المفاهيم) rendered vertical bounds & dividers inside inner frame.
-    rt.ending_page = 2;
+    // Check Ending Page 4 (دليل المفاهيم) rendered vertical bounds & dividers inside inner frame.
+    rt.ending_page = 3;
     rt.ui_dirty = true;
     rt.tick(&mut app);
     for id in ENTITY_JOURNAL_HDRS {
@@ -1611,14 +1667,14 @@ fn axis_terminology_glossary_and_unified_parchment_pages_at_130() {
 fn scene_15_escape_night_exits_immediately_to_ending_4() {
     // Scene 16 no longer carries the unreachable prev_1 beat.
     assert!(
-        !story::SCENES[15]
+        !story::SCENES[16]
             .beats
             .iter()
             .any(|b| b.variant == "prev_1"),
         "scene_16 must drop unreachable prev_1 beat"
     );
     assert_eq!(
-        story::SCENES[15].beats[0].variant,
+        story::SCENES[16].beats[0].variant,
         "any",
         "scene_16 opening beat must be variant 'any'"
     );
@@ -1627,13 +1683,13 @@ fn scene_15_escape_night_exits_immediately_to_ending_4() {
     let mut rt = crate::runtime::Runtime::new(&mut app);
     rt.start_new_game(&mut app);
 
-    // Advance through Scenes 1..14 using principled choices, arriving at Scene 15 (idx 14).
-    let prefix: [usize; 14] = [1, 2, 1, 2, 1, 1, 0, 0, 1, 0, 1, 0, 0, 2];
+    // Advance through scene_00 and Scenes 1..14 using principled choices, arriving at Scene 15 (idx 15).
+    let prefix: [usize; 15] = [0, 1, 2, 1, 2, 1, 1, 0, 0, 1, 0, 1, 0, 0, 2];
     for (idx, &pick) in prefix.iter().enumerate() {
         assert_eq!(rt.state.scene as usize, idx);
         assert_eq!(story_engine::choose(&mut rt.state, pick), Flow::NextScene);
     }
-    assert_eq!(rt.state.scene, 14);
+    assert_eq!(rt.state.scene, 15);
     let hassan_idx = story::CHARACTER_DOSSIER
         .iter()
         .position(|c| c.id == "hassan")
@@ -1653,7 +1709,7 @@ fn scene_15_escape_night_exits_immediately_to_ending_4() {
     rt.choose_visible(&mut app, 1);
 
     // Scenes 16–20 are skipped immediately; effects, flag, journal, dossier, and history applied.
-    assert_eq!(rt.state.scene, 14);
+    assert_eq!(rt.state.scene, 15);
     assert!(rt.state.flag(story::FLAG_ESCAPE_NIGHT));
     assert_eq!(
         rt.state.meters.insight_vs_illusion,
@@ -1663,13 +1719,13 @@ fn scene_15_escape_night_exits_immediately_to_ending_4() {
         rt.state.meters.human_vs_ideology,
         (before_human - 2).clamp(-10, 10)
     );
-    assert_eq!(rt.state.history.last().copied(), Some((14u16 << 4) | 1));
-    let expected_j = story::SCENES[14].choices[1].journal;
+    assert_eq!(rt.state.history.last().copied(), Some((15u16 << 4) | 1));
+    let expected_j = story::SCENES[15].choices[1].journal;
     assert!(
         rt.state.journal.contains(&expected_j),
         "j_s15_1 (id {expected_j}) must be pushed to journal"
     );
-    let expected_hassan_note = story::SCENES[14].choices[1]
+    let expected_hassan_note = story::SCENES[15].choices[1]
         .char_updates
         .iter()
         .find(|&&(i, _)| i as usize == hassan_idx)
@@ -1741,7 +1797,7 @@ fn scene_15_escape_night_exits_immediately_to_ending_4() {
     rt.beat_next(&mut app); // finish reveal beat 2
     assert!(rt.choices_visible());
 
-    // Finish epilogue -> Screen::Ending (all 3 pages), unlock meta, clear save.
+    // Finish epilogue -> Screen::Ending (all 4 pages), unlock meta, clear save.
     rt.choose_visible(&mut app, 0);
     assert_eq!(rt.screen, crate::state::Screen::Ending);
     assert_eq!(rt.ending, 4);
@@ -1750,10 +1806,11 @@ fn scene_15_escape_night_exits_immediately_to_ending_4() {
     assert_ne!(storage::load_meta(&app).unlocked_endings & (1 << 3), 0);
     assert!(storage::load_save(&app).is_none());
 
-    // Verify all 4 axis explanations cite NO S16–S19 choices, and insight cites the night boat.
+    // Verify all 4 axis explanations cite NO S16–S20 choices, and insight cites the night boat.
+    let late_ids = ["scene_16", "scene_17", "scene_18", "scene_19", "scene_20"];
     let late_reasons: Vec<&str> = story::AXIS_REASONS
         .iter()
-        .filter(|r| r.scene >= 15)
+        .filter(|r| late_ids.contains(&r.scene_id))
         .map(|r| r.text)
         .collect();
     for axis in 0..4u8 {
@@ -1767,8 +1824,8 @@ fn scene_15_escape_night_exits_immediately_to_ending_4() {
     }
     let s14_insight = story::AXIS_REASONS
         .iter()
-        .find(|r| r.scene == 14 && r.choice == 1 && r.axis == 1)
-        .expect("s14 insight reason");
+        .find(|r| r.scene_id == "scene_15" && r.choice == 1 && r.axis == 1)
+        .expect("s15 insight reason");
     let insight_expl = story_engine::axis_explanation(&rt.state, 1);
     assert!(
         insight_expl.contains(s14_insight.text),
@@ -1784,14 +1841,14 @@ fn scene_15_escape_night_exits_immediately_to_ending_4() {
         );
     }
 
-    // Walk Ending Pages 1 -> 2 -> 3 cleanly.
+    // Walk Ending Pages 1 -> 2 -> 3 -> 4 cleanly.
     let next_id = crate::ui::UiMap::build(&app)
         .pairs
         .into_iter()
         .find(|(n, _)| *n == "ending_next_btn")
         .unwrap()
         .1;
-    for expected_page in [1u8, 2u8] {
+    for expected_page in [1u8, 2u8, 3u8] {
         app.ui_events_mut().clear();
         app.ui_events_mut()
             .push(WidgetEvent::Click { widget: next_id });
@@ -1854,13 +1911,13 @@ fn notifications_counters_toast_and_fresh_badges_work_end_to_end() {
         .position(|c| c.id == "mansour")
         .unwrap();
     let mut s13 = GameState::new_run(0, false);
-    s13.scene = 12;
+    s13.scene = 13;
     s13.ruler = 1; // Kamal rules, not Mansour -> main branch, Mansour rolled back
     let out = story_engine::choose_with_outcome(&mut s13, 0);
     assert_eq!(out.updated_npcs_mask & (1 << mansour_idx), 0);
     assert_eq!(s13.unread_persons_mask & (1 << mansour_idx), 0);
 
-    // 4. Full runtime flow: Scene 1 choice -> toast visible -> fade out -> counters persist -> open clears & marks fresh.
+    // 4. Full runtime flow: scene_00 motive choice then Scene 1 choice -> toast visible.
     let mut app = GameApp::from_scene(scene(), 42).expect("build app");
     let mut rt = crate::runtime::Runtime::new(&mut app);
     rt.start_new_game(&mut app);
@@ -1868,7 +1925,12 @@ fn notifications_counters_toast_and_fresh_badges_work_end_to_end() {
     rt.state.max_beat_reached = rt.state.beat as usize;
     rt.beat_next(&mut app);
     assert!(rt.choices_visible());
-    rt.choose_visible(&mut app, 0); // Scene 1 choice 0 updates kamal + writes j_s1_1
+    rt.choose_visible(&mut app, 0); // scene_00 family motive -> writes j_s0_family
+    rt.state.beat = (rt.beats.len() - 1) as u8;
+    rt.state.max_beat_reached = rt.state.beat as usize;
+    rt.beat_next(&mut app);
+    assert!(rt.choices_visible());
+    rt.choose_visible(&mut app, 0); // Scene 1 choice 0 updates salem + writes j_s1_3
     rt.tick(&mut app);
 
     assert!(rt.state.unread_journal >= 1);
@@ -1952,7 +2014,7 @@ fn notifications_counters_toast_and_fresh_badges_work_end_to_end() {
     rt.tick(&mut app);
     assert_eq!(rt.journal_fresh_count, 0);
 
-    // Open Dossier with a Page-2 NPC (tariq = index 6) updated -> badge appears on Page 2.
+    // Open Dossier: page 1 is the motive dossier, page 3 holds the second NPC page.
     let tariq_idx = story::CHARACTER_DOSSIER
         .iter()
         .position(|c| c.id == "tariq")
@@ -1967,7 +2029,12 @@ fn notifications_counters_toast_and_fresh_badges_work_end_to_end() {
     rt.tick(&mut app);
     assert_eq!(rt.screen, crate::state::Screen::Dossier);
     assert_eq!(rt.state.unread_persons_mask, 0);
-    // Flip to Page 2 (shows indices 4, 5, 6 -> tariq is card_idx 2)
+    // Page 1 = motive dossier; click twice to reach second NPC page (indices 4,5,6).
+    app.ui_events_mut().clear();
+    app.ui_events_mut().push(WidgetEvent::Click {
+        widget: dossier_next,
+    });
+    rt.tick(&mut app);
     app.ui_events_mut().clear();
     app.ui_events_mut().push(WidgetEvent::Click {
         widget: dossier_next,
@@ -2080,4 +2147,263 @@ fn ending_page1_tariq_fate_matches_epilogue_beat3() {
             "Ending Page 1 missing dynamic EPILOGUE_TARIQ[2] line {line:?}"
         );
     }
+}
+
+#[test]
+fn story_integrity_keys_variants_axis_reasons_and_reflections() {
+    use std::collections::BTreeSet;
+
+    assert_eq!(story::MOTIVE_COUNT, 3);
+    assert_eq!(story::MOTIVES[0].id, "family");
+    assert_eq!(story::MOTIVES[1].id, "honor");
+    assert_eq!(story::MOTIVES[2].id, "peace");
+    assert_eq!(story::motive_index("family"), 1);
+    assert_eq!(story::motive_index("honor"), 2);
+    assert_eq!(story::motive_index("peace"), 3);
+    assert_eq!(story::motive_index("unknown"), 0);
+    assert_eq!(story::MOTIVE_REFLECTIONS.len(), 18);
+    for motive in 1..=3u8 {
+        assert!(story::motive_def(motive).is_some());
+        for ending in 1..=6u8 {
+            assert!(
+                !story::motive_reflection(motive, ending).is_empty(),
+                "missing motive reflection {motive}x{ending}"
+            );
+        }
+    }
+
+    let handled_variants = [
+        "any",
+        "ruler_kamal",
+        "ruler_mansour",
+        "ruler_council",
+        "ruler_rustum",
+        "ruler_other",
+        "not_ruler_kamal",
+        "not_ruler_mansour",
+        "tariq_zealot",
+        "tariq_spy",
+        "tariq_principled",
+        "tariq_other",
+        "prev_0",
+        "prev_1",
+        "prev_2",
+        "prev_3",
+        "flag_took_deal",
+        "flag_no_deal",
+        "flag_opened_amina",
+        "flag_closed_amina",
+        "flag_s07_workshop",
+        "flag_s13_clinic",
+        "flag_s14_strike",
+        "flag_s16_prevented",
+        "flag_not_s16_prevented",
+        "flag_salem_arrested",
+        "flag_salem_free",
+        "flag_saved_fire",
+        "flag_saved_actual_fire",
+        "flag_files_fire",
+        "trust_kamal_high",
+        "trust_mansour_high",
+        "motive_family",
+        "motive_honor",
+        "motive_peace",
+        "flag_rustum_alerted",
+        "flag_knows_secret_cache",
+        "flag_clinic_delayed",
+        "flag_official_charge_filed",
+        "flag_shared_own_ration",
+        "flag_council_guarded_privileges",
+        "flag_evidence_fragile",
+        "flag_kept_ledger_sheet",
+        "flag_not_rustum_alerted",
+        "flag_not_knows_secret_cache",
+        "flag_not_clinic_delayed",
+        "flag_not_official_charge_filed",
+        "flag_not_shared_own_ration",
+        "flag_not_evidence_fragile",
+    ];
+    let known_flags_mask: u32 = (1 << 20) - 1;
+    let notes_len = story::CHARACTER_NOTES.len();
+
+    let mut checked = |choices: &[story::ChoiceDef]| {
+        for ch in choices {
+            assert!(ch.effects.motive <= 3);
+            assert_eq!(ch.effects.set_flags & !known_flags_mask, 0);
+            assert_eq!(ch.effects.clear_flags & !known_flags_mask, 0);
+            if ch.journal != 0 {
+                assert!(story::journal_entry(ch.journal).is_some());
+            }
+            for &jid in &ch.journal_by_motive {
+                if jid != 0 {
+                    assert!(story::journal_entry(jid).is_some());
+                }
+            }
+            for &(npc, note) in ch.char_updates {
+                assert!(npc < 7);
+                assert!(note > 0 && (note as usize) <= notes_len);
+            }
+        }
+    };
+
+    for scene in story::SCENES.iter() {
+        for b in scene.beats {
+            assert!(
+                handled_variants.contains(&b.variant),
+                "unhandled variant {} in {}",
+                b.variant,
+                scene.id
+            );
+        }
+        checked(scene.choices);
+        if let Some(alt) = scene.alt {
+            for b in alt.beats {
+                assert!(
+                    handled_variants.contains(&b.variant),
+                    "unhandled variant {} in {}.alt",
+                    b.variant,
+                    scene.id
+                );
+            }
+            checked(alt.choices);
+        }
+    }
+
+    let mut seen: BTreeSet<(&str, bool, u8, u8)> = BTreeSet::new();
+    for r in story::AXIS_REASONS.iter() {
+        let scene = story::SCENES
+            .iter()
+            .find(|s| s.id == r.scene_id)
+            .unwrap_or_else(|| panic!("axis reason references unknown scene {}", r.scene_id));
+        let choices = if r.is_alt {
+            scene.alt.expect("alt reason requires alt branch").choices
+        } else {
+            scene.choices
+        };
+        let ch = choices
+            .get(r.choice as usize)
+            .unwrap_or_else(|| panic!("bad choice {} in {}", r.choice, scene.id));
+        let delta = match r.axis {
+            0 => ch.effects.justice,
+            1 => ch.effects.insight,
+            2 => ch.effects.boundaries,
+            _ => ch.effects.human,
+        };
+        assert_eq!(
+            r.delta, delta,
+            "axis reason delta mismatch at {} choice {} axis {}",
+            scene.id, r.choice, r.axis
+        );
+        assert_ne!(r.delta, 0);
+        assert!(
+            seen.insert((r.scene_id, r.is_alt, r.choice, r.axis)),
+            "duplicate axis reason at {} choice {} axis {}",
+            scene.id,
+            r.choice,
+            r.axis
+        );
+    }
+    let check_reasons = |scene: &story::SceneDef, is_alt: bool, choices: &[story::ChoiceDef]| {
+        for (ci, ch) in choices.iter().enumerate() {
+            for (axis, delta) in [
+                (0u8, ch.effects.justice),
+                (1u8, ch.effects.insight),
+                (2u8, ch.effects.boundaries),
+                (3u8, ch.effects.human),
+            ] {
+                if delta != 0 {
+                    assert!(
+                        seen.contains(&(scene.id, is_alt, ci as u8, axis)),
+                        "missing axis reason for {} alt={} choice {} axis {}",
+                        scene.id,
+                        is_alt,
+                        ci,
+                        axis
+                    );
+                }
+            }
+        }
+    };
+    for scene in story::SCENES.iter() {
+        check_reasons(scene, false, scene.choices);
+        if let Some(alt) = scene.alt {
+            check_reasons(scene, true, alt.choices);
+        }
+    }
+}
+
+#[test]
+fn motive_selection_journal_fallback_save_and_backtracking() {
+    // Scene 00 exists first, day 0, and its three choices set only the motive (no meter drift).
+    assert_eq!(story::SCENES[0].id, "scene_00");
+    assert_eq!(story::SCENES[0].day, 0);
+    for (pick, motive_id, expected_motive) in [
+        (0usize, "family", 1u8),
+        (1usize, "honor", 2u8),
+        (2usize, "peace", 3u8),
+    ] {
+        let mut s = GameState::new_run(0, false);
+        assert_eq!(s.current_scene_id, "scene_00");
+        assert_eq!(story_engine::choose(&mut s, pick), Flow::NextScene);
+        assert_eq!(s.scene, 1);
+        assert_eq!(s.motive, expected_motive);
+        assert_eq!(story::MOTIVES[s.motive as usize - 1].id, motive_id);
+        assert_eq!(s.meters_sum(), 0);
+        assert_eq!(s.journal.len(), 1);
+    }
+
+    // journal_by_motive overrides the default journal and falls back safely for legacy motive=0.
+    let scene9 = &story::SCENES[9];
+    assert_eq!(scene9.id, "scene_09");
+    let ch = &scene9.choices[1];
+    assert!(ch.journal_by_motive[1] != 0 && ch.journal_by_motive[2] != 0);
+    let mut fam = GameState::new_run(0, false);
+    fam.scene = 9;
+    fam.motive = 1;
+    fam.threshold_mask = 0xff;
+    fam.apply_choice(ch);
+    let mut hon = GameState::new_run(0, false);
+    hon.scene = 9;
+    hon.motive = 2;
+    hon.threshold_mask = 0xff;
+    hon.apply_choice(ch);
+    let mut legacy = GameState::new_run(0, false);
+    legacy.scene = 9;
+    legacy.motive = 0;
+    legacy.threshold_mask = 0xff;
+    legacy.apply_choice(ch);
+    assert_eq!(fam.journal.last().copied(), Some(ch.journal_by_motive[1]));
+    assert_eq!(hon.journal.last().copied(), Some(ch.journal_by_motive[2]));
+    assert_eq!(legacy.journal.last().copied(), Some(ch.journal));
+    assert_ne!(fam.journal.last(), hon.journal.last());
+
+    // New motive and all 8 new narrative flags survive save/load; legacy saves default motive=0.
+    let mut s = GameState::new_run(0, false);
+    s.motive = 3;
+    s.flags |= story::FLAG_RUSTUM_ALERTED
+        | story::FLAG_KNOWS_SECRET_CACHE
+        | story::FLAG_CLINIC_DELAYED
+        | story::FLAG_OFFICIAL_CHARGE_FILED
+        | story::FLAG_SHARED_OWN_RATION
+        | story::FLAG_COUNCIL_GUARDED_PRIVILEGES
+        | story::FLAG_EVIDENCE_FRAGILE
+        | story::FLAG_KEPT_LEDGER_SHEET;
+    let encoded = storage::encode_save(&s).expect("encode");
+    let decoded = storage::decode_save(&encoded).expect("decode");
+    assert_eq!(decoded.motive, 3);
+    assert_eq!(decoded.flags, s.flags);
+
+    // Backtracking inside scene_00 works through the runtime beat navigation.
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.start_new_game(&mut app);
+    assert_eq!(rt.state.scene, 0);
+    assert_eq!(rt.state.motive, 0);
+    rt.beat_next(&mut app); // finish reveal beat 0
+    rt.beat_next(&mut app); // advance to beat 1
+    assert_eq!(rt.state.beat, 1);
+    rt.beat_prev(&mut app);
+    assert_eq!(rt.state.beat, 0);
+    assert_eq!(rt.state.scene, 0);
+    assert_eq!(rt.state.motive, 0);
 }
