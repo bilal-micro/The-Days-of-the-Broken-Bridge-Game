@@ -1,10 +1,16 @@
 //! Fixed-tick runtime controller: input, narrative flow, saves and UI sync.
+use std::collections::BTreeMap;
+
 use mp_runtime::prelude::*;
 
+use crate::HostClockFn;
 use crate::audio::{Ambience, Cue};
 use crate::generated::story_shaped as story;
-use crate::state::{GameState, Screen};
-use crate::storage::{self, MetaState};
+use crate::rtl;
+use crate::state::{
+    self, AboutReturnTarget, EndingModalState, GameState, Screen, masked_qmark_count,
+};
+use crate::storage::{self, EndingReachRecord, MetaState};
 use crate::story_engine::{self, BeatFilter, Flow};
 use crate::tension;
 use crate::timer::{CrisisTimer, TimerEvent};
@@ -15,12 +21,31 @@ pub const REVEAL_SPEED: usize = 2;
 pub const NOTIFY_TICKS: u16 = 270;
 pub const NOTIFY_FADE_TICKS: u16 = 36;
 
+#[derive(Clone, Debug)]
+pub struct ModalCache {
+    pub slot_idx: usize,
+    pub is_locked: bool,
+    pub show_portrait_box: bool,
+    pub portrait: Option<(&'static str, u8)>,
+    pub title_lines: Vec<String>,
+    pub timestamp_lines: Vec<String>,
+    pub body_lines: Vec<String>,
+    pub scroll_line: usize,
+    pub visible_rows: usize,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Action {
     Start,
     Continue,
-    AboutOpen,
+    FooterAboutOpen,
     AboutClose,
+    EndingsOpen,
+    EndingsClose,
+    EndingSlot(usize),
+    EndingModalScrollUp,
+    EndingModalScrollDown,
+    EndingModalClose,
     JournalOpen,
     JournalClose,
     JournalPrev,
@@ -60,6 +85,11 @@ pub struct Runtime {
     pub journal_fresh_count: usize,
     pub dossier_fresh_mask: u8,
     pub ui_dirty: bool,
+    pub intro_seen: bool,
+    pub about_return_target: AboutReturnTarget,
+    pub ending_modal: EndingModalState,
+    pub reached_endings: BTreeMap<String, EndingReachRecord>,
+    pub modal_cache: Option<ModalCache>,
     widget_ids: Vec<(&'static str, u16)>,
     reveal_ticks: u16,
     reveal_done: bool,
@@ -75,6 +105,14 @@ pub struct Runtime {
     applied_mute: Option<bool>,
     last_timer_sec: u8,
     last_timer_visible: bool,
+    modal_drag_active: bool,
+    modal_drag_last_y: f32,
+    modal_drag_accum: f32,
+    clock_fn: HostClockFn,
+}
+
+fn default_clock_fn() -> Option<(i64, Option<i32>)> {
+    crate::host_clock_now()
 }
 
 impl Runtime {
@@ -83,7 +121,7 @@ impl Runtime {
         storage::request_initial(app);
         let state = GameState::new_run(0, false);
         let beats = BeatFilter::for_beats(story::SCENES[0].beats, &state);
-        Self {
+        let mut rt = Self {
             screen: Screen::Title,
             state,
             beats,
@@ -100,6 +138,11 @@ impl Runtime {
             journal_fresh_count: 0,
             dossier_fresh_mask: 0,
             ui_dirty: true,
+            intro_seen: false,
+            about_return_target: AboutReturnTarget::MainMenu,
+            ending_modal: EndingModalState::Closed,
+            reached_endings: BTreeMap::new(),
+            modal_cache: None,
             widget_ids: map.pairs,
             reveal_ticks: 0,
             reveal_done: true,
@@ -115,7 +158,22 @@ impl Runtime {
             applied_mute: None,
             last_timer_sec: 255,
             last_timer_visible: false,
-        }
+            modal_drag_active: false,
+            modal_drag_last_y: 0.0,
+            modal_drag_accum: 0.0,
+            clock_fn: default_clock_fn,
+        };
+        rt.absorb_storage(app);
+        rt
+    }
+
+    #[cfg(test)]
+    pub fn set_clock_fn(&mut self, clock: HostClockFn) {
+        self.clock_fn = clock;
+    }
+
+    pub fn is_ending_unlocked(&self, ending_id: &str) -> bool {
+        self.reached_endings.contains_key(ending_id)
     }
 
     pub fn in_epilogue(&self) -> bool {
@@ -187,13 +245,27 @@ impl Runtime {
         self.state.max_beat_reached != before
     }
 
-    fn meta(&self) -> MetaState {
-        MetaState {
+    pub fn meta(&self) -> MetaState {
+        let mut meta = MetaState {
             unlocked_endings: self.state.unlocked_endings,
             muted: self.state.muted,
             font_scale_pct: self.font_scale_pct,
             crisis_timer_enabled: self.state.crisis_timer_enabled,
+            intro_seen: self.intro_seen,
+            reached_endings: self.reached_endings.clone(),
+        };
+        meta.sanitize();
+        meta
+    }
+
+    fn sync_unlocked_bitmask(&mut self) {
+        let mut mask = 0u8;
+        for (i, def) in story::ENDINGS.iter().enumerate() {
+            if self.reached_endings.contains_key(def.id) {
+                mask |= 1 << i;
+            }
         }
+        self.state.unlocked_endings = mask;
     }
 
     fn save_active_run(&mut self, app: &mut GameApp) {
@@ -274,6 +346,8 @@ impl Runtime {
 
     pub fn start_new_game(&mut self, app: &mut GameApp) {
         self.run_started = true;
+        self.ending_modal = EndingModalState::Closed;
+        self.modal_cache = None;
         self.state.reset_run();
         self.timer.cancel_instant();
         tension::apply_visual_tension(app, &self.timer);
@@ -318,6 +392,8 @@ impl Runtime {
         self.last_timer_visible = false;
         self.run_started = true;
         self.has_save = true;
+        self.ending_modal = EndingModalState::Closed;
+        self.modal_cache = None;
         self.journal_fresh_count = 0;
         self.dossier_fresh_mask = 0;
         self.clear_notify(app);
@@ -350,6 +426,9 @@ impl Runtime {
 
     fn show_title(&mut self, app: &mut GameApp) {
         self.screen = Screen::Title;
+        self.ending_modal = EndingModalState::Closed;
+        self.modal_cache = None;
+        self.modal_drag_active = false;
         self.timer.cancel_instant();
         tension::apply_visual_tension(app, &self.timer);
         self.last_timer_sec = 255;
@@ -384,6 +463,44 @@ impl Runtime {
         self.ui_dirty = true;
     }
 
+    fn commit_ending_to_meta(&mut self, number: u8) {
+        let def = story_engine::ending_def(number);
+        let scene_idx = (self.state.scene as usize).min(story::TOTAL_SCENES - 1);
+        let scene_def = &story::SCENES[scene_idx];
+        let reached_day = u32::from(scene_def.day.max(self.state.day)).max(1);
+        let reached_chapter = u32::from(scene_def.act).clamp(1, 4);
+
+        if let Some(existing) = self.reached_endings.get_mut(def.id) {
+            existing.reach_count = existing.reach_count.saturating_add(1);
+        } else {
+            let clock = (self.clock_fn)();
+            let (reached_at_unix, reached_tz_offset_min) = match clock {
+                Some((unix, tz)) => (Some(unix), tz),
+                None => (None, None),
+            };
+            self.reached_endings.insert(
+                def.id.to_owned(),
+                EndingReachRecord {
+                    reached_at_unix,
+                    reached_tz_offset_min,
+                    reached_day,
+                    reached_chapter,
+                    key_choices: state::extract_key_choices(&self.state),
+                    final_axes: state::build_final_axes_map(&self.state.meters),
+                    reach_count: 1,
+                },
+            );
+        }
+        self.intro_seen = true;
+        self.sync_unlocked_bitmask();
+    }
+
+    #[cfg(test)]
+    pub fn test_commit_ending(&mut self, app: &mut GameApp, number: u8) {
+        self.commit_ending_to_meta(number);
+        storage::persist_meta(app, &self.meta());
+    }
+
     fn finish_epilogue(&mut self, app: &mut GameApp) {
         let number = self.state.epilogue_ending.max(self.ending).clamp(1, 6);
         self.ending = number;
@@ -391,7 +508,7 @@ impl Runtime {
         tension::apply_visual_tension(app, &self.timer);
         self.ending_page = 0;
         self.state.epilogue_ending = 0;
-        self.state.unlocked_endings |= 1 << (number - 1);
+        self.commit_ending_to_meta(number);
         self.screen = Screen::Ending;
         self.journal_fresh_count = 0;
         self.dossier_fresh_mask = 0;
@@ -504,11 +621,315 @@ impl Runtime {
         }
     }
 
+    fn open_about(&mut self, app: &mut GameApp) {
+        self.foreground = Screen::Title;
+        self.screen = Screen::About;
+        world::set_title_visible(app, false);
+        world::set_journal_visible(app, true);
+        self.audio.cue(app, Cue::Page, self.state.muted);
+        self.ui_dirty = true;
+    }
+
+    fn close_about(&mut self, app: &mut GameApp) {
+        if self.screen != Screen::About {
+            return;
+        }
+        match self.about_return_target {
+            AboutReturnTarget::StartNewGame => {
+                self.intro_seen = true;
+                storage::persist_meta(app, &self.meta());
+                self.about_return_target = AboutReturnTarget::MainMenu;
+                self.start_new_game(app);
+            }
+            AboutReturnTarget::MainMenu => {
+                self.screen = Screen::Title;
+                world::set_journal_visible(app, false);
+                self.audio.cue(app, Cue::Advance, self.state.muted);
+                self.ui_dirty = true;
+            }
+        }
+    }
+
+    fn open_endings_gallery(&mut self, app: &mut GameApp) {
+        if self.screen != Screen::Title {
+            return;
+        }
+        self.foreground = Screen::Title;
+        self.screen = Screen::Endings;
+        self.ending_modal = EndingModalState::Closed;
+        self.modal_cache = None;
+        self.modal_drag_active = false;
+        world::set_title_visible(app, false);
+        world::set_journal_visible(app, true);
+        self.audio.cue(app, Cue::Page, self.state.muted);
+        self.ui_dirty = true;
+    }
+
+    fn close_endings_gallery(&mut self, app: &mut GameApp) {
+        if self.screen != Screen::Endings {
+            return;
+        }
+        self.ending_modal = EndingModalState::Closed;
+        self.modal_cache = None;
+        self.modal_drag_active = false;
+        self.screen = Screen::Title;
+        world::set_journal_visible(app, false);
+        self.audio.cue(app, Cue::Advance, self.state.muted);
+        self.ui_dirty = true;
+    }
+
+    fn open_ending_modal(&mut self, app: &mut GameApp, slot_idx: usize) {
+        if self.screen != Screen::Endings || slot_idx >= story::ENDINGS.len() {
+            return;
+        }
+        let cache = self.build_modal_cache(slot_idx);
+        self.ending_modal = if cache.is_locked {
+            EndingModalState::Locked(slot_idx)
+        } else {
+            EndingModalState::Unlocked(slot_idx)
+        };
+        self.modal_cache = Some(cache);
+        self.modal_drag_active = false;
+        self.modal_drag_accum = 0.0;
+        self.audio.cue(app, Cue::Page, self.state.muted);
+        self.ui_dirty = true;
+    }
+
+    fn close_ending_modal(&mut self, app: &mut GameApp) {
+        if self.screen != Screen::Endings || self.ending_modal == EndingModalState::Closed {
+            return;
+        }
+        self.ending_modal = EndingModalState::Closed;
+        self.modal_cache = None;
+        self.modal_drag_active = false;
+        self.modal_drag_accum = 0.0;
+        world::hide_ending_modal_portrait(app);
+        self.audio.cue(app, Cue::Advance, self.state.muted);
+        self.ui_dirty = true;
+    }
+
+    fn scroll_ending_modal(&mut self, delta_lines: isize) {
+        let Some(cache) = self.modal_cache.as_mut() else {
+            return;
+        };
+        let max_scroll = cache.body_lines.len().saturating_sub(cache.visible_rows);
+        let next = if delta_lines < 0 {
+            cache.scroll_line.saturating_sub(delta_lines.unsigned_abs())
+        } else {
+            cache
+                .scroll_line
+                .saturating_add(delta_lines as usize)
+                .min(max_scroll)
+        };
+        if next != cache.scroll_line {
+            cache.scroll_line = next;
+            self.ui_dirty = true;
+        }
+    }
+
+    fn build_modal_cache(&self, slot_idx: usize) -> ModalCache {
+        let def = &story::ENDINGS[slot_idx];
+        let s = (self.font_scale_pct.clamp(85, 130) as f32) / 100.0;
+        let title_size = world::MODAL_TITLE_BASE_SIZE * s;
+        let ts_size = world::MODAL_TS_BASE_SIZE * s;
+        let body_size = world::MODAL_BODY_BASE_SIZE * s;
+        let visible_rows = world::modal_visible_rows(self.font_scale_pct);
+
+        if let Some(record) = self.reached_endings.get(def.id) {
+            let has_portrait = !def.portrait.is_empty();
+            let portrait = has_portrait.then_some((def.portrait, def.portrait_expr));
+            let header_max_w = if has_portrait {
+                world::MODAL_PORTRAIT_INNER_W
+            } else {
+                world::NOTEBOOK_MAX_WIDTH
+            };
+            let title_lines = rtl::wrap_rtl_for_width(def.title_logical, header_max_w, title_size);
+
+            let ts_logical = if let Some(unix_secs) = record.reached_at_unix {
+                let (year, month, day, hour, minute) = state::format_unix_timestamp_utc_or_offset(
+                    unix_secs,
+                    record.reached_tz_offset_min,
+                );
+                format!(
+                    "{} {year:04}.{month:02}.{day:02}، {hour:02}:{minute:02}",
+                    story::UI_MODAL_REACHED_AT_LOGICAL
+                )
+            } else if record.reached_day > 0 || record.reached_chapter > 0 {
+                format!(
+                    "{} {} ، {} {}",
+                    story::UI_MODAL_DAY_PREFIX_LOGICAL,
+                    record.reached_day,
+                    story::UI_MODAL_CHAPTER_PREFIX_LOGICAL,
+                    record.reached_chapter
+                )
+            } else {
+                story::UI_MODAL_REACHED_GENERIC_LOGICAL.to_owned()
+            };
+            let timestamp_lines = rtl::wrap_rtl_for_width(&ts_logical, header_max_w, ts_size);
+
+            let mut body_lines = Vec::new();
+            if record.reached_day > 0 || record.reached_chapter > 0 {
+                let journey_line = format!(
+                    "{} {} ، {} {}",
+                    story::UI_MODAL_DAY_PREFIX_LOGICAL,
+                    record.reached_day,
+                    story::UI_MODAL_CHAPTER_PREFIX_LOGICAL,
+                    record.reached_chapter
+                );
+                body_lines.extend(rtl::wrap_rtl_for_width(
+                    &journey_line,
+                    world::NOTEBOOK_MAX_WIDTH,
+                    body_size,
+                ));
+            }
+            if record.reach_count > 1 {
+                let count_line = format!(
+                    "{} {}",
+                    story::UI_MODAL_REACH_COUNT_PREFIX_LOGICAL,
+                    record.reach_count
+                );
+                body_lines.extend(rtl::wrap_rtl_for_width(
+                    &count_line,
+                    world::NOTEBOOK_MAX_WIDTH,
+                    body_size,
+                ));
+            }
+            for para in def.body_logical {
+                body_lines.extend(rtl::wrap_rtl_for_width(
+                    para,
+                    world::NOTEBOOK_MAX_WIDTH,
+                    body_size,
+                ));
+            }
+
+            body_lines.push(String::new());
+            body_lines.extend(rtl::wrap_rtl_for_width(
+                story::UI_MODAL_CHOICES_HDR_LOGICAL,
+                world::NOTEBOOK_MAX_WIDTH,
+                body_size,
+            ));
+            let mut rendered_choice = false;
+            for cid in &record.key_choices {
+                if let Some(lbl) = story::choice_label_logical(cid) {
+                    let bullet = format!("«{lbl}»");
+                    body_lines.extend(rtl::wrap_rtl_for_width(
+                        &bullet,
+                        world::NOTEBOOK_MAX_WIDTH,
+                        body_size,
+                    ));
+                    rendered_choice = true;
+                }
+            }
+            if !rendered_choice {
+                body_lines.extend(rtl::wrap_rtl_for_width(
+                    story::UI_MODAL_NO_CHOICES_LOGICAL,
+                    world::NOTEBOOK_MAX_WIDTH,
+                    body_size,
+                ));
+            }
+
+            if !record.final_axes.is_empty() {
+                body_lines.push(String::new());
+                body_lines.extend(rtl::wrap_rtl_for_width(
+                    story::UI_MODAL_AXES_HDR_LOGICAL,
+                    world::NOTEBOOK_MAX_WIDTH,
+                    body_size,
+                ));
+                for axis in 0..4u8 {
+                    let key = state::canonical_axis_key(axis);
+                    if let Some(&raw_val) = record.final_axes.get(key) {
+                        let clamped = raw_val.clamp(-10, 10) as i8;
+                        let state_lbl = match story_engine::axis_outcome_kind(clamped) {
+                            2 => story::AXIS_STATE_POS_LOGICAL[axis as usize],
+                            0 => story::AXIS_STATE_NEG_LOGICAL[axis as usize],
+                            _ => story::AXIS_STATE_MID_LOGICAL[axis as usize],
+                        };
+                        let axis_line = format!(
+                            "{}: {} «{}»",
+                            story::AXIS_LABELS_LOGICAL[axis as usize],
+                            state_lbl,
+                            clamped.unsigned_abs()
+                        );
+                        body_lines.extend(rtl::wrap_rtl_for_width(
+                            &axis_line,
+                            world::NOTEBOOK_MAX_WIDTH,
+                            body_size,
+                        ));
+                    }
+                }
+            }
+
+            ModalCache {
+                slot_idx,
+                is_locked: false,
+                show_portrait_box: has_portrait,
+                portrait,
+                title_lines,
+                timestamp_lines,
+                body_lines,
+                scroll_line: 0,
+                visible_rows,
+            }
+        } else {
+            let title_q = masked_qmark_count(def.id, "title", def.title.chars().count());
+            let title_lines =
+                rtl::wrap_qmarks_for_width(title_q, world::MODAL_PORTRAIT_INNER_W, title_size);
+            let ts_q = masked_qmark_count(def.id, "timestamp", 31);
+            let timestamp_lines =
+                rtl::wrap_qmarks_for_width(ts_q, world::MODAL_PORTRAIT_INNER_W, ts_size);
+            let body_q = masked_qmark_count(def.id, "body", def.reference_recap_chars);
+            let body_lines =
+                rtl::wrap_qmarks_for_width(body_q, world::NOTEBOOK_MAX_WIDTH, body_size);
+            ModalCache {
+                slot_idx,
+                is_locked: true,
+                show_portrait_box: true,
+                portrait: None,
+                title_lines,
+                timestamp_lines,
+                body_lines,
+                scroll_line: 0,
+                visible_rows,
+            }
+        }
+    }
+
+    pub fn handle_back_press(&mut self, app: &mut GameApp) -> bool {
+        if self.screen == Screen::Endings && self.ending_modal != EndingModalState::Closed {
+            self.close_ending_modal(app);
+            return true;
+        }
+        match self.screen {
+            Screen::Endings => {
+                self.close_endings_gallery(app);
+                true
+            }
+            Screen::About => {
+                self.close_about(app);
+                true
+            }
+            Screen::Journal => {
+                self.perform(Action::JournalClose, app);
+                true
+            }
+            Screen::Dossier => {
+                self.close_dossier(app);
+                true
+            }
+            _ => false,
+        }
+    }
+
     fn perform(&mut self, action: Action, app: &mut GameApp) {
         match action {
             Action::Start => {
                 if self.screen == Screen::Title {
-                    self.start_new_game(app);
+                    if !self.intro_seen {
+                        self.about_return_target = AboutReturnTarget::StartNewGame;
+                        self.open_about(app);
+                    } else {
+                        self.start_new_game(app);
+                    }
                 }
             }
             Action::Continue => {
@@ -516,24 +937,39 @@ impl Runtime {
                     self.continue_game(app);
                 }
             }
-            Action::AboutOpen => {
+            Action::FooterAboutOpen => {
                 if self.screen == Screen::Title {
-                    self.foreground = Screen::Title;
-                    self.screen = Screen::About;
-                    world::set_title_visible(app, false);
-                    world::set_journal_visible(app, true);
+                    self.about_return_target = AboutReturnTarget::MainMenu;
+                    self.open_about(app);
+                }
+            }
+            Action::AboutClose => self.close_about(app),
+            Action::EndingsOpen => self.open_endings_gallery(app),
+            Action::EndingsClose => self.close_endings_gallery(app),
+            Action::EndingSlot(idx) => self.open_ending_modal(app, idx),
+            Action::EndingModalScrollUp => {
+                if self.screen == Screen::Endings && self.ending_modal != EndingModalState::Closed {
+                    let step = self
+                        .modal_cache
+                        .as_ref()
+                        .map(|c| (c.visible_rows / 2).max(1) as isize)
+                        .unwrap_or(6);
+                    self.scroll_ending_modal(-step);
                     self.audio.cue(app, Cue::Page, self.state.muted);
-                    self.ui_dirty = true;
                 }
             }
-            Action::AboutClose => {
-                if self.screen == Screen::About {
-                    self.screen = self.foreground;
-                    world::set_journal_visible(app, false);
-                    self.audio.cue(app, Cue::Advance, self.state.muted);
-                    self.ui_dirty = true;
+            Action::EndingModalScrollDown => {
+                if self.screen == Screen::Endings && self.ending_modal != EndingModalState::Closed {
+                    let step = self
+                        .modal_cache
+                        .as_ref()
+                        .map(|c| (c.visible_rows / 2).max(1) as isize)
+                        .unwrap_or(6);
+                    self.scroll_ending_modal(step);
+                    self.audio.cue(app, Cue::Page, self.state.muted);
                 }
             }
+            Action::EndingModalClose => self.close_ending_modal(app),
             Action::JournalOpen => {
                 if self.screen == Screen::Game {
                     self.foreground = Screen::Game;
@@ -632,6 +1068,15 @@ impl Runtime {
                     self.dossier_page = 0;
                     self.dialogue_dirty = true;
                     world::apply_font_scale(app, self.font_scale_pct);
+                    if let Some(prev) = self.modal_cache.take() {
+                        let mut rebuilt = self.build_modal_cache(prev.slot_idx);
+                        let max_scroll = rebuilt
+                            .body_lines
+                            .len()
+                            .saturating_sub(rebuilt.visible_rows);
+                        rebuilt.scroll_line = prev.scroll_line.min(max_scroll);
+                        self.modal_cache = Some(rebuilt);
+                    }
                     storage::persist_meta(app, &self.meta());
                     self.audio.cue(app, Cue::Tap, self.state.muted);
                     self.ui_dirty = true;
@@ -698,8 +1143,19 @@ impl Runtime {
         match name {
             "start_btn" => Some(Action::Start),
             "continue_btn" => Some(Action::Continue),
-            "about_btn" => Some(Action::AboutOpen),
+            "footer_btn" => Some(Action::FooterAboutOpen),
             "about_close_btn" => Some(Action::AboutClose),
+            "endings_btn" => Some(Action::EndingsOpen),
+            "endings_close_btn" => Some(Action::EndingsClose),
+            "ending_slot_1" => Some(Action::EndingSlot(0)),
+            "ending_slot_2" => Some(Action::EndingSlot(1)),
+            "ending_slot_3" => Some(Action::EndingSlot(2)),
+            "ending_slot_4" => Some(Action::EndingSlot(3)),
+            "ending_slot_5" => Some(Action::EndingSlot(4)),
+            "ending_slot_6" => Some(Action::EndingSlot(5)),
+            "ending_modal_up_btn" => Some(Action::EndingModalScrollUp),
+            "ending_modal_down_btn" => Some(Action::EndingModalScrollDown),
+            "ending_modal_close_btn" => Some(Action::EndingModalClose),
             "characters_btn" => Some(Action::DossierOpen),
             "exit_btn" => Some(Action::ExitToTitle),
             "dossier_close_btn" => Some(Action::DossierClose),
@@ -748,8 +1204,13 @@ impl Runtime {
             if let Some(name) = name
                 && let Some(action) = self.action_for(name)
             {
+                let screen_before = self.screen;
+                let modal_before = self.ending_modal;
                 self.perform(action, app);
                 clicked = true;
+                if self.screen != screen_before || self.ending_modal != modal_before {
+                    break;
+                }
             }
         }
         clicked
@@ -760,29 +1221,77 @@ impl Runtime {
         while app.take_storage_reply().is_some() {
             drained += 1;
         }
-        if drained > 0 {
+        let has_prepopulated_meta =
+            !self.meta_loaded && !self.run_started && app.storage().read(storage::KEY_META).is_ok();
+        let has_prepopulated_save =
+            !self.save_loaded && !self.run_started && app.storage().read(storage::KEY_SAVE).is_ok();
+
+        if drained > 0 || has_prepopulated_meta || has_prepopulated_save {
             let meta = storage::load_meta(app);
+            let mut reconciled_meta_dirty = false;
+            for (id, rec) in &meta.reached_endings {
+                self.reached_endings
+                    .entry(id.clone())
+                    .or_insert_with(|| rec.clone());
+            }
+            self.sync_unlocked_bitmask();
             self.state.unlocked_endings |= meta.unlocked_endings;
             if !self.run_started && !self.meta_loaded {
                 self.state.muted = meta.muted;
                 self.state.crisis_timer_enabled = meta.crisis_timer_enabled;
                 self.font_scale_pct = storage::normalize_font_scale(meta.font_scale_pct);
+                self.intro_seen |= meta.intro_seen;
                 world::apply_font_scale(app, self.font_scale_pct);
                 self.meta_loaded = true;
             }
-            if !self.run_started && !self.save_loaded {
-                let present = storage::load_save(app).is_some();
-                if present {
-                    self.has_save = true;
-                    self.save_loaded = true;
+            if !self.run_started
+                && !self.save_loaded
+                && let Some(saved) = storage::load_save(app)
+            {
+                self.has_save = true;
+                self.save_loaded = true;
+                if !self.intro_seen {
+                    self.intro_seen = true;
+                    reconciled_meta_dirty = true;
                 }
+                if saved.epilogue_ending != 0
+                    && (saved.beat as usize) + 1 >= story_engine::EPILOGUE_BEATS
+                {
+                    let def = story_engine::ending_def(saved.epilogue_ending);
+                    if !self.reached_endings.contains_key(def.id) {
+                        let scene_idx = (saved.scene as usize).min(story::TOTAL_SCENES - 1);
+                        let scene_def = &story::SCENES[scene_idx];
+                        let reached_day = u32::from(scene_def.day.max(saved.day)).max(1);
+                        let reached_chapter = u32::from(scene_def.act).clamp(1, 4);
+                        self.reached_endings.insert(
+                            def.id.to_owned(),
+                            EndingReachRecord {
+                                reached_at_unix: None,
+                                reached_tz_offset_min: None,
+                                reached_day,
+                                reached_chapter,
+                                key_choices: state::extract_key_choices(&saved),
+                                final_axes: state::build_final_axes_map(&saved.meters),
+                                reach_count: 1,
+                            },
+                        );
+                        reconciled_meta_dirty = true;
+                    }
+                }
+                for (i, def) in story::ENDINGS.iter().enumerate() {
+                    if (saved.unlocked_endings & (1 << i)) != 0
+                        && !self.reached_endings.contains_key(def.id)
+                    {
+                        self.reached_endings
+                            .insert(def.id.to_owned(), EndingReachRecord::default());
+                        reconciled_meta_dirty = true;
+                    }
+                }
+                self.sync_unlocked_bitmask();
             }
-            self.ui_dirty = true;
-        }
-        // Fallback if host pre-populated storage directly before any reply arrives.
-        if !self.save_loaded && !self.run_started && storage::load_save(app).is_some() {
-            self.has_save = true;
-            self.save_loaded = true;
+            if reconciled_meta_dirty {
+                storage::persist_meta(app, &self.meta());
+            }
             self.ui_dirty = true;
         }
     }
@@ -906,13 +1415,65 @@ impl Runtime {
 
     pub fn tick(&mut self, app: &mut GameApp) {
         self.absorb_storage(app);
-        let clicked = self.handle_clicks(app);
+        let back = app.consume_back_press() || app.is_key_just_pressed("Escape");
+        let mut back_consumed = false;
+        if back {
+            back_consumed = self.handle_back_press(app);
+        }
+        let clicked = if !back_consumed {
+            self.handle_clicks(app)
+        } else {
+            false
+        };
         let mut tapped = false;
-        if !clicked && self.screen == Screen::Game {
-            for touch in app.touch_events() {
-                let in_chrome = touch.y <= 164.0 || (1476.0..=1560.0).contains(&touch.y);
-                if matches!(touch.phase, TouchPhase::Up) && !in_chrome {
-                    tapped = true;
+        if !back_consumed && !clicked {
+            if self.screen == Screen::Title {
+                for touch in app.touch_events() {
+                    if matches!(touch.phase, TouchPhase::Up) && touch.y >= 1970.0 {
+                        self.perform(Action::FooterAboutOpen, app);
+                        break;
+                    }
+                }
+            } else if self.screen == Screen::Endings
+                && self.ending_modal != EndingModalState::Closed
+            {
+                for touch in app.touch_events() {
+                    match touch.phase {
+                        TouchPhase::Down => {
+                            if touch.y <= 1980.0 {
+                                self.modal_drag_active = true;
+                                self.modal_drag_last_y = touch.y;
+                                self.modal_drag_accum = 0.0;
+                            }
+                        }
+                        TouchPhase::Move => {
+                            if self.modal_drag_active {
+                                let dy = touch.y - self.modal_drag_last_y;
+                                self.modal_drag_last_y = touch.y;
+                                self.modal_drag_accum += dy;
+                                let step_px = 68.0;
+                                while self.modal_drag_accum <= -step_px {
+                                    self.modal_drag_accum += step_px;
+                                    self.scroll_ending_modal(1);
+                                }
+                                while self.modal_drag_accum >= step_px {
+                                    self.modal_drag_accum -= step_px;
+                                    self.scroll_ending_modal(-1);
+                                }
+                            }
+                        }
+                        TouchPhase::Up | TouchPhase::Cancel => {
+                            self.modal_drag_active = false;
+                            self.modal_drag_accum = 0.0;
+                        }
+                    }
+                }
+            } else if self.screen == Screen::Game {
+                for touch in app.touch_events() {
+                    let in_chrome = touch.y <= 164.0 || (1476.0..=1560.0).contains(&touch.y);
+                    if matches!(touch.phase, TouchPhase::Up) && !in_chrome {
+                        tapped = true;
+                    }
                 }
             }
         }
@@ -923,6 +1484,10 @@ impl Runtime {
         tension::apply_visual_tension(app, &self.timer);
         self.update_fade(app);
         self.update_notify(app);
+        app.set_capture_escape(matches!(
+            self.screen,
+            Screen::About | Screen::Endings | Screen::Journal | Screen::Dossier
+        ));
         if self.applied_mute != Some(self.state.muted) {
             crate::audio::set_muted(app, self.state.muted);
             self.applied_mute = Some(self.state.muted);

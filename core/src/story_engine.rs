@@ -421,7 +421,7 @@ pub fn axis_state_label(axis: u8, val: i8) -> &'static str {
     }
 }
 
-fn scene_was_alt(state: &GameState, scene: u8) -> bool {
+pub(crate) fn scene_was_alt(state: &GameState, scene: u8) -> bool {
     match scene {
         7 => state.flag(story::FLAG_S07_WORKSHOP),
         13 => state.flag(story::FLAG_S13_CLINIC),

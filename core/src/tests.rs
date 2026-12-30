@@ -510,6 +510,7 @@ fn thresholds_record_reflections_once_and_cap_journal() {
     };
     let choice = story::ChoiceDef {
         label: "test",
+        label_logical: "test",
         requires_took_deal: false,
         requires_motive: 0,
         effects: fx,
@@ -603,12 +604,14 @@ fn save_roundtrip_and_storage_meta_persist() {
         storage::decode_save(&storage::encode_save(&loaded).unwrap()).unwrap()
     );
 
-    let meta = MetaState {
+    let mut meta = MetaState {
         unlocked_endings: 0b0010_0100,
         muted: true,
         font_scale_pct: 115,
         crisis_timer_enabled: true,
+        ..MetaState::default()
     };
+    meta.sanitize();
     storage::persist_meta(&mut app, &meta);
     assert_eq!(storage::load_meta(&app), meta);
 
@@ -1760,10 +1763,10 @@ fn axis_terminology_glossary_and_unified_parchment_pages_at_130() {
     rt.screen = crate::state::Screen::Title;
     rt.ui_dirty = true;
     rt.tick(&mut app);
-    let about_id = find_id(&app, "about_btn");
+    let footer_id = find_id(&app, "footer_btn");
     let about_close_id = find_id(&app, "about_close_btn");
     app.ui_events_mut()
-        .push(WidgetEvent::Click { widget: about_id });
+        .push(WidgetEvent::Click { widget: footer_id });
     rt.tick(&mut app);
     assert_eq!(rt.screen, crate::state::Screen::About);
     assert!(
@@ -2580,4 +2583,542 @@ fn motive_selection_journal_fallback_save_and_backtracking() {
     assert_eq!(rt.state.beat, 0);
     assert_eq!(rt.state.scene, 0);
     assert_eq!(rt.state.motive, 0);
+}
+
+fn click_widget(rt: &mut crate::runtime::Runtime, app: &mut GameApp, name: &str) {
+    let mut tree = None;
+    app.present_headless_ui(&mut tree);
+    let tree = tree.as_ref().expect("headless ui tree");
+    let id = tree
+        .widget_by_name(name)
+        .unwrap_or_else(|| panic!("missing widget `{name}`"));
+    let _ = app
+        .ui_events_mut()
+        .push(mp_runtime::ui::WidgetEvent::Click { widget: id });
+    rt.tick(app);
+    app.ui_events_mut().clear();
+    rt.tick(app);
+}
+
+fn fixed_test_clock() -> Option<(i64, Option<i32>)> {
+    Some((1_798_714_800, Some(120)))
+}
+
+fn second_test_clock() -> Option<(i64, Option<i32>)> {
+    Some((1_800_000_000, Some(0)))
+}
+
+fn none_test_clock() -> Option<(i64, Option<i32>)> {
+    None
+}
+
+#[test]
+fn footer_copy_and_click_opens_about_and_returns_to_title_without_starting_game() {
+    let raw = include_str!("../../data/story_source.json");
+    let src: serde_json::Value = serde_json::from_str(raw).expect("story source JSON");
+    assert_eq!(
+        src["meta"]["footer"].as_str(),
+        Some("واحد وعشرون يوماً... وست نهايات")
+    );
+    assert_eq!(
+        src["meta"]["title_hint"].as_str(),
+        Some("اضغط هنا لرؤية القصة")
+    );
+    assert_eq!(src["meta"]["endings_btn"].as_str(), Some("النهايات"));
+    assert!(!story::UI_FOOTER.is_empty());
+    assert!(!story::UI_TITLE_HINT.is_empty());
+    assert!(!story::UI_ENDINGS_BTN.is_empty());
+
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.tick(&mut app);
+
+    assert!(!rt.intro_seen);
+    assert_eq!(rt.screen, crate::state::Screen::Title);
+    assert!(storage::load_save(&app).is_none());
+
+    let mut tree = None;
+    app.present_headless_ui(&mut tree);
+    let tree = tree.as_ref().expect("ui tree");
+    let footer_id = tree.widget_by_name("footer_btn").expect("footer_btn");
+    let footer_slot = tree.widgets().slot(footer_id).unwrap();
+    assert!(!footer_slot.disabled && !footer_slot.button.disabled);
+    assert_eq!(footer_slot.label.as_str(), story::UI_TITLE_HINT);
+    assert!(
+        tree.widgets()
+            .texts()
+            .iter()
+            .any(|t| t.text.as_str() == story::UI_FOOTER)
+    );
+
+    let cont_id = tree.widget_by_name("continue_btn").expect("continue_btn");
+    let cont_slot = tree.widgets().slot(cont_id).unwrap();
+    assert!(cont_slot.disabled || cont_slot.button.disabled);
+
+    click_widget(&mut rt, &mut app, "footer_btn");
+    assert_eq!(rt.screen, crate::state::Screen::About);
+    assert_eq!(
+        rt.about_return_target,
+        crate::state::AboutReturnTarget::MainMenu
+    );
+
+    click_widget(&mut rt, &mut app, "about_close_btn");
+    assert_eq!(rt.screen, crate::state::Screen::Title);
+    assert!(!rt.intro_seen);
+    assert!(!storage::load_meta(&app).intro_seen);
+    assert!(storage::load_save(&app).is_none());
+
+    // Order A (Footer first, then Start): footer did not consume intro_seen, so first
+    // press of بدء الرحلة still shows the About/intro screen and closing starts the run.
+    click_widget(&mut rt, &mut app, "start_btn");
+    assert_eq!(rt.screen, crate::state::Screen::About);
+    assert_eq!(
+        rt.about_return_target,
+        crate::state::AboutReturnTarget::StartNewGame
+    );
+
+    click_widget(&mut rt, &mut app, "about_close_btn");
+    assert_eq!(rt.screen, crate::state::Screen::Game);
+    assert!(rt.intro_seen);
+    assert!(storage::load_meta(&app).intro_seen);
+
+    storage::clear_save(&mut app);
+    rt.screen = crate::state::Screen::Title;
+    rt.has_save = false;
+    rt.ui_dirty = true;
+    rt.tick(&mut app);
+
+    click_widget(&mut rt, &mut app, "start_btn");
+    assert_eq!(rt.screen, crate::state::Screen::Game);
+}
+
+#[test]
+fn first_time_start_gate_intro_seen_false_and_true_without_save() {
+    // Order B (Start first, then Footer): first start consumes intro_seen; footer still returns to Title.
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.tick(&mut app);
+
+    assert!(!rt.intro_seen);
+    click_widget(&mut rt, &mut app, "start_btn");
+    assert_eq!(rt.screen, crate::state::Screen::About);
+    assert_eq!(
+        rt.about_return_target,
+        crate::state::AboutReturnTarget::StartNewGame
+    );
+
+    // Dismissing via back press flips intro_seen, flushes meta, and starts new game.
+    rt.handle_back_press(&mut app);
+    rt.tick(&mut app);
+    assert!(rt.intro_seen);
+    assert_eq!(rt.screen, crate::state::Screen::Game);
+    assert!(storage::load_meta(&app).intro_seen);
+
+    // Return to Title, open About via footer_btn, close -> Title without starting run; intro_seen stays true.
+    storage::clear_save(&mut app);
+    rt.screen = crate::state::Screen::Title;
+    rt.has_save = false;
+    rt.ui_dirty = true;
+    rt.tick(&mut app);
+
+    click_widget(&mut rt, &mut app, "footer_btn");
+    assert_eq!(rt.screen, crate::state::Screen::About);
+    assert_eq!(
+        rt.about_return_target,
+        crate::state::AboutReturnTarget::MainMenu
+    );
+    rt.handle_back_press(&mut app);
+    rt.tick(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::Title);
+    assert!(rt.intro_seen);
+    assert!(storage::load_meta(&app).intro_seen);
+    assert!(storage::load_save(&app).is_none());
+
+    // Pressing بدء الرحلة again without save skips About and enters the game immediately.
+    click_widget(&mut rt, &mut app, "start_btn");
+    assert_eq!(rt.screen, crate::state::Screen::Game);
+}
+
+#[test]
+fn row3_endings_gallery_and_back_navigation_preserve_existing_controls() {
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.tick(&mut app);
+
+    let mut tree = None;
+    app.present_headless_ui(&mut tree);
+    let tree = tree.as_ref().expect("ui tree");
+    for name in [
+        "start_btn",
+        "continue_btn",
+        "endings_btn",
+        "timer_toggle_btn",
+        "font_dec_btn",
+        "font_inc_btn",
+        "footer_btn",
+    ] {
+        assert!(tree.widget_by_name(name).is_some(), "missing {name}");
+    }
+    let endings_id = tree.widget_by_name("endings_btn").unwrap();
+    let endings_slot = tree.widgets().slot(endings_id).unwrap();
+    assert!(!endings_slot.disabled && !endings_slot.button.disabled);
+    assert_eq!(endings_slot.label.as_str(), story::UI_ENDINGS_BTN);
+
+    click_widget(&mut rt, &mut app, "endings_btn");
+    assert_eq!(rt.screen, crate::state::Screen::Endings);
+
+    rt.handle_back_press(&mut app);
+    rt.tick(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::Title);
+}
+
+#[test]
+fn outer_endings_grid_exact_three_qmarks_and_no_midgame_unlocks() {
+    assert_eq!(story::ENDINGS.len(), 6);
+    assert_eq!(story::UI_LOCKED_ENDING_MASK, "؟؟؟");
+    assert_eq!(story::UI_LOCKED_ENDING_MASK.chars().count(), 3);
+
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.intro_seen = true;
+    rt.start_new_game(&mut app);
+
+    // Advance partway through scene 0 without completing any ending.
+    rt.beat_next(&mut app);
+    rt.tick(&mut app);
+    assert!(rt.reached_endings.is_empty());
+
+    rt.screen = crate::state::Screen::Endings;
+    rt.ui_dirty = true;
+    rt.tick(&mut app);
+
+    let mut tree = None;
+    app.present_headless_ui(&mut tree);
+    let tree = tree.as_ref().expect("ui tree");
+    for idx in 1..=6 {
+        let name = format!("ending_slot_{idx}");
+        let id = tree.widget_by_name(&name).unwrap();
+        let slot = tree.widgets().slot(id).unwrap();
+        assert!(!slot.disabled && !slot.button.disabled);
+        assert_eq!(slot.label.as_str(), story::UI_LOCKED_ENDING_MASK);
+        assert_eq!(slot.label.as_str().chars().count(), 3);
+    }
+}
+
+#[test]
+fn unlocked_modal_timestamp_fallback_optional_portrait_and_reach_summary() {
+    let portrait_idx = story::ENDINGS
+        .iter()
+        .position(|e| !e.portrait.is_empty())
+        .expect("at least one character-linked ending");
+    let no_portrait_idx = story::ENDINGS
+        .iter()
+        .position(|e| e.portrait.is_empty())
+        .expect("at least one non-character-linked ending");
+
+    let portrait_id = story::ENDINGS[portrait_idx].id;
+    let no_portrait_id = story::ENDINGS[no_portrait_idx].id;
+    assert_eq!(
+        crate::state::ending_slot_by_id(portrait_id),
+        Some(portrait_idx)
+    );
+    assert_eq!(
+        crate::state::ending_slot_by_id(no_portrait_id),
+        Some(no_portrait_idx)
+    );
+    assert_eq!(crate::state::ending_slot_by_id("unknown_slot"), None);
+
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.intro_seen = true;
+    rt.set_clock_fn(fixed_test_clock);
+
+    rt.state.scene = (story::TOTAL_SCENES - 1) as u8;
+    rt.state.sync_scene_meta();
+    rt.state.motive = 3;
+    rt.state.meters.justice_vs_ego = 4;
+    rt.state.record_choice(0, 1);
+    rt.test_commit_ending(&mut app, (portrait_idx + 1) as u8);
+
+    let first_record = rt.reached_endings.get(portrait_id).cloned().unwrap();
+    assert_eq!(first_record.reach_count, 1);
+    assert_eq!(first_record.reached_at_unix, Some(1_798_714_800));
+    assert_eq!(first_record.reached_tz_offset_min, Some(120));
+    assert!(first_record.reached_day >= 1);
+    assert!((1..=4).contains(&first_record.reached_chapter));
+    assert!(!first_record.key_choices.is_empty());
+    assert_eq!(first_record.final_axes.len(), 4);
+
+    // Re-reaching preserves original first-reach timestamp/summary and increments reach_count.
+    rt.set_clock_fn(second_test_clock);
+    rt.state.day = 19;
+    rt.test_commit_ending(&mut app, (portrait_idx + 1) as u8);
+    let second_record = rt.reached_endings.get(portrait_id).unwrap();
+    assert_eq!(second_record.reach_count, 2);
+    assert_eq!(second_record.reached_at_unix, first_record.reached_at_unix);
+    assert_eq!(second_record.reached_day, first_record.reached_day);
+
+    // Commit a non-portrait ending with host clock returning None (graceful day fallback).
+    rt.set_clock_fn(none_test_clock);
+    rt.test_commit_ending(&mut app, (no_portrait_idx + 1) as u8);
+    assert_eq!(
+        rt.reached_endings
+            .get(no_portrait_id)
+            .unwrap()
+            .reached_at_unix,
+        None
+    );
+
+    // New game must preserve reached_endings and intro_seen.
+    rt.start_new_game(&mut app);
+    assert_eq!(rt.reached_endings.len(), 2);
+    assert!(rt.intro_seen);
+
+    // Verify optional portrait slot presence vs clean omission + Back closing.
+    rt.screen = crate::state::Screen::Title;
+    rt.ui_dirty = true;
+    rt.tick(&mut app);
+    click_widget(&mut rt, &mut app, "endings_btn");
+    assert_eq!(rt.screen, crate::state::Screen::Endings);
+
+    let mut tree = None;
+    app.present_headless_ui(&mut tree);
+    let tree = tree.as_ref().unwrap();
+    let unlocked_btn = tree
+        .widget_by_name(&format!("ending_slot_{}", portrait_idx + 1))
+        .unwrap();
+    assert_eq!(
+        tree.widgets().slot(unlocked_btn).unwrap().label.as_str(),
+        story::ENDINGS[portrait_idx].title
+    );
+
+    click_widget(
+        &mut rt,
+        &mut app,
+        &format!("ending_slot_{}", portrait_idx + 1),
+    );
+    assert_eq!(
+        rt.ending_modal,
+        crate::state::EndingModalState::Unlocked(portrait_idx)
+    );
+    let cache_p = rt.modal_cache.as_ref().unwrap();
+    assert!(cache_p.show_portrait_box);
+    assert!(cache_p.portrait.is_some());
+    let sprite_p_alpha = app
+        .world()
+        .get::<&mp_schema::SpriteRenderer>(StableId::new(crate::world::ENTITY_MODAL_PORTRAIT))
+        .unwrap()
+        .color[3];
+    assert!(sprite_p_alpha > 0.5);
+    // Zero other-ending titles leaked inside body lines.
+    for (other_i, other) in story::ENDINGS.iter().enumerate() {
+        if other_i != portrait_idx {
+            for line in &cache_p.body_lines {
+                assert!(!line.contains(other.title));
+            }
+        }
+    }
+
+    assert!(rt.handle_back_press(&mut app));
+    rt.tick(&mut app);
+    assert_eq!(rt.ending_modal, crate::state::EndingModalState::Closed);
+
+    click_widget(
+        &mut rt,
+        &mut app,
+        &format!("ending_slot_{}", no_portrait_idx + 1),
+    );
+    assert_eq!(
+        rt.ending_modal,
+        crate::state::EndingModalState::Unlocked(no_portrait_idx)
+    );
+    let cache_np = rt.modal_cache.as_ref().unwrap();
+    assert!(!cache_np.show_portrait_box);
+    assert!(cache_np.portrait.is_none());
+    let sprite_np = app
+        .world()
+        .get::<&mp_schema::SpriteRenderer>(StableId::new(crate::world::ENTITY_MODAL_PORTRAIT))
+        .unwrap();
+    assert_eq!(sprite_np.color[3], 0.0);
+    let box_np = app
+        .world()
+        .get::<&mp_schema::ShapeSdf>(StableId::new(crate::world::ENTITY_AXIS_TRACKS[0]))
+        .unwrap();
+    assert_eq!(box_np.fill[3], 0.0);
+}
+
+#[test]
+fn locked_modal_total_qmark_masking_fnv1a_and_anti_spoiler_gating() {
+    let c4000_a = crate::state::masked_qmark_count("slot_a", "body", 4000);
+    let c4000_a_repeat = crate::state::masked_qmark_count("slot_a", "body", 4000);
+    let c4000_b = crate::state::masked_qmark_count("slot_b", "body", 4000);
+    assert_eq!(c4000_a, c4000_a_repeat);
+    assert!((5600..=8800).contains(&c4000_a));
+    assert!((5600..=8800).contains(&c4000_b));
+    assert_ne!(c4000_a, c4000_b);
+    assert!(c4000_a > 4000);
+
+    let mut counts_vary = std::collections::BTreeSet::new();
+    for def in &story::ENDINGS {
+        let len = def.reference_recap_chars;
+        let masked_len = crate::state::masked_qmark_count(def.id, "body", len);
+        assert!(masked_len > len);
+        assert_ne!(masked_len, len);
+        counts_vary.insert(masked_len);
+    }
+    assert!(counts_vary.len() > 1);
+
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.intro_seen = true;
+    rt.tick(&mut app);
+    click_widget(&mut rt, &mut app, "endings_btn");
+    assert_eq!(rt.screen, crate::state::Screen::Endings);
+
+    for idx in 0..story::ENDINGS.len() {
+        let btn = format!("ending_slot_{}", idx + 1);
+        click_widget(&mut rt, &mut app, &btn);
+        assert_eq!(rt.ending_modal, crate::state::EndingModalState::Locked(idx));
+
+        let cache = rt.modal_cache.as_ref().expect("modal cache");
+        assert!(cache.is_locked);
+        assert!(cache.show_portrait_box);
+        assert!(cache.portrait.is_none());
+        assert!(!cache.title_lines.is_empty());
+        assert!(!cache.timestamp_lines.is_empty());
+        assert!(!cache.body_lines.is_empty());
+
+        for line in cache
+            .title_lines
+            .iter()
+            .chain(cache.timestamp_lines.iter())
+            .chain(cache.body_lines.iter())
+        {
+            assert!(!line.is_empty());
+            assert!(line.chars().all(|c| c == '؟'));
+        }
+
+        // Portrait placeholder box renders consistently on EVERY locked slot,
+        // while the sprite entity remains hidden and unpopulated.
+        let box_alpha = app
+            .world()
+            .get::<&mp_schema::ShapeSdf>(StableId::new(crate::world::ENTITY_AXIS_TRACKS[0]))
+            .unwrap()
+            .fill[3];
+        assert!(box_alpha > 0.9);
+        let sprite_alpha = app
+            .world()
+            .get::<&mp_schema::SpriteRenderer>(StableId::new(crate::world::ENTITY_MODAL_PORTRAIT))
+            .unwrap()
+            .color[3];
+        assert_eq!(sprite_alpha, 0.0);
+
+        let mut tree = None;
+        app.present_headless_ui(&mut tree);
+        let tree = tree.as_ref().unwrap();
+        let scroll_lbl = tree
+            .widgets()
+            .texts()
+            .iter()
+            .find(|t| tree.widgets().name_for_node(t.node) == Some("ending_modal_scroll_label"))
+            .expect("ending_modal_scroll_label text slot");
+        assert_eq!(scroll_lbl.text.as_str(), story::UI_LOCKED_ENDING_MASK);
+        for other in &story::ENDINGS {
+            for line in &cache.body_lines {
+                assert!(!line.contains(other.title));
+            }
+            for t in tree.widgets().texts() {
+                assert_ne!(t.text.as_str(), other.title);
+            }
+        }
+        // Verify scrollable locked body works cleanly and stays purely masked.
+        click_widget(&mut rt, &mut app, "ending_modal_down_btn");
+        assert!(rt.modal_cache.as_ref().unwrap().scroll_line > 0);
+
+        click_widget(&mut rt, &mut app, "ending_modal_close_btn");
+        assert_eq!(rt.ending_modal, crate::state::EndingModalState::Closed);
+    }
+}
+
+#[test]
+fn meta_v1_migration_unknown_ids_and_completed_save_reconciliation() {
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+
+    let v1_json = serde_json::json!({
+        "unlocked_endings": 1,
+        "font_scale_pct": 115,
+        "crisis_timer_enabled": false,
+        "discovered_endings": [story::ENDINGS[0].id]
+    });
+    let v1_bytes = VersionedSave::new(storage::LEGACY_META_VERSION, &v1_json)
+        .to_bytes()
+        .expect("encode v1 meta");
+    app.storage_mut()
+        .set(storage::KEY_META, &v1_bytes)
+        .expect("seed v1 meta");
+
+    let migrated = storage::load_meta(&app);
+    assert!(migrated.intro_seen);
+    assert_eq!(migrated.font_scale_pct, 115);
+    assert!(!migrated.crisis_timer_enabled);
+    assert!(migrated.reached_endings.contains_key(story::ENDINGS[0].id));
+
+    // Unknown ending ID must persist cleanly without crashing or adding extra UI slots.
+    let mut with_unknown = migrated;
+    with_unknown.reached_endings.insert(
+        "legacy_unknown_slot".to_string(),
+        storage::EndingReachRecord::default(),
+    );
+    storage::persist_meta(&mut app, &with_unknown);
+
+    // Park active save on a completed epilogue final beat and verify boot reconciliation.
+    let target_idx = 1usize;
+    let target_id = story::ENDINGS[target_idx].id;
+    let mut completed_state = GameState::new_run(0, false);
+    completed_state.epilogue_ending = (target_idx + 1) as u8;
+    completed_state.beat = (story_engine::EPILOGUE_BEATS - 1) as u8;
+    completed_state.scene = (story::TOTAL_SCENES - 1) as u8;
+    completed_state.sync_scene_meta();
+    storage::persist_save(&mut app, &completed_state);
+
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.tick(&mut app);
+    assert!(rt.reached_endings.contains_key(target_id));
+    assert!(rt.reached_endings.contains_key("legacy_unknown_slot"));
+    let persisted = storage::load_meta(&app);
+    assert!(persisted.reached_endings.contains_key(target_id));
+}
+
+#[test]
+fn rtl_reorder_preserves_dates_and_times() {
+    let (year, month, day, hour, minute) =
+        crate::state::format_unix_timestamp_utc_or_offset(1_798_714_800, Some(120));
+    let date_token = format!("{year:04}.{month:02}.{day:02}");
+    let time_token = format!("{hour:02}:{minute:02}");
+    let logical_ts = format!(
+        "{} {date_token}، {time_token}",
+        story::UI_MODAL_REACHED_AT_LOGICAL
+    );
+    let reordered_ts = crate::rtl::reorder_rtl_line(&logical_ts);
+    assert!(reordered_ts.contains(&date_token));
+    assert!(reordered_ts.contains(&time_token));
+
+    let font_label = crate::rtl::reorder_rtl_line("حجم الخط: 100");
+    assert!(font_label.contains("100"));
+
+    for pct in [85u8, 100, 115, 130] {
+        let size = crate::world::MODAL_BODY_BASE_SIZE * (f32::from(pct) / 100.0);
+        let wrapped =
+            crate::rtl::wrap_qmarks_for_width(240, crate::world::NOTEBOOK_MAX_WIDTH, size);
+        assert!(!wrapped.is_empty());
+        assert_eq!(
+            wrapped.iter().map(|l| l.chars().count()).sum::<usize>(),
+            240
+        );
+        assert!(
+            wrapped
+                .iter()
+                .all(|l| !l.is_empty() && l.chars().all(|c| c == '؟'))
+        );
+    }
 }

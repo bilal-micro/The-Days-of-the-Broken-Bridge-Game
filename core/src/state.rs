@@ -1,4 +1,6 @@
 //! Deterministic narrative state, meter clamping and ending resolution.
+use std::collections::BTreeMap;
+
 use serde::{Deserialize, Serialize};
 
 use crate::generated::story_shaped as story;
@@ -20,7 +22,117 @@ pub enum Screen {
     Journal,
     Dossier,
     About,
+    Endings,
     Ending,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AboutReturnTarget {
+    MainMenu,
+    StartNewGame,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum EndingModalState {
+    Closed,
+    Unlocked(usize),
+    Locked(usize),
+}
+
+/// Portable FNV-1a 64-bit deterministic expanded `؟` count in `[1.40, 2.20]`.
+pub fn masked_qmark_count(ending_id: &str, field_tag: &str, real_len: usize) -> usize {
+    let mut hash: u64 = 0xcbf29ce484222325;
+    for b in ending_id
+        .as_bytes()
+        .iter()
+        .chain(b":")
+        .chain(field_tag.as_bytes())
+        .chain(b":")
+        .chain(&(real_len as u64).to_le_bytes())
+    {
+        hash ^= *b as u64;
+        hash = hash.wrapping_mul(0x100000001b3);
+    }
+    let pct = 140 + (hash % 81) as usize;
+    let base = real_len.max(8);
+    let expanded = (base.saturating_mul(pct)).div_ceil(100);
+    expanded.max(base + 1)
+}
+
+/// Convert Unix epoch seconds (with optional timezone offset in minutes) into
+/// `(year, month, day, hour, minute)` using integer calendar arithmetic.
+pub fn format_unix_timestamp_utc_or_offset(
+    unix_secs: i64,
+    tz_offset_min: Option<i32>,
+) -> (i32, u32, u32, u32, u32) {
+    let offset_secs = i64::from(tz_offset_min.unwrap_or(0)) * 60;
+    let adjusted = unix_secs.saturating_add(offset_secs);
+    let days = adjusted.div_euclid(86_400);
+    let rem = adjusted.rem_euclid(86_400) as u32;
+    let hour = rem / 3600;
+    let minute = (rem % 3600) / 60;
+
+    let z = days + 719_468;
+    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
+    let doe = (z - era * 146_097) as u64;
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let y = (yoe as i64) + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = (doy - (153 * mp + 2) / 5 + 1) as u32;
+    let m = (if mp < 10 { mp + 3 } else { mp - 9 }) as u32;
+    let year = (y + if m <= 2 { 1 } else { 0 }) as i32;
+    (year, m, d, hour, minute)
+}
+
+#[cfg(test)]
+pub fn ending_slot_by_id(id: &str) -> Option<usize> {
+    story::ENDINGS.iter().position(|e| e.id == id)
+}
+
+pub fn canonical_axis_key(axis: u8) -> &'static str {
+    match axis {
+        0 => "justice_vs_ego",
+        1 => "insight_vs_illusion",
+        2 => "boundaries_vs_intrusion",
+        _ => "human_vs_ideology",
+    }
+}
+
+pub fn build_final_axes_map(meters: &Meters) -> BTreeMap<String, i32> {
+    let mut map = BTreeMap::new();
+    for axis in 0..4u8 {
+        map.insert(
+            canonical_axis_key(axis).to_owned(),
+            i32::from(meters.value(axis)),
+        );
+    }
+    map
+}
+
+pub fn extract_key_choices(state: &GameState) -> Vec<String> {
+    let mut out = Vec::new();
+    for &entry in &state.history {
+        let scene_idx = (entry >> 4) as u8;
+        let choice = (entry & 0x0f) as u8;
+        let Some(scene_def) = story::SCENES.get(scene_idx as usize) else {
+            continue;
+        };
+        let key = if choice == story::CHOICE_TIMEOUT {
+            format!("{}:timeout", scene_def.id)
+        } else if crate::story_engine::scene_was_alt(state, scene_idx) {
+            format!("{}.alt:{choice}", scene_def.id)
+        } else {
+            format!("{}:{choice}", scene_def.id)
+        };
+        if !out.contains(&key) {
+            out.push(key);
+            if out.len() >= crate::storage::MAX_KEY_CHOICES {
+                break;
+            }
+        }
+    }
+    out
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]

@@ -1291,7 +1291,7 @@ dependencies = [
 
 [[package]]
 name = "mindpalace-android"
-version = "0.19.0"
+version = "0.21.0"
 dependencies = [
  "android-activity",
  "android_logger",
@@ -1311,7 +1311,7 @@ dependencies = [
 
 [[package]]
 name = "mindpalace-audio"
-version = "0.19.0"
+version = "0.21.0"
 dependencies = [
  "cpal",
  "lewton",
@@ -1321,16 +1321,17 @@ dependencies = [
 
 [[package]]
 name = "mindpalace-core"
-version = "0.19.0"
+version = "0.21.0"
 dependencies = [
  "bytemuck",
  "glam 0.34.4",
  "libm",
+ "serde",
 ]
 
 [[package]]
 name = "mindpalace-desktop"
-version = "0.19.0"
+version = "0.21.0"
 dependencies = [
  "log",
  "mindpalace-audio",
@@ -1347,7 +1348,7 @@ dependencies = [
 
 [[package]]
 name = "mindpalace-ecs"
-version = "0.19.0"
+version = "0.21.0"
 dependencies = [
  "hecs",
  "mindpalace-core",
@@ -1355,7 +1356,7 @@ dependencies = [
 
 [[package]]
 name = "mindpalace-platform"
-version = "0.19.0"
+version = "0.21.0"
 dependencies = [
  "log",
  "serde",
@@ -1364,7 +1365,7 @@ dependencies = [
 
 [[package]]
 name = "mindpalace-player-host"
-version = "0.19.0"
+version = "0.21.0"
 dependencies = [
  "log",
  "mindpalace-android",
@@ -1380,7 +1381,7 @@ dependencies = [
 
 [[package]]
 name = "mindpalace-render"
-version = "0.19.0"
+version = "0.21.0"
 dependencies = [
  "log",
  "mindpalace-core",
@@ -1391,7 +1392,7 @@ dependencies = [
 
 [[package]]
 name = "mindpalace-render-2d"
-version = "0.19.0"
+version = "0.21.0"
 dependencies = [
  "bytemuck",
  "log",
@@ -1408,7 +1409,7 @@ dependencies = [
 
 [[package]]
 name = "mindpalace-render-3d"
-version = "0.19.0"
+version = "0.21.0"
 dependencies = [
  "bytemuck",
  "ktx2",
@@ -1422,7 +1423,7 @@ dependencies = [
 
 [[package]]
 name = "mindpalace-runner"
-version = "0.19.0"
+version = "0.21.0"
 dependencies = [
  "mindpalace-audio",
  "mindpalace-core",
@@ -1439,7 +1440,7 @@ dependencies = [
 
 [[package]]
 name = "mindpalace-runtime"
-version = "0.19.0"
+version = "0.21.0"
 dependencies = [
  "js-sys",
  "log",
@@ -1457,7 +1458,7 @@ dependencies = [
 
 [[package]]
 name = "mindpalace-schema"
-version = "0.19.0"
+version = "0.21.0"
 dependencies = [
  "schemars",
  "serde",
@@ -1467,7 +1468,7 @@ dependencies = [
 
 [[package]]
 name = "mindpalace-tools"
-version = "0.19.0"
+version = "0.21.0"
 dependencies = [
  "basis-universal",
  "fdsm",
@@ -1488,7 +1489,7 @@ dependencies = [
 
 [[package]]
 name = "mindpalace-ui"
-version = "0.19.0"
+version = "0.21.0"
 dependencies = [
  "log",
  "mindpalace-platform",
@@ -1497,7 +1498,7 @@ dependencies = [
 
 [[package]]
 name = "mindpalace-web"
-version = "0.19.0"
+version = "0.21.0"
 dependencies = [
  "js-sys",
  "log",

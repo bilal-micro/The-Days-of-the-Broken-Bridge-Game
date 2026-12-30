@@ -56,9 +56,10 @@ PATHS = {
     "ending_05": [0, 1, 1, 2, 1, 0, 2, 1, 2, 0, 3, 0, 2, 1, 2, 0, 0, 0, 0, 2, 0],
 }
 
-CHOICE_Y = [1682, 1874, 2066, 2258]
+CHOICE_Y = [1807, 1953, 2099, 2245]
 ADVANCE_XY = (540, 700)
-START_XY = (540, 1295)
+START_XY = (540, 1019)
+ABOUT_CLOSE_XY = (540, 2085)
 REVEAL_SPEED = 2
 
 
@@ -192,7 +193,8 @@ def tap(events, tick, x, y):
 
 def build_replay(picks):
     events = []
-    enter_tick = tap(events, 5, *START_XY)  # start_new_game
+    tap(events, 5, *START_XY)  # opens first-time intro (About) when intro_seen == false
+    enter_tick = tap(events, 15, *ABOUT_CLOSE_XY)  # closes About, persists intro_seen, starts game
     st = {
         "justice": 0, "insight": 0, "boundaries": 0, "human": 0,
         "kamal": 0, "mansour": 0, "ruler": 0, "tariq": 0, "motive": 0,

@@ -23,10 +23,28 @@ mod crisis_tests;
 mod tests;
 
 use std::cell::RefCell;
+use std::sync::RwLock;
 
 use mp_runtime::prelude::*;
 
 use runtime::Runtime;
+
+/// Optional host-provided wall-clock callback returning `(unix_seconds, optional_tz_offset_minutes)`.
+/// Invoked strictly at the persistence boundary when committing a reached ending to `am_meta`.
+pub type HostClockFn = fn() -> Option<(i64, Option<i32>)>;
+
+static HOST_CLOCK: RwLock<Option<HostClockFn>> = RwLock::new(None);
+
+/// Register or clear the host wall-clock provider outside the deterministic 60 Hz tick.
+pub fn set_host_clock(clock: Option<HostClockFn>) {
+    if let Ok(mut guard) = HOST_CLOCK.write() {
+        *guard = clock;
+    }
+}
+
+pub(crate) fn host_clock_now() -> Option<(i64, Option<i32>)> {
+    HOST_CLOCK.read().ok().and_then(|g| *g).and_then(|f| f())
+}
 
 thread_local! {
     static RUNTIME: RefCell<Option<Runtime>> = const { RefCell::new(None) };
@@ -55,6 +73,20 @@ impl GamePlugin for DaysOfTheBrokenBridge {
 
     fn audio_bank(&self) -> Option<Arc<ClipBank>> {
         Some(ClipBank::new().into_shared())
+    }
+
+    fn on_back_press(&self, app: &mut GameApp) -> bool {
+        RUNTIME.with(|cell| {
+            if let Some(rt) = cell.borrow_mut().as_mut()
+                && rt.handle_back_press(app)
+            {
+                app.consume_back_press();
+                ui::sync(app, rt);
+                rt.ui_dirty = false;
+                return true;
+            }
+            false
+        })
     }
 }
 

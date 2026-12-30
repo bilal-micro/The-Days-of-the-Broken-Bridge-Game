@@ -32,6 +32,11 @@ pub const ENTITY_NOTIFY_ACCENT: u64 = 93;
 pub const ENTITY_NOTIFY_LINES: [u64; 3] = [94, 95, 96];
 pub const ENTITY_TIMER_TRACK: u64 = 97;
 pub const ENTITY_TIMER_FILL: u64 = 98;
+pub const ENTITY_MODAL_PORTRAIT: u64 = 99;
+pub const MODAL_BODY_BASE_SIZE: f32 = 34.0;
+pub const MODAL_TITLE_BASE_SIZE: f32 = 36.0;
+pub const MODAL_TS_BASE_SIZE: f32 = 24.0;
+pub const MODAL_PORTRAIT_INNER_W: f32 = 640.0;
 pub const NOTIFY_CARD_TOP: f32 = 186.0;
 pub const NOTIFY_MAX_WIDTH: f32 = 880.0;
 pub const NOTIFY_TEXT_X: f32 = 982.0;
@@ -349,12 +354,21 @@ pub fn fade_overlay(app: &mut GameApp, alpha: f32) {
 
 fn hide_axis_analysis(app: &mut GameApp) {
     for id in ENTITY_AXIS_STATES {
+        if let Ok(mut t) = app.world_mut().get::<&mut TextMsdf>(StableId::new(id)) {
+            t.align = TextAlign::Left;
+        }
         set_text(app, id, ".", COL_EMPTY);
     }
-    for id in ENTITY_AXIS_TRACKS {
-        if let Ok(mut shape) = app.world_mut().get::<&mut ShapeSdf>(StableId::new(id)) {
+    for (idx, id) in ENTITY_AXIS_TRACKS.iter().enumerate() {
+        if let Ok(mut shape) = app.world_mut().get::<&mut ShapeSdf>(StableId::new(*id)) {
             shape.fill[3] = 0.0;
             shape.border[3] = 0.0;
+            if idx == 0 {
+                shape.size = [880.0, 22.0];
+                shape.corner_radius = 11.0;
+                shape.border_width = 2.5;
+                shape.z_layer = 16.2;
+            }
         }
     }
     for id in ENTITY_AXIS_FILLS {
@@ -366,6 +380,16 @@ fn hide_axis_analysis(app: &mut GameApp) {
         if let Ok(mut shape) = app.world_mut().get::<&mut ShapeSdf>(StableId::new(id)) {
             shape.fill[3] = 0.0;
         }
+    }
+}
+
+pub fn hide_ending_modal_portrait(app: &mut GameApp) {
+    if let Ok(mut sprite) = app
+        .world_mut()
+        .get::<&mut SpriteRenderer>(StableId::new(ENTITY_MODAL_PORTRAIT))
+    {
+        sprite.frame.clear();
+        sprite.color = [1.0, 1.0, 1.0, 0.0];
     }
 }
 
@@ -404,6 +428,7 @@ pub fn set_journal_visible(app: &mut GameApp, visible: bool) {
             set_text(app, id, ".", COL_EMPTY);
         }
         hide_axis_analysis(app);
+        hide_ending_modal_portrait(app);
     }
 }
 
@@ -1463,6 +1488,154 @@ pub fn apply_notify_toast(
             set_text(app, id, text, *color);
         } else {
             set_text(app, id, ".", COL_EMPTY);
+        }
+    }
+}
+
+pub fn clear_notebook_for_gallery(app: &mut GameApp) {
+    clear_notebook_slots(app, NOTEBOOK_HDR_BASE_SIZE, MODAL_BODY_BASE_SIZE);
+    hide_ending_modal_portrait(app);
+}
+
+pub fn modal_visible_rows(_font_scale_pct: u8) -> usize {
+    ENTITY_JOURNAL_BODIES.len()
+}
+
+pub struct EndingModalRenderData<'a> {
+    pub is_locked: bool,
+    pub show_portrait_box: bool,
+    pub portrait: Option<(&'a str, u8)>,
+    pub title_lines: &'a [String],
+    pub timestamp_lines: &'a [String],
+    pub body_lines: &'a [String],
+    pub scroll_line: usize,
+    pub visible_rows: usize,
+}
+
+/// Render the unlocked or masked locked ending modal inside the shared parchment frame.
+pub fn apply_ending_modal(app: &mut GameApp, data: &EndingModalRenderData<'_>, font_scale_pct: u8) {
+    let s = (font_scale_pct.clamp(85, 130) as f32) / 100.0;
+    let title_size = MODAL_TITLE_BASE_SIZE * s;
+    let ts_size = MODAL_TS_BASE_SIZE * s;
+    let body_size = MODAL_BODY_BASE_SIZE * s;
+    clear_notebook_slots(app, title_size, body_size);
+    hide_ending_modal_portrait(app);
+
+    if data.show_portrait_box {
+        if let Ok(mut tr) = app
+            .world_mut()
+            .get::<&mut Transform>(StableId::new(ENTITY_AXIS_TRACKS[0]))
+        {
+            tr.x = 200.0;
+            tr.y = 360.0;
+        }
+        if let Ok(mut shape) = app
+            .world_mut()
+            .get::<&mut ShapeSdf>(StableId::new(ENTITY_AXIS_TRACKS[0]))
+        {
+            shape.size = [200.0, 200.0];
+            shape.corner_radius = 12.0;
+            shape.border_width = 4.0;
+            shape.z_layer = 17.2;
+            shape.fill = [0.9490, 0.9059, 0.8078, 1.0];
+            shape.border = COL_WOOD_BORDER;
+        }
+        if data.is_locked {
+            for (row_idx, &id) in ENTITY_AXIS_STATES.iter().enumerate() {
+                if let Ok(mut t) = app.world_mut().get::<&mut TextMsdf>(StableId::new(id)) {
+                    t.size = 32.0;
+                    t.align = TextAlign::Center;
+                }
+                if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(id)) {
+                    tr.x = 200.0;
+                    tr.y = 296.0 + (row_idx as f32) * 42.0;
+                }
+                set_text(app, id, "؟؟؟؟؟", COL_MUTED);
+            }
+        } else if let Some((portrait, expr)) = data.portrait {
+            let suffix = match expr {
+                1 => "intense",
+                2 => "troubled",
+                _ => "neutral",
+            };
+            if let Ok(mut sprite) = app
+                .world_mut()
+                .get::<&mut SpriteRenderer>(StableId::new(ENTITY_MODAL_PORTRAIT))
+            {
+                sprite.frame.clear();
+                sprite.frame.push_str(portrait);
+                sprite.frame.push('_');
+                sprite.frame.push_str(suffix);
+                sprite.color = [1.0, 1.0, 1.0, 1.0];
+            }
+        }
+    }
+
+    let title_color = if data.is_locked { COL_INK } else { COL_SPEAKER };
+    let title_step = 48.0 * s.min(1.15);
+    for (idx, line) in data.title_lines.iter().take(2).enumerate() {
+        let hid = ENTITY_JOURNAL_HDRS[idx];
+        if let Ok(mut t) = app.world_mut().get::<&mut TextMsdf>(StableId::new(hid)) {
+            t.size = title_size;
+        }
+        if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(hid)) {
+            tr.x = NOTEBOOK_TEXT_X;
+            tr.y = 290.0 + (idx as f32) * title_step;
+        }
+        set_text(app, hid, line, title_color);
+    }
+
+    let ts_y0 = if data.title_lines.len() > 1 {
+        408.0
+    } else {
+        368.0
+    };
+    let ts_step = 34.0 * s.min(1.15);
+    for (idx, line) in data.timestamp_lines.iter().take(2).enumerate() {
+        let hid = ENTITY_JOURNAL_HDRS[2 + idx];
+        if let Ok(mut t) = app.world_mut().get::<&mut TextMsdf>(StableId::new(hid)) {
+            t.size = ts_size;
+        }
+        if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(hid)) {
+            tr.x = NOTEBOOK_TEXT_X;
+            tr.y = ts_y0 + (idx as f32) * ts_step;
+        }
+        set_text(app, hid, line, COL_MUTED);
+    }
+
+    if let Ok(mut tr) = app
+        .world_mut()
+        .get::<&mut Transform>(StableId::new(ENTITY_JOURNAL_DIVS[0]))
+    {
+        tr.x = 540.0;
+        tr.y = 488.0;
+    }
+    if let Ok(mut shape) = app
+        .world_mut()
+        .get::<&mut ShapeSdf>(StableId::new(ENTITY_JOURNAL_DIVS[0]))
+    {
+        shape.fill[3] = 0.85;
+    }
+
+    let line_step = 88.0 + 18.0 * s;
+    let y0 = 558.0f32;
+    let rows = data.visible_rows.min(ENTITY_JOURNAL_BODIES.len());
+    for (slot_idx, line) in data
+        .body_lines
+        .iter()
+        .skip(data.scroll_line)
+        .take(rows)
+        .enumerate()
+    {
+        let bid = ENTITY_JOURNAL_BODIES[slot_idx];
+        if let Ok(mut tr) = app.world_mut().get::<&mut Transform>(StableId::new(bid)) {
+            tr.x = NOTEBOOK_TEXT_X;
+            tr.y = y0 + (slot_idx as f32) * line_step;
+        }
+        if line.is_empty() {
+            set_text(app, bid, ".", COL_EMPTY);
+        } else {
+            set_text(app, bid, line, COL_INK);
         }
     }
 }

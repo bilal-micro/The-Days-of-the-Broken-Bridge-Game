@@ -1,18 +1,27 @@
 //! Deterministic versioned persistence for the active run and meta progress.
+use std::collections::BTreeMap;
+
 use mp_runtime::prelude::*;
 use serde::{Deserialize, Serialize};
 
+use crate::generated::story_shaped as story;
 use crate::state::GameState;
 
 pub const KEY_SAVE: &str = "am_save";
 pub const KEY_META: &str = "am_meta";
 pub const SAVE_VERSION: u32 = 1;
-pub const META_VERSION: u32 = 1;
+pub const LEGACY_META_VERSION: u32 = 1;
+pub const META_VERSION: u32 = 2;
 pub const FONT_SCALES: [u8; 4] = [85, 100, 115, 130];
 pub const DEFAULT_FONT_SCALE: u8 = 100;
+pub const MAX_KEY_CHOICES: usize = 24;
 
 fn default_font_scale() -> u8 {
     DEFAULT_FONT_SCALE
+}
+
+fn default_one() -> u32 {
+    1
 }
 
 pub fn normalize_font_scale(pct: u8) -> u8 {
@@ -23,7 +32,48 @@ pub fn normalize_font_scale(pct: u8) -> u8 {
         .unwrap_or(DEFAULT_FONT_SCALE)
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EndingReachRecord {
+    /// First-reach host wall-clock timestamp (Unix seconds, UTC).
+    /// None during headless sims, replays, or when host wall-clock is unavailable.
+    #[serde(default)]
+    pub reached_at_unix: Option<i64>,
+    /// Optional host local timezone offset in minutes captured at reach time.
+    #[serde(default)]
+    pub reached_tz_offset_min: Option<i32>,
+    /// In-game journey day reached (1..=21, or 0 for migrated ID-only records).
+    #[serde(default)]
+    pub reached_day: u32,
+    /// In-game chapter reached (1..=4, or 0 for migrated ID-only records).
+    #[serde(default)]
+    pub reached_chapter: u32,
+    /// Canonical choice IDs of pivotal decisions made during the reaching run.
+    #[serde(default)]
+    pub key_choices: Vec<String>,
+    /// Snapshot of the 4 hidden psychological/moral axes at ending resolution.
+    #[serde(default)]
+    pub final_axes: BTreeMap<String, i32>,
+    /// Number of times this ending was genuinely reached (>= 1).
+    #[serde(default = "default_one")]
+    pub reach_count: u32,
+}
+
+impl Default for EndingReachRecord {
+    fn default() -> Self {
+        Self {
+            reached_at_unix: None,
+            reached_tz_offset_min: None,
+            reached_day: 0,
+            reached_chapter: 0,
+            key_choices: Vec::new(),
+            final_axes: BTreeMap::new(),
+            reach_count: 1,
+        }
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct MetaState {
     pub unlocked_endings: u8,
@@ -32,6 +82,10 @@ pub struct MetaState {
     pub font_scale_pct: u8,
     #[serde(default = "crate::state::default_true")]
     pub crisis_timer_enabled: bool,
+    #[serde(default)]
+    pub intro_seen: bool,
+    #[serde(default)]
+    pub reached_endings: BTreeMap<String, EndingReachRecord>,
 }
 
 impl Default for MetaState {
@@ -41,7 +95,88 @@ impl Default for MetaState {
             muted: false,
             font_scale_pct: DEFAULT_FONT_SCALE,
             crisis_timer_enabled: true,
+            intro_seen: false,
+            reached_endings: BTreeMap::new(),
         }
+    }
+}
+
+impl MetaState {
+    /// Normalize font scale, deduplicate bounded key choices, reconcile legacy bitmask
+    /// entries, and keep `unlocked_endings` synchronized with known canonical ending IDs.
+    pub fn sanitize(&mut self) {
+        self.font_scale_pct = normalize_font_scale(self.font_scale_pct);
+
+        for (i, def) in story::ENDINGS.iter().enumerate() {
+            if (self.unlocked_endings & (1 << i)) != 0 && !self.reached_endings.contains_key(def.id)
+            {
+                self.reached_endings
+                    .insert(def.id.to_owned(), EndingReachRecord::default());
+            }
+        }
+
+        for rec in self.reached_endings.values_mut() {
+            rec.reach_count = rec.reach_count.max(1);
+            let mut deduped = Vec::with_capacity(rec.key_choices.len().min(MAX_KEY_CHOICES));
+            for id in &rec.key_choices {
+                if !id.is_empty() && !deduped.contains(id) {
+                    deduped.push(id.clone());
+                    if deduped.len() >= MAX_KEY_CHOICES {
+                        break;
+                    }
+                }
+            }
+            rec.key_choices = deduped;
+        }
+
+        let mut mask = 0u8;
+        for (i, def) in story::ENDINGS.iter().enumerate() {
+            if self.reached_endings.contains_key(def.id) {
+                mask |= 1 << i;
+            }
+        }
+        self.unlocked_endings = mask;
+        if !self.reached_endings.is_empty() {
+            self.intro_seen = true;
+        }
+    }
+}
+
+#[derive(Clone, Debug, Default, Deserialize)]
+#[serde(default)]
+struct LegacyMetaV1 {
+    unlocked_endings: u8,
+    muted: bool,
+    font_scale_pct: u8,
+    #[serde(default = "crate::state::default_true")]
+    crisis_timer_enabled: bool,
+    intro_seen: Option<bool>,
+    discovered_endings: Vec<String>,
+}
+
+impl From<LegacyMetaV1> for MetaState {
+    fn from(legacy: LegacyMetaV1) -> Self {
+        let mut reached_endings = BTreeMap::new();
+        for (i, def) in story::ENDINGS.iter().enumerate() {
+            if (legacy.unlocked_endings & (1 << i)) != 0 {
+                reached_endings.insert(def.id.to_owned(), EndingReachRecord::default());
+            }
+        }
+        for id in legacy.discovered_endings {
+            if !id.is_empty() {
+                reached_endings.entry(id).or_default();
+            }
+        }
+        let mut meta = Self {
+            unlocked_endings: legacy.unlocked_endings,
+            muted: legacy.muted,
+            font_scale_pct: normalize_font_scale(legacy.font_scale_pct),
+            crisis_timer_enabled: legacy.crisis_timer_enabled,
+            intro_seen: legacy.intro_seen.unwrap_or(!reached_endings.is_empty()),
+            reached_endings,
+        };
+        meta.sanitize();
+        meta
     }
 }
 
@@ -56,9 +191,17 @@ pub fn request_initial(app: &mut GameApp) {
 }
 
 pub fn load_meta(app: &GameApp) -> MetaState {
-    app.storage()
+    let mut meta = app
+        .storage()
         .load_versioned::<MetaState>(KEY_META, META_VERSION)
-        .unwrap_or_default()
+        .or_else(|_| {
+            app.storage()
+                .load_versioned::<LegacyMetaV1>(KEY_META, LEGACY_META_VERSION)
+                .map(MetaState::from)
+        })
+        .unwrap_or_default();
+    meta.sanitize();
+    meta
 }
 
 pub fn load_save(app: &GameApp) -> Option<GameState> {
@@ -77,7 +220,9 @@ pub fn flush(app: &mut GameApp) {
 }
 
 pub fn persist_meta(app: &mut GameApp, meta: &MetaState) {
-    let Ok(bytes) = VersionedSave::new(META_VERSION, meta).to_bytes() else {
+    let mut clean = meta.clone();
+    clean.sanitize();
+    let Ok(bytes) = VersionedSave::new(META_VERSION, &clean).to_bytes() else {
         return;
     };
     let _ = app.storage_mut().set(KEY_META, &bytes);

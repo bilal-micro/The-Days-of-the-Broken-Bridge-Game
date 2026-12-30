@@ -4,9 +4,9 @@ use mp_schema::WidgetDef;
 
 use crate::generated::story_shaped as story;
 use crate::runtime::Runtime;
-use crate::state::Screen;
+use crate::state::{EndingModalState, Screen};
 use crate::story_engine;
-use crate::world;
+use crate::world::{self, EndingModalRenderData};
 
 const SCREENS: [(&str, Screen); 5] = [
     ("title_screen", Screen::Title),
@@ -16,10 +16,20 @@ const SCREENS: [(&str, Screen); 5] = [
     ("about_screen", Screen::About),
 ];
 
-const TRACKED: [&str; 27] = [
+const ENDING_SLOT_NAMES: [&str; 6] = [
+    "ending_slot_1",
+    "ending_slot_2",
+    "ending_slot_3",
+    "ending_slot_4",
+    "ending_slot_5",
+    "ending_slot_6",
+];
+
+const TRACKED: [&str; 38] = [
     "start_btn",
     "continue_btn",
-    "about_btn",
+    "endings_btn",
+    "footer_btn",
     "font_inc_btn",
     "font_dec_btn",
     "timer_toggle_btn",
@@ -40,6 +50,16 @@ const TRACKED: [&str; 27] = [
     "dossier_next_btn",
     "dossier_close_btn",
     "about_close_btn",
+    "ending_slot_1",
+    "ending_slot_2",
+    "ending_slot_3",
+    "ending_slot_4",
+    "ending_slot_5",
+    "ending_slot_6",
+    "endings_close_btn",
+    "ending_modal_down_btn",
+    "ending_modal_up_btn",
+    "ending_modal_close_btn",
     "ending_prev_btn",
     "ending_next_btn",
     "ending_restart_btn",
@@ -129,12 +149,24 @@ pub fn sync(app: &mut GameApp, rt: &Runtime) {
     for (name, screen) in SCREENS {
         app.ui_set_visible(name, screen == rt.screen);
     }
-    let in_ending = rt.screen == Screen::Ending;
-    app.ui_set_visible("ending_screen", in_ending);
+    let in_endings_gallery =
+        rt.screen == Screen::Endings && rt.ending_modal == EndingModalState::Closed;
+    let in_ending_modal =
+        rt.screen == Screen::Endings && rt.ending_modal != EndingModalState::Closed;
+    app.ui_set_visible("endings_screen", in_endings_gallery);
+    app.ui_set_visible("ending_modal_screen", in_ending_modal);
+    app.ui_set_visible("ending_screen", rt.screen == Screen::Ending);
+    if !in_ending_modal {
+        world::hide_ending_modal_portrait(app);
+    }
+
     match rt.screen {
         Screen::Title => {
             world::hide_notify(app);
+            world::set_journal_visible(app, false);
             app.ui_set_disabled("continue_btn", !rt.has_save);
+            app.ui_set_disabled("footer_btn", false);
+            app.ui_set_disabled("endings_btn", false);
             let font_label = format!("{} :ﻂﺨﻟﺍ ﻢﺠﺣ", rt.font_scale_pct);
             app.ui_set_label("font_size_label", &font_label);
             let min_scale = crate::storage::FONT_SCALES[0];
@@ -163,9 +195,75 @@ pub fn sync(app: &mut GameApp, rt: &Runtime) {
             world::hide_notify(app);
             world::apply_about_page(app, rt.font_scale_pct);
         }
+        Screen::Endings => {
+            world::hide_notify(app);
+            sync_endings(app, rt);
+        }
         Screen::Ending => {
             world::hide_notify(app);
             sync_ending(app, rt);
+        }
+    }
+}
+
+fn sync_endings(app: &mut GameApp, rt: &Runtime) {
+    if rt.ending_modal == EndingModalState::Closed {
+        world::clear_notebook_for_gallery(app);
+        for (i, slot_name) in ENDING_SLOT_NAMES.iter().enumerate() {
+            let def = &story::ENDINGS[i];
+            let label = if rt.is_ending_unlocked(def.id) {
+                def.title
+            } else {
+                story::UI_LOCKED_ENDING_MASK
+            };
+            app.ui_set_label(slot_name, label);
+            app.ui_set_disabled(slot_name, false);
+        }
+        return;
+    }
+
+    let Some(cache) = rt.modal_cache.as_ref() else {
+        world::clear_notebook_for_gallery(app);
+        return;
+    };
+
+    let render = EndingModalRenderData {
+        is_locked: cache.is_locked,
+        show_portrait_box: cache.show_portrait_box,
+        portrait: if cache.is_locked {
+            None
+        } else {
+            cache.portrait
+        },
+        title_lines: &cache.title_lines,
+        timestamp_lines: &cache.timestamp_lines,
+        body_lines: &cache.body_lines,
+        scroll_line: cache.scroll_line,
+        visible_rows: cache.visible_rows,
+    };
+    world::apply_ending_modal(app, &render, rt.font_scale_pct);
+
+    let max_scroll = cache.body_lines.len().saturating_sub(cache.visible_rows);
+    app.ui_set_disabled("ending_modal_up_btn", cache.scroll_line == 0);
+    app.ui_set_disabled("ending_modal_down_btn", cache.scroll_line >= max_scroll);
+
+    if cache.is_locked {
+        app.ui_set_label("ending_modal_scroll_label", story::UI_LOCKED_ENDING_MASK);
+    } else {
+        let vis = cache.visible_rows.max(1);
+        let total_pages = cache.body_lines.len().div_ceil(vis).max(1);
+        let cur_page = if cache.scroll_line >= max_scroll && max_scroll > 0 {
+            total_pages
+        } else {
+            (cache.scroll_line / vis) + 1
+        }
+        .min(total_pages);
+        let page_lbl = story::journal_page_label(cur_page, total_pages);
+        if page_lbl.is_empty() {
+            let fallback = format!("{total_pages} : {cur_page}");
+            app.ui_set_label("ending_modal_scroll_label", &fallback);
+        } else {
+            app.ui_set_label("ending_modal_scroll_label", page_lbl);
         }
     }
 }

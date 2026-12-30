@@ -26,7 +26,12 @@ from fontTools.ttLib import TTFont
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "story_source.json"
 MSDF_JSON = ROOT / "assets" / "fonts" / "arabic_main.msdf.json"
-FONT_PATH = Path("/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf")
+_FONT_CANDIDATES = [
+    Path("/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf"),
+    ROOT / "assets" / "fonts" / "arabic_main.ttf",
+    Path("/usr/share/fonts/google-noto-vf/NotoNaskhArabic[wght].ttf"),
+]
+FONT_PATH = next((p for p in _FONT_CANDIDATES if p.exists()), _FONT_CANDIDATES[1])
 MAX_BYTES = 94  # headroom under MindPalace MAX_UI_LABEL_BYTES = 96
 MAX_WORLD_BYTES = 180  # world-space TextMsdf entities (not subject to 96B UI cap)
 DIALOGUE_WRAP_PX = 880.0
@@ -280,10 +285,32 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         "UI_TIMER_EXPIRED_HINT": meta["timer_expired_hint"],
         "UI_TIMER_SECONDS_SUFFIX": meta["timer_seconds_suffix"],
         "UI_EXIT_BTN": "خروج",
+        "UI_ENDINGS_BTN": meta["endings_btn"],
+        "UI_ENDINGS_TITLE": meta["endings_title"],
+        "UI_ENDINGS_CLOSE": meta["endings_close"],
+        "UI_ENDING_MODAL_CLOSE": meta["ending_modal_close"],
+        "UI_ENDING_MODAL_UP": meta["ending_modal_up"],
+        "UI_ENDING_MODAL_DOWN": meta["ending_modal_down"],
     }
     for name, text in ui_single.items():
         vis = shaper.single(text, name, max_lines=1)
         w(f"pub const {name}: &str = {rs(vis)};")
+    shaper.check("؟؟؟", "UI_LOCKED_ENDING_MASK")
+    w('pub const UI_LOCKED_ENDING_MASK: &str = "؟؟؟";')
+    ui_logical = {
+        "UI_MODAL_REACHED_AT_LOGICAL": meta["ending_modal_reached_at"],
+        "UI_MODAL_REACHED_GENERIC_LOGICAL": meta["ending_modal_reached_generic"],
+        "UI_MODAL_DAY_PREFIX_LOGICAL": meta["ending_modal_day_prefix"],
+        "UI_MODAL_CHAPTER_PREFIX_LOGICAL": meta["ending_modal_chapter_prefix"],
+        "UI_MODAL_REACH_COUNT_PREFIX_LOGICAL": meta["ending_modal_reach_count_prefix"],
+        "UI_MODAL_CHOICES_HDR_LOGICAL": meta["ending_modal_choices_hdr"],
+        "UI_MODAL_AXES_HDR_LOGICAL": meta["ending_modal_axes_hdr"],
+        "UI_MODAL_TIMEOUT_CHOICE_LOGICAL": meta["ending_modal_timeout_choice"],
+        "UI_MODAL_NO_CHOICES_LOGICAL": meta["ending_modal_no_choices"],
+    }
+    for name, text in ui_logical.items():
+        log_vis = shaper.logical(text, name)
+        w(f"pub const {name}: &str = {rs(log_vis)};")
     w("pub fn timer_seconds_label(secs: u8) -> &'static str {")
     w("    match secs.min(16) {")
     for n in range(0, 17):
@@ -366,7 +393,24 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         e = by_num[n]
         w(f"pub const ENDING_{n:02d}_ID: &str = {rs(e['id'])};")
         w(f"pub const ENDING_{n:02d}_TITLE: &str = {rs(shaper.single(e['title'], f'ending{n} title'))};")
+        w(f"pub const ENDING_{n:02d}_TITLE_LOGICAL: &str = {rs(shaper.logical(e['title'], f'ending{n} title_logical'))};")
         w(f"pub const ENDING_{n:02d}_BG: &str = {rs(e['bg'])};")
+        ep = e["epilogue"]
+        ep_portrait = ""
+        ep_portrait_expr = 0
+        for b in ep["beats"]:
+            if b.get("portrait"):
+                ep_portrait = b["portrait"]
+                ep_portrait_expr = expr_ids_ep[b.get("expr", "neutral")]
+                break
+        ref_recap_chars = (
+            sum(len(p) for p in e["body"])
+            + len(e["tariq"])
+            + sum(len(b["text"]) for b in ep["beats"])
+        )
+        w(f"pub const ENDING_{n:02d}_PORTRAIT: &str = {rs(ep_portrait)};")
+        w(f"pub const ENDING_{n:02d}_PORTRAIT_EXPR: u8 = {ep_portrait_expr};")
+        w(f"pub const ENDING_{n:02d}_REF_CHARS: usize = {ref_recap_chars};")
         body_lines: list[str] = []
         body_logical: list[str] = []
         for bi, para in enumerate(e["body"]):
@@ -379,7 +423,6 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         tar_logical = shaper.logical(e["tariq"], f"ending_{n:02d} tariq_logical")
         w(f"pub static ENDING_{n:02d}_TARIQ: &[&str] = {rs_list(tar)};")
         w(f"pub const ENDING_{n:02d}_TARIQ_LOGICAL: &str = {rs(tar_logical)};")
-        ep = e["epilogue"]
         w(f"pub const ENDING_{n:02d}_EPI_BG: &str = {rs(ep['bg'])};")
         w(f"pub const ENDING_{n:02d}_EPI_LOC: &str = {rs(shaper.single(ep['location'], f'ending{n} epi loc'))};")
         w(f"pub static ENDING_{n:02d}_EPI_BEATS: &[BeatDef] = &[")
@@ -421,7 +464,11 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("pub struct EndingDef {")
     w("    pub id: &'static str,")
     w("    pub title: &'static str,")
+    w("    pub title_logical: &'static str,")
     w("    pub bg: &'static str,")
+    w("    pub portrait: &'static str,")
+    w("    pub portrait_expr: u8,")
+    w("    pub reference_recap_chars: usize,")
     w("    pub body: &'static [&'static str],")
     w("    pub body_logical: &'static [&'static str],")
     w("    pub tariq: &'static [&'static str],")
@@ -434,7 +481,10 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("pub static ENDINGS: [EndingDef; 6] = [")
     for n in range(1, 7):
         w(
-            f"    EndingDef {{ id: ENDING_{n:02d}_ID, title: ENDING_{n:02d}_TITLE, bg: ENDING_{n:02d}_BG, "
+            f"    EndingDef {{ id: ENDING_{n:02d}_ID, title: ENDING_{n:02d}_TITLE, "
+            f"title_logical: ENDING_{n:02d}_TITLE_LOGICAL, bg: ENDING_{n:02d}_BG, "
+            f"portrait: ENDING_{n:02d}_PORTRAIT, portrait_expr: ENDING_{n:02d}_PORTRAIT_EXPR, "
+            f"reference_recap_chars: ENDING_{n:02d}_REF_CHARS, "
             f"body: ENDING_{n:02d}_BODY, body_logical: ENDING_{n:02d}_BODY_LOGICAL, "
             f"tariq: ENDING_{n:02d}_TARIQ, tariq_logical: ENDING_{n:02d}_TARIQ_LOGICAL, "
             f"epilogue_bg: ENDING_{n:02d}_EPI_BG, epilogue_location: ENDING_{n:02d}_EPI_LOC, "
@@ -465,6 +515,9 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         w(f"pub const AXIS_{i}_STATE_NEG: &str = {rs(shaper.single(ax['state_neg'], f'axis{i} state neg'))};")
         w(f"pub const AXIS_{i}_STATE_MID: &str = {rs(shaper.single(ax['state_mid'], f'axis{i} state mid'))};")
         w(f"pub const AXIS_{i}_STATE_POS: &str = {rs(shaper.single(ax['state_pos'], f'axis{i} state pos'))};")
+        w(f"pub const AXIS_{i}_STATE_NEG_LOGICAL: &str = {rs(shaper.logical(ax['state_neg'], f'axis{i} state neg logical'))};")
+        w(f"pub const AXIS_{i}_STATE_MID_LOGICAL: &str = {rs(shaper.logical(ax['state_mid'], f'axis{i} state mid logical'))};")
+        w(f"pub const AXIS_{i}_STATE_POS_LOGICAL: &str = {rs(shaper.logical(ax['state_pos'], f'axis{i} state pos logical'))};")
     w("pub static AXIS_LABELS: [&str; 4] = [AXIS_0_LABEL, AXIS_1_LABEL, AXIS_2_LABEL, AXIS_3_LABEL];")
     w("pub static AXIS_LABELS_LOGICAL: [&str; 4] = [AXIS_0_LABEL_LOGICAL, AXIS_1_LABEL_LOGICAL, AXIS_2_LABEL_LOGICAL, AXIS_3_LABEL_LOGICAL];")
     w("pub static AXIS_NEG: [&str; 4] = [AXIS_0_NEG, AXIS_1_NEG, AXIS_2_NEG, AXIS_3_NEG];")
@@ -473,6 +526,9 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("pub static AXIS_STATE_NEG: [&str; 4] = [AXIS_0_STATE_NEG, AXIS_1_STATE_NEG, AXIS_2_STATE_NEG, AXIS_3_STATE_NEG];")
     w("pub static AXIS_STATE_MID: [&str; 4] = [AXIS_0_STATE_MID, AXIS_1_STATE_MID, AXIS_2_STATE_MID, AXIS_3_STATE_MID];")
     w("pub static AXIS_STATE_POS: [&str; 4] = [AXIS_0_STATE_POS, AXIS_1_STATE_POS, AXIS_2_STATE_POS, AXIS_3_STATE_POS];")
+    w("pub static AXIS_STATE_NEG_LOGICAL: [&str; 4] = [AXIS_0_STATE_NEG_LOGICAL, AXIS_1_STATE_NEG_LOGICAL, AXIS_2_STATE_NEG_LOGICAL, AXIS_3_STATE_NEG_LOGICAL];")
+    w("pub static AXIS_STATE_MID_LOGICAL: [&str; 4] = [AXIS_0_STATE_MID_LOGICAL, AXIS_1_STATE_MID_LOGICAL, AXIS_2_STATE_MID_LOGICAL, AXIS_3_STATE_MID_LOGICAL];")
+    w("pub static AXIS_STATE_POS_LOGICAL: [&str; 4] = [AXIS_0_STATE_POS_LOGICAL, AXIS_1_STATE_POS_LOGICAL, AXIS_2_STATE_POS_LOGICAL, AXIS_3_STATE_POS_LOGICAL];")
     w("")
 
     # Concepts glossary (Ending Page 3: دليل المفاهيم)
@@ -693,7 +749,7 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("    pub set_flags: u32, pub clear_flags: u32,")
     w("}")
     w("pub struct ChoiceDef {")
-    w("    pub label: &'static str, pub requires_took_deal: bool, pub requires_motive: u8,")
+    w("    pub label: &'static str, pub label_logical: &'static str, pub requires_took_deal: bool, pub requires_motive: u8,")
     w("    pub effects: Effects, pub journal: u8, pub journal_by_motive: [u8; 4],")
     w("    pub char_updates: &'static [(u8, u8)],")
     w("}")
@@ -784,6 +840,7 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         w(f"pub static {var_prefix}_CHOICES: &[ChoiceDef] = &[")
         for ci, ch in enumerate(choices_data):
             label = shaper.single(ch["label"], f"{label_prefix} choice[{ci}]", MAX_CHOICE_LINES)
+            label_logical = shaper.logical(ch["label"], f"{label_prefix} choice_logical[{ci}]")
             stats["max_choice_bytes"] = max(stats["max_choice_bytes"], len(label.encode("utf-8")))
             fx = ch["effects"]
             set_bits = 0
@@ -819,7 +876,7 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
             cu_rs = f"&[{cu_pairs}]" if cu_pairs else "&[]"
             w(
                 "    ChoiceDef { "
-                f"label: {rs(label)}, requires_took_deal: {'true' if requires_deal else 'false'}, "
+                f"label: {rs(label)}, label_logical: {rs(label_logical)}, requires_took_deal: {'true' if requires_deal else 'false'}, "
                 f"requires_motive: {requires_motive}, "
                 "effects: Effects { "
                 f"justice: {fx['justice']}, insight: {fx['insight']}, boundaries: {fx['boundaries']}, human: {fx['human']}, "
@@ -909,6 +966,21 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     # helpers
     w("pub fn scene_index(id: &str) -> Option<usize> {")
     w("    SCENES.iter().position(|s| s.id == id)")
+    w("}")
+    w("")
+    w("pub fn choice_label_logical(choice_id: &str) -> Option<&'static str> {")
+    w("    let (scene_part, choice_part) = choice_id.split_once(':')?;")
+    w('    if choice_part == "timeout" {')
+    w("        return Some(UI_MODAL_TIMEOUT_CHOICE_LOGICAL);")
+    w("    }")
+    w("    let idx: usize = choice_part.parse().ok()?;")
+    w('    if let Some(base_id) = scene_part.strip_suffix(".alt") {')
+    w("        let scene = SCENES.iter().find(|s| s.id == base_id)?;")
+    w("        let alt = scene.alt?;")
+    w("        return alt.choices.get(idx).map(|c| c.label_logical);")
+    w("    }")
+    w("    let scene = SCENES.iter().find(|s| s.id == scene_part)?;")
+    w("    scene.choices.get(idx).map(|c| c.label_logical)")
     w("}")
     w("")
     w("pub fn journal_entry(id: u8) -> Option<&'static JournalDef> {")
@@ -1040,6 +1112,8 @@ def build_baked(story: dict, shaper: Shaper) -> dict:
         "motive_label", "motive_dossier_title", "ending_motive_title",
         "ending_motive_started", "ending_tension_label",
         "timer_toggle_on", "timer_toggle_off", "timer_expired_hint", "timer_seconds_suffix",
+        "endings_btn", "endings_title", "endings_close",
+        "ending_modal_close", "ending_modal_up", "ending_modal_down",
     ]
     out: dict = {"ui": {}, "about_lines": [], "axes": [], "endings": {}, "scenes": []}
     for k in ui_keys:
@@ -1138,6 +1212,8 @@ def build_subset_font(used_chars: str) -> Path:
     from fontTools.ttLib import TTFont as _TTFont
 
     out = ROOT / "assets" / "fonts" / "arabic_main.ttf"
+    if FONT_PATH.resolve() == out.resolve() and out.exists():
+        return out
     out.parent.mkdir(parents=True, exist_ok=True)
     src = str(FONT_PATH)
     cmap = _TTFont(src).getBestCmap()

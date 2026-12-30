@@ -136,23 +136,27 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
         button("font_dec_btn", FONT_DEC_LABEL, 260, 184),
     ], direction="row", width=968, height=184, gap=16, name="font_row")
 
-    footer_card = stack([
-        txt(ui["footer"], 26, 900, 44),
-        txt(ui["title_hint"], 23, 900, 40),
-    ], width=968, padding=[28, 16, 28, 16], gap=6,
+    footer_subtitle = stack([
+        txt(ui["footer"], 26, 912, 46),
+    ], width=968, height=62, padding=[28, 8, 28, 8],
         fill=[PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.90],
-        corner_radius=14, border=WOOD_DARK, border_width=3)
+        corner_radius=14, border=WOOD_DARK, border_width=3, name="footer_card")
+
+    footer_group = stack([
+        footer_subtitle,
+        button("footer_btn", ui["title_hint"], 968, 184),
+    ], width=968, gap=10, name="footer_group")
 
     title_screen = stack([
         title_card,
         stack([], height=360, width=968),
         button("start_btn", ui["start"], 968, 184),
         button("continue_btn", ui["continue"], 968, 184, disabled=False),
-        button("about_btn", ui["about"], 968, 184),
+        button("endings_btn", ui["endings_btn"], 968, 184),
         button("timer_toggle_btn", ui["timer_toggle_on"], 968, 184),
         font_row,
-        stack([], height=100, width=968),
-        footer_card,
+        stack([], height=18, width=968),
+        footer_group,
     ], width=1080, height=2400, padding=[56, 180, 56, 64], gap=18, name="title_screen")
 
     # ---- Gameplay screen ----
@@ -296,6 +300,43 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
         ending_nav_row,
     ], width=1080, height=2400, padding=[48, 52, 48, 64], gap=16, name="ending_screen")
 
+    # ---- Endings gallery screen (6 fixed canonical slots, exact ؟؟؟ when locked) ----
+    endings_rule_row = stack([
+        stack([], width=392, height=5),
+        rule("endings_rule", 200, 5),
+        stack([], width=392, height=5),
+    ], direction="row", width=984, height=5, gap=0)
+    endings_slots_col = stack([
+        button(f"ending_slot_{i}", "؟؟؟", 936, 250) for i in range(1, 7)
+    ], direction="column", width=984, padding=[24, 0, 24, 0], gap=24, name="endings_slots_col")
+    endings_screen = stack([
+        txt(ui["endings_title"], 50, 984, 76),
+        endings_rule_row,
+        stack([], width=984, height=76),
+        endings_slots_col,
+        stack([], width=984, height=88),
+        button("endings_close_btn", ui["endings_close"], 984, 104),
+    ], width=1080, height=2400, padding=[48, 88, 48, 64], gap=16, name="endings_screen")
+
+    # ---- Ending detail / locked modal screen (scroll + close over world parchment) ----
+    ending_modal_rule_row = stack([
+        stack([], width=392, height=5),
+        rule("ending_modal_rule", 200, 5),
+        stack([], width=392, height=5),
+    ], direction="row", width=984, height=5, gap=0)
+    ending_modal_nav_row = stack([
+        button("ending_modal_down_btn", ui["ending_modal_down"], 300, 88, disabled=False),
+        txt("", 30, 352, 88, name="ending_modal_scroll_label"),
+        button("ending_modal_up_btn", ui["ending_modal_up"], 300, 88, disabled=False),
+    ], direction="row", width=984, height=88, gap=16)
+    ending_modal_screen = stack([
+        txt(ui["endings_title"], 50, 984, 76),
+        ending_modal_rule_row,
+        stack([], width=984, height=1816),
+        ending_modal_nav_row,
+        button("ending_modal_close_btn", ui["ending_modal_close"], 984, 104),
+    ], width=1080, height=2400, padding=[48, 88, 48, 64], gap=16, name="ending_modal_screen")
+
     ui_doc = {
         "theme": {
             "bg": PARCHMENT,
@@ -320,6 +361,8 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
             journal_screen,
             dossier_screen,
             about_screen,
+            endings_screen,
+            ending_modal_screen,
             ending_screen,
         ], width=1080, height=2400, padding=[0, 0, 0, 0], gap=0),
     }
@@ -526,6 +569,12 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
                 "Transform": {"x": 540.0, "y": 735.0, "scale_x": 2.25, "scale_y": 2.25},
                 "SpriteRenderer": {"atlas": portrait_atlas, "frame": "yusuf_neutral",
                                    "color": [1.0, 1.0, 1.0, 0.0], "z_layer": 3.0},
+            }),
+            entity(99, "modal_portrait", {
+                "ScreenSpace": {},
+                "Transform": {"x": 200.0, "y": 360.0, "scale_x": 0.72, "scale_y": 0.72},
+                "SpriteRenderer": {"atlas": portrait_atlas, "frame": "yusuf_neutral",
+                                   "color": [1.0, 1.0, 1.0, 0.0], "z_layer": 18.5},
             }),
             entity(12, "mood_scrim", {
                 "ScreenSpace": {},
