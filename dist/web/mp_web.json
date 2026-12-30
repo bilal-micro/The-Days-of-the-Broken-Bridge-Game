@@ -87,6 +87,7 @@
     "assets/raw/portraits/yusuf_intense.png",
     "assets/raw/portraits/yusuf_neutral.png",
     "assets/raw/portraits/yusuf_troubled.png",
+    "assets/shaders/tension_vignette.wgsl",
     "main.scene.json"
   ]
 }

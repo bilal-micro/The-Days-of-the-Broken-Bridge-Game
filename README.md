@@ -34,6 +34,12 @@
 > [!NOTE]
 > **خالية تماماً من الحرق (Spoiler-Free):** صُمّم هذا المستودع وهذه الوثائق ومعرض الصور دون أي كشف للأحداث المتأخرة، أو مصائر الشخصيات، أو شروط النهايات، أو الحوارات الداخلية.
 
+## التشغيل المباشر | Play Now
+
+العب مباشرة من المتصفح عبر **GitHub Pages**: **[Days of the Broken Bridge — Web Edition](https://bilal-micro.github.io/The-Days-of-the-Broken-Bridge-Game/)**
+
+Play directly in your browser via **GitHub Pages**: **[Days of the Broken Bridge — Web Edition](https://bilal-micro.github.io/The-Days-of-the-Broken-Bridge-Game/)**
+
 ## التحميل | Download
 
 حمّل أحدث إصدار (Windows / Linux / Android) من صفحة **[Releases](https://github.com/bilal-micro/The-Days-of-the-Broken-Bridge-Game/releases/latest)**.
