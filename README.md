@@ -34,6 +34,12 @@
 > [!NOTE]
 > **خالية تماماً من الحرق (Spoiler-Free):** صُمّم هذا المستودع وهذه الوثائق ومعرض الصور دون أي كشف للأحداث المتأخرة، أو مصائر الشخصيات، أو شروط النهايات، أو الحوارات الداخلية.
 
+## التحميل | Download
+
+حمّل أحدث إصدار (Windows / Linux / Android) من صفحة **[Releases](https://github.com/bilal-micro/The-Days-of-the-Broken-Bridge-Game/releases/latest)**.
+
+Download the latest build (Windows / Linux / Android) from the **[Releases](https://github.com/bilal-micro/The-Days-of-the-Broken-Bridge-Game/releases/latest)** page.
+
 ## عن اللعبة
 
 **«أيام الجسر المقطوع»** (*Days of the Broken Bridge*) هي لعبة سرد تفاعلي واقعية تدور أحداثها في **خريف 1966** داخل **محطة وادي الملح** الصحراوية.

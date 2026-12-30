@@ -1,5 +1,0 @@
-0797b261336916c6dc2da4212beeda453dba9bc244243facf7a5a6f3760bab93  Days_of_the_Broken_Bridge-0.1.0-Setup.exe
-382a106cfa7a740ac3984670574e4c9be7eee2441f8695ef456fc0de60ce322c  Days_of_the_Broken_Bridge-0.1.0-arm64-v8a-debug-signed.apk
-067ba913c45f3ad1ced14e4c10438172745d1659c0e82a524eb5775e3d5fd0fc  Days_of_the_Broken_Bridge-0.1.0-native-debug-symbols.zip
-c370ef22d4f66413b8e3be87437de489b47ba40ee17d23a8859d0f94a6a0937a  Days_of_the_Broken_Bridge-0.1.0-windows-x86_64.zip
-16fb9557f2a6b60c6c30bf9537c2540512a7c8670516cd5439cf6959eb33e7e2  Days_of_the_Broken_Bridge-0.1.0-x86_64.AppImage

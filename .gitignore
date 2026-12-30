@@ -12,3 +12,6 @@ android/keystore.properties
 
 # Local CLI undo snapshots
 .mindpalace/
+
+# Published release binaries (uploaded to GitHub Releases, not tracked)
+dist/release/
