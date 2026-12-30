@@ -199,6 +199,7 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("")
     w(f"pub const TOTAL_SCENES: usize = {len(scenes)};")
     w(f"pub const MAX_BEAT_LINES: usize = {MAX_DIALOGUE_LINES};")
+    w("pub const CHOICE_TIMEOUT: u8 = 0x0f;")
     w("")
 
     # Export exact baked MSDF glyph advance metrics for runtime width-aware RTL wrapping.
@@ -274,11 +275,23 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         "UI_ENDING_MOTIVE_TITLE": meta["ending_motive_title"],
         "UI_ENDING_MOTIVE_STARTED": meta["ending_motive_started"],
         "UI_ENDING_TENSION_LABEL": meta["ending_tension_label"],
+        "UI_TIMER_TOGGLE_ON": meta["timer_toggle_on"],
+        "UI_TIMER_TOGGLE_OFF": meta["timer_toggle_off"],
+        "UI_TIMER_EXPIRED_HINT": meta["timer_expired_hint"],
+        "UI_TIMER_SECONDS_SUFFIX": meta["timer_seconds_suffix"],
         "UI_EXIT_BTN": "خروج",
     }
     for name, text in ui_single.items():
         vis = shaper.single(text, name, max_lines=1)
         w(f"pub const {name}: &str = {rs(vis)};")
+    w("pub fn timer_seconds_label(secs: u8) -> &'static str {")
+    w("    match secs.min(16) {")
+    for n in range(0, 17):
+        lbl = shaper.single(f"{n} {meta['timer_seconds_suffix']}", f"timer seconds {n}")
+        w(f"        {n} => {rs(lbl)},")
+    w('        _ => "",')
+    w("    }")
+    w("}")
 
     # Foundational motives and 3x6 ending reflections
     motive_id_map = {"": 0, "family": 1, "honor": 2, "peace": 3}
@@ -475,17 +488,38 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
 
     # Dynamic Ending Page 2 explanation clauses derived from recorded choices
     axis_id_map = {"justice": 0, "insight": 1, "boundaries": 2, "human": 3}
-    axis_reasons = story.get("axis_reasons", [])
+    axis_reasons = list(story.get("axis_reasons", []))
+    timeout_reasons = []
+    for sc in scenes:
+        t = sc.get("timer")
+        if not t:
+            continue
+        tfx = t.get("fx", {})
+        for r in t.get("timeout_outcome", {}).get("axis_reasons", []):
+            delta = tfx.get(r["axis"], 0)
+            assert delta == r["delta"], (
+                f"timer axis reason delta mismatch in {sc['id']}: {r}"
+            )
+            timeout_reasons.append({
+                "scene_id": sc["id"],
+                "alt": False,
+                "choice": None,
+                "axis": r["axis"],
+                "delta": r["delta"],
+                "text": r["text"],
+            })
+    all_axis_reasons = axis_reasons + timeout_reasons
     w("pub struct AxisReasonDef { pub scene_id: &'static str, pub is_alt: bool, pub choice: u8, pub axis: u8, pub delta: i8, pub text: &'static str }")
-    w(f"pub static AXIS_REASONS: [AxisReasonDef; {len(axis_reasons)}] = [")
-    for ri, r in enumerate(axis_reasons):
+    w(f"pub static AXIS_REASONS: [AxisReasonDef; {len(all_axis_reasons)}] = [")
+    for ri, r in enumerate(all_axis_reasons):
         rtext = shaper.logical(r["text"], f"axis_reason[{ri}]")
         scene_id = r.get("scene_id")
         if not scene_id:
             scene_id = scenes[int(r["scene"])]["id"]
+        choice_expr = "CHOICE_TIMEOUT" if r["choice"] is None else str(r["choice"])
         w(
             f"    AxisReasonDef {{ scene_id: {rs(scene_id)}, is_alt: {'true' if r['alt'] else 'false'}, "
-            f"choice: {r['choice']}, axis: {axis_id_map[r['axis']]}, delta: {r['delta']}, text: {rs(rtext)} }},"
+            f"choice: {choice_expr}, axis: {axis_id_map[r['axis']]}, delta: {r['delta']}, text: {rs(rtext)} }},"
         )
     w("];")
     w("")
@@ -617,6 +651,8 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     for sc in scenes:
         hdr = f"اليوم {sc['day']:02d} : {sc['location']}"
         register_journals(sc["choices"], hdr)
+        if "timer" in sc and sc["timer"].get("journal"):
+            journal_scene_header[sc["timer"]["journal"]] = hdr
         if "alt" in sc:
             ahdr = f"اليوم {sc['day']:02d} : {sc['alt']['location']}"
             register_journals(sc["alt"]["choices"], ahdr)
@@ -662,6 +698,10 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("    pub char_updates: &'static [(u8, u8)],")
     w("}")
     w("pub struct BeatDef { pub speaker: &'static str, pub portrait: &'static str, pub expr: u8, pub variant: &'static str, pub text: &'static str }")
+    w("#[derive(Clone, Copy, Debug, PartialEq, Eq)]")
+    w("pub enum TensionProfile { Amber, Fire }")
+    w("pub struct TimeoutOutcomeDef { pub effects: Effects, pub journal: u8, pub char_updates: &'static [(u8, u8)] }")
+    w("pub struct TimerDef { pub seconds: u8, pub warning_seconds: u8, pub tension_profile: TensionProfile, pub label: &'static str, pub outcome: TimeoutOutcomeDef }")
     w("pub struct SceneAltDef {")
     w("    pub title: &'static str, pub bg: &'static str, pub location: &'static str,")
     w("    pub beats: &'static [BeatDef], pub choices: &'static [ChoiceDef],")
@@ -670,7 +710,7 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("    pub id: &'static str, pub title: &'static str, pub day: u8, pub act: u8,")
     w("    pub bg: &'static str, pub location: &'static str, pub ending_trigger: bool,")
     w("    pub beats: &'static [BeatDef], pub choices: &'static [ChoiceDef],")
-    w("    pub alt: Option<&'static SceneAltDef>,")
+    w("    pub alt: Option<&'static SceneAltDef>, pub timer: Option<&'static TimerDef>,")
     w("}")
     w("")
     flag_bits = {
@@ -694,6 +734,38 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         "council_guarded_privileges": 1 << 17,
         "evidence_fragile": 1 << 18,
         "kept_ledger_sheet": 1 << 19,
+        "timed_out_s02": 1 << 20,
+        "timed_out_s04": 1 << 21,
+        "timed_out_s06": 1 << 22,
+        "timed_out_s15": 1 << 23,
+        "timed_out_s16": 1 << 24,
+    }
+    flag_consts = {
+        "opened_amina_letter": "FLAG_OPENED_AMINA",
+        "took_cairo_deal": "FLAG_TOOK_CAIRO_DEAL",
+        "salem_arrested": "FLAG_SALEM_ARRESTED",
+        "saved_people_in_fire": "FLAG_SAVED_PEOPLE_FIRE",
+        "escape_night": "FLAG_ESCAPE_NIGHT",
+        "honest_testimony": "FLAG_HONEST_TESTIMONY",
+        "vengeful_testimony": "FLAG_VENGEFUL_TESTIMONY",
+        "opened_letter_s03": "FLAG_OPENED_LETTER_S03",
+        "s13_clinic": "FLAG_S13_CLINIC",
+        "s14_strike": "FLAG_S14_STRIKE",
+        "s16_prevented": "FLAG_S16_PREVENTED",
+        "s07_workshop": "FLAG_S07_WORKSHOP",
+        "rustum_alerted": "FLAG_RUSTUM_ALERTED",
+        "knows_secret_cache": "FLAG_KNOWS_SECRET_CACHE",
+        "clinic_delayed": "FLAG_CLINIC_DELAYED",
+        "official_charge_filed": "FLAG_OFFICIAL_CHARGE_FILED",
+        "shared_own_ration": "FLAG_SHARED_OWN_RATION",
+        "council_guarded_privileges": "FLAG_COUNCIL_GUARDED_PRIVILEGES",
+        "evidence_fragile": "FLAG_EVIDENCE_FRAGILE",
+        "kept_ledger_sheet": "FLAG_KEPT_LEDGER_SHEET",
+        "timed_out_s02": "FLAG_TIMED_OUT_S02",
+        "timed_out_s04": "FLAG_TIMED_OUT_S04",
+        "timed_out_s06": "FLAG_TIMED_OUT_S06",
+        "timed_out_s15": "FLAG_TIMED_OUT_S15",
+        "timed_out_s16": "FLAG_TIMED_OUT_S16",
     }
     ruler_ids = {"": 0, "kamal_committee": 1, "mansour_shadow": 2, "balanced_council": 3, "rustum_retained": 4}
     tariq_ids = {"": 0, "zealot": 1, "spy": 2, "principled": 3, "broken": 4}
@@ -760,10 +832,50 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         w("];")
         w("")
 
+    def emit_timer(sc: dict, si: int) -> None:
+        t = sc.get("timer")
+        if not t:
+            return
+        fx = t["fx"]
+        set_bits = 0
+        for name in t.get("set", []):
+            set_bits |= flag_bits[name]
+        clear_bits = 0
+        for name in t.get("clear", []):
+            clear_bits |= flag_bits[name]
+        jid = journal_ids[t["journal"]] if t.get("journal") else 0
+        cu = t.get("char_updates", {}) or {}
+        cu_pairs = ", ".join(f"({npc_idx[k]}, {note_ids[v]})" for k, v in cu.items())
+        cu_rs = f"&[{cu_pairs}]" if cu_pairs else "&[]"
+        profile = {"amber": "TensionProfile::Amber", "fire": "TensionProfile::Fire"}[t["tension_profile"]]
+        label = shaper.single(t["label"], f"{sc['id']} timer label", 1)
+        motive_id = fx.get("motive", "")
+        if motive_id not in motive_id_map:
+            raise SystemExit(f"unknown timer effect motive {motive_id!r}")
+        w(f"pub static S{si + 1:02d}_TIMER: TimerDef = TimerDef {{")
+        w(
+            f"    seconds: {t['seconds']}, warning_seconds: {t['warning_seconds']}, "
+            f"tension_profile: {profile}, label: {rs(label)},"
+        )
+        w("    outcome: TimeoutOutcomeDef {")
+        w(
+            "        effects: Effects { "
+            f"justice: {fx['justice']}, insight: {fx['insight']}, boundaries: {fx['boundaries']}, human: {fx['human']}, "
+            f"kamal: {fx['kamal']}, mansour: {fx['mansour']}, "
+            f"ruler: {ruler_ids[fx['ruler']]}, tariq: {tariq_ids[fx['tariq']]}, "
+            f"motive: {motive_id_map[motive_id]}, "
+            f"set_flags: {set_bits}, clear_flags: {clear_bits} }},"
+        )
+        w(f"        journal: {jid}, char_updates: {cu_rs},")
+        w("    },")
+        w("};")
+        w("")
+
     # Static beat/choice arrays per scene (+ optional alt branch)
     for si, sc in enumerate(scenes):
         var = f"S{si + 1:02d}"
         emit_beats_choices(var, sc["beats"], sc["choices"], sc["id"])
+        emit_timer(sc, si)
         if "alt" in sc:
             alt = sc["alt"]
             alt_var = f"{var}_ALT"
@@ -783,12 +895,13 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         location = shaper.single(sc["location"], f"{sc['id']} location", 1)
         title = shaper.single(sc["title"], f"{sc['id']} title", 1)
         alt_ref = f"Some(&{var}_ALT)" if "alt" in sc else "None"
+        timer_ref = f"Some(&{var}_TIMER)" if "timer" in sc else "None"
         w(
             "    SceneDef { "
             f"id: {rs(sc['id'])}, title: {rs(title)}, day: {sc['day']}, act: {sc['act']}, "
             f"bg: {rs(sc['bg'])}, location: {rs(location)}, "
             f"ending_trigger: {'true' if sc.get('ending_trigger') else 'false'}, "
-            f"beats: {var}_BEATS, choices: {var}_CHOICES, alt: {alt_ref} }},"
+            f"beats: {var}_BEATS, choices: {var}_CHOICES, alt: {alt_ref}, timer: {timer_ref} }},"
         )
     w("];")
     w("")
@@ -829,13 +942,13 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("    if scene_variant_matches(variant, state.ruler, state.tariq) {")
     w("        return true;")
     w("    }")
-    w("    let last_choice = state.history.last().map(|&h| (h & 0x0f) as u8);")
+    w("    let last_choice = state.history.last().map(|&h| (h & 0x0f) as u8).filter(|&c| c != CHOICE_TIMEOUT);")
     w("    match variant {")
     w("        \"prev_0\" => last_choice == Some(0) && !(state.scene == 8 && state.flag(FLAG_S07_WORKSHOP)),")
     w("        \"prev_1\" => last_choice == Some(1) && !(state.scene == 8 && state.flag(FLAG_S07_WORKSHOP)),")
     w("        \"prev_2\" => last_choice == Some(2) && !(state.scene == 8 && state.flag(FLAG_S07_WORKSHOP)),")
     w("        \"prev_3\" => last_choice == Some(3),")
-    w("        \"flag_took_deal\" => state.flag(FLAG_TOOK_CAIRO_DEAL),")
+    w("        \"flag_took_deal\" | \"flag_took_cairo_deal\" => state.flag(FLAG_TOOK_CAIRO_DEAL),")
     w("        \"flag_no_deal\" => !state.flag(FLAG_TOOK_CAIRO_DEAL),")
     w("        \"flag_opened_amina\" => state.flag(FLAG_OPENED_AMINA) && !state.flag(FLAG_S13_CLINIC),")
     w("        \"flag_closed_amina\" => !state.flag(FLAG_OPENED_AMINA) && !state.flag(FLAG_S13_CLINIC),")
@@ -847,8 +960,8 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("        \"flag_salem_arrested\" => state.flag(FLAG_SALEM_ARRESTED) && !state.flag(FLAG_S14_STRIKE),")
     w("        \"flag_salem_free\" => !state.flag(FLAG_SALEM_ARRESTED) && !state.flag(FLAG_S14_STRIKE),")
     w("        \"flag_saved_fire\" => state.flag(FLAG_SAVED_PEOPLE_FIRE),")
-    w("        \"flag_saved_actual_fire\" => state.flag(FLAG_SAVED_PEOPLE_FIRE) && !state.flag(FLAG_S16_PREVENTED),")
-    w("        \"flag_files_fire\" => !state.flag(FLAG_SAVED_PEOPLE_FIRE) && !state.flag(FLAG_S16_PREVENTED),")
+    w("        \"flag_saved_actual_fire\" => state.flag(FLAG_SAVED_PEOPLE_FIRE) && !state.flag(FLAG_S16_PREVENTED) && !state.flag(FLAG_TIMED_OUT_S16),")
+    w("        \"flag_files_fire\" => !state.flag(FLAG_SAVED_PEOPLE_FIRE) && !state.flag(FLAG_S16_PREVENTED) && !state.flag(FLAG_TIMED_OUT_S16),")
     w("        \"trust_kamal_high\" => state.trust.kamal >= state.trust.mansour && state.trust.kamal > 0,")
     w("        \"trust_mansour_high\" => state.trust.mansour > state.trust.kamal && state.trust.mansour > 0,")
     w("        \"motive_family\" => state.motive == 1,")
@@ -868,30 +981,30 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("        \"flag_not_official_charge_filed\" => !state.flag(FLAG_OFFICIAL_CHARGE_FILED),")
     w("        \"flag_not_shared_own_ration\" => !state.flag(FLAG_SHARED_OWN_RATION),")
     w("        \"flag_not_evidence_fragile\" => !state.flag(FLAG_EVIDENCE_FRAGILE),")
+    w("        \"flag_timed_out_s02\" => state.flag(FLAG_TIMED_OUT_S02),")
+    w("        \"flag_timed_out_s04\" => state.flag(FLAG_TIMED_OUT_S04),")
+    w("        \"flag_timed_out_s06\" => state.flag(FLAG_TIMED_OUT_S06),")
+    w("        \"flag_timed_out_s15\" => state.flag(FLAG_TIMED_OUT_S15),")
+    w("        \"flag_timed_out_s16\" => state.flag(FLAG_TIMED_OUT_S16),")
+    w("        other if other.starts_with(\"flag_not_\") => flag_bit_by_name(other.trim_start_matches(\"flag_not_\")).map(|b| !state.flag(b)).unwrap_or(false),")
+    w("        other if other.starts_with(\"not_flag_\") => flag_bit_by_name(other.trim_start_matches(\"not_flag_\")).map(|b| !state.flag(b)).unwrap_or(false),")
+    w("        other if other.starts_with(\"flag_\") => flag_bit_by_name(other.trim_start_matches(\"flag_\")).map(|b| state.flag(b)).unwrap_or(false),")
     w("        _ => false,")
     w("    }")
     w("}")
     w("")
-    w("pub const FLAG_OPENED_AMINA: u32 = 1 << 0;")
-    w("pub const FLAG_TOOK_CAIRO_DEAL: u32 = 1 << 1;")
-    w("pub const FLAG_SALEM_ARRESTED: u32 = 1 << 2;")
-    w("pub const FLAG_SAVED_PEOPLE_FIRE: u32 = 1 << 3;")
-    w("pub const FLAG_ESCAPE_NIGHT: u32 = 1 << 4;")
-    w("pub const FLAG_HONEST_TESTIMONY: u32 = 1 << 5;")
-    w("pub const FLAG_VENGEFUL_TESTIMONY: u32 = 1 << 6;")
-    w("pub const FLAG_OPENED_LETTER_S03: u32 = 1 << 7;")
-    w("pub const FLAG_S13_CLINIC: u32 = 1 << 8;")
-    w("pub const FLAG_S14_STRIKE: u32 = 1 << 9;")
-    w("pub const FLAG_S16_PREVENTED: u32 = 1 << 10;")
-    w("pub const FLAG_S07_WORKSHOP: u32 = 1 << 11;")
-    w("pub const FLAG_RUSTUM_ALERTED: u32 = 1 << 12;")
-    w("pub const FLAG_KNOWS_SECRET_CACHE: u32 = 1 << 13;")
-    w("pub const FLAG_CLINIC_DELAYED: u32 = 1 << 14;")
-    w("pub const FLAG_OFFICIAL_CHARGE_FILED: u32 = 1 << 15;")
-    w("pub const FLAG_SHARED_OWN_RATION: u32 = 1 << 16;")
-    w("pub const FLAG_COUNCIL_GUARDED_PRIVILEGES: u32 = 1 << 17;")
-    w("pub const FLAG_EVIDENCE_FRAGILE: u32 = 1 << 18;")
-    w("pub const FLAG_KEPT_LEDGER_SHEET: u32 = 1 << 19;")
+    for name, bit in flag_bits.items():
+        cname = flag_consts[name]
+        w(f"pub const {cname}: u32 = {bit};")
+    w("")
+    w("pub fn flag_bit_by_name(name: &str) -> Option<u32> {")
+    w("    match name {")
+    for name in flag_bits:
+        cname = flag_consts[name]
+        w(f'        "{name}" => Some({cname}),')
+    w("        _ => None,")
+    w("    }")
+    w("}")
     w("")
     w("pub fn threshold_journal(state: &crate::state::GameState, mask: u8) -> Option<(u8, u8)> {")
     w("    for t in THRESHOLDS.iter() {")
@@ -926,10 +1039,19 @@ def build_baked(story: dict, shaper: Shaper) -> dict:
         "ending_glossary_title", "ending_prev", "ending_next",
         "motive_label", "motive_dossier_title", "ending_motive_title",
         "ending_motive_started", "ending_tension_label",
+        "timer_toggle_on", "timer_toggle_off", "timer_expired_hint", "timer_seconds_suffix",
     ]
     out: dict = {"ui": {}, "about_lines": [], "axes": [], "endings": {}, "scenes": []}
     for k in ui_keys:
         out["ui"][k] = shaper.single(meta[k], "baked " + k, 1)
+    first_timer = next((sc["timer"] for sc in story["scenes"] if "timer" in sc), None)
+    out["timer_default_label"] = (
+        shaper.single(first_timer["label"], "baked timer label", 1) if first_timer else ""
+    )
+    out["timer_seconds_labels"] = [
+        shaper.single(f"{n} {meta['timer_seconds_suffix']}", f"baked timer seconds {n}")
+        for n in range(0, 17)
+    ]
     for para in story["about_lines"]:
         out["about_lines"] += shaper.wrap(para, "baked about", MAX_ABOUT_LINES)
     for ax in story["axes"]:

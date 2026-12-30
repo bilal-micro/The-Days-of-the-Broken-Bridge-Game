@@ -37,6 +37,11 @@ FLAGS = {
     "council_guarded_privileges": 1 << 17,
     "evidence_fragile": 1 << 18,
     "kept_ledger_sheet": 1 << 19,
+    "timed_out_s02": 1 << 20,
+    "timed_out_s04": 1 << 21,
+    "timed_out_s06": 1 << 22,
+    "timed_out_s15": 1 << 23,
+    "timed_out_s16": 1 << 24,
 }
 RULER = {"": 0, "kamal_committee": 1, "mansour_shadow": 2, "balanced_council": 3, "rustum_retained": 4}
 TARIQ = {"": 0, "zealot": 1, "spy": 2, "principled": 3, "broken": 4}
@@ -114,7 +119,7 @@ def variant_matches(scene_idx: int, variant: str, st: dict) -> bool:
         if scene_idx == 8 and flag(flags, "s07_workshop"):
             return False
         return last_choice == int(variant.removeprefix("prev_"))
-    if variant == "flag_took_deal":
+    if variant in ("flag_took_deal", "flag_took_cairo_deal"):
         return flag(flags, "took_cairo_deal")
     if variant == "flag_no_deal":
         return not flag(flags, "took_cairo_deal")
@@ -139,9 +144,17 @@ def variant_matches(scene_idx: int, variant: str, st: dict) -> bool:
     if variant == "flag_saved_fire":
         return flag(flags, "saved_people_in_fire")
     if variant == "flag_saved_actual_fire":
-        return flag(flags, "saved_people_in_fire") and not flag(flags, "s16_prevented")
+        return (
+            flag(flags, "saved_people_in_fire")
+            and not flag(flags, "s16_prevented")
+            and not flag(flags, "timed_out_s16")
+        )
     if variant == "flag_files_fire":
-        return not flag(flags, "saved_people_in_fire") and not flag(flags, "s16_prevented")
+        return (
+            not flag(flags, "saved_people_in_fire")
+            and not flag(flags, "s16_prevented")
+            and not flag(flags, "timed_out_s16")
+        )
     if variant == "trust_kamal_high":
         return kamal >= mansour and kamal > 0
     if variant == "trust_mansour_high":
@@ -154,6 +167,8 @@ def variant_matches(scene_idx: int, variant: str, st: dict) -> bool:
         return motive == 3
     if variant.startswith("flag_not_"):
         return not flag(flags, variant.removeprefix("flag_not_"))
+    if variant.startswith("not_flag_"):
+        return not flag(flags, variant.removeprefix("not_flag_"))
     if variant.startswith("flag_"):
         return flag(flags, variant.removeprefix("flag_"))
     raise SystemExit(f"unhandled variant {variant!r}")

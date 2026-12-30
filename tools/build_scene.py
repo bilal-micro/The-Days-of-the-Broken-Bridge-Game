@@ -145,12 +145,13 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
 
     title_screen = stack([
         title_card,
-        stack([], height=574, width=968),
+        stack([], height=360, width=968),
         button("start_btn", ui["start"], 968, 184),
         button("continue_btn", ui["continue"], 968, 184, disabled=False),
         button("about_btn", ui["about"], 968, 184),
+        button("timer_toggle_btn", ui["timer_toggle_on"], 968, 184),
         font_row,
-        stack([], height=118, width=968),
+        stack([], height=100, width=968),
         footer_card,
     ], width=1080, height=2400, padding=[56, 180, 56, 64], gap=18, name="title_screen")
 
@@ -188,6 +189,18 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
         button("choice_4", "", 1000, 130),
     ], width=1080, height=682, padding=[40, 14, 40, 14], gap=16, name="choices_wrap")
 
+    timer_seconds_labels = b.get("timer_seconds_labels") or ["16 " + ui["timer_seconds_suffix"]]
+    timer_wrap = stack([
+        stack([], width=200, height=40),
+        txt(b.get("timer_default_label", ui["timer_expired_hint"]), 26, 480, 40, name="timer_label"),
+        txt(timer_seconds_labels[16], 26, 200, 40, name="timer_seconds_label"),
+    ], direction="row", width=1000, height=48, padding=[40, 4, 40, 4], gap=20,
+        fill=[PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.95],
+        corner_radius=12, border=WOOD_DARK, border_width=3, name="timer_wrap")
+    timer_row = stack([
+        timer_wrap,
+    ], direction="row", width=1080, height=48, padding=[40, 0, 40, 0], gap=0, name="timer_row")
+
     dialogue_nav_row = stack([
         button("beat_next_btn", BEAT_NEXT_LABEL, 250, 68),
         txt("", 28, 404, 68, name="beat_counter_label"),
@@ -198,9 +211,11 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
         top_bar,
         stack([], height=1318, width=1080),
         dialogue_nav_row,
-        stack([], height=50, width=1080),
+        stack([], height=26, width=1080),
+        timer_row,
+        stack([], height=26, width=1080, name="timer_bar_spacer"),
         choices_wrap,
-        stack([], height=118, width=1080),
+        stack([], height=68, width=1080),
     ], width=1080, height=2400, padding=[0, 0, 0, 0], gap=0, name="game_screen")
 
     # ---- Journal screen ----
@@ -469,6 +484,27 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
                          "z_layer": 22.0, "align": "right"},
         }))
 
+    timer_entities = [
+        entity(97, "timer_bar_track", {
+            "ScreenSpace": {},
+            "Transform": {"x": 540.0, "y": 1637.0},
+            "ShapeSdf": {"shape": "rounded_rect", "size": [880.0, 14.0],
+                         "corner_radius": 7.0,
+                         "fill": [0.24, 0.15, 0.09, 0.0],
+                         "border": [0.36, 0.23, 0.13, 0.0],
+                         "border_width": 2.0, "z_layer": 10.0},
+        }),
+        entity(98, "timer_bar_fill", {
+            "ScreenSpace": {},
+            "Transform": {"x": 540.0, "y": 1637.0},
+            "ShapeSdf": {"shape": "rounded_rect", "size": [8.0, 8.0],
+                         "corner_radius": 4.0,
+                         "fill": [0.784, 0.608, 0.329, 0.0],
+                         "border": [0.0, 0.0, 0.0, 0.0], "border_width": 0.0,
+                         "z_layer": 10.5},
+        }),
+    ]
+
     scene = {
         "version": 1,
         "name": "Days of the Broken Bridge",
@@ -495,9 +531,13 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
                 "ScreenSpace": {},
                 "Transform": {"x": 540.0, "y": 1200.0},
                 "ShapeSdf": {"shape": "rounded_rect", "size": [1080.0, 2400.0],
-                             "corner_radius": 0.0, "fill": [0.10, 0.06, 0.03, 0.06],
+                             "corner_radius": 0.0, "fill": [0.0, 0.0, 0.0, 0.0],
                              "border": [0.0, 0.0, 0.0, 0.0], "border_width": 0.0,
-                             "z_layer": 1.0},
+                             "z_layer": 4.5},
+                "Material2d": {
+                    "shader": f"{asset_prefix}assets/shaders/tension_vignette.wgsl",
+                    "params": [0.0] * 16,
+                },
             }),
             entity(16, "title_card_bg", {
                 "ScreenSpace": {},
@@ -548,7 +588,7 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
                              "border": [0.0, 0.0, 0.0, 0.0], "border_width": 0.0,
                              "z_layer": 30.0},
             }),
-        ] + text_entities + journal_entities + notify_entities,
+        ] + text_entities + journal_entities + notify_entities + timer_entities,
         "ui": ui_doc,
         "tweens": [],
         "transitions": [],
