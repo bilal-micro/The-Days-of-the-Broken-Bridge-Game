@@ -17,24 +17,38 @@ BAKED = json.loads((ROOT / "data" / "baked.json").read_text(encoding="utf-8"))
 SOURCE = json.loads((ROOT / "data" / "story_source.json").read_text(encoding="utf-8"))
 
 FLAGS = {
-    "opened_amina_letter": 1,
-    "took_cairo_deal": 2,
-    "salem_arrested": 4,
-    "saved_people_in_fire": 8,
-    "escape_night": 16,
-    "honest_testimony": 32,
-    "vengeful_testimony": 64,
+    "opened_amina_letter": 1 << 0,
+    "took_cairo_deal": 1 << 1,
+    "salem_arrested": 1 << 2,
+    "saved_people_in_fire": 1 << 3,
+    "escape_night": 1 << 4,
+    "honest_testimony": 1 << 5,
+    "vengeful_testimony": 1 << 6,
+    "opened_letter_s03": 1 << 7,
+    "s13_clinic": 1 << 8,
+    "s14_strike": 1 << 9,
+    "s16_prevented": 1 << 10,
+    "s07_workshop": 1 << 11,
+    "rustum_alerted": 1 << 12,
+    "knows_secret_cache": 1 << 13,
+    "clinic_delayed": 1 << 14,
+    "official_charge_filed": 1 << 15,
+    "shared_own_ration": 1 << 16,
+    "council_guarded_privileges": 1 << 17,
+    "evidence_fragile": 1 << 18,
+    "kept_ledger_sheet": 1 << 19,
 }
 RULER = {"": 0, "kamal_committee": 1, "mansour_shadow": 2, "balanced_council": 3, "rustum_retained": 4}
 TARIQ = {"": 0, "zealot": 1, "spy": 2, "principled": 3, "broken": 4}
+MOTIVE = {"": 0, "family": 1, "honor": 2, "peace": 3}
 
 PATHS = {
-    "ending_06": [0, 1, 0, 1, 0, 2, 0, 2, 1, 0, 0, 2, 2, 1, 0, 1, 0, 1, 0, 0],
-    "ending_01": [1, 2, 1, 2, 1, 1, 1, 1, 2, 2, 2, 2, 1, 0, 0, 0, 1, 1, 1, 0],
-    "ending_02": [2, 2, 1, 0, 1, 0, 2, 0, 2, 1, 2, 2, 1, 0, 0, 0, 0, 0, 1, 0],
-    "ending_03": [0, 2, 0, 2, 0, 1, 1, 2, 2, 0, 2, 1, 0, 0, 0, 0, 0, 1, 2, 0],
-    "ending_04": [1, 2, 1, 2, 0, 1, 0, 0, 1, 0, 0, 1, 0, 2, 1, 0, 0, 1, 0, 0],
-    "ending_05": [1, 2, 1, 2, 1, 1, 2, 1, 0, 2, 2, 2, 1, 1, 0, 1, 1, 0, 1, 0],
+    "ending_06": [0, 1, 2, 0, 1, 1, 2, 1, 2, 1, 0, 0, 2, 1, 2, 0, 0, 0, 0, 0, 0],
+    "ending_01": [0, 2, 2, 1, 1, 1, 0, 0, 1, 2, 2, 0, 0, 2, 0, 0, 0, 1, 0, 0, 0],
+    "ending_02": [0, 1, 0, 0, 2, 2, 2, 1, 2, 2, 1, 2, 1, 1, 0, 0, 1, 0, 0, 0, 0],
+    "ending_03": [0, 1, 0, 0, 0, 2, 2, 2, 1, 2, 1, 0, 1, 0, 1, 0, 1, 1, 1, 2, 0],
+    "ending_04": [0, 2, 1, 0, 1, 1, 2, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0],
+    "ending_05": [0, 1, 1, 2, 1, 0, 2, 1, 2, 0, 3, 0, 2, 1, 2, 0, 0, 0, 0, 2, 0],
 }
 
 CHOICE_Y = [1682, 1874, 2066, 2258]
@@ -43,35 +57,116 @@ START_XY = (540, 1295)
 REVEAL_SPEED = 2
 
 
-def variant_matches(variant, ruler, tariq, last_choice, flags, kamal, mansour):
-    base = {
-        "any": True,
-        "ruler_kamal": ruler == 1,
-        "ruler_mansour": ruler == 2,
-        "ruler_council": ruler in (3, 4),
-        "ruler_other": ruler not in (1, 2),
-        "not_ruler_kamal": ruler != 1,
-        "not_ruler_mansour": ruler != 2,
-        "tariq_zealot": tariq == 1,
-        "tariq_spy": tariq == 2,
-        "tariq_principled": tariq == 3,
-        "tariq_other": tariq in (0, 4),
-        "prev_0": last_choice == 0,
-        "prev_1": last_choice == 1,
-        "prev_2": last_choice == 2,
-        "prev_3": last_choice == 3,
-        "flag_took_deal": bool(flags & FLAGS["took_cairo_deal"]),
-        "flag_no_deal": not bool(flags & FLAGS["took_cairo_deal"]),
-        "flag_opened_amina": bool(flags & FLAGS["opened_amina_letter"]),
-        "flag_closed_amina": not bool(flags & FLAGS["opened_amina_letter"]),
-        "flag_salem_arrested": bool(flags & FLAGS["salem_arrested"]),
-        "flag_salem_free": not bool(flags & FLAGS["salem_arrested"]),
-        "flag_saved_fire": bool(flags & FLAGS["saved_people_in_fire"]),
-        "flag_files_fire": not bool(flags & FLAGS["saved_people_in_fire"]),
-        "trust_kamal_high": kamal >= mansour and kamal > 0,
-        "trust_mansour_high": mansour > kamal and mansour > 0,
-    }
-    return base[variant]
+def flag(flags: int, name: str) -> bool:
+    return bool(flags & FLAGS[name])
+
+
+def use_alt_branch(scene_idx: int, st: dict) -> bool:
+    if scene_idx == 7:
+        return st["mansour"] < 0 and not flag(st["flags"], "opened_letter_s03")
+    if scene_idx == 13:
+        return st["boundaries"] >= 2 and st["ruler"] == 3
+    if scene_idx == 14:
+        return st["ruler"] == 3
+    if scene_idx == 16:
+        return (
+            st["ruler"] == 3
+            and not flag(st["flags"], "took_cairo_deal")
+            and st["justice"] >= 2
+            and st["boundaries"] >= 2
+        )
+    return False
+
+
+def variant_matches(scene_idx: int, variant: str, st: dict) -> bool:
+    ruler = st["ruler"]
+    tariq = st["tariq"]
+    flags = st["flags"]
+    last_choice = st["last_choice"]
+    kamal = st["kamal"]
+    mansour = st["mansour"]
+    motive = st["motive"]
+    if variant == "any":
+        return True
+    if variant == "ruler_kamal":
+        return ruler == 1
+    if variant == "ruler_mansour":
+        return ruler == 2
+    if variant == "ruler_council":
+        return ruler == 3
+    if variant == "ruler_rustum":
+        return ruler == 4
+    if variant == "ruler_other":
+        return ruler not in (1, 2)
+    if variant == "not_ruler_kamal":
+        return ruler != 1
+    if variant == "not_ruler_mansour":
+        return ruler != 2
+    if variant == "tariq_zealot":
+        return tariq == 1
+    if variant == "tariq_spy":
+        return tariq == 2
+    if variant == "tariq_principled":
+        return tariq == 3
+    if variant == "tariq_other":
+        return tariq in (0, 4)
+    if variant.startswith("prev_"):
+        if scene_idx == 8 and flag(flags, "s07_workshop"):
+            return False
+        return last_choice == int(variant.removeprefix("prev_"))
+    if variant == "flag_took_deal":
+        return flag(flags, "took_cairo_deal")
+    if variant == "flag_no_deal":
+        return not flag(flags, "took_cairo_deal")
+    if variant == "flag_opened_amina":
+        return flag(flags, "opened_amina_letter") and not flag(flags, "s13_clinic")
+    if variant == "flag_closed_amina":
+        return not flag(flags, "opened_amina_letter") and not flag(flags, "s13_clinic")
+    if variant == "flag_s07_workshop":
+        return flag(flags, "s07_workshop")
+    if variant == "flag_s13_clinic":
+        return flag(flags, "s13_clinic")
+    if variant == "flag_s14_strike":
+        return flag(flags, "s14_strike")
+    if variant == "flag_s16_prevented":
+        return flag(flags, "s16_prevented")
+    if variant == "flag_not_s16_prevented":
+        return not flag(flags, "s16_prevented")
+    if variant == "flag_salem_arrested":
+        return flag(flags, "salem_arrested") and not flag(flags, "s14_strike")
+    if variant == "flag_salem_free":
+        return not flag(flags, "salem_arrested") and not flag(flags, "s14_strike")
+    if variant == "flag_saved_fire":
+        return flag(flags, "saved_people_in_fire")
+    if variant == "flag_saved_actual_fire":
+        return flag(flags, "saved_people_in_fire") and not flag(flags, "s16_prevented")
+    if variant == "flag_files_fire":
+        return not flag(flags, "saved_people_in_fire") and not flag(flags, "s16_prevented")
+    if variant == "trust_kamal_high":
+        return kamal >= mansour and kamal > 0
+    if variant == "trust_mansour_high":
+        return mansour > kamal and mansour > 0
+    if variant == "motive_family":
+        return motive == 1
+    if variant == "motive_honor":
+        return motive == 2
+    if variant == "motive_peace":
+        return motive == 3
+    if variant.startswith("flag_not_"):
+        return not flag(flags, variant.removeprefix("flag_not_"))
+    if variant.startswith("flag_"):
+        return flag(flags, variant.removeprefix("flag_"))
+    raise SystemExit(f"unhandled variant {variant!r}")
+
+
+def requires_ok(req: str, st: dict) -> bool:
+    if not req:
+        return True
+    if req == "took_cairo_deal":
+        return flag(st["flags"], "took_cairo_deal")
+    if req.startswith("motive_"):
+        return st["motive"] == MOTIVE[req.removeprefix("motive_")]
+    raise SystemExit(f"unknown requires {req!r}")
 
 
 def tap(events, tick, x, y):
@@ -82,24 +177,25 @@ def tap(events, tick, x, y):
 
 def build_replay(picks):
     events = []
-    enter_tick = tap(events, 5, *START_XY)  # start_new_game at tick 7
-    ruler = 0
-    tariq = 0
-    flags = 0
-    kamal = 0
-    mansour = 0
-    last_choice = None
+    enter_tick = tap(events, 5, *START_XY)  # start_new_game
+    st = {
+        "justice": 0, "insight": 0, "boundaries": 0, "human": 0,
+        "kamal": 0, "mansour": 0, "ruler": 0, "tariq": 0, "motive": 0,
+        "flags": 0, "last_choice": None,
+    }
     ending_determined = None
-    click_up_tick = enter_tick
 
-    for scene_idx, scene in enumerate(BAKED["scenes"]):
+    for scene_idx, baked_scene in enumerate(BAKED["scenes"]):
         src_scene = SOURCE["scenes"][scene_idx]
+        assert baked_scene["id"] == src_scene["id"]
+        alt = use_alt_branch(scene_idx, st) and "alt" in baked_scene
+        active_baked = baked_scene["alt"] if alt else baked_scene
+        active_src = src_scene["alt"] if alt else src_scene
         beats = [
-            b for b in scene["beats"]
-            if variant_matches(b["variant"], ruler, tariq, last_choice, flags, kamal, mansour)
+            b for b in active_baked["beats"]
+            if variant_matches(scene_idx, b["variant"], st)
         ]
         pick = picks[scene_idx]
-        # Walk every beat: tap once when its reveal is complete.
         for bi, beat in enumerate(beats):
             total = sum(len(line) for line in beat["lines"])
             reveal_ticks = math.ceil(total / REVEAL_SPEED)
@@ -107,31 +203,45 @@ def build_replay(picks):
             if bi < len(beats) - 1:
                 enter_tick = tap(events, tap_tick, *ADVANCE_XY)
             else:
-                # Last beat: reveal finishes (tap is harmless/ensures done), then choice.
                 tap(events, tap_tick, *ADVANCE_XY)
                 visible_pairs = [
-                    (orig_i, c) for orig_i, c in enumerate(src_scene["choices"])
-                    if c.get("requires", "") != "took_cairo_deal" or (flags & FLAGS["took_cairo_deal"])
+                    (orig_i, c) for orig_i, c in enumerate(active_src["choices"])
+                    if requires_ok(c.get("requires", ""), st)
                 ]
-                assert pick < len(visible_pairs), f"scene {scene_idx + 1}: pick {pick} of {len(visible_pairs)}"
+                assert pick < len(visible_pairs), (
+                    f"scene {scene_idx} ({src_scene['id']}): pick {pick} of {len(visible_pairs)}"
+                )
                 click_tick = tap_tick + 10
                 click_up_tick = tap(events, click_tick, 540, CHOICE_Y[pick])
                 orig_idx, chosen = visible_pairs[pick]
-                last_choice = orig_idx
+                st["last_choice"] = orig_idx
                 fx = chosen["effects"]
-                kamal = max(-5, min(10, kamal + fx.get("kamal", 0)))
-                mansour = max(-5, min(10, mansour + fx.get("mansour", 0)))
-                for fl in fx.get("set", []):
-                    flags |= FLAGS[fl]
-                for fl in fx.get("clear", []):
-                    flags &= ~FLAGS[fl]
+                st["justice"] = max(-10, min(10, st["justice"] + fx.get("justice", 0)))
+                st["insight"] = max(-10, min(10, st["insight"] + fx.get("insight", 0)))
+                st["boundaries"] = max(-10, min(10, st["boundaries"] + fx.get("boundaries", 0)))
+                st["human"] = max(-10, min(10, st["human"] + fx.get("human", 0)))
+                st["kamal"] = max(-5, min(10, st["kamal"] + fx.get("kamal", 0)))
+                st["mansour"] = max(-5, min(10, st["mansour"] + fx.get("mansour", 0)))
                 if fx.get("ruler"):
-                    ruler = RULER[fx["ruler"]]
+                    st["ruler"] = RULER[fx["ruler"]]
                 if fx.get("tariq"):
-                    tariq = TARIQ[fx["tariq"]]
-                if scene.get("ending_trigger"):
+                    st["tariq"] = TARIQ[fx["tariq"]]
+                if fx.get("motive"):
+                    st["motive"] = MOTIVE[fx["motive"]]
+                for fl in fx.get("set", []):
+                    st["flags"] |= FLAGS[fl]
+                for fl in fx.get("clear", []):
+                    st["flags"] &= ~FLAGS[fl]
+                if scene_idx == 16 and alt:
+                    st["flags"] |= FLAGS["saved_people_in_fire"] | FLAGS["s16_prevented"]
+                if scene_idx == 15 and flag(st["flags"], "escape_night"):
+                    ending_determined = click_up_tick + 60
+                    break
+                if active_baked.get("ending_trigger"):
                     ending_determined = click_up_tick + 60
                 enter_tick = click_up_tick
+        if ending_determined is not None:
+            break
 
     assert ending_determined is not None
     return {"events": events}, ending_determined
