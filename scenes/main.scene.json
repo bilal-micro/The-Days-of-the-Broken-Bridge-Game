@@ -93,10 +93,10 @@
      ],
      "corner_radius": 0.0,
      "fill": [
-      0.1,
-      0.06,
-      0.03,
-      0.06
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "border": [
       0.0,
@@ -105,7 +105,28 @@
       0.0
      ],
      "border_width": 0.0,
-     "z_layer": 1.0
+     "z_layer": 4.5
+    },
+    "Material2d": {
+     "shader": "../assets/shaders/tension_vignette.wgsl",
+     "params": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
     }
    }
   },
@@ -1725,6 +1746,72 @@
      "align": "right"
     }
    }
+  },
+  {
+   "id": 97,
+   "name": "timer_bar_track",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1637.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      880.0,
+      14.0
+     ],
+     "corner_radius": 7.0,
+     "fill": [
+      0.24,
+      0.15,
+      0.09,
+      0.0
+     ],
+     "border": [
+      0.36,
+      0.23,
+      0.13,
+      0.0
+     ],
+     "border_width": 2.0,
+     "z_layer": 10.0
+    }
+   }
+  },
+  {
+   "id": 98,
+   "name": "timer_bar_fill",
+   "components": {
+    "ScreenSpace": {},
+    "Transform": {
+     "x": 540.0,
+     "y": 1637.0
+    },
+    "ShapeSdf": {
+     "shape": "rounded_rect",
+     "size": [
+      8.0,
+      8.0
+     ],
+     "corner_radius": 4.0,
+     "fill": [
+      0.784,
+      0.608,
+      0.329,
+      0.0
+     ],
+     "border": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "border_width": 0.0,
+     "z_layer": 10.5
+    }
+   }
   }
  ],
  "ui": {
@@ -1882,7 +1969,7 @@
        "gap": 0,
        "children": [],
        "width": 968,
-       "height": 574
+       "height": 360
       },
       {
        "type": "button",
@@ -1904,6 +1991,14 @@
        "type": "button",
        "name": "about_btn",
        "label": "ﺔﺼﻘﻟﺍ ﻦﻋ",
+       "width": 968,
+       "height": 184,
+       "disabled": false
+      },
+      {
+       "type": "button",
+       "name": "timer_toggle_btn",
+       "label": "ﻞﻌﻔﻣ :ﺕﺎﻣﺯﻷﺍ ﺖﻗﺆﻣ",
        "width": 968,
        "height": 184,
        "disabled": false
@@ -1978,7 +2073,7 @@
        "gap": 0,
        "children": [],
        "width": 968,
-       "height": 118
+       "height": 100
       },
       {
        "type": "stack",
@@ -2201,7 +2296,86 @@
        "gap": 0,
        "children": [],
        "width": 1080,
-       "height": 50
+       "height": 26
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 0,
+       "children": [
+        {
+         "type": "stack",
+         "direction": "row",
+         "gap": 20,
+         "children": [
+          {
+           "type": "stack",
+           "direction": "column",
+           "gap": 0,
+           "children": [],
+           "width": 200,
+           "height": 40
+          },
+          {
+           "type": "text",
+           "text": "...ﺪﻔﻨﻳ ﺖﻗﻮﻟﺍ",
+           "size": 26,
+           "width": 480,
+           "height": 40,
+           "name": "timer_label"
+          },
+          {
+           "type": "text",
+           "text": "ﺙ 16",
+           "size": 26,
+           "width": 200,
+           "height": 40,
+           "name": "timer_seconds_label"
+          }
+         ],
+         "width": 1000,
+         "height": 48,
+         "padding": [
+          40,
+          4,
+          40,
+          4
+         ],
+         "fill": [
+          0.949,
+          0.9059,
+          0.8078,
+          0.95
+         ],
+         "corner_radius": 12,
+         "border": [
+          0.3608,
+          0.2275,
+          0.1294,
+          1.0
+         ],
+         "border_width": 3,
+         "name": "timer_wrap"
+        }
+       ],
+       "width": 1080,
+       "height": 48,
+       "padding": [
+        40,
+        0,
+        40,
+        0
+       ],
+       "name": "timer_row"
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 1080,
+       "height": 26,
+       "name": "timer_bar_spacer"
       },
       {
        "type": "stack",
@@ -2295,7 +2469,7 @@
        "gap": 0,
        "children": [],
        "width": 1080,
-       "height": 118
+       "height": 68
       }
      ],
      "width": 1080,
