@@ -32,6 +32,12 @@ _FONT_CANDIDATES = [
     Path("/usr/share/fonts/google-noto-vf/NotoNaskhArabic[wght].ttf"),
 ]
 FONT_PATH = next((p for p in _FONT_CANDIDATES if p.exists()), _FONT_CANDIDATES[1])
+_SYMBOL_FALLBACK_CANDIDATES = [
+    Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+    Path("/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"),
+    Path("/usr/share/fonts/truetype/freefont/FreeSans.ttf"),
+]
+SYMBOL_FALLBACK_CHARS = "%+−-"
 MAX_BYTES = 94  # headroom under MindPalace MAX_UI_LABEL_BYTES = 96
 MAX_WORLD_BYTES = 180  # world-space TextMsdf entities (not subject to 96B UI cap)
 DIALOGUE_WRAP_PX = 880.0
@@ -81,6 +87,63 @@ def shape_line(logical_line: str) -> str:
     reshaped = arabic_reshaper.reshape(logical_line)
     visual = get_display(reshaped)
     return visual.strip()
+
+
+def inject_missing_glyphs(font: TTFont, needed: str) -> None:
+    """Copy simple missing symbol glyphs (%, +, −, -) from a fallback font."""
+    cmap = font.getBestCmap()
+    missing = [c for c in sorted(set(needed)) if ord(c) not in cmap]
+    if not missing:
+        return
+    fb_path = next((p for p in _SYMBOL_FALLBACK_CANDIDATES if p.exists()), None)
+    if fb_path is None:
+        raise SystemExit(f"[glyph] missing {missing!r} and no fallback symbol font found")
+    from array import array
+    from fontTools.ttLib.tables import ttProgram
+    from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphCoordinates
+
+    fb = TTFont(str(fb_path))
+    fb_cmap = fb.getBestCmap()
+    scale = float(font["head"].unitsPerEm) / float(fb["head"].unitsPerEm)
+    glyf = font["glyf"]
+    fb_glyf = fb["glyf"]
+    hmtx = font["hmtx"]
+    fb_hmtx = fb["hmtx"]
+    order = list(font.getGlyphOrder())
+    existing = set(order)
+    for ch in missing:
+        cp = ord(ch)
+        if cp not in fb_cmap:
+            raise SystemExit(f"[glyph] fallback font lacks U+{cp:04X} ({ch!r})")
+        src_name = fb_cmap[cp]
+        src_glyph = fb_glyf[src_name]
+        coords, end_pts, flags = src_glyph.getCoordinates(fb_glyf)
+        glyph = Glyph()
+        glyph.numberOfContours = len(end_pts)
+        glyph.coordinates = GlyphCoordinates(
+            [(int(round(x * scale)), int(round(y * scale))) for x, y in coords]
+        )
+        glyph.endPtsOfContours = list(end_pts)
+        glyph.flags = array("B", flags)
+        glyph.program = ttProgram.Program()
+        glyph.program.fromBytecode(b"")
+        base = f"uni{cp:04X}"
+        gname = base
+        n = 1
+        while gname in existing:
+            gname = f"{base}_{n}"
+            n += 1
+        existing.add(gname)
+        order.append(gname)
+        glyph.recalcBounds(glyf)
+        glyf[gname] = glyph
+        adv, lsb = fb_hmtx[src_name]
+        hmtx[gname] = (int(round(adv * scale)), int(round(lsb * scale)))
+        for table in font["cmap"].tables:
+            if table.isUnicode():
+                table.cmap[cp] = gname
+    font.setGlyphOrder(order)
+    font["maxp"].numGlyphs = len(order)
 
 
 class Shaper:
@@ -157,6 +220,21 @@ class Shaper:
     def single(self, text: str, where: str, max_lines: int = 1, max_bytes: int = MAX_BYTES) -> str:
         lines = self.wrap(text, where, max_lines, max_bytes=max_bytes)
         return " ".join(lines) if lines else ""
+
+    def raw(self, text: str, where: str, max_bytes: int = MAX_BYTES) -> str:
+        if len(text.encode("utf-8")) > max_bytes:
+            raise SystemExit(
+                f"[budget] {where}: raw line is {len(text.encode('utf-8'))} B > {max_bytes} B: {text!r}"
+            )
+        for ch in text:
+            if ch in SENTINEL_CODEPOINTS:
+                raise SystemExit(f"[shape] {where}: forbidden control char {ch!r}")
+            if ord(ch) not in self.cmap:
+                raise SystemExit(
+                    f"[glyph] {where}: U+{ord(ch):04X} {ch!r} missing from {FONT_PATH.name}"
+                )
+            self.used.add(ch)
+        return text
 
     def logical(self, text: str, where: str, max_bytes: int = 1024) -> str:
         """Shape Arabic into logical-order Presentation Forms-B without line breaks."""
@@ -284,7 +362,23 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         "UI_TIMER_TOGGLE_OFF": meta["timer_toggle_off"],
         "UI_TIMER_EXPIRED_HINT": meta["timer_expired_hint"],
         "UI_TIMER_SECONDS_SUFFIX": meta["timer_seconds_suffix"],
-        "UI_EXIT_BTN": "خروج",
+        "UI_BEAT_NEXT": meta["beat_next"],
+        "UI_BEAT_CHOICES": meta["beat_choices"],
+        "UI_BEAT_COUNTER_WORD": meta["beat_counter_word"],
+        "UI_FONT_SIZE_LABEL": meta["font_size_label"],
+        "UI_EXIT_BTN": meta["exit_btn"],
+        "UI_SETTINGS_BTN": meta["settings_btn"],
+        "UI_SETTINGS_TITLE": meta["settings_title"],
+        "UI_SETTINGS_CLOSE": meta["settings_close"],
+        "UI_SETTINGS_AMBIENCE_LABEL": meta["settings_ambience_label"],
+        "UI_SETTINGS_SFX_LABEL": meta["settings_sfx_label"],
+        "UI_SETTINGS_MUTE_ON": meta["settings_mute_on"],
+        "UI_SETTINGS_MUTE_OFF": meta["settings_mute_off"],
+        "UI_ENDING_LOCKED_TITLE": meta["ending_locked_title"],
+        "UI_ENDING_LOCKED_HINT_LABEL": meta["ending_locked_hint_label"],
+        "UI_ENDING_UNLOCKED_BADGE": meta["ending_unlocked_badge"],
+        "UI_ENDING_LOCKED_BADGE": meta["ending_locked_badge"],
+        "UI_ENDING_MOTIVES_LABEL": meta["ending_motives_label"],
         "UI_ENDINGS_BTN": meta["endings_btn"],
         "UI_ENDINGS_TITLE": meta["endings_title"],
         "UI_ENDINGS_CLOSE": meta["endings_close"],
@@ -297,7 +391,18 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         w(f"pub const {name}: &str = {rs(vis)};")
     shaper.check("؟؟؟", "UI_LOCKED_ENDING_MASK")
     w('pub const UI_LOCKED_ENDING_MASK: &str = "؟؟؟";')
+    w(f"pub const UI_SETTINGS_DEC: &str = {rs(shaper.raw(meta['settings_dec'], 'UI_SETTINGS_DEC'))};")
+    w(f"pub const UI_SETTINGS_INC: &str = {rs(shaper.raw(meta['settings_inc'], 'UI_SETTINGS_INC'))};")
+    w(
+        "pub const UI_LOCKED_PORTRAIT_MASK: &str = "
+        f"{rs(shaper.raw(meta['locked_portrait_mask'], 'UI_LOCKED_PORTRAIT_MASK'))};"
+    )
     ui_logical = {
+        "UI_ENDING_LOCKED_TITLE_LOGICAL": meta["ending_locked_title"],
+        "UI_ENDING_LOCKED_HINT_LABEL_LOGICAL": meta["ending_locked_hint_label"],
+        "UI_ENDING_UNLOCKED_BADGE_LOGICAL": meta["ending_unlocked_badge"],
+        "UI_ENDING_LOCKED_BADGE_LOGICAL": meta["ending_locked_badge"],
+        "UI_ENDING_MOTIVES_LABEL_LOGICAL": meta["ending_motives_label"],
         "UI_MODAL_REACHED_AT_LOGICAL": meta["ending_modal_reached_at"],
         "UI_MODAL_REACHED_GENERIC_LOGICAL": meta["ending_modal_reached_generic"],
         "UI_MODAL_DAY_PREFIX_LOGICAL": meta["ending_modal_day_prefix"],
@@ -319,6 +424,14 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w('        _ => "",')
     w("    }")
     w("}")
+    w("pub fn volume_pct_label(pct: u8) -> &'static str {")
+    w("    match pct {")
+    for n in range(0, 101):
+        lbl = shaper.single(f"{n}%", f"volume pct {n}")
+        w(f"        {n} => {rs(lbl)},")
+    w('        _ => "",')
+    w("    }")
+    w("}")
 
     # Foundational motives and 3x6 ending reflections
     motive_id_map = {"": 0, "family": 1, "honor": 2, "peace": 3}
@@ -327,16 +440,19 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("pub struct MotiveDef {")
     w("    pub id: &'static str,")
     w("    pub title: &'static str,")
+    w("    pub title_logical: &'static str,")
     w("    pub summary: &'static str,")
     w("    pub whisper_tag: &'static str,")
     w("}")
     w(f"pub static MOTIVES: [MotiveDef; {len(motives)}] = [")
     for mi, m in enumerate(motives):
         mtitle = shaper.single(m["title"], f"motive[{mi}] title", 1, max_bytes=MAX_WORLD_BYTES)
+        mtitle_logical = shaper.logical(m["title"], f"motive[{mi}] title_logical")
         msummary = shaper.logical(m["summary"], f"motive[{mi}] summary")
         mwhisper = shaper.logical(m["whisper_tag"], f"motive[{mi}] whisper")
         w(
             f"    MotiveDef {{ id: {rs(m['id'])}, title: {rs(mtitle)}, "
+            f"title_logical: {rs(mtitle_logical)}, "
             f"summary: {rs(msummary)}, whisper_tag: {rs(mwhisper)} }},"
         )
     w("];")
@@ -394,6 +510,10 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         w(f"pub const ENDING_{n:02d}_ID: &str = {rs(e['id'])};")
         w(f"pub const ENDING_{n:02d}_TITLE: &str = {rs(shaper.single(e['title'], f'ending{n} title'))};")
         w(f"pub const ENDING_{n:02d}_TITLE_LOGICAL: &str = {rs(shaper.logical(e['title'], f'ending{n} title_logical'))};")
+        hint_lines = shaper.wrap(e["hint"], f"ending_{n:02d} hint", 4)
+        hint_logical = shaper.logical(e["hint"], f"ending_{n:02d} hint_logical")
+        w(f"pub static ENDING_{n:02d}_HINT: &[&str] = {rs_list(hint_lines)};")
+        w(f"pub const ENDING_{n:02d}_HINT_LOGICAL: &str = {rs(hint_logical)};")
         w(f"pub const ENDING_{n:02d}_BG: &str = {rs(e['bg'])};")
         ep = e["epilogue"]
         ep_portrait = ""
@@ -468,6 +588,8 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w("    pub bg: &'static str,")
     w("    pub portrait: &'static str,")
     w("    pub portrait_expr: u8,")
+    w("    pub hint: &'static [&'static str],")
+    w("    pub hint_logical: &'static str,")
     w("    pub reference_recap_chars: usize,")
     w("    pub body: &'static [&'static str],")
     w("    pub body_logical: &'static [&'static str],")
@@ -484,6 +606,7 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
             f"    EndingDef {{ id: ENDING_{n:02d}_ID, title: ENDING_{n:02d}_TITLE, "
             f"title_logical: ENDING_{n:02d}_TITLE_LOGICAL, bg: ENDING_{n:02d}_BG, "
             f"portrait: ENDING_{n:02d}_PORTRAIT, portrait_expr: ENDING_{n:02d}_PORTRAIT_EXPR, "
+            f"hint: ENDING_{n:02d}_HINT, hint_logical: ENDING_{n:02d}_HINT_LOGICAL, "
             f"reference_recap_chars: ENDING_{n:02d}_REF_CHARS, "
             f"body: ENDING_{n:02d}_BODY, body_logical: ENDING_{n:02d}_BODY_LOGICAL, "
             f"tariq: ENDING_{n:02d}_TARIQ, tariq_logical: ENDING_{n:02d}_TARIQ_LOGICAL, "
@@ -1114,10 +1237,18 @@ def build_baked(story: dict, shaper: Shaper) -> dict:
         "timer_toggle_on", "timer_toggle_off", "timer_expired_hint", "timer_seconds_suffix",
         "endings_btn", "endings_title", "endings_close",
         "ending_modal_close", "ending_modal_up", "ending_modal_down",
+        "settings_btn", "settings_title", "settings_close",
+        "settings_ambience_label", "settings_sfx_label",
+        "settings_mute_on", "settings_mute_off",
     ]
     out: dict = {"ui": {}, "about_lines": [], "axes": [], "endings": {}, "scenes": []}
     for k in ui_keys:
         out["ui"][k] = shaper.single(meta[k], "baked " + k, 1)
+    out["ui"]["settings_dec"] = shaper.raw(meta["settings_dec"], "baked settings_dec")
+    out["ui"]["settings_inc"] = shaper.raw(meta["settings_inc"], "baked settings_inc")
+    out["volume_labels"] = {
+        str(n): shaper.single(f"{n}%", f"baked volume {n}") for n in range(0, 101)
+    }
     first_timer = next((sc["timer"] for sc in story["scenes"] if "timer" in sc), None)
     out["timer_default_label"] = (
         shaper.single(first_timer["label"], "baked timer label", 1) if first_timer else ""
@@ -1227,6 +1358,7 @@ def build_subset_font(used_chars: str) -> Path:
     subsetter = subset.Subsetter(options=opts)
     subsetter.populate(unicodes=unicodes)
     subsetter.subset(font)
+    inject_missing_glyphs(font, used_chars)
     subset.save_font(font, str(out), opts)
     return out
 
@@ -1253,6 +1385,7 @@ def main() -> int:
 
     story = json.loads(DATA.read_text(encoding="utf-8"))
     font = TTFont(str(FONT_PATH))
+    inject_missing_glyphs(font, SYMBOL_FALLBACK_CHARS)
     cmap = font.getBestCmap()
     shaper = Shaper(font)
     rust_src, stats = emit(story, shaper)
@@ -1264,12 +1397,13 @@ def main() -> int:
     chars = "".join(sorted(shaper.used))
     msdf_glyphs = set(json.loads(MSDF_JSON.read_text(encoding="utf-8"))["glyphs"].keys())
     missing_msdf = [c for c in chars if c not in msdf_glyphs]
-    if missing_msdf:
-        raise SystemExit(
-            f"FAIL: {len(missing_msdf)} glyphs missing from {MSDF_JSON.name}: "
-            + ", ".join(f"U+{ord(c):04X} ({c!r})" for c in missing_msdf)
-        )
+    missing_msg = (
+        f"FAIL: {len(missing_msdf)} glyphs missing from {MSDF_JSON.name}: "
+        + ", ".join(f"U+{ord(c):04X} ({c!r})" for c in missing_msdf)
+    )
     if args.verify_only:
+        if missing_msdf:
+            raise SystemExit(missing_msg)
         if not out_rs.exists() or out_rs.read_text(encoding="utf-8") != rust_src:
             raise SystemExit("FAIL: generated story_shaped.rs is stale; rerun tools/shape_story.py")
         if not chars_file.exists() or chars_file.read_text(encoding="utf-8") != chars + "\n":
@@ -1297,6 +1431,8 @@ def main() -> int:
         json.dumps(baked, ensure_ascii=False, indent=1), encoding="utf-8"
     )
     build_subset_font(chars)
+    if missing_msdf:
+        raise SystemExit(missing_msg)
     if args.stats:
         print(json.dumps(stats, ensure_ascii=False, indent=2))
     else:

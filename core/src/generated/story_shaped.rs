@@ -11,6 +11,8 @@ pub const GLYPH_ADV_REF_SIZE: f32 = 48.0;
 pub static GLYPH_ADVANCES: &[(char, f32)] = &[
     (' ', 10.608),
     ('!', 9.888),
+    ('%', 45.600),
+    ('+', 40.224),
     ('.', 9.888),
     ('0', 27.456),
     ('1', 27.456),
@@ -28,6 +30,7 @@ pub static GLYPH_ADVANCES: &[(char, f32)] = &[
     ('،', 10.176),
     ('؛', 10.176),
     ('؟', 20.400),
+    ('−', 40.224),
     ('ﺀ', 20.976),
     ('ﺁ', 11.424),
     ('ﺃ', 11.424),
@@ -103,7 +106,6 @@ pub static GLYPH_ADVANCES: &[(char, f32)] = &[
     ('ﻊ', 22.896),
     ('ﻋ', 24.240),
     ('ﻌ', 19.872),
-    ('ﻍ', 28.992),
     ('ﻎ', 22.896),
     ('ﻏ', 24.240),
     ('ﻐ', 19.872),
@@ -209,7 +211,23 @@ pub const UI_TIMER_TOGGLE_ON: &str = "ﻞﻌﻔﻣ :ﺕﺎﻣﺯﻷﺍ ﺖﻗﺆ
 pub const UI_TIMER_TOGGLE_OFF: &str = "ﺔﺋﺩﺎﻬﻟﺍ ﺓﺀﺍﺮﻘﻟﺍ ﻊﺿﻭ :ﺕﺎﻣﺯﻷﺍ ﺖﻗﺆﻣ";
 pub const UI_TIMER_EXPIRED_HINT: &str = "...ﺖﻗﻮﻟﺍ ﺪﻔﻧ";
 pub const UI_TIMER_SECONDS_SUFFIX: &str = "ﺙ";
+pub const UI_BEAT_NEXT: &str = "ﻲﻟﺎﺘﻟﺍ";
+pub const UI_BEAT_CHOICES: &str = "ﺕﺍﺭﺎﻴﺘﺧﻻﺍ";
+pub const UI_BEAT_COUNTER_WORD: &str = "ﻦﻣ";
+pub const UI_FONT_SIZE_LABEL: &str = "ﻂﺨﻟﺍ ﻢﺠﺣ";
 pub const UI_EXIT_BTN: &str = "ﺝﻭﺮﺧ";
+pub const UI_SETTINGS_BTN: &str = "ﺕﺍﺩﺍﺪﻋﻹﺍ";
+pub const UI_SETTINGS_TITLE: &str = "ﺕﺍﺩﺍﺪﻋﻹﺍ";
+pub const UI_SETTINGS_CLOSE: &str = "ﻕﻼﻏﺇ";
+pub const UI_SETTINGS_AMBIENCE_LABEL: &str = "ﺔﻴﻔﻠﺨﻟﺍ ﺕﻮﺻ";
+pub const UI_SETTINGS_SFX_LABEL: &str = "ﺔﻴﺗﻮﺼﻟﺍ ﺕﺍﺮﺛﺆﻤﻟﺍ";
+pub const UI_SETTINGS_MUTE_ON: &str = "ﻞﻌﻔﻣ :ﺕﻮﺼﻟﺍ";
+pub const UI_SETTINGS_MUTE_OFF: &str = "ﺖﻣﺎﺻ :ﺕﻮﺼﻟﺍ";
+pub const UI_ENDING_LOCKED_TITLE: &str = "ﺔﻔﺸﺘﻜﻣ ﺮﻴﻏ ﺔﻳﺎﻬﻧ";
+pub const UI_ENDING_LOCKED_HINT_LABEL: &str = ":ﻖﻳﺮﻄﻟﺍ ﺓﺭﺎﺷﺇ";
+pub const UI_ENDING_UNLOCKED_BADGE: &str = "ﺔﻔﺸﺘﻜﻣ";
+pub const UI_ENDING_LOCKED_BADGE: &str = "ﺔﻠﻔﻘﻣ";
+pub const UI_ENDING_MOTIVES_LABEL: &str = ":ﻊﻓﺍﻭﺪﻟﺍ";
 pub const UI_ENDINGS_BTN: &str = "ﺕﺎﻳﺎﻬﻨﻟﺍ";
 pub const UI_ENDINGS_TITLE: &str = "ﺕﺎﻳﺎﻬﻨﻟﺍ";
 pub const UI_ENDINGS_CLOSE: &str = "ﻉﻮﺟﺭ";
@@ -217,6 +235,14 @@ pub const UI_ENDING_MODAL_CLOSE: &str = "ﻕﻼﻏﺇ";
 pub const UI_ENDING_MODAL_UP: &str = "ﻰﻠﻋﺃ";
 pub const UI_ENDING_MODAL_DOWN: &str = "ﻞﻔﺳﺃ";
 pub const UI_LOCKED_ENDING_MASK: &str = "؟؟؟";
+pub const UI_SETTINGS_DEC: &str = "−";
+pub const UI_SETTINGS_INC: &str = "+";
+pub const UI_LOCKED_PORTRAIT_MASK: &str = "؟؟؟؟؟";
+pub const UI_ENDING_LOCKED_TITLE_LOGICAL: &str = "ﻧﻬﺎﻳﺔ ﻏﻴﺮ ﻣﻜﺘﺸﻔﺔ";
+pub const UI_ENDING_LOCKED_HINT_LABEL_LOGICAL: &str = "ﺇﺷﺎﺭﺓ ﺍﻟﻄﺮﻳﻖ:";
+pub const UI_ENDING_UNLOCKED_BADGE_LOGICAL: &str = "ﻣﻜﺘﺸﻔﺔ";
+pub const UI_ENDING_LOCKED_BADGE_LOGICAL: &str = "ﻣﻘﻔﻠﺔ";
+pub const UI_ENDING_MOTIVES_LABEL_LOGICAL: &str = "ﺍﻟﺪﻭﺍﻓﻊ:";
 pub const UI_MODAL_REACHED_AT_LOGICAL: &str = "ﺗﺎﺭﻳﺦ ﺍﻟﻮﺻﻮﻝ:";
 pub const UI_MODAL_REACHED_GENERIC_LOGICAL: &str = "ﺗﻢ ﺍﻟﻮﺻﻮﻝ ﺇﻟﻰ ﻫﺬﻩ ﺍﻟﻨﻬﺎﻳﺔ";
 pub const UI_MODAL_DAY_PREFIX_LOGICAL: &str = "ﺍﻟﻴﻮﻡ";
@@ -248,10 +274,117 @@ pub fn timer_seconds_label(secs: u8) -> &'static str {
         _ => "",
     }
 }
+pub fn volume_pct_label(pct: u8) -> &'static str {
+    match pct {
+        0 => "0%",
+        1 => "1%",
+        2 => "2%",
+        3 => "3%",
+        4 => "4%",
+        5 => "5%",
+        6 => "6%",
+        7 => "7%",
+        8 => "8%",
+        9 => "9%",
+        10 => "10%",
+        11 => "11%",
+        12 => "12%",
+        13 => "13%",
+        14 => "14%",
+        15 => "15%",
+        16 => "16%",
+        17 => "17%",
+        18 => "18%",
+        19 => "19%",
+        20 => "20%",
+        21 => "21%",
+        22 => "22%",
+        23 => "23%",
+        24 => "24%",
+        25 => "25%",
+        26 => "26%",
+        27 => "27%",
+        28 => "28%",
+        29 => "29%",
+        30 => "30%",
+        31 => "31%",
+        32 => "32%",
+        33 => "33%",
+        34 => "34%",
+        35 => "35%",
+        36 => "36%",
+        37 => "37%",
+        38 => "38%",
+        39 => "39%",
+        40 => "40%",
+        41 => "41%",
+        42 => "42%",
+        43 => "43%",
+        44 => "44%",
+        45 => "45%",
+        46 => "46%",
+        47 => "47%",
+        48 => "48%",
+        49 => "49%",
+        50 => "50%",
+        51 => "51%",
+        52 => "52%",
+        53 => "53%",
+        54 => "54%",
+        55 => "55%",
+        56 => "56%",
+        57 => "57%",
+        58 => "58%",
+        59 => "59%",
+        60 => "60%",
+        61 => "61%",
+        62 => "62%",
+        63 => "63%",
+        64 => "64%",
+        65 => "65%",
+        66 => "66%",
+        67 => "67%",
+        68 => "68%",
+        69 => "69%",
+        70 => "70%",
+        71 => "71%",
+        72 => "72%",
+        73 => "73%",
+        74 => "74%",
+        75 => "75%",
+        76 => "76%",
+        77 => "77%",
+        78 => "78%",
+        79 => "79%",
+        80 => "80%",
+        81 => "81%",
+        82 => "82%",
+        83 => "83%",
+        84 => "84%",
+        85 => "85%",
+        86 => "86%",
+        87 => "87%",
+        88 => "88%",
+        89 => "89%",
+        90 => "90%",
+        91 => "91%",
+        92 => "92%",
+        93 => "93%",
+        94 => "94%",
+        95 => "95%",
+        96 => "96%",
+        97 => "97%",
+        98 => "98%",
+        99 => "99%",
+        100 => "100%",
+        _ => "",
+    }
+}
 pub const MOTIVE_COUNT: usize = 3;
 pub struct MotiveDef {
     pub id: &'static str,
     pub title: &'static str,
+    pub title_logical: &'static str,
     pub summary: &'static str,
     pub whisper_tag: &'static str,
 }
@@ -259,18 +392,21 @@ pub static MOTIVES: [MotiveDef; 3] = [
     MotiveDef {
         id: "family",
         title: "ﺖﻴﺒﻟﺍ ﺔﻧﺎﻣﺃ",
+        title_logical: "ﺃﻣﺎﻧﺔ ﺍﻟﺒﻴﺖ",
         summary: "ﻭﺍﻟﺪﺗﻚ ﺍﻟﻤﺮﻳﻀﺔ ﻭﻣﻌﺎﺵ ﺍﻷﺳﺮﺓ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ ﻣﻌﻠﻘﺎﻥ ﻋﻠﻰ ﻧﺘﻴﺠﺔ ﺗﻈﻠﻤﻚ ﺍﻹﺩﺍﺭﻱ؛ ﺃﻱ ﺗﻘﺮﻳﺮ ﺳﻠﺒﻲ ﻣﻦ ﻣﺤﻄﺔ ﻭﺍﺩﻱ ﺍﻟﻤﻠﺢ ﻳﻌﻨﻲ ﻓﺼﻠﻚ ﻧﻬﺎﺋﻴﺎ ﻭﺍﻧﻬﻴﺎﺭ ﺍﻟﺒﻴﺖ ﺧﻠﻔﻚ.",
         whisper_tag: "ﺗﻘﺮﻳﺮ ﻭﺍﺣﺪ ﺳﻴﺊ ﻳﻜﻔﻲ ﻟﻴﺨﺴﺮﻧﻲ ﺑﻴﺘﻲ ﻭﺃﻣﻲ.",
     },
     MotiveDef {
         id: "honor",
         title: "ﺭﺎﺒﺘﻋﻻﺍ ﺩﺭ",
+        title_logical: "ﺭﺩ ﺍﻻﻋﺘﺒﺎﺭ",
         summary: "ﻣﺪﻳﺮﻙ ﺍﻟﺴﺎﺑﻖ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ ﻟﻔﻖ ﻟﻚ ﻣﺨﺎﻟﻔﺔ ﻣﺎﻟﻴﺔ ﻟﻴﻐﻄﻲ ﻋﻠﻰ ﻓﺴﺎﺩﻩ ﻭﻧﻘﻠﻚ ﺗﺄﺩﻳﺒﻴﺎ؛ ﺟﺮﺡ ﺍﻹﻫﺎﻧﺔ ﻣﺎ ﺯﺍﻝ ﻣﻔﺘﻮﺣﺎ، ﻭﻓﻲ ﺻﺪﺭﻙ ﻋﻬﺪ ﺻﺎﻣﺖ ﺃﻻ ﺗﻨﺤﻨﻲ ﻷﻱ ﺻﺎﺣﺐ ﺳﻠﻄﺔ ﻣﺠﺪﺩﺍ.",
         whisper_tag: "ﻟﻦ ﺃﺳﻤﺢ ﻷﺣﺪ ﺃﻥ ﻳﻜﺴﺮﻧﻲ ﺃﻭ ﻳﻬﺰﻣﻨﻲ ﻣﺮﺗﻴﻦ.",
     },
     MotiveDef {
         id: "peace",
         title: "ﺔﻔﻴﻈﻨﻟﺍ ﺔﻳﺍﺪﺒﻟﺍ",
+        title_logical: "ﺍﻟﺒﺪﺍﻳﺔ ﺍﻟﻨﻈﻴﻔﺔ",
         summary: "ﺧﺮﺟﺖ ﻣﻦ ﺍﻟﻘﺎﻫﺮﺓ ﻣﻨﻬﻜﺎ ﻣﻦ ﺻﺮﺍﻋﺎﺕ ﺍﻟﻤﻜﺎﺗﺐ ﻭﺍﻟﻨﻔﺎﻕ ﻭﺍﻟﺸﻚ؛ ﺟﺌﺖ ﺇﻟﻰ ﻭﺍﺩﻱ ﺍﻟﻤﻠﺢ ﺭﻏﺒﺔ ﻓﻲ ﻫﺪﻧﺔ ﺻﺎﺩﻗﺔ ﻭﺧﺪﻣﺔ ﻫﺎﺩﺋﺔ ﺗﻌﻴﺪ ﺇﻟﻴﻚ ﺍﻟﺴﻜﻴﻨﺔ.",
         whisper_tag: "ﺃﺭﻳﺪ ﻫﺪﻭﺀﺍ ﺣﻘﻴﻘﻴﺎ ﺑﻌﻴﺪﺍ ﻋﻦ ﻭﺣﻞ ﺍﻟﻤﻜﺎﺗﺐ ﻭﺍﻟﺼﻔﻘﺎﺕ.",
     },
@@ -406,6 +542,12 @@ pub const UI_NOTIFY_PERSON_MANY: &str = "ﺗﺤﺪﻳﺚ ﺍﻟﺸﺨﺼﻴﺎ�
 pub const ENDING_01_ID: &str = "ending_01";
 pub const ENDING_01_TITLE: &str = "ﺪﻳﺪﺠﻟﺍ ﻥﺍﻮﻠﻋ ﻑﻭﺅﺭ";
 pub const ENDING_01_TITLE_LOGICAL: &str = "ﺭﺅﻭﻑ ﻋﻠﻮﺍﻥ ﺍﻟﺠﺪﻳﺪ";
+pub static ENDING_01_HINT: &[&str] = &[
+    "...ﺓﺮﻫﺎﻘﻟﺍ ﻲﻓ ﻲﺳﺮﻜﻟ ﻪﺗﻮﺻ ﻊﻴﺒﻳ ﻦﻣ ﻖﻳﺮﻃ",
+    "؟ﺓﺬﻓﺎﻨﻟﺍ ﺓﺁﺮﻣ ﻡﺎﻣﺃ ﻚﻬﺟﻭ ﺪﻤﺼﻳ ﻞﻫ",
+];
+pub const ENDING_01_HINT_LOGICAL: &str =
+    "ﻃﺮﻳﻖ ﻣﻦ ﻳﺒﻴﻊ ﺻﻮﺗﻪ ﻟﻜﺮﺳﻲ ﻓﻲ ﺍﻟﻘﺎﻫﺮﺓ... ﻫﻞ ﻳﺼﻤﺪ ﻭﺟﻬﻚ ﺃﻣﺎﻡ ﻣﺮﺁﺓ ﺍﻟﻨﺎﻓﺬﺓ؟";
 pub const ENDING_01_BG: &str = "bg_station_rain";
 pub const ENDING_01_PORTRAIT: &str = "yusuf";
 pub const ENDING_01_PORTRAIT_EXPR: u8 = 0;
@@ -453,6 +595,13 @@ pub static ENDING_01_EARLY_EPI_BEATS: &[BeatDef] = &[];
 pub const ENDING_02_ID: &str = "ending_02";
 pub const ENDING_02_TITLE: &str = "ﻲﺟﺎﻌﻟﺍ ﺝﺮﺒﻟﺍ ﻲﻓ ﺱﺎﺒﻋ";
 pub const ENDING_02_TITLE_LOGICAL: &str = "ﻋﺒﺎﺱ ﻓﻲ ﺍﻟﺒﺮﺝ ﺍﻟﻌﺎﺟﻲ";
+pub static ENDING_02_HINT: &[&str] = &[
+    "ﻒﻳﺭﺎﻈﻤﻟﺍﻭ ﺭﺍﺮﺳﻷﺍ ﻕﻮﻓ ﻰﻨﺒﺗ ﺔﻄﻠﺳ",
+    "ﻙﺪﺣﻭ ﺎﻬﻴﻀﻘﺘﺳ ﺔﻠﻴﻟ ﻦﻣ ﻢﻛ ...ﺔﻣﻮﺘﺨﻤﻟﺍ",
+    "؟ﻕﺍﺭﻭﻷﺍ ﻦﻴﺑ",
+];
+pub const ENDING_02_HINT_LOGICAL: &str =
+    "ﺳﻠﻄﺔ ﺗﺒﻨﻰ ﻓﻮﻕ ﺍﻷﺳﺮﺍﺭ ﻭﺍﻟﻤﻈﺎﺭﻳﻒ ﺍﻟﻤﺨﺘﻮﻣﺔ... ﻛﻢ ﻣﻦ ﻟﻴﻠﺔ ﺳﺘﻘﻀﻴﻬﺎ ﻭﺣﺪﻙ ﺑﻴﻦ ﺍﻷﻭﺭﺍﻕ؟";
 pub const ENDING_02_BG: &str = "bg_director_office";
 pub const ENDING_02_PORTRAIT: &str = "";
 pub const ENDING_02_PORTRAIT_EXPR: u8 = 0;
@@ -502,6 +651,8 @@ pub static ENDING_02_EARLY_EPI_BEATS: &[BeatDef] = &[];
 pub const ENDING_03_ID: &str = "ending_03";
 pub const ENDING_03_TITLE: &str = "ﺔﺸﺋﺎﻄﻟﺍ ﺔﻘﻠﻄﻟﺍ";
 pub const ENDING_03_TITLE_LOGICAL: &str = "ﺍﻟﻄﻠﻘﺔ ﺍﻟﻄﺎﺋﺸﺔ";
+pub static ENDING_03_HINT: &[&str] = &["ﻦﻣ ﻝﻭﺃ ﻦﻣ ،ﺔﻠﺻﻮﺑ ﻼﺑ ﺐﻀﻐﻟﺍ ﺪﺘﺸﻳ ﻦﻴﺣ", "؟ﺔﻤﺘﻌﻟﺍ ﻲﻓ ﻂﻘﺴﻳ"];
+pub const ENDING_03_HINT_LOGICAL: &str = "ﺣﻴﻦ ﻳﺸﺘﺪ ﺍﻟﻐﻀﺐ ﺑﻼ ﺑﻮﺻﻠﺔ، ﻣﻦ ﺃﻭﻝ ﻣﻦ ﻳﺴﻘﻂ ﻓﻲ ﺍﻟﻌﺘﻤﺔ؟";
 pub const ENDING_03_BG: &str = "bg_fire_archive";
 pub const ENDING_03_PORTRAIT: &str = "yusuf";
 pub const ENDING_03_PORTRAIT_EXPR: u8 = 1;
@@ -553,6 +704,12 @@ pub static ENDING_03_EARLY_EPI_BEATS: &[BeatDef] = &[];
 pub const ENDING_04_ID: &str = "ending_04";
 pub const ENDING_04_TITLE: &str = "ﺔﻣﺩﺎﻘﻟﺍ ﺔﻄﺤﻤﻟﺍ";
 pub const ENDING_04_TITLE_LOGICAL: &str = "ﺍﻟﻤﺤﻄﺔ ﺍﻟﻘﺎﺩﻣﺔ";
+pub static ENDING_04_HINT: &[&str] = &[
+    "ﻞﻫ ...ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﻦﻋ ﺪﻌﺘﺒﻳ ﺏﺭﺎﻗ ﻭﺃ ﺭﺎﻄﻗ",
+    "؟ﻚﺴﻔﻧ ﻦﻣ ﻡﺃ ﻥﺎﻜﻤﻟﺍ ﻦﻣ ﺏﺮﻬﺗ",
+];
+pub const ENDING_04_HINT_LOGICAL: &str =
+    "ﻗﻄﺎﺭ ﺃﻭ ﻗﺎﺭﺏ ﻳﺒﺘﻌﺪ ﻋﻦ ﻭﺍﺩﻱ ﺍﻟﻤﻠﺢ... ﻫﻞ ﺗﻬﺮﺏ ﻣﻦ ﺍﻟﻤﻜﺎﻥ ﺃﻡ ﻣﻦ ﻧﻔﺴﻚ؟";
 pub const ENDING_04_BG: &str = "bg_canal_night";
 pub const ENDING_04_PORTRAIT: &str = "yusuf";
 pub const ENDING_04_PORTRAIT_EXPR: u8 = 2;
@@ -613,6 +770,12 @@ pub static ENDING_04_EARLY_EPI_BEATS: &[BeatDef] = &[
 pub const ENDING_05_ID: &str = "ending_05";
 pub const ENDING_05_TITLE: &str = "ﻞﺟﺆﻤﻟﺍ ﻦﻳﺪﻟﺍ";
 pub const ENDING_05_TITLE_LOGICAL: &str = "ﺍﻟﺪﻳﻦ ﺍﻟﻤﺆﺟﻞ";
+pub static ENDING_05_HINT: &[&str] = &[
+    "ﺖﻛﺮﺗ ﺍﺫﺎﻣ ...ﺏﺎﺴﺣ ﻡﻮﻳ ﺔﺘﻣﺎﺻ ﺔﻘﻔﺻ ﻞﻜﻟ",
+    "؟ﺭﺎﻄﻘﻟﺍ ﺩﻮﻌﻳ ﻦﻴﺣ ﻚﻔﻠﺧ",
+];
+pub const ENDING_05_HINT_LOGICAL: &str =
+    "ﻟﻜﻞ ﺻﻔﻘﺔ ﺻﺎﻣﺘﺔ ﻳﻮﻡ ﺣﺴﺎﺏ... ﻣﺎﺫﺍ ﺗﺮﻛﺖ ﺧﻠﻔﻚ ﺣﻴﻦ ﻳﻌﻮﺩ ﺍﻟﻘﻄﺎﺭ؟";
 pub const ENDING_05_BG: &str = "bg_mail_room";
 pub const ENDING_05_PORTRAIT: &str = "";
 pub const ENDING_05_PORTRAIT_EXPR: u8 = 0;
@@ -660,6 +823,12 @@ pub static ENDING_05_EARLY_EPI_BEATS: &[BeatDef] = &[];
 pub const ENDING_06_ID: &str = "ending_06";
 pub const ENDING_06_TITLE: &str = "ﻢﻴﻘﺘﺴﻤﻟﺍ ﻥﺍﺰﻴﻤﻟﺍ";
 pub const ENDING_06_TITLE_LOGICAL: &str = "ﺍﻟﻤﻴﺰﺍﻥ ﺍﻟﻤﺴﺘﻘﻴﻢ";
+pub static ENDING_06_HINT: &[&str] = &[
+    "...ﻼﻣﺎﻛ ﻖﺤﻟﺍ ﻝﺎﻗ ﻦﻤﻟ ﻻﺇ ﻞﻴﻤﻳ ﻻ ﻥﺍﺰﻴﻣ",
+    "؟ﻊﻴﻤﺠﻟﺍ ﻡﺎﻣﺃ ﺖﻤﺼﻟﺍ ﺮﺴﻛ ﻰﻠﻋ ﺅﺮﺠﺗ ﻞﻫ",
+];
+pub const ENDING_06_HINT_LOGICAL: &str =
+    "ﻣﻴﺰﺍﻥ ﻻ ﻳﻤﻴﻞ ﺇﻻ ﻟﻤﻦ ﻗﺎﻝ ﺍﻟﺤﻖ ﻛﺎﻣﻼ... ﻫﻞ ﺗﺠﺮﺅ ﻋﻠﻰ ﻛﺴﺮ ﺍﻟﺼﻤﺖ ﺃﻣﺎﻡ ﺍﻟﺠﻤﻴﻊ؟";
 pub const ENDING_06_BG: &str = "bg_canal_night";
 pub const ENDING_06_PORTRAIT: &str = "yusuf";
 pub const ENDING_06_PORTRAIT_EXPR: u8 = 0;
@@ -731,6 +900,8 @@ pub struct EndingDef {
     pub bg: &'static str,
     pub portrait: &'static str,
     pub portrait_expr: u8,
+    pub hint: &'static [&'static str],
+    pub hint_logical: &'static str,
     pub reference_recap_chars: usize,
     pub body: &'static [&'static str],
     pub body_logical: &'static [&'static str],
@@ -749,6 +920,8 @@ pub static ENDINGS: [EndingDef; 6] = [
         bg: ENDING_01_BG,
         portrait: ENDING_01_PORTRAIT,
         portrait_expr: ENDING_01_PORTRAIT_EXPR,
+        hint: ENDING_01_HINT,
+        hint_logical: ENDING_01_HINT_LOGICAL,
         reference_recap_chars: ENDING_01_REF_CHARS,
         body: ENDING_01_BODY,
         body_logical: ENDING_01_BODY_LOGICAL,
@@ -766,6 +939,8 @@ pub static ENDINGS: [EndingDef; 6] = [
         bg: ENDING_02_BG,
         portrait: ENDING_02_PORTRAIT,
         portrait_expr: ENDING_02_PORTRAIT_EXPR,
+        hint: ENDING_02_HINT,
+        hint_logical: ENDING_02_HINT_LOGICAL,
         reference_recap_chars: ENDING_02_REF_CHARS,
         body: ENDING_02_BODY,
         body_logical: ENDING_02_BODY_LOGICAL,
@@ -783,6 +958,8 @@ pub static ENDINGS: [EndingDef; 6] = [
         bg: ENDING_03_BG,
         portrait: ENDING_03_PORTRAIT,
         portrait_expr: ENDING_03_PORTRAIT_EXPR,
+        hint: ENDING_03_HINT,
+        hint_logical: ENDING_03_HINT_LOGICAL,
         reference_recap_chars: ENDING_03_REF_CHARS,
         body: ENDING_03_BODY,
         body_logical: ENDING_03_BODY_LOGICAL,
@@ -800,6 +977,8 @@ pub static ENDINGS: [EndingDef; 6] = [
         bg: ENDING_04_BG,
         portrait: ENDING_04_PORTRAIT,
         portrait_expr: ENDING_04_PORTRAIT_EXPR,
+        hint: ENDING_04_HINT,
+        hint_logical: ENDING_04_HINT_LOGICAL,
         reference_recap_chars: ENDING_04_REF_CHARS,
         body: ENDING_04_BODY,
         body_logical: ENDING_04_BODY_LOGICAL,
@@ -817,6 +996,8 @@ pub static ENDINGS: [EndingDef; 6] = [
         bg: ENDING_05_BG,
         portrait: ENDING_05_PORTRAIT,
         portrait_expr: ENDING_05_PORTRAIT_EXPR,
+        hint: ENDING_05_HINT,
+        hint_logical: ENDING_05_HINT_LOGICAL,
         reference_recap_chars: ENDING_05_REF_CHARS,
         body: ENDING_05_BODY,
         body_logical: ENDING_05_BODY_LOGICAL,
@@ -834,6 +1015,8 @@ pub static ENDINGS: [EndingDef; 6] = [
         bg: ENDING_06_BG,
         portrait: ENDING_06_PORTRAIT,
         portrait_expr: ENDING_06_PORTRAIT_EXPR,
+        hint: ENDING_06_HINT,
+        hint_logical: ENDING_06_HINT_LOGICAL,
         reference_recap_chars: ENDING_06_REF_CHARS,
         body: ENDING_06_BODY,
         body_logical: ENDING_06_BODY_LOGICAL,
@@ -2080,7 +2263,7 @@ pub static AXIS_REASONS: [AxisReasonDef; 142] = [
         choice: CHOICE_TIMEOUT,
         axis: 0,
         delta: -1,
-        text: "ﺗﺮﻛﺖ ﺟﻮﺍﻝ ﺍﻟﺪﻗﻴﻖ ﻳﻀﻴﻊ ﻣﻦ ﻳﺪﻙ ﺩﻭﻥ ﻗﺮﺍﺭ",
+        text: "ﺗﺮﻛﺖ ﺷﻮﺍﻝ ﺍﻟﺪﻗﻴﻖ ﻳﻀﻴﻊ ﻣﻦ ﻳﺪﻙ ﺩﻭﻥ ﻗﺮﺍﺭ",
     },
     AxisReasonDef {
         scene_id: "scene_06",
@@ -2497,7 +2680,7 @@ pub static JOURNALS: [JournalDef; 106] = [
     }, // j_s6_1
     JournalDef {
         header: "ﺔﻧﻭﺆﻤﻟﺍ ﻥﺰﺨﻣ : 06 ﻡﻮﻴﻟﺍ",
-        text: "ﺃﻋﺪﺕ ﺍﻟﺠﻮﺍﻝ ﻣﻜﺎﻧﻪ ﻭﻗﺎﺳﻤﺖ ﻓﺮﺟﺎ ﺩﻗﻴﻘﻲ. ﻏﻴﺮ ﺃﻧﻨﻲ ﺃﺧﺸﻰ ﺍﻟﻐﺪ؛ ﺑﻴﻮﺕ ﺍﻟﻤﺤﻄﺔ ﻛﻠﻬﺎ ﺟﺎﺋﻌﺔ، ﻭﺣﺼﺘﻲ ﻭﺣﺪﻫﺎ ﻟﻦ ﺗﺴﺪ ﺭﻣﻖ ﺃﺣﺪ.",
+        text: "ﺃﻋﺪﺕ ﺍﻟﺸﻮﺍﻝ ﻣﻜﺎﻧﻪ ﻭﻗﺎﺳﻤﺖ ﻓﺮﺟﺎ ﺩﻗﻴﻘﻲ. ﻏﻴﺮ ﺃﻧﻨﻲ ﺃﺧﺸﻰ ﺍﻟﻐﺪ؛ ﺑﻴﻮﺕ ﺍﻟﻤﺤﻄﺔ ﻛﻠﻬﺎ ﺟﺎﺋﻌﺔ، ﻭﺣﺼﺘﻲ ﻭﺣﺪﻫﺎ ﻟﻦ ﺗﺴﺪ ﺭﻣﻖ ﺃﺣﺪ.",
     }, // j_s6_2
     JournalDef {
         header: "ﺔﻧﻭﺆﻤﻟﺍ ﻥﺰﺨﻣ : 06 ﻡﻮﻴﻟﺍ",
@@ -3261,7 +3444,7 @@ pub static S03_BEATS: &[BeatDef] = &[
         portrait: "yusuf",
         expr: 1,
         variant: "any",
-        text: "ﺍﻷﺭﻗﺎﻡ ﻭﺍﺿﺤﺔ ﺗﻤﺎﻣﺎ: ﻋﺸﺮﺍﺕ ﺃﺟﻮﻟﺔ ﺍﻟﺪﻗﻴﻖ ﻭﺻﻨﺎﺩﻳﻖ ﺩﻭﺍﺀ ﺍﻟﺤﻤﻰ ﻣﺜﺒﺘﺔ ﺑﺎﻟﻮﺭﻕ ﻭﻏﻴﺮ ﻣﻮﺟﻮﺩﺓ ﺑﻌﻬﺪﺓ ﺍﻟﺘﻮﺯﻳﻊ، ﺑﻴﻨﻤﺎ ﺗﻨﻘﺺ ﺣﺼﺺ ﺍﻟﻌﻤﺎﻝ ﻛﻞ ﺃﺳﺒﻮﻉ.",
+        text: "ﺍﻷﺭﻗﺎﻡ ﻭﺍﺿﺤﺔ ﺗﻤﺎﻣﺎ: ﻋﺸﺮﺍﺕ ﺷﻮﺍﻻﺕ ﺍﻟﺪﻗﻴﻖ ﻭﺻﻨﺎﺩﻳﻖ ﺩﻭﺍﺀ ﺍﻟﺤﻤﻰ ﻣﺜﺒﺘﺔ ﺑﺎﻟﻮﺭﻕ ﻭﻏﻴﺮ ﻣﻮﺟﻮﺩﺓ ﺑﻌﻬﺪﺓ ﺍﻟﺘﻮﺯﻳﻊ، ﺑﻴﻨﻤﺎ ﺗﻨﻘﺺ ﺣﺼﺺ ﺍﻟﻌﻤﺎﻝ ﻛﻞ ﺃﺳﺒﻮﻉ.",
     },
     BeatDef {
         speaker: "",
@@ -3796,7 +3979,7 @@ pub static S07_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "any",
-        text: "ﻓﻲ ﺟﻮﻟﺔ ﻟﻴﻠﻴﺔ ﻋﻨﺪ ﻣﺨﺰﻥ ﺍﻟﻤﺆﻭﻧﺔ، ﺃﺳﻤﻊ ﺣﺮﻛﺔ ﺧﻠﻒ ﺍﻷﺟﻮﻟﺔ. ﺃﺭﻓﻊ ﺍﻟﻤﺼﺒﺎﺡ ﻓﺄﺟﺪ ﻓﺮﺝ، ﻭﻫﻮ ﺃﺏ ﻷﺭﺑﻌﺔ ﺃﻃﻔﺎﻝ، ﻳﺤﻤﻞ ﺟﻮﺍﻝ ﺩﻗﻴﻖ ﺻﻐﻴﺮﺍ ﻭﻳﺒﻜﻲ.",
+        text: "ﻓﻲ ﺟﻮﻟﺔ ﻟﻴﻠﻴﺔ ﻋﻨﺪ ﻣﺨﺰﻥ ﺍﻟﻤﺆﻭﻧﺔ، ﺃﺳﻤﻊ ﺣﺮﻛﺔ ﺧﻠﻒ ﺍﻟﺸﻮﺍﻻﺕ. ﺃﺭﻓﻊ ﺍﻟﻤﺼﺒﺎﺡ ﻓﺄﺟﺪ ﻓﺮﺝ، ﻭﻫﻮ ﺃﺏ ﻷﺭﺑﻌﺔ ﺃﻃﻔﺎﻝ، ﻳﺤﻤﻞ ﺷﻮﺍﻝ ﺩﻗﻴﻖ ﺻﻐﻴﺮﺍ ﻭﻳﺒﻜﻲ.",
     },
     BeatDef {
         speaker: "salem",
@@ -3810,7 +3993,7 @@ pub static S07_BEATS: &[BeatDef] = &[
         portrait: "yusuf",
         expr: 2,
         variant: "any",
-        text: "ﻳﺠﻠﺲ ﻓﺮﺝ ﻋﻠﻰ ﺍﻷﺭﺽ ﻳﻐﻄﻲ ﻭﺟﻬﻪ ﺑﻴﺪﻳﻪ، ﻭﺍﻟﺠﻮﺍﻝ ﻣﻔﺘﻮﺡ ﻋﻨﺪ ﻗﺪﻣﻴﻪ. ﺧﻄﻮﺍﺕ ﺍﻟﺤﺮﺱ ﺗﻘﺘﺮﺏ ﻣﻦ ﺍﻟﻔﻨﺎﺀ، ﻭﻟﻢ ﻳﺒﻖ ﺇﻻ ﻟﺤﻈﺎﺕ.",
+        text: "ﻳﺠﻠﺲ ﻓﺮﺝ ﻋﻠﻰ ﺍﻷﺭﺽ ﻳﻐﻄﻲ ﻭﺟﻬﻪ ﺑﻴﺪﻳﻪ، ﻭﺍﻟﺸﻮﺍﻝ ﻣﻔﺘﻮﺡ ﻋﻨﺪ ﻗﺪﻣﻴﻪ. ﺧﻄﻮﺍﺕ ﺍﻟﺤﺮﺱ ﺗﻘﺘﺮﺏ ﻣﻦ ﺍﻟﻔﻨﺎﺀ، ﻭﻟﻢ ﻳﺒﻖ ﺇﻻ ﻟﺤﻈﺎﺕ.",
     },
 ];
 pub static S07_CHOICES: &[ChoiceDef] = &[
@@ -3859,8 +4042,8 @@ pub static S07_CHOICES: &[ChoiceDef] = &[
         char_updates: &[(0, 5), (3, 45)],
     },
     ChoiceDef {
-        label: "ﻲﺘﻧﻭﺆﻣ ﺝﺮﻓ ﻢﺳﺎﻗﺃﻭ ﻝﺍﻮﺠﻟﺍ ﺪﻴﻋﺃ",
-        label_logical: "ﺃﻋﻴﺪ ﺍﻟﺠﻮﺍﻝ ﻭﺃﻗﺎﺳﻢ ﻓﺮﺝ ﻣﺆﻭﻧﺘﻲ",
+        label: "ﻲﺘﻧﻭﺆﻣ ﺝﺮﻓ ﻢﺳﺎﻗﺃﻭ ﻝﺍﻮﺸﻟﺍ ﺪﻴﻋﺃ",
+        label_logical: "ﺃﻋﻴﺪ ﺍﻟﺸﻮﺍﻝ ﻭﺃﻗﺎﺳﻢ ﻓﺮﺝ ﻣﺆﻭﻧﺘﻲ",
         requires_took_deal: false,
         requires_motive: 0,
         effects: Effects {
@@ -4060,7 +4243,7 @@ pub static S08_ALT_BEATS: &[BeatDef] = &[
         portrait: "salem",
         expr: 1,
         variant: "any",
-        text: "ﺭﺃﻳﻨﺎ ﺭﺟﺎﻝ ﺭﺳﺘﻢ ﻳﻨﻘﻠﻮﻥ ﺻﻨﺎﺩﻳﻖ ﻣﻦ ﺑﺎﺏ ﺍﻟﻤﺨﺰﻥ ﺍﻟﺨﻠﻔﻲ ﻗﺒﻞ ﻗﻠﻴﻞ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ. ﻫﺬﻩ ﻟﻴﺴﺖ ﺷﺎﺋﻌﺔ؛ ﺍﻷﺟﻮﻟﺔ ﺗﺨﺘﻔﻲ ﻓﻌﻼ ﻓﻲ ﺍﻟﻈﻼﻡ.",
+        text: "ﺭﺃﻳﻨﺎ ﺭﺟﺎﻝ ﺭﺳﺘﻢ ﻳﻨﻘﻠﻮﻥ ﺻﻨﺎﺩﻳﻖ ﻣﻦ ﺑﺎﺏ ﺍﻟﻤﺨﺰﻥ ﺍﻟﺨﻠﻔﻲ ﻗﺒﻞ ﻗﻠﻴﻞ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ. ﻫﺬﻩ ﻟﻴﺴﺖ ﺷﺎﺋﻌﺔ؛ ﺍﻟﺸﻮﺍﻻﺕ ﺗﺨﺘﻔﻲ ﻓﻌﻼ ﻓﻲ ﺍﻟﻈﻼﻡ.",
     },
     BeatDef {
         speaker: "kamal",
@@ -4449,7 +4632,7 @@ pub static S11_BEATS: &[BeatDef] = &[
         portrait: "",
         expr: 0,
         variant: "any",
-        text: "ﺃﺛﻨﺎﺀ ﻋﺎﺻﻔﺔ ﺭﻣﻠﻴﺔ، ﻳﻨﻜﺴﺮ ﺑﺎﺏ ﺍﻟﻤﺨﺰﻥ ﺍﻟﺨﻠﻔﻲ ﺍﻟﻤﻐﻠﻖ ﻓﺘﻨﻜﺸﻒ ﻋﺸﺮﺍﺕ ﺃﺟﻮﻟﺔ ﺍﻟﺪﻗﻴﻖ ﻭﺻﻨﺎﺩﻳﻖ ﺇﺿﺎﻓﻴﺔ ﻣﺨﺒﺄﺓ! ﻳﻐﻠﻲ ﺍﻟﻔﻨﺎﺀ ﻭﻳﺼﻤﺖ ﺭﺳﺘﻢ ﺑﻼ ﺩﻓﺎﻉ.",
+        text: "ﺃﺛﻨﺎﺀ ﻋﺎﺻﻔﺔ ﺭﻣﻠﻴﺔ، ﻳﻨﻜﺴﺮ ﺑﺎﺏ ﺍﻟﻤﺨﺰﻥ ﺍﻟﺨﻠﻔﻲ ﺍﻟﻤﻐﻠﻖ ﻓﺘﻨﻜﺸﻒ ﻋﺸﺮﺍﺕ ﺷﻮﺍﻻﺕ ﺍﻟﺪﻗﻴﻖ ﻭﺻﻨﺎﺩﻳﻖ ﺇﺿﺎﻓﻴﺔ ﻣﺨﺒﺄﺓ! ﻳﻐﻠﻲ ﺍﻟﻔﻨﺎﺀ ﻭﻳﺼﻤﺖ ﺭﺳﺘﻢ ﺑﻼ ﺩﻓﺎﻉ.",
     },
     BeatDef {
         speaker: "salem",
@@ -6248,7 +6431,7 @@ pub static SCENES: [SceneDef; 21] = [
     },
     SceneDef {
         id: "scene_06",
-        title: "ﻕﻭﺮﺴﻤﻟﺍ ﻖﻴﻗﺪﻟﺍ ﻝﺍﻮﺟ",
+        title: "ﻕﻭﺮﺴﻤﻟﺍ ﻖﻴﻗﺪﻟﺍ ﻝﺍﻮﺷ",
         day: 6,
         act: 2,
         bg: "bg_locomotive_shed",
