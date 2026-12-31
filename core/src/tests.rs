@@ -734,6 +734,8 @@ fn character_dossier_tracks_updates_and_closes_to_same_beat() {
 fn font_scale_controls_clamp_persist_and_scale_dialogue_text() {
     let mut app = GameApp::from_scene(scene(), 42).expect("build app");
     let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.tick(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::Title);
     assert_eq!(rt.font_scale_pct, 100);
     let find_id = |app: &GameApp, name: &str| {
         crate::ui::UiMap::build(app)
@@ -745,14 +747,55 @@ fn font_scale_controls_clamp_persist_and_scale_dialogue_text() {
     };
     let inc = find_id(&app, "font_inc_btn");
     let dec = find_id(&app, "font_dec_btn");
+    let label_of = |app: &mut GameApp, name: &str| -> String {
+        let mut tree = None;
+        app.present_headless_ui(&mut tree);
+        let tree = tree.as_ref().expect("ui tree");
+        tree.widgets()
+            .texts()
+            .iter()
+            .find(|t| tree.widgets().name_for_node(t.node) == Some(name))
+            .map(|t| t.text.as_str().to_owned())
+            .unwrap_or_default()
+    };
 
-    // Step up twice: 100 -> 115 -> 130, then clamp.
-    for _ in 0..3 {
-        app.ui_events_mut().push(WidgetEvent::Click { widget: inc });
-        rt.tick(&mut app);
-    }
+    // Font controls are only active inside Screen::Settings.
+    app.ui_events_mut().push(WidgetEvent::Click { widget: inc });
+    rt.tick(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::Title);
+    assert_eq!(rt.font_scale_pct, 100);
+
+    click_widget(&mut rt, &mut app, "settings_btn");
+    assert_eq!(rt.screen, crate::state::Screen::Settings);
+    assert_eq!(
+        label_of(&mut app, "font_size_label"),
+        story::font_scale_label(100)
+    );
+
+    // Step up twice: 100 -> 115 -> 130, then confirm clamping at 130.
+    click_widget(&mut rt, &mut app, "font_inc_btn");
+    click_widget(&mut rt, &mut app, "font_inc_btn");
     assert_eq!(rt.font_scale_pct, 130);
     assert_eq!(storage::load_meta(&app).font_scale_pct, 130);
+    {
+        let mut tree = None;
+        app.present_headless_ui(&mut tree);
+        let tree = tree.as_ref().expect("ui tree");
+        let lbl = tree
+            .widgets()
+            .texts()
+            .iter()
+            .find(|t| tree.widgets().name_for_node(t.node) == Some("font_size_label"))
+            .map(|t| t.text.as_str().to_owned())
+            .unwrap_or_default();
+        assert_eq!(lbl, story::font_scale_label(130));
+        let inc_id = tree.widget_by_name("font_inc_btn").expect("font inc");
+        assert!(tree.widgets().slot(inc_id).unwrap().disabled);
+        let dec_id = tree.widget_by_name("font_dec_btn").expect("font dec");
+        assert!(!tree.widgets().slot(dec_id).unwrap().disabled);
+    }
+    click_widget(&mut rt, &mut app, "font_inc_btn");
+    assert_eq!(rt.font_scale_pct, 130);
 
     // Starting a game applies the scaled font size to dialogue TextMsdf.
     rt.start_new_game(&mut app);
@@ -766,13 +809,39 @@ fn font_scale_controls_clamp_persist_and_scale_dialogue_text() {
         "expected scaled > 55, got {line_size_big}"
     );
 
-    // Step down four times: 130 -> 115 -> 100 -> 85, then clamp.
-    for _ in 0..4 {
-        app.ui_events_mut().push(WidgetEvent::Click { widget: dec });
-        rt.tick(&mut app);
-    }
+    // Return to Title, verify gating, reopen Settings, then step down: 130 -> 115 -> 100 -> 85.
+    rt.exit_to_title(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::Title);
+    app.ui_events_mut().push(WidgetEvent::Click { widget: dec });
+    rt.tick(&mut app);
+    assert_eq!(rt.font_scale_pct, 130);
+    click_widget(&mut rt, &mut app, "settings_btn");
+    assert_eq!(rt.screen, crate::state::Screen::Settings);
+    click_widget(&mut rt, &mut app, "font_dec_btn");
+    click_widget(&mut rt, &mut app, "font_dec_btn");
+    click_widget(&mut rt, &mut app, "font_dec_btn");
     assert_eq!(rt.font_scale_pct, 85);
     assert_eq!(storage::load_meta(&app).font_scale_pct, 85);
+    {
+        let mut tree = None;
+        app.present_headless_ui(&mut tree);
+        let tree = tree.as_ref().expect("ui tree");
+        let lbl = tree
+            .widgets()
+            .texts()
+            .iter()
+            .find(|t| tree.widgets().name_for_node(t.node) == Some("font_size_label"))
+            .map(|t| t.text.as_str().to_owned())
+            .unwrap_or_default();
+        assert_eq!(lbl, story::font_scale_label(85));
+        let dec_id = tree.widget_by_name("font_dec_btn").expect("font dec");
+        assert!(tree.widgets().slot(dec_id).unwrap().disabled);
+        let inc_id = tree.widget_by_name("font_inc_btn").expect("font inc");
+        assert!(!tree.widgets().slot(inc_id).unwrap().disabled);
+    }
+    click_widget(&mut rt, &mut app, "font_dec_btn");
+    assert_eq!(rt.font_scale_pct, 85);
+    rt.start_new_game(&mut app);
     let line_size_small = app
         .world()
         .get::<&TextMsdf>(StableId::new(crate::world::ENTITY_LINES[0]))
@@ -2620,7 +2689,7 @@ fn footer_copy_and_click_opens_about_and_returns_to_title_without_starting_game(
         src["meta"]["footer"].as_str(),
         Some("واحد وعشرون يوماً... وست نهايات")
     );
-    assert_eq!(src["meta"]["title_hint"].as_str(), Some("القصة"));
+    assert_eq!(src["meta"]["title_hint"].as_str(), Some("عن القصة"));
     assert_eq!(src["meta"]["endings_btn"].as_str(), Some("النهايات"));
     assert!(!story::UI_FOOTER.is_empty());
     assert!(!story::UI_TITLE_HINT.is_empty());
@@ -2742,19 +2811,94 @@ fn row3_endings_gallery_and_back_navigation_preserve_existing_controls() {
     let mut rt = crate::runtime::Runtime::new(&mut app);
     rt.tick(&mut app);
 
+    let raw = include_str!("../../main.scene.json");
+    let scene_json: serde_json::Value = serde_json::from_str(raw).expect("main.scene.json");
+    fn find_named<'a>(node: &'a serde_json::Value, name: &str) -> Option<&'a serde_json::Value> {
+        if node["name"].as_str() == Some(name) {
+            return Some(node);
+        }
+        if let Some(children) = node["children"].as_array() {
+            for child in children {
+                if let Some(found) = find_named(child, name) {
+                    return Some(found);
+                }
+            }
+        }
+        None
+    }
+    let title_screen = find_named(&scene_json["ui"]["root"], "title_screen").expect("title_screen");
+    let title_children = title_screen["children"].as_array().expect("title children");
+    let title_buttons: Vec<&str> = title_children
+        .iter()
+        .filter(|c| c["type"].as_str() == Some("button"))
+        .filter_map(|c| c["name"].as_str())
+        .collect();
+    assert_eq!(
+        title_buttons,
+        vec![
+            "start_btn",
+            "continue_btn",
+            "endings_btn",
+            "footer_btn",
+            "settings_btn"
+        ]
+    );
+    let title_child_names: Vec<&str> = title_children
+        .iter()
+        .filter_map(|c| c["name"].as_str())
+        .collect();
+    let settings_pos = title_child_names
+        .iter()
+        .position(|n| *n == "settings_btn")
+        .expect("settings_btn child");
+    let footer_pos = title_child_names
+        .iter()
+        .position(|n| *n == "footer_card")
+        .expect("footer_card child");
+    assert!(
+        footer_pos > settings_pos,
+        "footer_card must follow the buttons"
+    );
+
+    let settings_screen =
+        find_named(&scene_json["ui"]["root"], "settings_screen").expect("settings_screen");
+    for name in [
+        "font_inc_btn",
+        "font_size_wrap",
+        "font_size_label",
+        "font_dec_btn",
+    ] {
+        assert!(
+            find_named(title_screen, name).is_none(),
+            "{name} must not live inside title_screen"
+        );
+        assert!(
+            find_named(settings_screen, name).is_some(),
+            "{name} must live inside settings_screen"
+        );
+    }
+
     let mut tree = None;
     app.present_headless_ui(&mut tree);
     let tree = tree.as_ref().expect("ui tree");
+    let footer_node = tree.node_by_name("footer_card").expect("footer_card node");
+    let footer_rect = tree.rect(footer_node as usize).expect("footer_card rect");
     for name in [
         "start_btn",
         "continue_btn",
         "endings_btn",
-        "timer_toggle_btn",
-        "font_dec_btn",
-        "font_inc_btn",
         "footer_btn",
+        "settings_btn",
     ] {
-        assert!(tree.widget_by_name(name).is_some(), "missing {name}");
+        let widget = tree
+            .widget_by_name(name)
+            .unwrap_or_else(|| panic!("missing {name}"));
+        let slot = tree.widgets().slot(widget).unwrap();
+        let rect = tree.rect(slot.node as usize).unwrap();
+        assert!(
+            footer_rect.y >= rect.y + rect.height,
+            "footer_card must sit strictly below {name}"
+        );
     }
     let endings_id = tree.widget_by_name("endings_btn").unwrap();
     let endings_slot = tree.widgets().slot(endings_id).unwrap();
@@ -3374,11 +3518,29 @@ fn settings_screen_navigation_steppers_mute_and_timer_persist() {
         story::volume_pct_label(80)
     );
     assert_eq!(label_of("settings_sfx_val"), story::volume_pct_label(90));
+    assert_eq!(label_of("font_size_label"), story::font_scale_label(100));
+    assert!(
+        tree.widgets()
+            .texts()
+            .iter()
+            .any(|t| t.text.as_str() == story::UI_FONT_SIZE_LABEL),
+        "settings must show the symmetric font-size header"
+    );
 
     click_widget(&mut rt, &mut app, "settings_ambience_dec_btn");
     click_widget(&mut rt, &mut app, "settings_sfx_inc_btn");
     assert_eq!(rt.ambience_volume_pct, 70);
     assert_eq!(rt.sfx_volume_pct, 100);
+
+    click_widget(&mut rt, &mut app, "font_inc_btn");
+    click_widget(&mut rt, &mut app, "font_inc_btn");
+    assert_eq!(rt.font_scale_pct, 130);
+    click_widget(&mut rt, &mut app, "font_inc_btn");
+    assert_eq!(rt.font_scale_pct, 130);
+    click_widget(&mut rt, &mut app, "font_dec_btn");
+    click_widget(&mut rt, &mut app, "font_dec_btn");
+    click_widget(&mut rt, &mut app, "font_dec_btn");
+    assert_eq!(rt.font_scale_pct, 85);
 
     click_widget(&mut rt, &mut app, "settings_mute_btn");
     assert!(rt.state.muted);
@@ -3398,10 +3560,15 @@ fn settings_screen_navigation_steppers_mute_and_timer_persist() {
     };
     assert_eq!(val("settings_ambience_val"), story::volume_pct_label(70));
     assert_eq!(val("settings_sfx_val"), story::volume_pct_label(100));
+    assert_eq!(val("font_size_label"), story::font_scale_label(85));
     let sfx_inc = tree
         .widget_by_name("settings_sfx_inc_btn")
         .expect("sfx inc");
     assert!(tree.widgets().slot(sfx_inc).unwrap().disabled);
+    let font_dec = tree.widget_by_name("font_dec_btn").expect("font dec");
+    assert!(tree.widgets().slot(font_dec).unwrap().disabled);
+    let font_inc = tree.widget_by_name("font_inc_btn").expect("font inc");
+    assert!(!tree.widgets().slot(font_inc).unwrap().disabled);
     let mute_id = tree
         .widget_by_name("settings_mute_btn")
         .expect("settings mute");
@@ -3415,11 +3582,14 @@ fn settings_screen_navigation_steppers_mute_and_timer_persist() {
         story::UI_TIMER_TOGGLE_OFF
     );
 
+    click_widget(&mut rt, &mut app, "font_dec_btn");
+    assert_eq!(rt.font_scale_pct, 85);
     click_widget(&mut rt, &mut app, "settings_close_btn");
     assert_eq!(rt.screen, crate::state::Screen::Title);
     let meta = storage::load_meta(&app);
     assert_eq!(meta.ambience_volume_pct, 70);
     assert_eq!(meta.sfx_volume_pct, 100);
+    assert_eq!(meta.font_scale_pct, 85);
     assert!(meta.muted);
     assert!(!meta.crisis_timer_enabled);
 
