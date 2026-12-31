@@ -187,7 +187,7 @@ pub const UI_ENDING_TARIQ_LABEL: &str = "ﻕﺭﺎﻃ ﺮﻴﺼﻣ";
 pub const UI_RESTART: &str = "ﺓﺪﻳﺪﺟ ﺔﻠﺣﺭ ﺀﺪﺑ";
 pub const UI_TO_TITLE: &str = "ﻑﻼﻐﻟﺍ ﻰﻟﺇ ﺓﺩﻮﻌﻟﺍ";
 pub const UI_ENDING_CHOOSE: &str = "ﻚﻘﻳﺮﻃ ﺮﺘﺧﺍ";
-pub const UI_TITLE_HINT: &str = "ﺔﺼﻘﻟﺍ";
+pub const UI_TITLE_HINT: &str = "ﺔﺼﻘﻟﺍ ﻦﻋ";
 pub const UI_CHARACTERS_BTN: &str = "ﺕﺎﻴﺼﺨﺸﻟﺍ";
 pub const UI_DOSSIER_TITLE: &str = "ﺕﺎﻴﺼﺨﺸﻟﺍ ﻒﻠﻣ";
 pub const UI_DOSSIER_CLOSE: &str = "ﻕﻼﻏﺇ";
@@ -212,9 +212,12 @@ pub const UI_TIMER_TOGGLE_OFF: &str = "ﺔﺋﺩﺎﻬﻟﺍ ﺓﺀﺍﺮﻘﻟ�
 pub const UI_TIMER_EXPIRED_HINT: &str = "...ﺖﻗﻮﻟﺍ ﺪﻔﻧ";
 pub const UI_TIMER_SECONDS_SUFFIX: &str = "ﺙ";
 pub const UI_BEAT_NEXT: &str = "ﻲﻟﺎﺘﻟﺍ";
+pub const UI_BEAT_PREV: &str = "ﻖﺑﺎﺴﻟﺍ";
 pub const UI_BEAT_CHOICES: &str = "ﺕﺍﺭﺎﻴﺘﺧﻻﺍ";
 pub const UI_BEAT_COUNTER_WORD: &str = "ﻦﻣ";
 pub const UI_FONT_SIZE_LABEL: &str = "ﻂﺨﻟﺍ ﻢﺠﺣ";
+pub const UI_FONT_INC: &str = "ﺮﺒﻛﺃ ﻂﺧ";
+pub const UI_FONT_DEC: &str = "ﺮﻐﺻﺃ ﻂﺧ";
 pub const UI_EXIT_BTN: &str = "ﺝﻭﺮﺧ";
 pub const UI_SETTINGS_BTN: &str = "ﺕﺍﺩﺍﺪﻋﻹﺍ";
 pub const UI_SETTINGS_TITLE: &str = "ﺕﺍﺩﺍﺪﻋﻹﺍ";
@@ -378,6 +381,15 @@ pub fn volume_pct_label(pct: u8) -> &'static str {
         99 => "99%",
         100 => "100%",
         _ => "",
+    }
+}
+pub fn font_scale_label(pct: u8) -> &'static str {
+    match pct {
+        85 => "85%",
+        100 => "100%",
+        115 => "115%",
+        130 => "130%",
+        _ => "100%",
     }
 }
 pub const MOTIVE_COUNT: usize = 3;

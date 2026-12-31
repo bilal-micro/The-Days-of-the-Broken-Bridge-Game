@@ -363,9 +363,12 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
         "UI_TIMER_EXPIRED_HINT": meta["timer_expired_hint"],
         "UI_TIMER_SECONDS_SUFFIX": meta["timer_seconds_suffix"],
         "UI_BEAT_NEXT": meta["beat_next"],
+        "UI_BEAT_PREV": meta["beat_prev"],
         "UI_BEAT_CHOICES": meta["beat_choices"],
         "UI_BEAT_COUNTER_WORD": meta["beat_counter_word"],
         "UI_FONT_SIZE_LABEL": meta["font_size_label"],
+        "UI_FONT_INC": meta["font_inc"],
+        "UI_FONT_DEC": meta["font_dec"],
         "UI_EXIT_BTN": meta["exit_btn"],
         "UI_SETTINGS_BTN": meta["settings_btn"],
         "UI_SETTINGS_TITLE": meta["settings_title"],
@@ -432,6 +435,15 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w('        _ => "",')
     w("    }")
     w("}")
+    w("pub fn font_scale_label(pct: u8) -> &'static str {")
+    w("    match pct {")
+    for n in [85, 100, 115, 130]:
+        lbl = shaper.single(f"{n}%", f"font scale pct {n}")
+        w(f"        {n} => {rs(lbl)},")
+    default_pct = shaper.single("100%", "font scale pct default")
+    w(f'        _ => {rs(default_pct)},')
+    w("    }")
+    w("}")
 
     # Foundational motives and 3x6 ending reflections
     motive_id_map = {"": 0, "family": 1, "honor": 2, "peace": 3}
@@ -494,7 +506,7 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
 
     # Notification toast & fresh-entry badge strings (reusing existing baked MSDF glyphs)
     w(f"pub const UI_BADGE_NEW: &str = {rs(shaper.single('جديد', 'badge new'))};")
-    w(f"pub const UI_MOTIVE_UNKNOWN: &str = {rs(shaper.logical('لم يُحسم الدافع بعد.', 'motive unknown'))};")
+    w(f"pub const UI_MOTIVE_UNKNOWN: &str = {rs(shaper.logical(meta['motive_unknown'], 'motive unknown'))};")
     w(f"pub const UI_NOTIFY_JOURNAL_ONE: &str = {rs(shaper.logical('تدوين جديد في المفكرة', 'notify journal one'))};")
     w(f"pub const UI_NOTIFY_JOURNAL_PREFIX: &str = {rs(shaper.logical('تدوين جديد في المفكرة:', 'notify journal prefix'))};")
     w(f"pub const UI_NOTIFY_PERSON_ONE: &str = {rs(shaper.logical('تحديث ملف:', 'notify person one'))};")
@@ -1230,9 +1242,11 @@ def build_baked(story: dict, shaper: Shaper) -> dict:
         "about_title", "about_close", "mute_on", "mute_off", "hint_tap",
         "hint_choose", "ending_kicker", "ending_tariq_label", "restart",
         "to_title", "ending_choose", "title_hint",
+        "beat_next", "beat_prev", "beat_choices", "beat_counter_word",
+        "font_size_label", "font_inc", "font_dec", "exit_btn",
         "ending_analysis_title", "ending_analysis_btn", "ending_summary_btn",
         "ending_glossary_title", "ending_prev", "ending_next",
-        "motive_label", "motive_dossier_title", "ending_motive_title",
+        "motive_label", "motive_unknown", "motive_dossier_title", "ending_motive_title",
         "ending_motive_started", "ending_tension_label",
         "timer_toggle_on", "timer_toggle_off", "timer_expired_hint", "timer_seconds_suffix",
         "endings_btn", "endings_title", "endings_close",
@@ -1248,6 +1262,9 @@ def build_baked(story: dict, shaper: Shaper) -> dict:
     out["ui"]["settings_inc"] = shaper.raw(meta["settings_inc"], "baked settings_inc")
     out["volume_labels"] = {
         str(n): shaper.single(f"{n}%", f"baked volume {n}") for n in range(0, 101)
+    }
+    out["font_scale_labels"] = {
+        str(n): shaper.single(f"{n}%", f"baked font scale {n}") for n in [85, 100, 115, 130]
     }
     first_timer = next((sc["timer"] for sc in story["scenes"] if "timer" in sc), None)
     out["timer_default_label"] = (

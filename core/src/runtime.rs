@@ -1138,32 +1138,34 @@ impl Runtime {
                 self.ui_dirty = true;
             }
             Action::FontDec | Action::FontInc => {
-                let idx = storage::FONT_SCALES
-                    .iter()
-                    .position(|&v| v == self.font_scale_pct)
-                    .unwrap_or(1);
-                let next_idx = if action == Action::FontDec {
-                    idx.saturating_sub(1)
-                } else {
-                    (idx + 1).min(storage::FONT_SCALES.len() - 1)
-                };
-                if next_idx != idx {
-                    self.font_scale_pct = storage::FONT_SCALES[next_idx];
-                    self.dossier_page = 0;
-                    self.dialogue_dirty = true;
-                    world::apply_font_scale(app, self.font_scale_pct);
-                    if let Some(prev) = self.modal_cache.take() {
-                        let mut rebuilt = self.build_modal_cache(prev.slot_idx);
-                        let max_scroll = rebuilt
-                            .body_lines
-                            .len()
-                            .saturating_sub(rebuilt.visible_rows);
-                        rebuilt.scroll_line = prev.scroll_line.min(max_scroll);
-                        self.modal_cache = Some(rebuilt);
+                if self.screen == Screen::Settings {
+                    let idx = storage::FONT_SCALES
+                        .iter()
+                        .position(|&v| v == self.font_scale_pct)
+                        .unwrap_or(1);
+                    let next_idx = if action == Action::FontDec {
+                        idx.saturating_sub(1)
+                    } else {
+                        (idx + 1).min(storage::FONT_SCALES.len() - 1)
+                    };
+                    if next_idx != idx {
+                        self.font_scale_pct = storage::FONT_SCALES[next_idx];
+                        self.dossier_page = 0;
+                        self.dialogue_dirty = true;
+                        world::apply_font_scale(app, self.font_scale_pct);
+                        if let Some(prev) = self.modal_cache.take() {
+                            let mut rebuilt = self.build_modal_cache(prev.slot_idx);
+                            let max_scroll = rebuilt
+                                .body_lines
+                                .len()
+                                .saturating_sub(rebuilt.visible_rows);
+                            rebuilt.scroll_line = prev.scroll_line.min(max_scroll);
+                            self.modal_cache = Some(rebuilt);
+                        }
+                        storage::persist_meta(app, &self.meta());
+                        self.audio.cue(app, Cue::Tap, self.state.muted);
+                        self.ui_dirty = true;
                     }
-                    storage::persist_meta(app, &self.meta());
-                    self.audio.cue(app, Cue::Tap, self.state.muted);
-                    self.ui_dirty = true;
                 }
             }
             Action::ToggleTimer => {
@@ -1521,16 +1523,7 @@ impl Runtime {
         };
         let mut tapped = false;
         if !back_consumed && !clicked {
-            if self.screen == Screen::Title {
-                for touch in app.touch_events() {
-                    if matches!(touch.phase, TouchPhase::Up) && touch.y >= 1970.0 {
-                        self.perform(Action::FooterAboutOpen, app);
-                        break;
-                    }
-                }
-            } else if self.screen == Screen::Endings
-                && self.ending_modal != EndingModalState::Closed
-            {
+            if self.screen == Screen::Endings && self.ending_modal != EndingModalState::Closed {
                 for touch in app.touch_events() {
                     match touch.phase {
                         TouchPhase::Down => {

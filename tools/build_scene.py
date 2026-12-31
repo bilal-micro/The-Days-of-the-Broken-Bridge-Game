@@ -27,13 +27,56 @@ INK_DISABLED = [0.4784, 0.3843, 0.2902, 1.0]    # #7A624A muted warm ink
 BRICK = [0.5490, 0.1529, 0.1176, 1.0]           # #8C271E deep brick-red speaker/accent
 SCRIM_WARM = [0.1176, 0.0824, 0.0627, 0.65]     # #1E1510 warm dusk scrim
 
-# Shaped Arabic Presentation Forms-B labels (all glyphs present in arabic_main.msdf.json)
-BEAT_PREV_LABEL = "ﻖﺑﺎﺴﻟﺍ"   # السابق
-BEAT_NEXT_LABEL = "ﻲﻟﺎﺘﻟﺍ"   # التالي
-FONT_INC_LABEL = "ﺮﺒﻛﺃ ﻂﺧ"    # خط أكبر
-FONT_DEC_LABEL = "ﺮﻐﺻﺃ ﻂﺧ"    # خط أصغر
-FONT_SIZE_DEFAULT_LABEL = "100 :ﻂﺨﻟﺍ ﻢﺠﺣ"  # حجم الخط: 100
-EXIT_LABEL = "ﺝﻭﺮﺧ"           # خروج
+# Shared Title-card geometry so title_card and title_card_bg never drift.
+TITLE_CARD_W = 968
+TITLE_CARD_PAD = [34, 34, 34, 44]  # [left, top, right, bottom]
+TITLE_CARD_GAP = 18
+TITLE_SUBTITLE_H = 56
+TITLE_HEADING_H = 144
+TITLE_RULE_H = 5
+TITLE_TAGLINE_H = 68
+TITLE_CARD_H = (
+    TITLE_SUBTITLE_H
+    + TITLE_HEADING_H
+    + TITLE_RULE_H
+    + TITLE_TAGLINE_H
+    + 3 * TITLE_CARD_GAP
+    + TITLE_CARD_PAD[1]
+    + TITLE_CARD_PAD[3]
+)
+TITLE_CARD_TOP = 150
+TITLE_CARD_CENTER_Y = TITLE_CARD_TOP + TITLE_CARD_H / 2.0
+TITLE_BRIDGE_GAP_H = 512
+TITLE_BTN_H = 184
+TITLE_SCREEN_GAP = 18
+
+# Shared gameplay-screen vertical rhythm (must sum strictly to CANVAS_H = 2400).
+TOP_BAR_H = 180
+DIALOGUE_SPACER_H = 1306
+DIALOGUE_NAV_H = 80
+DIALOGUE_NAV_TOP_Y = TOP_BAR_H + DIALOGUE_SPACER_H  # 1486
+DIALOGUE_NAV_BOTTOM_Y = DIALOGUE_NAV_TOP_Y + DIALOGUE_NAV_H  # 1566
+DIALOGUE_CARD_TOP = 1050
+DIALOGUE_CARD_BOTTOM = 1602
+DIALOGUE_CARD_H = DIALOGUE_CARD_BOTTOM - DIALOGUE_CARD_TOP  # 552
+DIALOGUE_CARD_CENTER_Y = (DIALOGUE_CARD_TOP + DIALOGUE_CARD_BOTTOM) / 2.0  # 1326
+NAV_TO_TIMER_SPACER_H = 50
+TIMER_ROW_H = 52
+TIMER_BAR_SPACER_H = 36
+TIMER_TRACK_Y = 1686.0
+CHOICES_WRAP_H = 648
+BOTTOM_SPACER_H = 48
+CHOICE_H = 126
+CHOICE_GAP = 14
+CHOICES_HINT_H = 64
+CHOICE_Y = [1857, 1997, 2137, 2277]
+
+# Shared modal notebook frame geometry (top border sits clear below header rule).
+JOURNAL_FRAME_TOP = 228.0
+JOURNAL_FRAME_H = 1764.0
+JOURNAL_FRAME_CENTER_Y = JOURNAL_FRAME_TOP + JOURNAL_FRAME_H / 2.0  # 1110.0
+MODAL_PADDING_TOP = 74
+ENDING_PADDING_TOP = 48
 
 
 def txt(text, size, width, height, name=None):
@@ -113,58 +156,42 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
 
     # ---- Title screen ----
     title_rule_row = stack([
-        stack([], width=340, height=5),
-        rule("title_rule", 220, 5),
-        stack([], width=340, height=5),
-    ], direction="row", width=900, height=5, gap=0)
+        stack([], width=340, height=TITLE_RULE_H),
+        rule("title_rule", 220, TITLE_RULE_H),
+        stack([], width=340, height=TITLE_RULE_H),
+    ], direction="row", width=900, height=TITLE_RULE_H, gap=0)
     title_card = stack([
-        txt(ui["subtitle"], 28, 900, 52),
-        txt(ui["title"], 64, 900, 140),
+        txt(ui["subtitle"], 30, 900, TITLE_SUBTITLE_H),
+        txt(ui["title"], 66, 900, TITLE_HEADING_H),
         title_rule_row,
-        txt(ui["tagline"], 30, 900, 56),
-    ], width=968, padding=[34, 28, 34, 28], gap=14)
-
-    font_size_wrap = stack([
-        txt(FONT_SIZE_DEFAULT_LABEL, 30, 392, 64, name="font_size_label"),
-    ], width=416, height=184, padding=[12, 60, 12, 60],
-        fill=[PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.93],
-        corner_radius=14, border=WOOD_DARK, border_width=4, name="font_size_wrap")
-
-    font_row = stack([
-        button("font_inc_btn", FONT_INC_LABEL, 260, 184),
-        font_size_wrap,
-        button("font_dec_btn", FONT_DEC_LABEL, 260, 184),
-    ], direction="row", width=968, height=184, gap=16, name="font_row")
+        txt(ui["tagline"], 32, 900, TITLE_TAGLINE_H),
+    ], width=TITLE_CARD_W, padding=TITLE_CARD_PAD, gap=TITLE_CARD_GAP, name="title_card")
 
     footer_subtitle = stack([
-        txt(ui["footer"], 26, 912, 46),
-    ], width=968, height=62, padding=[28, 8, 28, 8],
+        txt(ui["footer"], 30, 912, 56),
+    ], width=968, height=76, padding=[28, 10, 28, 10],
         fill=[PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.90],
         corner_radius=14, border=WOOD_DARK, border_width=3, name="footer_card")
 
-    footer_group = stack([
-        footer_subtitle,
-        button("footer_btn", ui["title_hint"], 968, 184),
-    ], width=968, gap=10, name="footer_group")
-
     title_screen = stack([
         title_card,
-        stack([], height=360, width=968),
-        button("start_btn", ui["start"], 968, 184),
-        button("continue_btn", ui["continue"], 968, 184, disabled=False),
-        button("endings_btn", ui["endings_btn"], 968, 184),
-        button("settings_btn", ui["settings_btn"], 968, 184),
-        font_row,
-        stack([], height=18, width=968),
-        footer_group,
-    ], width=1080, height=2400, padding=[56, 180, 56, 64], gap=18, name="title_screen")
+        stack([], height=TITLE_BRIDGE_GAP_H, width=968),
+        button("start_btn", ui["start"], 968, TITLE_BTN_H),
+        button("continue_btn", ui["continue"], 968, TITLE_BTN_H, disabled=False),
+        button("endings_btn", ui["endings_btn"], 968, TITLE_BTN_H),
+        button("footer_btn", ui["about"], 968, TITLE_BTN_H),
+        button("settings_btn", ui["settings_btn"], 968, TITLE_BTN_H),
+        stack([], height=28, width=968),
+        footer_subtitle,
+    ], width=1080, height=2400, padding=[56, TITLE_CARD_TOP, 56, 64],
+        gap=TITLE_SCREEN_GAP, name="title_screen")
 
     # ---- Gameplay screen ----
     top_row = stack([
-        button("exit_btn", EXIT_LABEL, 244, 76),
-        button("characters_btn", ui["characters_btn"], 244, 76),
+        button("exit_btn", ui["exit_btn"], 234, 76),
+        button("characters_btn", ui["characters_btn"], 266, 76),
         button("journal_btn", ui["journal_btn"], 244, 76),
-        button("mute_btn", ui["mute_on"], 244, 76),
+        button("mute_btn", ui["mute_on"], 232, 76),
     ], direction="row", width=1024, height=76, gap=16)
     meta_row = stack([
         txt(sc0["location"], 24, 370, 48, name="location_label"),
@@ -206,9 +233,9 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
     ], direction="row", width=1080, height=48, padding=[40, 0, 40, 0], gap=0, name="timer_row")
 
     dialogue_nav_row = stack([
-        button("beat_next_btn", BEAT_NEXT_LABEL, 250, 68),
+        button("beat_next_btn", ui["beat_next"], 250, 68),
         txt("", 28, 404, 68, name="beat_counter_label"),
-        button("beat_prev_btn", BEAT_PREV_LABEL, 250, 68),
+        button("beat_prev_btn", ui["beat_prev"], 250, 68),
     ], direction="row", width=1080, height=68, padding=[72, 0, 72, 0], gap=16, name="dialogue_nav_row")
 
     game_screen = stack([
@@ -280,16 +307,16 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
         stack([], width=392, height=5),
     ], direction="row", width=984, height=5, gap=0)
 
-    def settings_volume_row(prefix, initial_text):
+    def settings_stepper_row(inc_name, dec_name, val_box_name, val_name, initial_text):
         val_box = stack([
-            txt(initial_text, 42, 472, 112, name=f"{prefix}_val"),
+            txt(initial_text, 42, 472, 112, name=val_name),
         ], width=512, height=112, padding=[20, 0, 20, 0],
             fill=[PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.93],
-            corner_radius=14, border=WOOD_DARK, border_width=4)
+            corner_radius=14, border=WOOD_DARK, border_width=4, name=val_box_name)
         return stack([
-            button(f"{prefix}_inc_btn", ui["settings_inc"], 220, 112),
+            button(inc_name, ui["settings_inc"], 220, 112),
             val_box,
-            button(f"{prefix}_dec_btn", ui["settings_dec"], 220, 112),
+            button(dec_name, ui["settings_dec"], 220, 112),
         ], direction="row", width=984, height=112, gap=16)
 
     settings_screen = stack([
@@ -297,11 +324,32 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
         settings_rule_row,
         stack([], width=984, height=100),
         txt(ui["settings_ambience_label"], 38, 984, 60),
-        settings_volume_row("settings_ambience", b["volume_labels"]["80"]),
+        settings_stepper_row(
+            "settings_ambience_inc_btn",
+            "settings_ambience_dec_btn",
+            None,
+            "settings_ambience_val",
+            b["volume_labels"]["80"],
+        ),
         stack([], width=984, height=20),
         txt(ui["settings_sfx_label"], 38, 984, 60),
-        settings_volume_row("settings_sfx", b["volume_labels"]["90"]),
-        stack([], width=984, height=70),
+        settings_stepper_row(
+            "settings_sfx_inc_btn",
+            "settings_sfx_dec_btn",
+            None,
+            "settings_sfx_val",
+            b["volume_labels"]["90"],
+        ),
+        stack([], width=984, height=20),
+        txt(ui["font_size_label"], 38, 984, 60),
+        settings_stepper_row(
+            "font_inc_btn",
+            "font_dec_btn",
+            "font_size_wrap",
+            "font_size_label",
+            b["font_scale_labels"]["100"],
+        ),
+        stack([], width=984, height=60),
         button("settings_mute_btn", ui["settings_mute_on"], 984, 132),
         stack([], width=984, height=12),
         button("timer_toggle_btn", ui["timer_toggle_on"], 984, 132),
@@ -387,7 +435,7 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
             "corner_radius": 14,
             "border_width": 5,
             "spacing": 10,
-            "font_size": 40,
+            "font_size": 46,
             "font_scale": 1.0,
             "shadow_feather": 10,
         },
@@ -627,8 +675,8 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
             }),
             entity(16, "title_card_bg", {
                 "ScreenSpace": {},
-                "Transform": {"x": 540.0, "y": 355.5},
-                "ShapeSdf": {"shape": "rounded_rect", "size": [968.0, 351.0],
+                "Transform": {"x": 540.0, "y": TITLE_CARD_CENTER_Y},
+                "ShapeSdf": {"shape": "rounded_rect", "size": [float(TITLE_CARD_W), float(TITLE_CARD_H)],
                              "corner_radius": 18.0,
                              "fill": [PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.93],
                              "border": [WOOD_DARK[0], WOOD_DARK[1], WOOD_DARK[2], 1.0],

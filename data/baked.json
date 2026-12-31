@@ -32,7 +32,15 @@
   "restart": "ﺓﺪﻳﺪﺟ ﺔﻠﺣﺭ ﺀﺪﺑ",
   "to_title": "ﻑﻼﻐﻟﺍ ﻰﻟﺇ ﺓﺩﻮﻌﻟﺍ",
   "ending_choose": "ﻚﻘﻳﺮﻃ ﺮﺘﺧﺍ",
-  "title_hint": "ﺔﺼﻘﻟﺍ",
+  "title_hint": "ﺔﺼﻘﻟﺍ ﻦﻋ",
+  "beat_next": "ﻲﻟﺎﺘﻟﺍ",
+  "beat_prev": "ﻖﺑﺎﺴﻟﺍ",
+  "beat_choices": "ﺕﺍﺭﺎﻴﺘﺧﻻﺍ",
+  "beat_counter_word": "ﻦﻣ",
+  "font_size_label": "ﻂﺨﻟﺍ ﻢﺠﺣ",
+  "font_inc": "ﺮﺒﻛﺃ ﻂﺧ",
+  "font_dec": "ﺮﻐﺻﺃ ﻂﺧ",
+  "exit_btn": "ﺝﻭﺮﺧ",
   "ending_analysis_title": "ﺕﺎﺳﺎﻴﻘﻟﺍ ﻞﻴﻠﺤﺗ",
   "ending_analysis_btn": "ﺕﺎﺳﺎﻴﻘﻟﺍ ﻞﻴﻠﺤﺗ",
   "ending_summary_btn": "ﺔﻳﺎﻬﻨﻟﺍ ﺺﺨﻠﻣ",
@@ -40,6 +48,7 @@
   "ending_prev": "ﺔﻘﺑﺎﺴﻟﺍ",
   "ending_next": "ﺔﻴﻟﺎﺘﻟﺍ",
   "motive_label": "ﻲﺼﺨﺸﻟﺍ ﻊﻓﺍﺪﻟﺍ",
+  "motive_unknown": ".ﺪﻌﺑ ﻊﻓﺍﺪﻟﺍ ﻢﺴﺤﻳ ﻢﻟ",
   "motive_dossier_title": "ﻙﺭﺪﺻ ﻲﻓ ﻪﻠﻤﺤﺗ ﺎﻣ",
   "ending_motive_title": "ﺖﻠﺻﻭ ﻦﻳﺃ ﻰﻟﺇﻭ ﺕﺃﺪﺑ ﻦﻳﺃ ﻦﻣ",
   "ending_motive_started": "ﺔﻄﺤﻤﻟﺍ ﻪﺑ ﺖﻠﺧﺩ ﻱﺬﻟﺍ ﻊﻓﺍﺪﻟﺍ",
@@ -4102,6 +4111,12 @@
   "98": "98%",
   "99": "99%",
   "100": "100%"
+ },
+ "font_scale_labels": {
+  "85": "85%",
+  "100": "100%",
+  "115": "115%",
+  "130": "130%"
  },
  "timer_default_label": "...ﺪﻔﻨﻳ ﺖﻗﻮﻟﺍ",
  "timer_seconds_labels": [

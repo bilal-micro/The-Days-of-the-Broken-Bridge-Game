@@ -173,12 +173,6 @@ pub fn sync(app: &mut GameApp, rt: &Runtime) {
             app.ui_set_disabled("footer_btn", false);
             app.ui_set_disabled("endings_btn", false);
             app.ui_set_disabled("settings_btn", false);
-            let font_label = format!("{} :{}", rt.font_scale_pct, story::UI_FONT_SIZE_LABEL);
-            app.ui_set_label("font_size_label", &font_label);
-            let min_scale = crate::storage::FONT_SCALES[0];
-            let max_scale = crate::storage::FONT_SCALES[crate::storage::FONT_SCALES.len() - 1];
-            app.ui_set_disabled("font_dec_btn", rt.font_scale_pct <= min_scale);
-            app.ui_set_disabled("font_inc_btn", rt.font_scale_pct >= max_scale);
         }
         Screen::Game => sync_game(app, rt),
         Screen::Journal => {
@@ -221,6 +215,14 @@ fn sync_settings(app: &mut GameApp, rt: &Runtime) {
     app.ui_set_disabled("settings_ambience_inc_btn", rt.ambience_volume_pct >= 100);
     app.ui_set_disabled("settings_sfx_dec_btn", rt.sfx_volume_pct == 0);
     app.ui_set_disabled("settings_sfx_inc_btn", rt.sfx_volume_pct >= 100);
+    app.ui_set_label(
+        "font_size_label",
+        story::font_scale_label(rt.font_scale_pct),
+    );
+    let min_scale = crate::storage::FONT_SCALES[0];
+    let max_scale = crate::storage::FONT_SCALES[crate::storage::FONT_SCALES.len() - 1];
+    app.ui_set_disabled("font_dec_btn", rt.font_scale_pct <= min_scale);
+    app.ui_set_disabled("font_inc_btn", rt.font_scale_pct >= max_scale);
     app.ui_set_label(
         "settings_mute_btn",
         if rt.state.muted {

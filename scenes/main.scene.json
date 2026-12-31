@@ -161,13 +161,13 @@
     "ScreenSpace": {},
     "Transform": {
      "x": 540.0,
-     "y": 355.5
+     "y": 352.5
     },
     "ShapeSdf": {
      "shape": "rounded_rect",
      "size": [
       968.0,
-      351.0
+      405.0
      ],
      "corner_radius": 18.0,
      "fill": [
@@ -1897,7 +1897,7 @@
    "corner_radius": 14,
    "border_width": 5,
    "spacing": 10,
-   "font_size": 40,
+   "font_size": 46,
    "font_scale": 1.0,
    "shadow_feather": 10
   },
@@ -1914,21 +1914,21 @@
       {
        "type": "stack",
        "direction": "column",
-       "gap": 14,
+       "gap": 18,
        "children": [
         {
          "type": "text",
          "text": "1966 ﻒﻳﺮﺧ ،ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﺔﻄﺤﻣ",
-         "size": 28,
+         "size": 30,
          "width": 900,
-         "height": 52
+         "height": 56
         },
         {
          "type": "text",
          "text": "ﻉﻮﻄﻘﻤﻟﺍ ﺮﺴﺠﻟﺍ ﻡﺎﻳﺃ",
-         "size": 64,
+         "size": 66,
          "width": 900,
-         "height": 140
+         "height": 144
         },
         {
          "type": "stack",
@@ -1974,18 +1974,19 @@
         {
          "type": "text",
          "text": "ﻲﻗﻼﺧﺃﻭ ﻲﺴﻔﻧ ﻲﻠﻋﺎﻔﺗ ﺩﺮﺳ ﺔﺒﻌﻟ",
-         "size": 30,
+         "size": 32,
          "width": 900,
-         "height": 56
+         "height": 68
         }
        ],
        "width": 968,
        "padding": [
         34,
-        28,
         34,
-        28
-       ]
+        34,
+        44
+       ],
+       "name": "title_card"
       },
       {
        "type": "stack",
@@ -1993,7 +1994,7 @@
        "gap": 0,
        "children": [],
        "width": 968,
-       "height": 360
+       "height": 512
       },
       {
        "type": "button",
@@ -2021,6 +2022,14 @@
       },
       {
        "type": "button",
+       "name": "footer_btn",
+       "label": "ﺔﺼﻘﻟﺍ ﻦﻋ",
+       "width": 968,
+       "height": 184,
+       "disabled": false
+      },
+      {
+       "type": "button",
        "name": "settings_btn",
        "label": "ﺕﺍﺩﺍﺪﻋﻹﺍ",
        "width": 968,
@@ -2029,136 +2038,55 @@
       },
       {
        "type": "stack",
-       "direction": "row",
-       "gap": 16,
-       "children": [
-        {
-         "type": "button",
-         "name": "font_inc_btn",
-         "label": "ﺮﺒﻛﺃ ﻂﺧ",
-         "width": 260,
-         "height": 184,
-         "disabled": false
-        },
-        {
-         "type": "stack",
-         "direction": "column",
-         "gap": 0,
-         "children": [
-          {
-           "type": "text",
-           "text": "100 :ﻂﺨﻟﺍ ﻢﺠﺣ",
-           "size": 30,
-           "width": 392,
-           "height": 64,
-           "name": "font_size_label"
-          }
-         ],
-         "width": 416,
-         "height": 184,
-         "padding": [
-          12,
-          60,
-          12,
-          60
-         ],
-         "fill": [
-          0.949,
-          0.9059,
-          0.8078,
-          0.93
-         ],
-         "corner_radius": 14,
-         "border": [
-          0.3608,
-          0.2275,
-          0.1294,
-          1.0
-         ],
-         "border_width": 4,
-         "name": "font_size_wrap"
-        },
-        {
-         "type": "button",
-         "name": "font_dec_btn",
-         "label": "ﺮﻐﺻﺃ ﻂﺧ",
-         "width": 260,
-         "height": 184,
-         "disabled": false
-        }
-       ],
+       "direction": "column",
+       "gap": 0,
+       "children": [],
        "width": 968,
-       "height": 184,
-       "name": "font_row"
+       "height": 28
       },
       {
        "type": "stack",
        "direction": "column",
        "gap": 0,
-       "children": [],
-       "width": 968,
-       "height": 18
-      },
-      {
-       "type": "stack",
-       "direction": "column",
-       "gap": 10,
        "children": [
         {
-         "type": "stack",
-         "direction": "column",
-         "gap": 0,
-         "children": [
-          {
-           "type": "text",
-           "text": "ﺕﺎﻳﺎﻬﻧ ﺖﺳﻭ ...ﺎﻣﻮﻳ ﻥﻭﺮﺸﻋﻭ ﺪﺣﺍﻭ",
-           "size": 26,
-           "width": 912,
-           "height": 46
-          }
-         ],
-         "width": 968,
-         "height": 62,
-         "padding": [
-          28,
-          8,
-          28,
-          8
-         ],
-         "fill": [
-          0.949,
-          0.9059,
-          0.8078,
-          0.9
-         ],
-         "corner_radius": 14,
-         "border": [
-          0.3608,
-          0.2275,
-          0.1294,
-          1.0
-         ],
-         "border_width": 3,
-         "name": "footer_card"
-        },
-        {
-         "type": "button",
-         "name": "footer_btn",
-         "label": "ﺔﺼﻘﻟﺍ",
-         "width": 968,
-         "height": 184,
-         "disabled": false
+         "type": "text",
+         "text": "ﺕﺎﻳﺎﻬﻧ ﺖﺳﻭ ...ﺎﻣﻮﻳ ﻥﻭﺮﺸﻋﻭ ﺪﺣﺍﻭ",
+         "size": 30,
+         "width": 912,
+         "height": 56
         }
        ],
        "width": 968,
-       "name": "footer_group"
+       "height": 76,
+       "padding": [
+        28,
+        10,
+        28,
+        10
+       ],
+       "fill": [
+        0.949,
+        0.9059,
+        0.8078,
+        0.9
+       ],
+       "corner_radius": 14,
+       "border": [
+        0.3608,
+        0.2275,
+        0.1294,
+        1.0
+       ],
+       "border_width": 3,
+       "name": "footer_card"
       }
      ],
      "width": 1080,
      "height": 2400,
      "padding": [
       56,
-      180,
+      150,
       56,
       64
      ],
@@ -2183,7 +2111,7 @@
            "type": "button",
            "name": "exit_btn",
            "label": "ﺝﻭﺮﺧ",
-           "width": 244,
+           "width": 234,
            "height": 76,
            "disabled": false
           },
@@ -2191,7 +2119,7 @@
            "type": "button",
            "name": "characters_btn",
            "label": "ﺕﺎﻴﺼﺨﺸﻟﺍ",
-           "width": 244,
+           "width": 266,
            "height": 76,
            "disabled": false
           },
@@ -2207,7 +2135,7 @@
            "type": "button",
            "name": "mute_btn",
            "label": "ﺕﻮﺻ",
-           "width": 244,
+           "width": 232,
            "height": 76,
            "disabled": false
           }
@@ -3037,7 +2965,85 @@
        "gap": 0,
        "children": [],
        "width": 984,
-       "height": 70
+       "height": 20
+      },
+      {
+       "type": "text",
+       "text": "ﻂﺨﻟﺍ ﻢﺠﺣ",
+       "size": 38,
+       "width": 984,
+       "height": 60
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 16,
+       "children": [
+        {
+         "type": "button",
+         "name": "font_inc_btn",
+         "label": "+",
+         "width": 220,
+         "height": 112,
+         "disabled": false
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [
+          {
+           "type": "text",
+           "text": "100%",
+           "size": 42,
+           "width": 472,
+           "height": 112,
+           "name": "font_size_label"
+          }
+         ],
+         "width": 512,
+         "height": 112,
+         "padding": [
+          20,
+          0,
+          20,
+          0
+         ],
+         "fill": [
+          0.949,
+          0.9059,
+          0.8078,
+          0.93
+         ],
+         "corner_radius": 14,
+         "border": [
+          0.3608,
+          0.2275,
+          0.1294,
+          1.0
+         ],
+         "border_width": 4,
+         "name": "font_size_wrap"
+        },
+        {
+         "type": "button",
+         "name": "font_dec_btn",
+         "label": "−",
+         "width": 220,
+         "height": 112,
+         "disabled": false
+        }
+       ],
+       "width": 984,
+       "height": 112
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 984,
+       "height": 60
       },
       {
        "type": "button",
