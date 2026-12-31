@@ -32,6 +32,7 @@ mp_schema = { package = "mindpalace-schema", path = "../.cache/mindpalace/engine
 [target.'cfg(target_os = "android")'.dependencies]
 mp_player_host = { package = "mindpalace-player-host", path = "../.cache/mindpalace/engine/crates/mp_player_host" }
 log = "0.4"
+libc = "0.2"
 mp_android = { package = "mindpalace-android", path = "../.cache/mindpalace/engine/crates/mp_android" }
 
 [target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]

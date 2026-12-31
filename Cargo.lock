@@ -485,6 +485,7 @@ name = "days-of-the-broken-bridge"
 version = "0.1.0"
 dependencies = [
  "days-of-the-broken-bridge-core",
+ "libc",
  "log",
  "mindpalace-android",
  "mindpalace-player-host",
@@ -509,6 +510,7 @@ name = "days-of-the-broken-bridge-host"
 version = "0.1.0"
 dependencies = [
  "days-of-the-broken-bridge-core",
+ "libc",
  "mindpalace-runner",
 ]
 

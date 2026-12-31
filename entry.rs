@@ -9,12 +9,28 @@ mod android_clock_bridge {
     use days_of_the_broken_bridge_core::{DaysOfTheBrokenBridge, set_host_clock};
     use mp_runtime::prelude::*;
 
+    #[cfg(unix)]
+    fn local_tz_offset_min(unix_secs: i64) -> Option<i32> {
+        let t = libc::time_t::try_from(unix_secs).ok()?;
+        let mut tm = std::mem::MaybeUninit::<libc::tm>::uninit();
+        // SAFETY: `t` points to a valid `time_t` and `tm` is writable for `localtime_r`.
+        let ptr = unsafe { libc::localtime_r(&t, tm.as_mut_ptr()) };
+        if ptr.is_null() {
+            return None;
+        }
+        // SAFETY: `localtime_r` returned non-null, so `tm` is initialized.
+        let tm = unsafe { tm.assume_init() };
+        let mins = i32::try_from(tm.tm_gmtoff / 60).ok()?;
+        (-720..=840).contains(&mins).then_some(mins)
+    }
+
     fn android_wall_clock() -> Option<(i64, Option<i32>)> {
         let secs = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .ok()?
             .as_secs();
-        i64::try_from(secs).ok().map(|s| (s, None))
+        let unix_secs = i64::try_from(secs).ok()?;
+        Some((unix_secs, local_tz_offset_min(unix_secs)))
     }
 
     #[derive(Default)]
@@ -45,16 +61,33 @@ mod wasm_clock_bridge {
 
     #[wasm_bindgen]
     extern "C" {
-        #[wasm_bindgen(js_namespace = Date, js_name = now)]
-        fn js_date_now() -> f64;
+        #[wasm_bindgen(js_name = Date)]
+        type JsDate;
+
+        #[wasm_bindgen(constructor, js_class = "Date")]
+        fn new() -> JsDate;
+
+        #[wasm_bindgen(method, js_name = getTime)]
+        fn get_time(this: &JsDate) -> f64;
+
+        #[wasm_bindgen(method, js_name = getTimezoneOffset)]
+        fn get_timezone_offset(this: &JsDate) -> f64;
     }
 
     pub fn wasm_wall_clock() -> Option<(i64, Option<i32>)> {
-        let ms = js_date_now();
+        let now = JsDate::new();
+        let ms = now.get_time();
         if !ms.is_finite() || ms < 0.0 {
             return None;
         }
-        Some(((ms / 1000.0) as i64, None))
+        let tz_west = now.get_timezone_offset();
+        let tz_east_min = if tz_west.is_finite() {
+            let mins = -(tz_west.round() as i32);
+            (-720..=840).contains(&mins).then_some(mins)
+        } else {
+            None
+        };
+        Some(((ms / 1000.0) as i64, tz_east_min))
     }
 }
 

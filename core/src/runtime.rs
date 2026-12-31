@@ -745,6 +745,7 @@ impl Runtime {
             };
             let title_lines = rtl::wrap_rtl_for_width(def.title_logical, header_max_w, title_size);
 
+            // Records saved without `reached_tz_offset_min` (`None`) render explicitly as UTC (`offset = 0`).
             let ts_logical = if let Some(unix_secs) = record.reached_at_unix {
                 let (year, month, day, hour, minute) = state::format_unix_timestamp_utc_or_offset(
                     unix_secs,

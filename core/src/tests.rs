@@ -3122,3 +3122,90 @@ fn rtl_reorder_preserves_dates_and_times() {
         );
     }
 }
+
+fn cairo_plus_two_clock() -> Option<(i64, Option<i32>)> {
+    // 2026-12-30T23:15:00Z -> 2026-12-31 01:15 in Africa/Cairo (+02:00)
+    Some((1_798_672_500, Some(120)))
+}
+
+fn utc_no_offset_clock() -> Option<(i64, Option<i32>)> {
+    Some((1_798_672_500, None))
+}
+
+#[test]
+fn unlocked_modal_cairo_plus_two_local_time_and_utc_no_offset_policy() {
+    assert_eq!(
+        crate::state::format_unix_timestamp_utc_or_offset(1_798_672_500, Some(120)),
+        (2026, 12, 31, 1, 15)
+    );
+    assert_eq!(
+        crate::state::format_unix_timestamp_utc_or_offset(1_798_672_500, None),
+        (2026, 12, 30, 23, 15)
+    );
+
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.intro_seen = true;
+    rt.state.scene = (story::TOTAL_SCENES - 1) as u8;
+    rt.state.sync_scene_meta();
+
+    // Record 1: committed with Cairo +02:00 offset (rolls over 23:15Z -> 01:15 next day).
+    rt.set_clock_fn(cairo_plus_two_clock);
+    rt.test_commit_ending(&mut app, 1);
+
+    // Record 2: committed with `None` offset -> explicitly renders as UTC.
+    rt.set_clock_fn(utc_no_offset_clock);
+    rt.test_commit_ending(&mut app, 2);
+
+    let reloaded = storage::load_meta(&app);
+    let rec1 = reloaded
+        .reached_endings
+        .get(story::ENDINGS[0].id)
+        .expect("slot 1 persisted");
+    assert_eq!(rec1.reached_at_unix, Some(1_798_672_500));
+    assert_eq!(rec1.reached_tz_offset_min, Some(120));
+
+    let rec2 = reloaded
+        .reached_endings
+        .get(story::ENDINGS[1].id)
+        .expect("slot 2 persisted");
+    assert_eq!(rec2.reached_at_unix, Some(1_798_672_500));
+    assert_eq!(rec2.reached_tz_offset_min, None);
+
+    rt.tick(&mut app);
+    click_widget(&mut rt, &mut app, "endings_btn");
+    click_widget(&mut rt, &mut app, "ending_slot_1");
+
+    let ts_lines_1 = &rt.modal_cache.as_ref().unwrap().timestamp_lines;
+    assert!(
+        ts_lines_1
+            .iter()
+            .any(|l| l.contains("2026.12.31") && l.contains("01:15")),
+        "expected Cairo local time 2026.12.31 01:15, got {ts_lines_1:?}"
+    );
+    let hdr_text_1 = app
+        .world()
+        .get::<&mp_schema::TextMsdf>(StableId::new(crate::world::ENTITY_JOURNAL_HDRS[2]))
+        .unwrap()
+        .text
+        .clone();
+    assert!(hdr_text_1.contains("2026.12.31") && hdr_text_1.contains("01:15"));
+
+    click_widget(&mut rt, &mut app, "ending_modal_close_btn");
+    click_widget(&mut rt, &mut app, "ending_slot_2");
+
+    let ts_lines_2 = &rt.modal_cache.as_ref().unwrap().timestamp_lines;
+    assert!(
+        ts_lines_2
+            .iter()
+            .any(|l| l.contains("2026.12.30") && l.contains("23:15")),
+        "expected UTC fallback 2026.12.30 23:15 when offset is None, got {ts_lines_2:?}"
+    );
+    let hdr_text_2 = app
+        .world()
+        .get::<&mp_schema::TextMsdf>(StableId::new(crate::world::ENTITY_JOURNAL_HDRS[2]))
+        .unwrap()
+        .text
+        .clone();
+    assert!(hdr_text_2.contains("2026.12.30") && hdr_text_2.contains("23:15"));
+}

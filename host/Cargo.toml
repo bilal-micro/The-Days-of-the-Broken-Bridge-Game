@@ -10,3 +10,6 @@ path = "src/main.rs"
 [dependencies]
 days-of-the-broken-bridge-core = { path = "../core" }
 mp_runner = { package = "mindpalace-runner", path = "../../.cache/mindpalace/engine/crates/mp_runner" }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
