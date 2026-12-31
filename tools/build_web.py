@@ -18,6 +18,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST_WEB = ROOT / "dist" / "web"
+BACKDROP = "#2b1b11"
+DEFAULT_DESIGN_W = 1080
+DEFAULT_DESIGN_H = 2400
 ASSET_PREFIX = "assets/"
 ASSET_REF_RE = re.compile(r"(?:assets/[A-Za-z0-9_./-]+)")
 
@@ -141,11 +144,11 @@ LOADING_HTML = """<div id="mp-loading" role="status" aria-live="polite">
   <div id="mp-loading-text">جارٍ التحميل…</div>
 </div>
 <style id="mp-loading-style">
-html, body, #mindpalace-canvas { background: #1B1E28 !important; }
+html, body, #mindpalace-canvas { background: #2b1b11 !important; }
 #mp-loading {
   position: fixed; inset: 0; z-index: 2147483646; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 14px; padding: 24px;
-  background: radial-gradient(circle at 50% 40%, #262B3A 0%, #1B1E28 70%);
+  background: radial-gradient(circle at 50% 40%, #3A2618 0%, #2B1B11 70%);
   color: #F0C674; text-align: center; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
   transition: opacity 0.35s ease;
 }
@@ -157,6 +160,197 @@ html, body, #mindpalace-canvas { background: #1B1E28 !important; }
 #mp-loading-text { font-size: 14px; color: #A8A296; min-height: 20px; }
 </style>
 """
+
+
+def read_design_size() -> tuple[int, int]:
+    width, height = DEFAULT_DESIGN_W, DEFAULT_DESIGN_H
+    for scene_path in (DIST_WEB / "main.scene.json", ROOT / "main.scene.json"):
+        try:
+            scene = json.loads(scene_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        canvas = scene.get("canvas") if isinstance(scene, dict) else None
+        if isinstance(canvas, dict):
+            raw_w = canvas.get("width")
+            raw_h = canvas.get("height")
+            if isinstance(raw_w, (int, float)) and raw_w > 0:
+                width = int(raw_w)
+            if isinstance(raw_h, (int, float)) and raw_h > 0:
+                height = int(raw_h)
+            break
+    return width, height
+
+
+def build_head_meta() -> str:
+    return (
+        '<meta name="viewport" content="width=device-width, initial-scale=1.0, '
+        'maximum-scale=1.0, user-scalable=no, viewport-fit=cover">\n'
+        f'<meta name="theme-color" content="{BACKDROP}">\n'
+        '<meta name="mobile-web-app-capable" content="yes">\n'
+        '<meta name="apple-mobile-web-app-capable" content="yes">\n'
+        '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
+        '<link rel="manifest" href="./manifest.webmanifest">'
+    )
+
+
+def build_viewport_style(design_w: int, design_h: int) -> str:
+    return f"""<style id="mp-viewport-style">
+html, body {{
+  margin: 0;
+  width: 100%;
+  width: 100dvw;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  background: {BACKDROP};
+}}
+body {{
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}}
+#mp-stage {{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}}
+#mindpalace-canvas {{
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  aspect-ratio: {design_w} / {design_h};
+  touch-action: none;
+  background: {BACKDROP};
+}}
+</style>"""
+
+
+def patch_head(html: str, design_w: int, design_h: int) -> str:
+    for pattern in (
+        r'<meta\s+name="theme-color"[^>]*>\n?',
+        r'<meta\s+name="mobile-web-app-capable"[^>]*>\n?',
+        r'<meta\s+name="apple-mobile-web-app-capable"[^>]*>\n?',
+        r'<meta\s+name="apple-mobile-web-app-status-bar-style"[^>]*>\n?',
+        r'<link\s+rel="manifest"[^>]*>\n?',
+        r'<style id="mp-viewport-style">.*?</style>\n?',
+    ):
+        html = re.sub(pattern, "", html, flags=re.IGNORECASE | re.DOTALL)
+
+    head_meta = build_head_meta()
+    viewport_re = re.compile(r'<meta\s+name="viewport"[^>]*>', re.IGNORECASE)
+    if viewport_re.search(html):
+        html = viewport_re.sub(head_meta, html, count=1)
+    elif "</head>" in html:
+        html = html.replace("</head>", head_meta + "\n</head>", 1)
+    else:
+        raise SystemExit("error: generated index.html is missing </head>")
+
+    head_end = html.find("</head>")
+    head_part = html[:head_end]
+    style_matches = list(
+        re.finditer(r'<style(?![^>]*\bid=)[^>]*>.*?</style>', head_part, flags=re.DOTALL | re.IGNORECASE)
+    )
+    insert_at = style_matches[-1].end() if style_matches else head_end
+    viewport_style = build_viewport_style(design_w, design_h)
+    html = html[:insert_at] + "\n" + viewport_style + html[insert_at:]
+    return html
+
+
+def wrap_canvas(html: str) -> str:
+    html = re.sub(
+        r'<div id="mp-stage">\s*(<canvas\b[^>]*></canvas>)\s*</div>',
+        r"\1",
+        html,
+        count=1,
+        flags=re.DOTALL,
+    )
+    canvas_match = re.search(r'<canvas\b[^>]*id="mindpalace-canvas"[^>]*>\s*</canvas>', html)
+    if not canvas_match:
+        raise SystemExit('error: generated index.html is missing <canvas id="mindpalace-canvas">')
+    canvas_tag = canvas_match.group(0)
+    wrapped = '<div id="mp-stage">\n' + canvas_tag + '\n</div>'
+    return html[:canvas_match.start()] + wrapped + html[canvas_match.end():]
+
+
+def build_viewport_sync_script(design_w: int, design_h: int) -> str:
+    return f"""<script id="mp-viewport-sync">
+(function () {{
+  var DESIGN_W = {design_w};
+  var DESIGN_H = {design_h};
+  var stage = document.getElementById("mp-stage");
+  var canvas = document.getElementById("mindpalace-canvas");
+  if (!stage || !canvas) return;
+
+  function fit() {{
+    var vv = window.visualViewport;
+    var vw = vv ? Math.min(window.innerWidth, vv.width) : window.innerWidth;
+    var vh = vv ? Math.min(window.innerHeight, vv.height) : window.innerHeight;
+    var body = document.body;
+    if (body) {{
+      body.style.width = vw + "px";
+      body.style.height = vh + "px";
+    }}
+    var cs = body ? window.getComputedStyle(body) : null;
+    var padX = cs ? (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) : 0;
+    var padY = cs ? (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) : 0;
+    var availW = Math.max(1, vw - padX);
+    var availH = Math.max(1, vh - padY);
+    stage.style.width = availW + "px";
+    stage.style.height = availH + "px";
+    var scale = Math.min(availW / DESIGN_W, availH / DESIGN_H);
+    var cssW = Math.max(1, Math.floor(DESIGN_W * scale));
+    var cssH = Math.max(1, Math.floor(DESIGN_H * scale));
+    canvas.style.width = cssW + "px";
+    canvas.style.height = cssH + "px";
+  }}
+
+  var rafId = 0;
+  function scheduleFit() {{
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(function () {{ rafId = 0; fit(); }});
+  }}
+
+  fit();
+  window.addEventListener("resize", scheduleFit, {{ passive: true }});
+  window.addEventListener("orientationchange", function () {{
+    scheduleFit();
+    setTimeout(fit, 150);
+  }}, {{ passive: true }});
+  window.addEventListener("pageshow", scheduleFit, {{ passive: true }});
+  if (window.visualViewport) {{
+    window.visualViewport.addEventListener("resize", scheduleFit, {{ passive: true }});
+    window.visualViewport.addEventListener("scroll", scheduleFit, {{ passive: true }});
+  }}
+}})();
+</script>"""
+
+
+def write_manifest() -> None:
+    manifest = {
+        "name": "أيام الجسر المقطوع — Days of the Broken Bridge",
+        "short_name": "الجسر المقطوع",
+        "start_url": "./",
+        "scope": "./",
+        "display": "standalone",
+        "orientation": "portrait",
+        "background_color": BACKDROP,
+        "theme_color": BACKDROP,
+    }
+    (DIST_WEB / "manifest.webmanifest").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
 
 
 def build_boot_script(assets: list[str], entry_js: str) -> str:
@@ -252,8 +446,8 @@ def inject_loading_ui(keep: list[str]) -> None:
     index_path = DIST_WEB / "index.html"
     html = index_path.read_text(encoding="utf-8")
     if 'id="mp-loading"' in html:
-        html = re.sub(r'<div id="mp-loading".*?</style>\n?', "", html, flags=re.DOTALL)
-        html = re.sub(r'<script id="mp-boot-preload">.*?</script>\n?', "", html, flags=re.DOTALL)
+        html = re.sub(r'\n*<div id="mp-loading".*?</style>[ \t]*\n*', "", html, flags=re.DOTALL)
+        html = re.sub(r'\n*<script id="mp-boot-preload">.*?</script>[ \t]*\n*', "", html, flags=re.DOTALL)
         html = re.sub(
             r"const __mpModPromise = window\.__mpModulePromise \|\| import\((['\"][^'\"]+\.js['\"])\);\n"
             r"const mod = await __mpModPromise;\n"
@@ -261,6 +455,11 @@ def inject_loading_ui(keep: list[str]) -> None:
             r"const mod = await import(\1);",
             html,
         )
+    html = re.sub(r'\n*<script id="mp-viewport-sync">.*?</script>[ \t]*\n*', "", html, flags=re.DOTALL)
+
+    design_w, design_h = read_design_size()
+    html = patch_head(html, design_w, design_h)
+    html = wrap_canvas(html)
 
     assets = [asset for asset in keep if asset != "main.scene.json"]
     import_match = re.search(r"import\((['\"])([^'\"]+\.js)\1\)", html)
@@ -269,7 +468,15 @@ def inject_loading_ui(keep: list[str]) -> None:
     html = html.replace("<body>", "<body>\n" + LOADING_HTML, 1)
     if "</body>" not in html:
         raise SystemExit("error: generated index.html is missing </body>")
-    html = html.replace("</body>", build_boot_script(assets, entry_js) + "</body>", 1)
+    html = re.sub(r'[ \t]*\n*</body>', "\n</body>", html, count=1)
+    html = html.replace(
+        "</body>",
+        build_boot_script(assets, entry_js).rstrip("\n")
+        + "\n"
+        + build_viewport_sync_script(design_w, design_h)
+        + "\n</body>",
+        1,
+    )
 
     import_pattern = re.compile(r"const mod = await import\((['\"])[^'\"]+\.js\1\);")
     if import_pattern.search(html):
@@ -302,6 +509,7 @@ def main() -> int:
     keep = runtime_keep_list(manifest)
     removed_files, removed_bytes = prune_unused_assets(keep)
     rewrite_manifest(keep)
+    write_manifest()
     inject_loading_ui(keep)
 
     print(f"[build_web] manifest assets: {before_count} -> {len(keep)}")

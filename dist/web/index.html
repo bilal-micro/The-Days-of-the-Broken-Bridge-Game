@@ -2,10 +2,55 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2b1b11">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
 <style>
 html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
 #mindpalace-canvas { display: block; width: 100vw; height: 100vh; background: #000; touch-action: none; }
+</style>
+<style id="mp-viewport-style">
+html, body {
+  margin: 0;
+  width: 100%;
+  width: 100dvw;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  background: #2b1b11;
+}
+body {
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#mp-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+#mindpalace-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  aspect-ratio: 1080 / 2400;
+  touch-action: none;
+  background: #2b1b11;
+}
 </style>
 </head>
 <body>
@@ -16,11 +61,11 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
   <div id="mp-loading-text">جارٍ التحميل…</div>
 </div>
 <style id="mp-loading-style">
-html, body, #mindpalace-canvas { background: #1B1E28 !important; }
+html, body, #mindpalace-canvas { background: #2b1b11 !important; }
 #mp-loading {
   position: fixed; inset: 0; z-index: 2147483646; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 14px; padding: 24px;
-  background: radial-gradient(circle at 50% 40%, #262B3A 0%, #1B1E28 70%);
+  background: radial-gradient(circle at 50% 40%, #3A2618 0%, #2B1B11 70%);
   color: #F0C674; text-align: center; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
   transition: opacity 0.35s ease;
 }
@@ -31,8 +76,9 @@ html, body, #mindpalace-canvas { background: #1B1E28 !important; }
 #mp-loading-fill { height: 100%; width: 0%; border-radius: 5px; background: linear-gradient(90deg, #C8943E, #F0C674); transition: width 0.2s ease; }
 #mp-loading-text { font-size: 14px; color: #A8A296; min-height: 20px; }
 </style>
-
+<div id="mp-stage">
 <canvas id="mindpalace-canvas"></canvas>
+</div>
 <script type="module">
 const ERROR_STYLE = "position:fixed;left:0;right:0;bottom:0;z-index:2147483647;margin:0;padding:12px 16px;max-height:50vh;overflow:auto;color:#ff5555;background:#000;font:13px/1.4 monospace;white-space:pre-wrap;word-break:break-word;";
 function showBootError(err) {
@@ -150,6 +196,56 @@ showBootError(err);
   });
   checkState();
   update();
+})();
+</script>
+<script id="mp-viewport-sync">
+(function () {
+  var DESIGN_W = 1080;
+  var DESIGN_H = 2400;
+  var stage = document.getElementById("mp-stage");
+  var canvas = document.getElementById("mindpalace-canvas");
+  if (!stage || !canvas) return;
+
+  function fit() {
+    var vv = window.visualViewport;
+    var vw = vv ? Math.min(window.innerWidth, vv.width) : window.innerWidth;
+    var vh = vv ? Math.min(window.innerHeight, vv.height) : window.innerHeight;
+    var body = document.body;
+    if (body) {
+      body.style.width = vw + "px";
+      body.style.height = vh + "px";
+    }
+    var cs = body ? window.getComputedStyle(body) : null;
+    var padX = cs ? (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) : 0;
+    var padY = cs ? (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) : 0;
+    var availW = Math.max(1, vw - padX);
+    var availH = Math.max(1, vh - padY);
+    stage.style.width = availW + "px";
+    stage.style.height = availH + "px";
+    var scale = Math.min(availW / DESIGN_W, availH / DESIGN_H);
+    var cssW = Math.max(1, Math.floor(DESIGN_W * scale));
+    var cssH = Math.max(1, Math.floor(DESIGN_H * scale));
+    canvas.style.width = cssW + "px";
+    canvas.style.height = cssH + "px";
+  }
+
+  var rafId = 0;
+  function scheduleFit() {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(function () { rafId = 0; fit(); });
+  }
+
+  fit();
+  window.addEventListener("resize", scheduleFit, { passive: true });
+  window.addEventListener("orientationchange", function () {
+    scheduleFit();
+    setTimeout(fit, 150);
+  }, { passive: true });
+  window.addEventListener("pageshow", scheduleFit, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", scheduleFit, { passive: true });
+    window.visualViewport.addEventListener("scroll", scheduleFit, { passive: true });
+  }
 })();
 </script>
 </body>
