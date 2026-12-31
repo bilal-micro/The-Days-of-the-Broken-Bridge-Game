@@ -2985,15 +2985,25 @@ fn locked_modal_total_qmark_masking_fnv1a_and_anti_spoiler_gating() {
         assert!(!cache.timestamp_lines.is_empty());
         assert!(!cache.body_lines.is_empty());
 
-        for line in cache
-            .title_lines
-            .iter()
-            .chain(cache.timestamp_lines.iter())
-            .chain(cache.body_lines.iter())
-        {
+        for line in cache.title_lines.iter().chain(cache.timestamp_lines.iter()) {
             assert!(!line.is_empty());
-            assert!(line.chars().all(|c| c == '؟'));
+            assert!(line.chars().all(|c| c == '\u{061F}'));
         }
+        assert!(!cache.body_lines.is_empty());
+        assert!(
+            cache
+                .body_lines
+                .iter()
+                .any(|l| l.chars().any(|c| c != '\u{061F}')),
+            "locked modal must display the unlock hint"
+        );
+        assert!(
+            cache
+                .body_lines
+                .iter()
+                .any(|l| !l.is_empty() && l.chars().all(|c| c == '\u{061F}')),
+            "locked modal must keep masked qmark body"
+        );
 
         // Portrait placeholder box renders consistently on EVERY locked slot,
         // while the sprite entity remains hidden and unpopulated.
@@ -3205,4 +3215,317 @@ fn unlocked_modal_cairo_plus_two_local_time_and_utc_no_offset_policy() {
         .text
         .clone();
     assert!(hdr_text_2.contains("2026.12.30") && hdr_text_2.contains("23:15"));
+}
+
+#[test]
+fn story_source_uses_shawwal_not_jawwal() {
+    let raw = include_str!("../../data/story_source.json");
+    assert!(
+        !raw.contains("جوال"),
+        "found leftover جوال in story_source.json"
+    );
+    assert!(
+        !raw.contains("أجولة"),
+        "found leftover أجولة in story_source.json"
+    );
+    assert!(raw.contains("الشوال"));
+    assert!(raw.contains("شوالات"));
+}
+
+#[test]
+fn runtime_sources_have_zero_arabic_literals() {
+    let files = [
+        "audio.rs",
+        "endings_gallery.rs",
+        "lib.rs",
+        "rtl.rs",
+        "runtime.rs",
+        "settings.rs",
+        "state.rs",
+        "storage.rs",
+        "story_engine.rs",
+        "tension.rs",
+        "timer.rs",
+        "ui.rs",
+        "world.rs",
+    ];
+    let src_dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    for name in files {
+        let text = std::fs::read_to_string(src_dir.join(name)).expect("read runtime source");
+        for (line_no, line) in text.lines().enumerate() {
+            if line.chars().any(|c| {
+                matches!(
+                    c,
+                    '\u{0600}'..='\u{06FF}'
+                        | '\u{FB50}'..='\u{FDFF}'
+                        | '\u{FE70}'..='\u{FEFF}'
+                )
+            }) {
+                panic!("hardcoded Arabic at {name}:{}: {line}", line_no + 1);
+            }
+        }
+    }
+}
+
+#[test]
+fn settings_volume_stepping_and_gain_helpers() {
+    use crate::settings::{
+        DEFAULT_AMBIENCE_VOLUME_PCT, DEFAULT_SFX_VOLUME_PCT, VOL_STEP, clamp_volume_pct,
+        motive_bit, step_volume_pct, volume_to_gain,
+    };
+    assert_eq!(VOL_STEP, 10);
+    assert_eq!(DEFAULT_AMBIENCE_VOLUME_PCT, 80);
+    assert_eq!(DEFAULT_SFX_VOLUME_PCT, 90);
+    assert_eq!(step_volume_pct(80, true), 90);
+    assert_eq!(step_volume_pct(80, false), 70);
+    assert_eq!(step_volume_pct(90, true), 100);
+    assert_eq!(step_volume_pct(100, true), 100);
+    assert_eq!(step_volume_pct(0, false), 0);
+    assert_eq!(step_volume_pct(87, true), 90);
+    assert_eq!(step_volume_pct(87, false), 80);
+    assert_eq!(clamp_volume_pct(250), 100);
+    assert_eq!(volume_to_gain(0), 0.0);
+    assert_eq!(volume_to_gain(50), 0.5);
+    assert_eq!(volume_to_gain(100), 1.0);
+    assert_eq!(motive_bit(0), 0);
+    assert_eq!(motive_bit(1), 0b001);
+    assert_eq!(motive_bit(2), 0b010);
+    assert_eq!(motive_bit(3), 0b100);
+    assert_eq!(motive_bit(4), 0);
+}
+
+#[test]
+fn meta_state_backward_compatible_defaults_and_volume_clamping() {
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let legacy_v2 = serde_json::json!({
+        "unlocked_endings": 1,
+        "muted": false,
+        "font_scale_pct": 100,
+        "crisis_timer_enabled": true,
+        "intro_seen": true,
+        "reached_endings": {
+            story::ENDINGS[0].id: {
+                "reach_count": 1
+            }
+        }
+    });
+    let bytes = VersionedSave::new(storage::META_VERSION, &legacy_v2)
+        .to_bytes()
+        .expect("encode v2 meta");
+    app.storage_mut()
+        .set(storage::KEY_META, &bytes)
+        .expect("seed legacy v2 meta");
+
+    let loaded = storage::load_meta(&app);
+    assert_eq!(
+        loaded.ambience_volume_pct,
+        crate::settings::DEFAULT_AMBIENCE_VOLUME_PCT
+    );
+    assert_eq!(
+        loaded.sfx_volume_pct,
+        crate::settings::DEFAULT_SFX_VOLUME_PCT
+    );
+    let rec = loaded
+        .reached_endings
+        .get(story::ENDINGS[0].id)
+        .expect("reached record");
+    assert_eq!(rec.reached_motives, 0);
+
+    let mut dirty = loaded;
+    dirty.ambience_volume_pct = 250;
+    dirty.sfx_volume_pct = 180;
+    dirty
+        .reached_endings
+        .get_mut(story::ENDINGS[0].id)
+        .unwrap()
+        .reached_motives = 0xff;
+    dirty.sanitize();
+    assert_eq!(dirty.ambience_volume_pct, 100);
+    assert_eq!(dirty.sfx_volume_pct, 100);
+    assert_eq!(
+        dirty.reached_endings[story::ENDINGS[0].id].reached_motives,
+        0b111
+    );
+}
+
+#[test]
+fn settings_screen_navigation_steppers_mute_and_timer_persist() {
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.tick(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::Title);
+
+    click_widget(&mut rt, &mut app, "settings_btn");
+    assert_eq!(rt.screen, crate::state::Screen::Settings);
+
+    let mut tree = None;
+    app.present_headless_ui(&mut tree);
+    let tree = tree.as_ref().expect("ui tree");
+    let label_of = |name: &str| -> String {
+        tree.widgets()
+            .texts()
+            .iter()
+            .find(|t| tree.widgets().name_for_node(t.node) == Some(name))
+            .map(|t| t.text.as_str().to_owned())
+            .unwrap_or_default()
+    };
+    assert_eq!(
+        label_of("settings_ambience_val"),
+        story::volume_pct_label(80)
+    );
+    assert_eq!(label_of("settings_sfx_val"), story::volume_pct_label(90));
+
+    click_widget(&mut rt, &mut app, "settings_ambience_dec_btn");
+    click_widget(&mut rt, &mut app, "settings_sfx_inc_btn");
+    assert_eq!(rt.ambience_volume_pct, 70);
+    assert_eq!(rt.sfx_volume_pct, 100);
+
+    click_widget(&mut rt, &mut app, "settings_mute_btn");
+    assert!(rt.state.muted);
+    click_widget(&mut rt, &mut app, "timer_toggle_btn");
+    assert!(!rt.state.crisis_timer_enabled);
+
+    let mut tree = None;
+    app.present_headless_ui(&mut tree);
+    let tree = tree.as_ref().expect("ui tree");
+    let val = |name: &str| -> String {
+        tree.widgets()
+            .texts()
+            .iter()
+            .find(|t| tree.widgets().name_for_node(t.node) == Some(name))
+            .map(|t| t.text.as_str().to_owned())
+            .unwrap_or_default()
+    };
+    assert_eq!(val("settings_ambience_val"), story::volume_pct_label(70));
+    assert_eq!(val("settings_sfx_val"), story::volume_pct_label(100));
+    let sfx_inc = tree
+        .widget_by_name("settings_sfx_inc_btn")
+        .expect("sfx inc");
+    assert!(tree.widgets().slot(sfx_inc).unwrap().disabled);
+    let mute_id = tree
+        .widget_by_name("settings_mute_btn")
+        .expect("settings mute");
+    assert_eq!(
+        tree.widgets().slot(mute_id).unwrap().label.as_str(),
+        story::UI_SETTINGS_MUTE_OFF
+    );
+    let timer_id = tree.widget_by_name("timer_toggle_btn").expect("timer");
+    assert_eq!(
+        tree.widgets().slot(timer_id).unwrap().label.as_str(),
+        story::UI_TIMER_TOGGLE_OFF
+    );
+
+    click_widget(&mut rt, &mut app, "settings_close_btn");
+    assert_eq!(rt.screen, crate::state::Screen::Title);
+    let meta = storage::load_meta(&app);
+    assert_eq!(meta.ambience_volume_pct, 70);
+    assert_eq!(meta.sfx_volume_pct, 100);
+    assert!(meta.muted);
+    assert!(!meta.crisis_timer_enabled);
+
+    click_widget(&mut rt, &mut app, "settings_btn");
+    assert_eq!(rt.screen, crate::state::Screen::Settings);
+    assert!(rt.handle_back_press(&mut app));
+    rt.tick(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::Title);
+}
+
+#[test]
+fn ending_motives_recorded_and_rendered_in_unlocked_and_locked_modal() {
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.intro_seen = true;
+    rt.set_clock_fn(fixed_test_clock);
+
+    let slot = 0usize;
+    let ending_id = story::ENDINGS[slot].id;
+    rt.state.scene = (story::TOTAL_SCENES - 1) as u8;
+    rt.state.sync_scene_meta();
+    rt.state.motive = 2;
+    rt.test_commit_ending(&mut app, 1);
+    assert_eq!(rt.reached_endings[ending_id].reached_motives, 0b010);
+
+    rt.state.motive = 3;
+    rt.test_commit_ending(&mut app, 1);
+    assert_eq!(rt.reached_endings[ending_id].reached_motives, 0b110);
+
+    rt.tick(&mut app);
+    rt.screen = crate::state::Screen::Endings;
+    rt.ui_dirty = true;
+    rt.tick(&mut app);
+    click_widget(&mut rt, &mut app, "ending_slot_1");
+    let unlocked = rt.modal_cache.as_ref().expect("unlocked cache");
+    let joined = unlocked.body_lines.join("\n");
+    for motive in [2u8, 3u8] {
+        let title = story::motive_def(motive).unwrap().title;
+        assert!(
+            joined.contains(title),
+            "missing motive title {title:?} in unlocked modal body"
+        );
+    }
+    assert!(
+        joined.contains(story::UI_ENDING_UNLOCKED_BADGE_LOGICAL)
+            || unlocked.body_lines.iter().any(|l| l.contains("ﺔﻔﺸﺘﻜﻣ"))
+    );
+
+    click_widget(&mut rt, &mut app, "ending_modal_close_btn");
+    let locked_slot = 1usize;
+    click_widget(&mut rt, &mut app, "ending_slot_2");
+    let locked = rt.modal_cache.as_ref().expect("locked cache");
+    let locked_join = locked.body_lines.join("\n");
+    let def = &story::ENDINGS[locked_slot];
+    let body_size = crate::world::MODAL_BODY_BASE_SIZE;
+    let expected_hint = crate::rtl::wrap_rtl_for_width(
+        def.hint_logical,
+        crate::world::NOTEBOOK_MAX_WIDTH,
+        body_size,
+    );
+    for line in &expected_hint {
+        assert!(
+            locked.body_lines.iter().any(|l| l == line),
+            "locked modal hint line missing: {line:?}"
+        );
+    }
+    assert!(locked_join.contains("\u{061F}"));
+}
+
+#[test]
+fn scene_ui_and_entity_budgets_stay_within_engine_caps() {
+    let raw = include_str!("../../main.scene.json");
+    let scene: serde_json::Value = serde_json::from_str(raw).expect("main.scene.json");
+    let entities = scene["root_entities"]
+        .as_array()
+        .map(|a| a.len())
+        .unwrap_or(0);
+    assert!(entities <= 64, "root_entities {entities} > 64");
+
+    fn walk(node: &serde_json::Value, widgets: &mut usize, texts: &mut usize) {
+        let ty = node["type"].as_str().unwrap_or("");
+        match ty {
+            "text" => *texts += 1,
+            "stack" | "grid_layout" => {
+                if node.get("fill").is_some_and(|f| !f.is_null()) {
+                    *widgets += 1;
+                }
+                if let Some(children) = node["children"].as_array() {
+                    for child in children {
+                        walk(child, widgets, texts);
+                    }
+                }
+            }
+            _ => {
+                *widgets += 1;
+                if let Some(children) = node["children"].as_array() {
+                    for child in children {
+                        walk(child, widgets, texts);
+                    }
+                }
+            }
+        }
+    }
+    let mut widgets = 0usize;
+    let mut texts = 0usize;
+    walk(&scene["ui"]["root"], &mut widgets, &mut texts);
+    assert!(widgets <= 256, "UI widgets {widgets} > 256");
+    assert!(texts <= 128, "UI texts {texts} > 128");
 }
