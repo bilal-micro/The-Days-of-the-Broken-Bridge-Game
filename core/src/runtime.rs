@@ -1416,7 +1416,7 @@ impl Runtime {
 
     pub fn tick(&mut self, app: &mut GameApp) {
         self.absorb_storage(app);
-        let back = app.consume_back_press() || app.is_key_just_pressed("Escape");
+        let back = app.consume_back_press();
         let mut back_consumed = false;
         if back {
             back_consumed = self.handle_back_press(app);
@@ -1485,10 +1485,6 @@ impl Runtime {
         tension::apply_visual_tension(app, &self.timer);
         self.update_fade(app);
         self.update_notify(app);
-        app.set_capture_escape(matches!(
-            self.screen,
-            Screen::About | Screen::Endings | Screen::Journal | Screen::Dossier
-        ));
         if self.applied_mute != Some(self.state.muted) {
             crate::audio::set_muted(app, self.state.muted);
             self.applied_mute = Some(self.state.muted);
