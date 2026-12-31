@@ -8,9 +8,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23111'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23eee'/%3E%3C/svg%3E">
 <style>
 html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
 #mindpalace-canvas { display: block; width: 100vw; height: 100vh; background: #000; touch-action: none; }
+#mp-loading { position: fixed; inset: 0; z-index: 2147483646; display: flex; align-items: center; justify-content: center; background: #000; }
+#mp-loading[hidden], html[data-mp-state="ready"] #mp-loading, html[data-mp-state="error"] #mp-loading { display: none; pointer-events: none; }
+.mp-spinner { width: 32px; height: 32px; border: 3px solid #2b2b2b; border-top-color: #d8d8d8; border-radius: 50%; animation: mp-spin 0.8s linear infinite; }
+@keyframes mp-spin { to { transform: rotate(360deg); } }
 </style>
 <style id="mp-viewport-style">
 html, body {
@@ -76,15 +81,19 @@ html, body, #mindpalace-canvas { background: #2b1b11 !important; }
 #mp-loading-fill { height: 100%; width: 0%; border-radius: 5px; background: linear-gradient(90deg, #C8943E, #F0C674); transition: width 0.2s ease; }
 #mp-loading-text { font-size: 14px; color: #A8A296; min-height: 20px; }
 </style>
+
 <div id="mp-stage">
 <canvas id="mindpalace-canvas"></canvas>
 </div>
+<div id="mp-loading" role="status" aria-live="polite" aria-label="Loading"><div class="mp-spinner" aria-hidden="true"></div></div>
 <script type="module">
 const ERROR_STYLE = "position:fixed;left:0;right:0;bottom:0;z-index:2147483647;margin:0;padding:12px 16px;max-height:50vh;overflow:auto;color:#ff5555;background:#000;font:13px/1.4 monospace;white-space:pre-wrap;word-break:break-word;";
 function showBootError(err) {
 console.error(err);
 const message = err && err.stack ? String(err.stack) : String(err);
 document.documentElement.setAttribute("data-mp-state", "error");
+const loading = document.getElementById("mp-loading");
+if (loading) loading.hidden = true;
 const canvas = document.getElementById("mindpalace-canvas");
 if (canvas) canvas.dataset.mpState = "error";
 let el = document.getElementById("mp-web-error");
@@ -94,7 +103,20 @@ el.id = "mp-web-error";
 el.setAttribute("style", ERROR_STYLE);
 if (document.body) document.body.appendChild(el);
 }
-el.textContent = message;
+el.textContent = formatBootError(message);
+}
+function formatBootError(message) {
+const lower = String(message).toLowerCase();
+if (location.protocol === "file:") {
+return "WebAssembly cannot boot reliably from file://. Serve this bundle over HTTP with `mp preview --port 8080` instead.\n\n" + message;
+}
+if (lower.includes("wasm-unsafe-eval") || lower.includes("unsafe-eval") || lower.includes("content security policy") || lower.includes("compileerror")) {
+return "WebAssembly was blocked by Content Security Policy (missing wasm-unsafe-eval / unsafe-eval) or failed to compile. Serve via `mp preview --port 8080` or an HTTP server with WASM allowed.\n\n" + message;
+}
+return message;
+}
+if (location.protocol === "file:") {
+showBootError("Opened via file:// protocol. Use `mp preview --port 8080` or a local HTTP server.");
 }
 window.addEventListener("error", (ev) => {
 if (!document.getElementById("mp-web-error")) showBootError(ev.error || ev.message);
