@@ -809,7 +809,7 @@ pub fn apply_dossier_page(
     }
 }
 
-/// Render the ending motive reflection page (`من أين بدأت وإلى أين وصلت`).
+/// Render the ending motive reflection page.
 pub fn apply_ending_motive_page(
     app: &mut GameApp,
     state: &crate::state::GameState,
@@ -937,7 +937,7 @@ pub fn apply_ending_motive_page(
     }
 }
 
-/// Render Ending Page 3 (`تحليل القياسات`) inside the shared parchment notebook frame:
+/// Render the ending analysis page inside the shared parchment notebook frame:
 /// 4 stacked RTL blocks with axis header (right), short outcome badge (left),
 /// bipolar center-origin meter bar, and width-wrapped dynamic "why" explanation.
 pub fn apply_ending_analysis_page(
@@ -1098,9 +1098,9 @@ fn clear_notebook_slots(app: &mut GameApp, hdr_size: f32, body_size: f32) {
     }
 }
 
-/// Render Ending Page 1 (`تقرير الميزان`) inside the shared double-bordered parchment frame:
+/// Render the ending summary page inside the shared double-bordered parchment frame:
 /// full-width right-aligned RTL ending paragraphs, subtle horizontal divider, brick-red
-/// `مصير طارق` header + fate lines, and bottom-anchored divider + unlocked endings counter.
+/// Tariq fate header + fate lines, and bottom-anchored divider + unlocked endings counter.
 pub fn apply_ending_summary_page(
     app: &mut GameApp,
     ending_num: u8,
@@ -1222,9 +1222,9 @@ pub fn apply_ending_summary_page(
     );
 }
 
-/// Render Ending Page 3 (`دليل المفاهيم`) inside the shared double-bordered parchment frame:
+/// Render the ending glossary page inside the shared double-bordered parchment frame:
 /// 4 stacked RTL blocks with brick-red concept headers, right-aligned wrapped definitions,
-/// and thin horizontal dividers matching `ملف الشخصيات` and `تحليل القياسات`.
+/// and thin horizontal dividers matching the dossier and analysis pages.
 pub fn apply_ending_glossary_page(app: &mut GameApp, font_scale_pct: u8) {
     let s = (font_scale_pct.clamp(85, 130) as f32) / 100.0;
     let hdr_size = NOTEBOOK_HDR_BASE_SIZE * s;
@@ -1268,7 +1268,7 @@ pub fn apply_ending_glossary_page(app: &mut GameApp, font_scale_pct: u8) {
     }
 }
 
-/// Render `عن القصة` inside the shared double-bordered parchment frame:
+/// Render the about page inside the shared double-bordered parchment frame:
 /// full-width right-aligned RTL paragraphs with a subtle divider before the controls guide.
 pub fn apply_about_page(app: &mut GameApp, font_scale_pct: u8) {
     let s = (font_scale_pct.clamp(85, 130) as f32) / 100.0;
@@ -1350,7 +1350,11 @@ pub fn format_person_notify(mask: u8) -> String {
     match names.len() {
         0 => String::new(),
         1 => format!("{} {}", story::UI_NOTIFY_PERSON_ONE, names[0]),
-        _ => format!("{} {}", story::UI_NOTIFY_PERSON_MANY, names.join("، ")),
+        _ => format!(
+            "{} {}",
+            story::UI_NOTIFY_PERSON_MANY,
+            names.join("\u{060C} ")
+        ),
     }
 }
 
@@ -1550,7 +1554,7 @@ pub fn apply_ending_modal(app: &mut GameApp, data: &EndingModalRenderData<'_>, f
                     tr.x = 200.0;
                     tr.y = 296.0 + (row_idx as f32) * 42.0;
                 }
-                set_text(app, id, "؟؟؟؟؟", COL_MUTED);
+                set_text(app, id, story::UI_LOCKED_PORTRAIT_MASK, COL_MUTED);
             }
         } else if let Some((portrait, expr)) = data.portrait {
             let suffix = match expr {

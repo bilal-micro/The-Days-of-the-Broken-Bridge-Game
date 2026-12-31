@@ -84,8 +84,8 @@ pub fn wrap_rtl_for_width(
     out
 }
 
-/// Partition `count` Arabic question marks (`؟`, U+061F) into width-safe lines
-/// containing strictly `؟` characters with exact total character count `count`.
+/// Partition `count` U+061F question marks into width-safe lines
+/// containing strictly U+061F characters with exact total character count `count`.
 pub fn wrap_qmarks_for_width(
     count: usize,
     max_inner_width_px: f32,
@@ -94,13 +94,13 @@ pub fn wrap_qmarks_for_width(
     if count == 0 {
         return Vec::new();
     }
-    let q_adv = story::glyph_advance('؟', font_size_px).max(1.0);
+    let q_adv = story::glyph_advance('\u{061F}', font_size_px).max(1.0);
     let per_line = ((max_inner_width_px / q_adv).floor() as usize).max(1);
     let mut out = Vec::with_capacity(count.div_ceil(per_line));
     let mut remaining = count;
     while remaining > 0 {
         let take = remaining.min(per_line);
-        out.push("؟".repeat(take));
+        out.push("\u{061F}".repeat(take));
         remaining -= take;
     }
     out

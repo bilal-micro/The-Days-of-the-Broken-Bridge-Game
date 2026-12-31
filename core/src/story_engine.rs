@@ -522,7 +522,7 @@ pub fn axis_explanation(state: &GameState, axis: u8) -> String {
     match chosen.len() {
         1 => format!("{} {}.", story::UI_AXIS_REASON_PREFIX, chosen[0].1.text),
         _ => format!(
-            "{} {}، \u{FEED}{}.",
+            "{} {}\u{060C} \u{FEED}{}.",
             story::UI_AXIS_REASON_PREFIX,
             chosen[0].1.text,
             chosen[1].1.text
