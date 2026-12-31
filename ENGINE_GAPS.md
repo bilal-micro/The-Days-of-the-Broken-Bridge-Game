@@ -11,7 +11,7 @@ It exists so maintainers can:
 | Field | Value |
 | :--- | :--- |
 | Repo | `/home/belal/AM Game-Orch` |
-| Shipped engine version | `mp_runtime v0.19.0` (see `Cargo.lock`) |
+| Shipped engine version | `mp_runtime v0.21.0` (see `Cargo.lock`) |
 | Baseline commit | `e95db5e5e4b8d7d2e81912fde415e642fff83a7a` (`master`) |
 | Scope | Engine gaps only; game content/design choices are listed separately at the end |
 
@@ -43,6 +43,7 @@ It exists so maintainers can:
 | G20 | Android | `< 5 MB` base APK gate; `cdylib`-only; debug-sign bypass | High | `Cargo.toml`, `tools/package_release.py` |
 | G21 | Packaging | Linux → Windows cross-compile leaks; raw assets staged | Medium | `tools/package_release.py` |
 | G22 | Rendering | Custom `Material2d` shader requires CPU `ShapeSdf` fallback | Low | `core/src/tension.rs`, `assets/shaders/tension_vignette.wgsl` |
+| G23 | UI / Text | `v0.21.0` lacks runtime UI font-scale mutations & per-button `font_size` | Medium | `tools/build_scene.py`, `core/src/{ui,runtime}.rs` |
 
 ---
 
@@ -321,6 +322,18 @@ It exists so maintainers can:
 - **Trade-offs / Risks:** Two visual code paths to maintain; fallback vignette differs subtly from shader output; `ShapeSdf` fallback costs more overdraw.
 - **Suggested engine fix:** Guarantee `Material2d` availability on supported targets or expose a capability query (`supports_materials()`) so games can branch explicitly.
 
+### G23 — `mp_runtime v0.21.0` lacks runtime UI widget font scaling & per-button font size
+- **Gap:** `UiMutations` / `UiValue` in `mp_runtime v0.21.0` expose only `ui_set_label`, `ui_set_toggle`, `ui_set_slider`, `ui_set_scroll_offset`, `ui_set_modal_open`, `ui_set_visible`, `ui_set_disabled`, and `ui_set_color`. There is no `ui_set_font_scale` or `ui_set_font_size`. `ButtonDef` in `mp_schema` has no per-button font size, and every UI button renders with `(ui.theme.font_size * ui.theme.font_scale).max(1.0)` through `draw_label(..., wrap: false, ellipsis: true, min_scale: 0.5)`.
+- **Impact:** The in-game font-size setting (`85%`–`130%`) scales all world-space `TextMsdf` entities (dialogue, speaker, hints, journal, dossier, about, endings, modal), but UI chrome buttons (title buttons, settings controls, and in-game story choices `choice_1..4`) keep the baked theme size at runtime. Adding four `TextMsdf` overlays for the choice labels would also exceed the engine's `64` `root_entities` cap (`main.scene.json` is already 64/64).
+- **Current workaround:** Baked `ui.theme.font_size` was raised from `40` to `46` in `tools/build_scene.py` so UI widgets (including story choices) are crisp by default with zero ellipsis and zero entity hacks. Settings still exposes the percentage stepper for all world-space story text, and the font-size row label updates live. `tools/build_scene.py` keeps all button labels within measured widths; `characters_btn` was widened to fit its unread badge at `46`.
+- **Evidence:**
+  - `~/.cache/mindpalace/engine/crates/mp_runtime/src/ui/mutations.rs` (`UiValue`, `UiMutations::record`)
+  - `~/.cache/mindpalace/engine/crates/mp_schema/src/widgets.rs` (`ButtonDef`)
+  - `tools/build_scene.py` (`ui_doc["theme"]["font_size"]`)
+  - `core/src/ui.rs` (`sync_settings`)
+- **Trade-offs / Risks:** Button/choice text remains fixed while story text scales until the engine exposes a runtime font-scale mutation. Users are not shown a runtime button-size preview; the settings percentage applies to narrative text surfaces.
+- **Suggested engine fix:** Add a `ui_set_font_scale` or `ui_set_font_size` mutation (or `UiValue::FontSize`) and/or an optional per-button `font_size` in `ButtonDef`, with the same named-widget resolution as other UI mutations.
+
 ---
 
 ## Known Non-Gaps / Game-Specific Choices
@@ -344,7 +357,8 @@ Use this list when bumping `mp_runtime`/`mp_host` beyond `v0.19.0`:
 3. **G04** — If `CR-01` validation is fixed upstream, drop `build_subset_font` subsetting and remove the hidden `font_probe` entity (`tools/build_scene.py` entity 20).
 4. **G05** — If empty `TextMsdf` strings clear correctly, replace `set_text(..., ".", COL_EMPTY)` calls in `core/src/world.rs` with empty strings and remove `COL_EMPTY`.
 5. **G07 / G08 / G10** — Replace `UiMap` manual traversal and raw hit tests with named UI events / modal components when exposed.
-6. **G12** — Restore `app.is_key_just_pressed("Escape")` + `app.set_capture_escape(...)` once `v0.21.0+` APIs are in the installed engine; update `EXECUTION_SUMMARY.md`.
+6. **G12** — Resolved in `v0.21.0` (`app.is_key_just_pressed("Escape")` + `app.set_capture_escape(...)` restored); keep regression coverage.
+6a. **G23** — If runtime UI font scaling lands, remove the baked `font_size = 46` workaround note/comment and wire `font_scale_pct` to UI widgets and choices; then update `ENGINE_GAPS.md`.
 7. **G13** — If an official host clock API lands, delete the `RwLock`/`HostClockFn` bridge and platform FFI in `entry.rs` / `host/src/main.rs`.
 8. **G14** — If synchronous storage or migration hooks land, collapse the dual-write path in `core/src/storage.rs`.
 9. **G15 / G16** — Drop or simplify `tools/build_web.py` post-processing if the engine handles asset pruning, boot UI, viewport/safe-area, and PWA manifest.
