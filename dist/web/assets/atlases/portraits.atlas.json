@@ -5,244 +5,244 @@
   "height": 1536,
   "frames": {
     "amina_intense": {
-      "x": 3,
-      "y": 511,
-      "w": 224,
-      "h": 248,
+      "x": 249,
+      "y": 261,
+      "w": 226,
+      "h": 252,
       "source_w": 256,
       "source_h": 256,
-      "trim_x": 16,
-      "trim_y": 8
+      "trim_x": 14,
+      "trim_y": 4
     },
     "amina_neutral": {
-      "x": 3,
-      "y": 765,
-      "w": 224,
-      "h": 248,
+      "x": 249,
+      "y": 519,
+      "w": 226,
+      "h": 252,
       "source_w": 256,
       "source_h": 256,
-      "trim_x": 16,
-      "trim_y": 8
+      "trim_x": 14,
+      "trim_y": 4
     },
     "amina_troubled": {
-      "x": 3,
-      "y": 1019,
-      "w": 224,
-      "h": 248,
+      "x": 249,
+      "y": 777,
+      "w": 226,
+      "h": 252,
       "source_w": 256,
       "source_h": 256,
-      "trim_x": 16,
-      "trim_y": 8
+      "trim_x": 14,
+      "trim_y": 4
     },
     "hassan_intense": {
       "x": 3,
-      "y": 1273,
-      "w": 224,
-      "h": 248,
+      "y": 777,
+      "w": 228,
+      "h": 252,
       "source_w": 256,
       "source_h": 256,
-      "trim_x": 16,
-      "trim_y": 8
+      "trim_x": 14,
+      "trim_y": 4
     },
     "hassan_neutral": {
-      "x": 245,
-      "y": 3,
-      "w": 224,
-      "h": 248,
+      "x": 3,
+      "y": 1035,
+      "w": 228,
+      "h": 252,
       "source_w": 256,
       "source_h": 256,
-      "trim_x": 16,
-      "trim_y": 8
+      "trim_x": 14,
+      "trim_y": 4
     },
     "hassan_troubled": {
-      "x": 245,
-      "y": 257,
-      "w": 224,
+      "x": 249,
+      "y": 3,
+      "w": 228,
+      "h": 252,
+      "source_w": 256,
+      "source_h": 256,
+      "trim_x": 14,
+      "trim_y": 4
+    },
+    "kamal_intense": {
+      "x": 737,
+      "y": 3,
+      "w": 248,
+      "h": 244,
+      "source_w": 256,
+      "source_h": 256,
+      "trim_x": 4,
+      "trim_y": 12
+    },
+    "kamal_neutral": {
+      "x": 737,
+      "y": 253,
+      "w": 248,
+      "h": 244,
+      "source_w": 256,
+      "source_h": 256,
+      "trim_x": 4,
+      "trim_y": 12
+    },
+    "kamal_troubled": {
+      "x": 737,
+      "y": 503,
+      "w": 248,
+      "h": 244,
+      "source_w": 256,
+      "source_h": 256,
+      "trim_x": 4,
+      "trim_y": 12
+    },
+    "mansour_intense": {
+      "x": 483,
+      "y": 3,
+      "w": 248,
+      "h": 250,
+      "source_w": 256,
+      "source_h": 256,
+      "trim_x": 4,
+      "trim_y": 6
+    },
+    "mansour_neutral": {
+      "x": 483,
+      "y": 259,
+      "w": 248,
+      "h": 250,
+      "source_w": 256,
+      "source_h": 256,
+      "trim_x": 4,
+      "trim_y": 6
+    },
+    "mansour_troubled": {
+      "x": 483,
+      "y": 515,
+      "w": 248,
       "h": 248,
       "source_w": 256,
       "source_h": 256,
-      "trim_x": 16,
+      "trim_x": 4,
       "trim_y": 8
     },
-    "kamal_intense": {
-      "x": 959,
-      "y": 3,
-      "w": 240,
-      "h": 236,
-      "source_w": 256,
-      "source_h": 256,
-      "trim_x": 8,
-      "trim_y": 20
-    },
-    "kamal_neutral": {
-      "x": 959,
-      "y": 245,
-      "w": 240,
-      "h": 236,
-      "source_w": 256,
-      "source_h": 256,
-      "trim_x": 8,
-      "trim_y": 20
-    },
-    "kamal_troubled": {
-      "x": 959,
-      "y": 487,
-      "w": 240,
-      "h": 236,
-      "source_w": 256,
-      "source_h": 256,
-      "trim_x": 8,
-      "trim_y": 20
-    },
-    "mansour_intense": {
-      "x": 713,
-      "y": 3,
-      "w": 240,
-      "h": 240,
-      "source_w": 256,
-      "source_h": 256,
-      "trim_x": 8,
-      "trim_y": 16
-    },
-    "mansour_neutral": {
-      "x": 713,
-      "y": 249,
-      "w": 240,
-      "h": 240,
-      "source_w": 256,
-      "source_h": 256,
-      "trim_x": 8,
-      "trim_y": 16
-    },
-    "mansour_troubled": {
-      "x": 713,
-      "y": 495,
-      "w": 240,
-      "h": 240,
-      "source_w": 256,
-      "source_h": 256,
-      "trim_x": 8,
-      "trim_y": 16
-    },
     "rustum_intense": {
-      "x": 1205,
+      "x": 991,
       "y": 3,
-      "w": 240,
-      "h": 220,
+      "w": 248,
+      "h": 228,
       "source_w": 256,
       "source_h": 256,
-      "trim_x": 8,
-      "trim_y": 36
+      "trim_x": 4,
+      "trim_y": 28
     },
     "rustum_neutral": {
-      "x": 1205,
-      "y": 229,
-      "w": 240,
-      "h": 220,
+      "x": 991,
+      "y": 237,
+      "w": 248,
+      "h": 228,
       "source_w": 256,
       "source_h": 256,
-      "trim_x": 8,
-      "trim_y": 36
+      "trim_x": 4,
+      "trim_y": 28
     },
     "rustum_troubled": {
-      "x": 1205,
-      "y": 455,
-      "w": 240,
-      "h": 220,
+      "x": 991,
+      "y": 471,
+      "w": 248,
+      "h": 228,
       "source_w": 256,
       "source_h": 256,
-      "trim_x": 8,
-      "trim_y": 36
+      "trim_x": 4,
+      "trim_y": 28
     },
     "salem_intense": {
-      "x": 959,
-      "y": 729,
-      "w": 240,
-      "h": 236,
+      "x": 737,
+      "y": 753,
+      "w": 248,
+      "h": 244,
       "source_w": 256,
       "source_h": 256,
-      "trim_x": 8,
-      "trim_y": 20
+      "trim_x": 4,
+      "trim_y": 12
     },
     "salem_neutral": {
-      "x": 959,
-      "y": 971,
-      "w": 240,
-      "h": 236,
+      "x": 737,
+      "y": 1003,
+      "w": 248,
+      "h": 244,
       "source_w": 256,
       "source_h": 256,
-      "trim_x": 8,
-      "trim_y": 20
+      "trim_x": 4,
+      "trim_y": 12
     },
     "salem_troubled": {
-      "x": 959,
-      "y": 1213,
-      "w": 240,
-      "h": 236,
+      "x": 737,
+      "y": 1253,
+      "w": 248,
+      "h": 244,
       "source_w": 256,
       "source_h": 256,
-      "trim_x": 8,
-      "trim_y": 20
+      "trim_x": 4,
+      "trim_y": 12
     },
     "tariq_intense": {
       "x": 3,
       "y": 3,
-      "w": 236,
-      "h": 248,
+      "w": 240,
+      "h": 252,
       "source_w": 256,
       "source_h": 256,
       "trim_x": 8,
-      "trim_y": 8
+      "trim_y": 4
     },
     "tariq_neutral": {
-      "x": 475,
-      "y": 3,
-      "w": 232,
-      "h": 244,
+      "x": 3,
+      "y": 519,
+      "w": 234,
+      "h": 252,
       "source_w": 256,
       "source_h": 256,
-      "trim_x": 12,
-      "trim_y": 12
+      "trim_x": 10,
+      "trim_y": 4
     },
     "tariq_troubled": {
       "x": 3,
-      "y": 257,
-      "w": 236,
+      "y": 261,
+      "w": 240,
+      "h": 252,
+      "source_w": 256,
+      "source_h": 256,
+      "trim_x": 8,
+      "trim_y": 4
+    },
+    "yusuf_intense": {
+      "x": 483,
+      "y": 769,
+      "w": 248,
       "h": 248,
       "source_w": 256,
       "source_h": 256,
-      "trim_x": 8,
+      "trim_x": 4,
       "trim_y": 8
     },
-    "yusuf_intense": {
-      "x": 713,
-      "y": 741,
-      "w": 240,
-      "h": 240,
-      "source_w": 256,
-      "source_h": 256,
-      "trim_x": 8,
-      "trim_y": 16
-    },
     "yusuf_neutral": {
-      "x": 713,
-      "y": 987,
-      "w": 240,
-      "h": 240,
+      "x": 483,
+      "y": 1023,
+      "w": 248,
+      "h": 248,
       "source_w": 256,
       "source_h": 256,
-      "trim_x": 8,
-      "trim_y": 16
+      "trim_x": 4,
+      "trim_y": 8
     },
     "yusuf_troubled": {
-      "x": 713,
-      "y": 1233,
-      "w": 240,
-      "h": 240,
+      "x": 483,
+      "y": 1277,
+      "w": 248,
+      "h": 248,
       "source_w": 256,
       "source_h": 256,
-      "trim_x": 8,
-      "trim_y": 16
+      "trim_x": 4,
+      "trim_y": 8
     }
   }
 }
