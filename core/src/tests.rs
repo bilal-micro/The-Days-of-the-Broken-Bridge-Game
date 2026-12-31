@@ -2620,10 +2620,7 @@ fn footer_copy_and_click_opens_about_and_returns_to_title_without_starting_game(
         src["meta"]["footer"].as_str(),
         Some("واحد وعشرون يوماً... وست نهايات")
     );
-    assert_eq!(
-        src["meta"]["title_hint"].as_str(),
-        Some("اضغط هنا لرؤية القصة")
-    );
+    assert_eq!(src["meta"]["title_hint"].as_str(), Some("القصة"));
     assert_eq!(src["meta"]["endings_btn"].as_str(), Some("النهايات"));
     assert!(!story::UI_FOOTER.is_empty());
     assert!(!story::UI_TITLE_HINT.is_empty());
