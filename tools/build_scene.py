@@ -153,7 +153,7 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
         button("start_btn", ui["start"], 968, 184),
         button("continue_btn", ui["continue"], 968, 184, disabled=False),
         button("endings_btn", ui["endings_btn"], 968, 184),
-        button("timer_toggle_btn", ui["timer_toggle_on"], 968, 184),
+        button("settings_btn", ui["settings_btn"], 968, 184),
         font_row,
         stack([], height=18, width=968),
         footer_group,
@@ -273,6 +273,42 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
         button("about_close_btn", ui["about_close"], 984, 104),
     ], width=1080, height=2400, padding=[48, 88, 48, 64], gap=16, name="about_screen")
 
+    # ---- Settings screen (audio levels, mute, crisis timer) ----
+    settings_rule_row = stack([
+        stack([], width=392, height=5),
+        rule("settings_rule", 200, 5),
+        stack([], width=392, height=5),
+    ], direction="row", width=984, height=5, gap=0)
+
+    def settings_volume_row(prefix, initial_text):
+        val_box = stack([
+            txt(initial_text, 42, 472, 112, name=f"{prefix}_val"),
+        ], width=512, height=112, padding=[20, 0, 20, 0],
+            fill=[PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.93],
+            corner_radius=14, border=WOOD_DARK, border_width=4)
+        return stack([
+            button(f"{prefix}_inc_btn", ui["settings_inc"], 220, 112),
+            val_box,
+            button(f"{prefix}_dec_btn", ui["settings_dec"], 220, 112),
+        ], direction="row", width=984, height=112, gap=16)
+
+    settings_screen = stack([
+        txt(ui["settings_title"], 50, 984, 76),
+        settings_rule_row,
+        stack([], width=984, height=100),
+        txt(ui["settings_ambience_label"], 38, 984, 60),
+        settings_volume_row("settings_ambience", b["volume_labels"]["80"]),
+        stack([], width=984, height=20),
+        txt(ui["settings_sfx_label"], 38, 984, 60),
+        settings_volume_row("settings_sfx", b["volume_labels"]["90"]),
+        stack([], width=984, height=70),
+        button("settings_mute_btn", ui["settings_mute_on"], 984, 132),
+        stack([], width=984, height=12),
+        button("timer_toggle_btn", ui["timer_toggle_on"], 984, 132),
+        stack([], width=984, height=20),
+        button("settings_close_btn", ui["settings_close"], 984, 112),
+    ], width=1080, height=2400, padding=[48, 88, 48, 64], gap=16, name="settings_screen")
+
     # ---- Ending screen (3 unified pages: summary / analysis / glossary) ----
     ending_rule_row = stack([
         stack([], width=392, height=5),
@@ -361,6 +397,7 @@ def build_scene(b: dict, asset_prefix: str) -> dict:
             journal_screen,
             dossier_screen,
             about_screen,
+            settings_screen,
             endings_screen,
             ending_modal_screen,
             ending_screen,

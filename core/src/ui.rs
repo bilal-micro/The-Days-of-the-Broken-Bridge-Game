@@ -8,12 +8,13 @@ use crate::state::{EndingModalState, Screen};
 use crate::story_engine;
 use crate::world::{self, EndingModalRenderData};
 
-const SCREENS: [(&str, Screen); 5] = [
+const SCREENS: [(&str, Screen); 6] = [
     ("title_screen", Screen::Title),
     ("game_screen", Screen::Game),
     ("journal_screen", Screen::Journal),
     ("dossier_screen", Screen::Dossier),
     ("about_screen", Screen::About),
+    ("settings_screen", Screen::Settings),
 ];
 
 const ENDING_SLOT_NAMES: [&str; 6] = [
@@ -25,10 +26,11 @@ const ENDING_SLOT_NAMES: [&str; 6] = [
     "ending_slot_6",
 ];
 
-const TRACKED: [&str; 38] = [
+const TRACKED: [&str; 45] = [
     "start_btn",
     "continue_btn",
     "endings_btn",
+    "settings_btn",
     "footer_btn",
     "font_inc_btn",
     "font_dec_btn",
@@ -37,6 +39,12 @@ const TRACKED: [&str; 38] = [
     "characters_btn",
     "journal_btn",
     "mute_btn",
+    "settings_mute_btn",
+    "settings_close_btn",
+    "settings_ambience_dec_btn",
+    "settings_ambience_inc_btn",
+    "settings_sfx_dec_btn",
+    "settings_sfx_inc_btn",
     "beat_prev_btn",
     "beat_next_btn",
     "choice_1",
@@ -65,9 +73,6 @@ const TRACKED: [&str; 38] = [
     "ending_restart_btn",
     "ending_title_btn",
 ];
-
-const UI_BEAT_NEXT: &str = "ﻲﻟﺎﺘﻟﺍ"; // التالي
-const UI_BEAT_CHOICES: &str = "ﺕﺍﺭﺎﻴﺘﺧﻻﺍ"; // الاختيارات
 
 const CHOICE_NAMES: [&str; 4] = ["choice_1", "choice_2", "choice_3", "choice_4"];
 
@@ -167,20 +172,13 @@ pub fn sync(app: &mut GameApp, rt: &Runtime) {
             app.ui_set_disabled("continue_btn", !rt.has_save);
             app.ui_set_disabled("footer_btn", false);
             app.ui_set_disabled("endings_btn", false);
-            let font_label = format!("{} :ﻂﺨﻟﺍ ﻢﺠﺣ", rt.font_scale_pct);
+            app.ui_set_disabled("settings_btn", false);
+            let font_label = format!("{} :{}", rt.font_scale_pct, story::UI_FONT_SIZE_LABEL);
             app.ui_set_label("font_size_label", &font_label);
             let min_scale = crate::storage::FONT_SCALES[0];
             let max_scale = crate::storage::FONT_SCALES[crate::storage::FONT_SCALES.len() - 1];
             app.ui_set_disabled("font_dec_btn", rt.font_scale_pct <= min_scale);
             app.ui_set_disabled("font_inc_btn", rt.font_scale_pct >= max_scale);
-            app.ui_set_label(
-                "timer_toggle_btn",
-                if rt.state.crisis_timer_enabled {
-                    story::UI_TIMER_TOGGLE_ON
-                } else {
-                    story::UI_TIMER_TOGGLE_OFF
-                },
-            );
         }
         Screen::Game => sync_game(app, rt),
         Screen::Journal => {
@@ -195,6 +193,10 @@ pub fn sync(app: &mut GameApp, rt: &Runtime) {
             world::hide_notify(app);
             world::apply_about_page(app, rt.font_scale_pct);
         }
+        Screen::Settings => {
+            world::hide_notify(app);
+            sync_settings(app, rt);
+        }
         Screen::Endings => {
             world::hide_notify(app);
             sync_endings(app, rt);
@@ -204,6 +206,38 @@ pub fn sync(app: &mut GameApp, rt: &Runtime) {
             sync_ending(app, rt);
         }
     }
+}
+
+fn sync_settings(app: &mut GameApp, rt: &Runtime) {
+    app.ui_set_label(
+        "settings_ambience_val",
+        story::volume_pct_label(rt.ambience_volume_pct),
+    );
+    app.ui_set_label(
+        "settings_sfx_val",
+        story::volume_pct_label(rt.sfx_volume_pct),
+    );
+    app.ui_set_disabled("settings_ambience_dec_btn", rt.ambience_volume_pct == 0);
+    app.ui_set_disabled("settings_ambience_inc_btn", rt.ambience_volume_pct >= 100);
+    app.ui_set_disabled("settings_sfx_dec_btn", rt.sfx_volume_pct == 0);
+    app.ui_set_disabled("settings_sfx_inc_btn", rt.sfx_volume_pct >= 100);
+    app.ui_set_label(
+        "settings_mute_btn",
+        if rt.state.muted {
+            story::UI_SETTINGS_MUTE_OFF
+        } else {
+            story::UI_SETTINGS_MUTE_ON
+        },
+    );
+    app.ui_set_label(
+        "timer_toggle_btn",
+        if rt.state.crisis_timer_enabled {
+            story::UI_TIMER_TOGGLE_ON
+        } else {
+            story::UI_TIMER_TOGGLE_OFF
+        },
+    );
+    app.ui_set_disabled("settings_close_btn", false);
 }
 
 fn sync_endings(app: &mut GameApp, rt: &Runtime) {
@@ -305,13 +339,17 @@ fn sync_game(app: &mut GameApp, rt: &Runtime) {
     let show = rt.choices_visible();
     let choices_unlocked = rt.state.max_beat_reached >= last_beat;
 
-    let counter = format!("{total_beats} ﻦﻣ {}", beat_idx + 1);
+    let counter = format!(
+        "{total_beats} {} {}",
+        story::UI_BEAT_COUNTER_WORD,
+        beat_idx + 1
+    );
     app.ui_set_label("beat_counter_label", &counter);
     app.ui_set_disabled("beat_prev_btn", beat_idx == 0);
     let next_label = if !show && beat_idx < last_beat && choices_unlocked && !in_epilogue {
-        UI_BEAT_CHOICES
+        story::UI_BEAT_CHOICES
     } else {
-        UI_BEAT_NEXT
+        story::UI_BEAT_NEXT
     };
     app.ui_set_label("beat_next_btn", next_label);
     app.ui_set_disabled("beat_next_btn", show);

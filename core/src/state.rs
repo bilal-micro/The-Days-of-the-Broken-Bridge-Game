@@ -22,6 +22,7 @@ pub enum Screen {
     Journal,
     Dossier,
     About,
+    Settings,
     Endings,
     Ending,
 }
@@ -39,7 +40,7 @@ pub enum EndingModalState {
     Locked(usize),
 }
 
-/// Portable FNV-1a 64-bit deterministic expanded `؟` count in `[1.40, 2.20]`.
+/// Portable FNV-1a 64-bit deterministic expanded `U+061F` count in `[1.40, 2.20]`.
 pub fn masked_qmark_count(ending_id: &str, field_tag: &str, real_len: usize) -> usize {
     let mut hash: u64 = 0xcbf29ce484222325;
     for b in ending_id

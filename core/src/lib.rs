@@ -1,12 +1,14 @@
-//! «أيام الجسر المقطوع» — Days of the Broken Bridge.
+//! Days of the Broken Bridge.
 //!
 //! A deterministic 1960s Egyptian realist interactive narrative built on
 //! MindPalace Engine. All Arabic strings are pre-shaped at build time and
 //! rendered through a single baked MSDF font.
 mod audio;
+mod endings_gallery;
 mod generated;
 mod rtl;
 mod runtime;
+mod settings;
 mod state;
 mod storage;
 mod story_engine;

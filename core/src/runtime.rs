@@ -5,8 +5,10 @@ use mp_runtime::prelude::*;
 
 use crate::HostClockFn;
 use crate::audio::{Ambience, Cue};
+use crate::endings_gallery;
 use crate::generated::story_shaped as story;
 use crate::rtl;
+use crate::settings;
 use crate::state::{
     self, AboutReturnTarget, EndingModalState, GameState, Screen, masked_qmark_count,
 };
@@ -40,6 +42,12 @@ enum Action {
     Continue,
     FooterAboutOpen,
     AboutClose,
+    SettingsOpen,
+    SettingsClose,
+    AmbienceDec,
+    AmbienceInc,
+    SfxDec,
+    SfxInc,
     EndingsOpen,
     EndingsClose,
     EndingSlot(usize),
@@ -75,6 +83,8 @@ pub struct Runtime {
     pub timer: CrisisTimer,
     pub has_save: bool,
     pub font_scale_pct: u8,
+    pub ambience_volume_pct: u8,
+    pub sfx_volume_pct: u8,
     pub ending: u8,
     pub ending_page: u8,
     pub journal_page: usize,
@@ -102,7 +112,7 @@ pub struct Runtime {
     run_started: bool,
     foreground: Screen,
     audio: Ambience,
-    applied_mute: Option<bool>,
+    applied_audio: Option<(bool, u8, u8)>,
     last_timer_sec: u8,
     last_timer_visible: bool,
     modal_drag_active: bool,
@@ -128,6 +138,8 @@ impl Runtime {
             timer: CrisisTimer::new(),
             has_save: false,
             font_scale_pct: storage::DEFAULT_FONT_SCALE,
+            ambience_volume_pct: settings::DEFAULT_AMBIENCE_VOLUME_PCT,
+            sfx_volume_pct: settings::DEFAULT_SFX_VOLUME_PCT,
             ending: 0,
             ending_page: 0,
             journal_page: 0,
@@ -155,7 +167,7 @@ impl Runtime {
             run_started: false,
             foreground: Screen::Game,
             audio: Ambience::for_title(),
-            applied_mute: None,
+            applied_audio: None,
             last_timer_sec: 255,
             last_timer_visible: false,
             modal_drag_active: false,
@@ -253,9 +265,21 @@ impl Runtime {
             crisis_timer_enabled: self.state.crisis_timer_enabled,
             intro_seen: self.intro_seen,
             reached_endings: self.reached_endings.clone(),
+            ambience_volume_pct: self.ambience_volume_pct,
+            sfx_volume_pct: self.sfx_volume_pct,
         };
         meta.sanitize();
         meta
+    }
+
+    fn sync_audio_settings(&mut self, app: &mut GameApp) {
+        let applied = (
+            self.state.muted,
+            self.ambience_volume_pct,
+            self.sfx_volume_pct,
+        );
+        crate::audio::apply_settings(app, applied.0, applied.1, applied.2);
+        self.applied_audio = Some(applied);
     }
 
     fn sync_unlocked_bitmask(&mut self) {
@@ -472,6 +496,7 @@ impl Runtime {
 
         if let Some(existing) = self.reached_endings.get_mut(def.id) {
             existing.reach_count = existing.reach_count.saturating_add(1);
+            existing.reached_motives |= settings::motive_bit(self.state.motive);
         } else {
             let clock = (self.clock_fn)();
             let (reached_at_unix, reached_tz_offset_min) = match clock {
@@ -488,6 +513,7 @@ impl Runtime {
                     key_choices: state::extract_key_choices(&self.state),
                     final_axes: state::build_final_axes_map(&self.state.meters),
                     reach_count: 1,
+                    reached_motives: settings::motive_bit(self.state.motive),
                 },
             );
         }
@@ -650,6 +676,28 @@ impl Runtime {
         }
     }
 
+    fn open_settings(&mut self, app: &mut GameApp) {
+        if self.screen != Screen::Title {
+            return;
+        }
+        self.foreground = Screen::Title;
+        self.screen = Screen::Settings;
+        world::set_title_visible(app, false);
+        world::set_journal_visible(app, true);
+        self.audio.cue(app, Cue::Page, self.state.muted);
+        self.ui_dirty = true;
+    }
+
+    fn close_settings(&mut self, app: &mut GameApp) {
+        if self.screen != Screen::Settings {
+            return;
+        }
+        self.screen = Screen::Title;
+        world::set_journal_visible(app, false);
+        self.audio.cue(app, Cue::Advance, self.state.muted);
+        self.ui_dirty = true;
+    }
+
     fn open_endings_gallery(&mut self, app: &mut GameApp) {
         if self.screen != Screen::Title {
             return;
@@ -752,12 +800,12 @@ impl Runtime {
                     record.reached_tz_offset_min,
                 );
                 format!(
-                    "{} {year:04}.{month:02}.{day:02}، {hour:02}:{minute:02}",
+                    "{} {year:04}.{month:02}.{day:02}\u{060C} {hour:02}:{minute:02}",
                     story::UI_MODAL_REACHED_AT_LOGICAL
                 )
             } else if record.reached_day > 0 || record.reached_chapter > 0 {
                 format!(
-                    "{} {} ، {} {}",
+                    "{} {} \u{060C} {} {}",
                     story::UI_MODAL_DAY_PREFIX_LOGICAL,
                     record.reached_day,
                     story::UI_MODAL_CHAPTER_PREFIX_LOGICAL,
@@ -771,7 +819,7 @@ impl Runtime {
             let mut body_lines = Vec::new();
             if record.reached_day > 0 || record.reached_chapter > 0 {
                 let journey_line = format!(
-                    "{} {} ، {} {}",
+                    "{} {} \u{060C} {} {}",
                     story::UI_MODAL_DAY_PREFIX_LOGICAL,
                     record.reached_day,
                     story::UI_MODAL_CHAPTER_PREFIX_LOGICAL,
@@ -860,6 +908,8 @@ impl Runtime {
                 }
             }
 
+            endings_gallery::append_unlocked_extras(&mut body_lines, record, body_size);
+
             ModalCache {
                 slot_idx,
                 is_locked: false,
@@ -878,9 +928,7 @@ impl Runtime {
             let ts_q = masked_qmark_count(def.id, "timestamp", 31);
             let timestamp_lines =
                 rtl::wrap_qmarks_for_width(ts_q, world::MODAL_PORTRAIT_INNER_W, ts_size);
-            let body_q = masked_qmark_count(def.id, "body", def.reference_recap_chars);
-            let body_lines =
-                rtl::wrap_qmarks_for_width(body_q, world::NOTEBOOK_MAX_WIDTH, body_size);
+            let body_lines = endings_gallery::locked_body_lines(def, body_size);
             ModalCache {
                 slot_idx,
                 is_locked: true,
@@ -907,6 +955,10 @@ impl Runtime {
             }
             Screen::About => {
                 self.close_about(app);
+                true
+            }
+            Screen::Settings => {
+                self.close_settings(app);
                 true
             }
             Screen::Journal => {
@@ -945,6 +997,36 @@ impl Runtime {
                 }
             }
             Action::AboutClose => self.close_about(app),
+            Action::SettingsOpen => self.open_settings(app),
+            Action::SettingsClose => self.close_settings(app),
+            Action::AmbienceDec | Action::AmbienceInc => {
+                if self.screen == Screen::Settings {
+                    let next = settings::step_volume_pct(
+                        self.ambience_volume_pct,
+                        action == Action::AmbienceInc,
+                    );
+                    if next != self.ambience_volume_pct {
+                        self.ambience_volume_pct = next;
+                        self.sync_audio_settings(app);
+                        storage::persist_meta(app, &self.meta());
+                        self.audio.cue(app, Cue::Tap, self.state.muted);
+                        self.ui_dirty = true;
+                    }
+                }
+            }
+            Action::SfxDec | Action::SfxInc => {
+                if self.screen == Screen::Settings {
+                    let next =
+                        settings::step_volume_pct(self.sfx_volume_pct, action == Action::SfxInc);
+                    if next != self.sfx_volume_pct {
+                        self.sfx_volume_pct = next;
+                        self.sync_audio_settings(app);
+                        storage::persist_meta(app, &self.meta());
+                        self.audio.cue(app, Cue::Tap, self.state.muted);
+                        self.ui_dirty = true;
+                    }
+                }
+            }
             Action::EndingsOpen => self.open_endings_gallery(app),
             Action::EndingsClose => self.close_endings_gallery(app),
             Action::EndingSlot(idx) => self.open_ending_modal(app, idx),
@@ -1047,6 +1129,7 @@ impl Runtime {
             }
             Action::Mute => {
                 self.state.muted = !self.state.muted;
+                self.sync_audio_settings(app);
                 storage::persist_meta(app, &self.meta());
                 if self.has_save {
                     storage::persist_save(app, &self.state);
@@ -1084,7 +1167,7 @@ impl Runtime {
                 }
             }
             Action::ToggleTimer => {
-                if matches!(self.screen, Screen::Title | Screen::Game) {
+                if matches!(self.screen, Screen::Title | Screen::Game | Screen::Settings) {
                     self.state.crisis_timer_enabled = !self.state.crisis_timer_enabled;
                     if !self.state.crisis_timer_enabled {
                         self.timer.cancel_instant();
@@ -1146,6 +1229,13 @@ impl Runtime {
             "continue_btn" => Some(Action::Continue),
             "footer_btn" => Some(Action::FooterAboutOpen),
             "about_close_btn" => Some(Action::AboutClose),
+            "settings_btn" => Some(Action::SettingsOpen),
+            "settings_close_btn" => Some(Action::SettingsClose),
+            "settings_ambience_dec_btn" => Some(Action::AmbienceDec),
+            "settings_ambience_inc_btn" => Some(Action::AmbienceInc),
+            "settings_sfx_dec_btn" => Some(Action::SfxDec),
+            "settings_sfx_inc_btn" => Some(Action::SfxInc),
+            "settings_mute_btn" => Some(Action::Mute),
             "endings_btn" => Some(Action::EndingsOpen),
             "endings_close_btn" => Some(Action::EndingsClose),
             "ending_slot_1" => Some(Action::EndingSlot(0)),
@@ -1241,6 +1331,8 @@ impl Runtime {
                 self.state.muted = meta.muted;
                 self.state.crisis_timer_enabled = meta.crisis_timer_enabled;
                 self.font_scale_pct = storage::normalize_font_scale(meta.font_scale_pct);
+                self.ambience_volume_pct = meta.ambience_volume_pct;
+                self.sfx_volume_pct = meta.sfx_volume_pct;
                 self.intro_seen |= meta.intro_seen;
                 world::apply_font_scale(app, self.font_scale_pct);
                 self.meta_loaded = true;
@@ -1274,6 +1366,7 @@ impl Runtime {
                                 key_choices: state::extract_key_choices(&saved),
                                 final_axes: state::build_final_axes_map(&saved.meters),
                                 reach_count: 1,
+                                reached_motives: settings::motive_bit(saved.motive),
                             },
                         );
                         reconciled_meta_dirty = true;
@@ -1416,7 +1509,7 @@ impl Runtime {
 
     pub fn tick(&mut self, app: &mut GameApp) {
         self.absorb_storage(app);
-        let back = app.consume_back_press();
+        let back = app.consume_back_press() || app.is_key_just_pressed("Escape");
         let mut back_consumed = false;
         if back {
             back_consumed = self.handle_back_press(app);
@@ -1485,11 +1578,20 @@ impl Runtime {
         tension::apply_visual_tension(app, &self.timer);
         self.update_fade(app);
         self.update_notify(app);
-        if self.applied_mute != Some(self.state.muted) {
-            crate::audio::set_muted(app, self.state.muted);
-            self.applied_mute = Some(self.state.muted);
+        app.set_capture_escape(matches!(
+            self.screen,
+            Screen::About | Screen::Settings | Screen::Endings | Screen::Journal | Screen::Dossier
+        ));
+        let wanted_audio = (
+            self.state.muted,
+            self.ambience_volume_pct,
+            self.sfx_volume_pct,
+        );
+        if self.applied_audio != Some(wanted_audio) {
+            crate::audio::apply_settings(app, wanted_audio.0, wanted_audio.1, wanted_audio.2);
+            self.applied_audio = Some(wanted_audio);
         }
-        if !self.state.muted {
+        if !self.state.muted && self.ambience_volume_pct > 0 {
             self.audio.tick(app, false);
         }
         if self.ui_dirty {

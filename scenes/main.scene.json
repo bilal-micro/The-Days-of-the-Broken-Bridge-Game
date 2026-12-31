@@ -2021,8 +2021,8 @@
       },
       {
        "type": "button",
-       "name": "timer_toggle_btn",
-       "label": "ﻞﻌﻔﻣ :ﺕﺎﻣﺯﻷﺍ ﺖﻗﺆﻣ",
+       "name": "settings_btn",
+       "label": "ﺕﺍﺩﺍﺪﻋﻹﺍ",
        "width": 968,
        "height": 184,
        "disabled": false
@@ -2823,6 +2823,272 @@
       64
      ],
      "name": "about_screen"
+    },
+    {
+     "type": "stack",
+     "direction": "column",
+     "gap": 16,
+     "children": [
+      {
+       "type": "text",
+       "text": "ﺕﺍﺩﺍﺪﻋﻹﺍ",
+       "size": 50,
+       "width": 984,
+       "height": 76
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 0,
+       "children": [
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 392,
+         "height": 5
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 200,
+         "height": 5,
+         "fill": [
+          0.549,
+          0.1529,
+          0.1176,
+          1.0
+         ],
+         "corner_radius": 2,
+         "name": "settings_rule"
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [],
+         "width": 392,
+         "height": 5
+        }
+       ],
+       "width": 984,
+       "height": 5
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 984,
+       "height": 100
+      },
+      {
+       "type": "text",
+       "text": "ﺔﻴﻔﻠﺨﻟﺍ ﺕﻮﺻ",
+       "size": 38,
+       "width": 984,
+       "height": 60
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 16,
+       "children": [
+        {
+         "type": "button",
+         "name": "settings_ambience_inc_btn",
+         "label": "+",
+         "width": 220,
+         "height": 112,
+         "disabled": false
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [
+          {
+           "type": "text",
+           "text": "80%",
+           "size": 42,
+           "width": 472,
+           "height": 112,
+           "name": "settings_ambience_val"
+          }
+         ],
+         "width": 512,
+         "height": 112,
+         "padding": [
+          20,
+          0,
+          20,
+          0
+         ],
+         "fill": [
+          0.949,
+          0.9059,
+          0.8078,
+          0.93
+         ],
+         "corner_radius": 14,
+         "border": [
+          0.3608,
+          0.2275,
+          0.1294,
+          1.0
+         ],
+         "border_width": 4
+        },
+        {
+         "type": "button",
+         "name": "settings_ambience_dec_btn",
+         "label": "−",
+         "width": 220,
+         "height": 112,
+         "disabled": false
+        }
+       ],
+       "width": 984,
+       "height": 112
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 984,
+       "height": 20
+      },
+      {
+       "type": "text",
+       "text": "ﺔﻴﺗﻮﺼﻟﺍ ﺕﺍﺮﺛﺆﻤﻟﺍ",
+       "size": 38,
+       "width": 984,
+       "height": 60
+      },
+      {
+       "type": "stack",
+       "direction": "row",
+       "gap": 16,
+       "children": [
+        {
+         "type": "button",
+         "name": "settings_sfx_inc_btn",
+         "label": "+",
+         "width": 220,
+         "height": 112,
+         "disabled": false
+        },
+        {
+         "type": "stack",
+         "direction": "column",
+         "gap": 0,
+         "children": [
+          {
+           "type": "text",
+           "text": "90%",
+           "size": 42,
+           "width": 472,
+           "height": 112,
+           "name": "settings_sfx_val"
+          }
+         ],
+         "width": 512,
+         "height": 112,
+         "padding": [
+          20,
+          0,
+          20,
+          0
+         ],
+         "fill": [
+          0.949,
+          0.9059,
+          0.8078,
+          0.93
+         ],
+         "corner_radius": 14,
+         "border": [
+          0.3608,
+          0.2275,
+          0.1294,
+          1.0
+         ],
+         "border_width": 4
+        },
+        {
+         "type": "button",
+         "name": "settings_sfx_dec_btn",
+         "label": "−",
+         "width": 220,
+         "height": 112,
+         "disabled": false
+        }
+       ],
+       "width": 984,
+       "height": 112
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 984,
+       "height": 70
+      },
+      {
+       "type": "button",
+       "name": "settings_mute_btn",
+       "label": "ﻞﻌﻔﻣ :ﺕﻮﺼﻟﺍ",
+       "width": 984,
+       "height": 132,
+       "disabled": false
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 984,
+       "height": 12
+      },
+      {
+       "type": "button",
+       "name": "timer_toggle_btn",
+       "label": "ﻞﻌﻔﻣ :ﺕﺎﻣﺯﻷﺍ ﺖﻗﺆﻣ",
+       "width": 984,
+       "height": 132,
+       "disabled": false
+      },
+      {
+       "type": "stack",
+       "direction": "column",
+       "gap": 0,
+       "children": [],
+       "width": 984,
+       "height": 20
+      },
+      {
+       "type": "button",
+       "name": "settings_close_btn",
+       "label": "ﻕﻼﻏﺇ",
+       "width": 984,
+       "height": 112,
+       "disabled": false
+      }
+     ],
+     "width": 1080,
+     "height": 2400,
+     "padding": [
+      48,
+      88,
+      48,
+      64
+     ],
+     "name": "settings_screen"
     },
     {
      "type": "stack",

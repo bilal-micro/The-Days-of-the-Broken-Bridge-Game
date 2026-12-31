@@ -5,6 +5,7 @@ use mp_runtime::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use crate::generated::story_shaped as story;
+use crate::settings;
 use crate::state::GameState;
 
 pub const KEY_SAVE: &str = "am_save";
@@ -22,6 +23,14 @@ fn default_font_scale() -> u8 {
 
 fn default_one() -> u32 {
     1
+}
+
+fn default_ambience_volume_pct() -> u8 {
+    settings::DEFAULT_AMBIENCE_VOLUME_PCT
+}
+
+fn default_sfx_volume_pct() -> u8 {
+    settings::DEFAULT_SFX_VOLUME_PCT
 }
 
 pub fn normalize_font_scale(pct: u8) -> u8 {
@@ -57,6 +66,9 @@ pub struct EndingReachRecord {
     /// Number of times this ending was genuinely reached (>= 1).
     #[serde(default = "default_one")]
     pub reach_count: u32,
+    /// Bitmask of foundational motives that reached this ending (bits 0..=2).
+    #[serde(default)]
+    pub reached_motives: u8,
 }
 
 impl Default for EndingReachRecord {
@@ -69,6 +81,7 @@ impl Default for EndingReachRecord {
             key_choices: Vec::new(),
             final_axes: BTreeMap::new(),
             reach_count: 1,
+            reached_motives: 0,
         }
     }
 }
@@ -86,6 +99,10 @@ pub struct MetaState {
     pub intro_seen: bool,
     #[serde(default)]
     pub reached_endings: BTreeMap<String, EndingReachRecord>,
+    #[serde(default = "default_ambience_volume_pct")]
+    pub ambience_volume_pct: u8,
+    #[serde(default = "default_sfx_volume_pct")]
+    pub sfx_volume_pct: u8,
 }
 
 impl Default for MetaState {
@@ -97,6 +114,8 @@ impl Default for MetaState {
             crisis_timer_enabled: true,
             intro_seen: false,
             reached_endings: BTreeMap::new(),
+            ambience_volume_pct: settings::DEFAULT_AMBIENCE_VOLUME_PCT,
+            sfx_volume_pct: settings::DEFAULT_SFX_VOLUME_PCT,
         }
     }
 }
@@ -106,6 +125,8 @@ impl MetaState {
     /// entries, and keep `unlocked_endings` synchronized with known canonical ending IDs.
     pub fn sanitize(&mut self) {
         self.font_scale_pct = normalize_font_scale(self.font_scale_pct);
+        self.ambience_volume_pct = settings::clamp_volume_pct(self.ambience_volume_pct);
+        self.sfx_volume_pct = settings::clamp_volume_pct(self.sfx_volume_pct);
 
         for (i, def) in story::ENDINGS.iter().enumerate() {
             if (self.unlocked_endings & (1 << i)) != 0 && !self.reached_endings.contains_key(def.id)
@@ -117,6 +138,7 @@ impl MetaState {
 
         for rec in self.reached_endings.values_mut() {
             rec.reach_count = rec.reach_count.max(1);
+            rec.reached_motives &= 0b111;
             let mut deduped = Vec::with_capacity(rec.key_choices.len().min(MAX_KEY_CHOICES));
             for id in &rec.key_choices {
                 if !id.is_empty() && !deduped.contains(id) {
@@ -174,6 +196,7 @@ impl From<LegacyMetaV1> for MetaState {
             crisis_timer_enabled: legacy.crisis_timer_enabled,
             intro_seen: legacy.intro_seen.unwrap_or(!reached_endings.is_empty()),
             reached_endings,
+            ..MetaState::default()
         };
         meta.sanitize();
         meta

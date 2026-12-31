@@ -32,10 +32,16 @@ pub struct Ambience {
     phrase_step: usize,
 }
 
-pub fn set_muted(app: &mut GameApp, muted: bool) {
-    if let Some(audio) = app.audio_mut() {
-        let _ = audio.set_master_gain(if muted { 0.0 } else { 0.65 });
-    }
+pub fn apply_settings(app: &mut GameApp, muted: bool, ambience_pct: u8, sfx_pct: u8) {
+    let Some(audio) = app.audio_mut() else {
+        return;
+    };
+    let _ = audio.set_master_gain(if muted { 0.0 } else { 1.0 });
+    let _ = audio.set_bus_gain(
+        AudioBus::Music,
+        crate::settings::volume_to_gain(ambience_pct),
+    );
+    let _ = audio.set_bus_gain(AudioBus::Sfx, crate::settings::volume_to_gain(sfx_pct));
 }
 
 fn emit_music(
@@ -158,43 +164,19 @@ impl Ambience {
             return;
         }
         match cue {
-            // Single ultra-subtle Stardew-style dialogue blip (same for every speaker).
-            Cue::TypeBlip => cue_emit(app, Waveform::Sine, 410.0, 385.0, 0.032, 0.012, BLIP_ENV),
-            Cue::Advance => cue_emit(
-                app,
-                Waveform::Triangle,
-                460.0,
-                390.0,
-                0.04,
-                0.018,
-                CLICK_ENV,
-            ),
-            Cue::Choose => cue_emit(
-                app,
-                Waveform::Triangle,
-                165.0,
-                110.0,
-                0.11,
-                0.045,
-                STAMP_ENV,
-            ),
-            Cue::Page => cue_emit(
-                app,
-                Waveform::Triangle,
-                330.0,
-                290.0,
-                0.07,
-                0.016,
-                CLICK_ENV,
-            ),
-            Cue::Tap => cue_emit(app, Waveform::Sine, 520.0, 490.0, 0.028, 0.014, CLICK_ENV),
+            // Single subtle Stardew-style dialogue blip (same for every speaker).
+            Cue::TypeBlip => cue_emit(app, Waveform::Sine, 410.0, 385.0, 0.032, 0.09, BLIP_ENV),
+            Cue::Advance => cue_emit(app, Waveform::Triangle, 460.0, 390.0, 0.04, 0.13, CLICK_ENV),
+            Cue::Choose => cue_emit(app, Waveform::Triangle, 165.0, 110.0, 0.11, 0.24, STAMP_ENV),
+            Cue::Page => cue_emit(app, Waveform::Triangle, 330.0, 290.0, 0.07, 0.12, CLICK_ENV),
+            Cue::Tap => cue_emit(app, Waveform::Sine, 520.0, 490.0, 0.028, 0.12, CLICK_ENV),
             Cue::WatchTick => cue_emit(
                 app,
                 Waveform::Triangle,
                 1450.0,
                 1180.0,
                 0.02,
-                0.018,
+                0.14,
                 CLICK_ENV,
             ),
             Cue::WatchTickUrgent => cue_emit(
@@ -203,13 +185,11 @@ impl Ambience {
                 1980.0,
                 1560.0,
                 0.024,
-                0.032,
+                0.22,
                 STAMP_ENV,
             ),
-            Cue::WatchHeartbeat => {
-                cue_emit(app, Waveform::Sine, 72.0, 54.0, 0.13, 0.055, STAMP_ENV)
-            }
-            Cue::WatchTimeout => cue_emit(app, Waveform::Sine, 196.0, 128.0, 0.38, 0.07, PAD_ENV),
+            Cue::WatchHeartbeat => cue_emit(app, Waveform::Sine, 72.0, 54.0, 0.13, 0.30, STAMP_ENV),
+            Cue::WatchTimeout => cue_emit(app, Waveform::Sine, 196.0, 128.0, 0.38, 0.36, PAD_ENV),
         }
     }
 
@@ -222,22 +202,22 @@ impl Ambience {
             MusicMood::Calm => (
                 CALM_MELODY[step % CALM_MELODY.len()],
                 CALM_BASS[(step / 2) % CALM_BASS.len()],
-                0.022,
-                0.018,
+                0.15,
+                0.13,
                 1.65,
             ),
             MusicMood::Tension => (
                 TENSION_MELODY[step % TENSION_MELODY.len()],
                 TENSION_BASS[(step / 2) % TENSION_BASS.len()],
-                0.018,
-                0.020,
+                0.13,
+                0.14,
                 1.9,
             ),
             MusicMood::Climax => (
                 CLIMAX_MELODY[step % CLIMAX_MELODY.len()],
                 CLIMAX_BASS[(step / 2) % CLIMAX_BASS.len()],
-                0.024,
-                0.022,
+                0.17,
+                0.15,
                 1.45,
             ),
         };
