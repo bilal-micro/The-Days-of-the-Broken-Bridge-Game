@@ -336,11 +336,12 @@ def process_portrait(src: Path, dst: Path, colors: int = 40) -> None:
 
 def bake_atlases(mp: str) -> None:
     ATLAS_DIR.mkdir(parents=True, exist_ok=True)
-    for name, src_dir in [("backgrounds", OUT_BG), ("portraits", OUT_PORTRAIT)]:
+    atlases = [("backgrounds", OUT_BG, "2048"), ("portraits", OUT_PORTRAIT, "1536")]
+    for name, src_dir, max_size in atlases:
         cmd = [
             mp, "bake", "atlas", str(src_dir),
             "--out", str(ATLAS_DIR / name),
-            "--max-size", "2048", "--padding", "2", "--extrude", "1", "--json",
+            "--max-size", max_size, "--padding", "2", "--extrude", "1", "--json",
         ]
         subprocess.run(cmd, cwd=ROOT, check=True)
         inspect = [

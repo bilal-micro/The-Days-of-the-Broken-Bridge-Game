@@ -9,6 +9,29 @@ html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background:
 </style>
 </head>
 <body>
+<div id="mp-loading" role="status" aria-live="polite">
+  <div class="mp-loading-title">أيام الجسر المقطوع</div>
+  <div class="mp-loading-sub">Days of the Broken Bridge</div>
+  <div class="mp-loading-bar"><div id="mp-loading-fill"></div></div>
+  <div id="mp-loading-text">جارٍ التحميل…</div>
+</div>
+<style id="mp-loading-style">
+html, body, #mindpalace-canvas { background: #1B1E28 !important; }
+#mp-loading {
+  position: fixed; inset: 0; z-index: 2147483646; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px; padding: 24px;
+  background: radial-gradient(circle at 50% 40%, #262B3A 0%, #1B1E28 70%);
+  color: #F0C674; text-align: center; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  transition: opacity 0.35s ease;
+}
+#mp-loading.mp-hidden { opacity: 0; pointer-events: none; }
+.mp-loading-title { font-size: clamp(28px, 7vw, 52px); font-weight: 800; letter-spacing: 0.5px; }
+.mp-loading-sub { font-size: clamp(13px, 2.6vw, 18px); color: #C8B48A; letter-spacing: 2px; text-transform: uppercase; }
+.mp-loading-bar { width: min(360px, 80vw); height: 10px; border-radius: 5px; background: #2E3344; overflow: hidden; border: 1px solid #3B4155; }
+#mp-loading-fill { height: 100%; width: 0%; border-radius: 5px; background: linear-gradient(90deg, #C8943E, #F0C674); transition: width 0.2s ease; }
+#mp-loading-text { font-size: 14px; color: #A8A296; min-height: 20px; }
+</style>
+
 <canvas id="mindpalace-canvas"></canvas>
 <script type="module">
 const ERROR_STYLE = "position:fixed;left:0;right:0;bottom:0;z-index:2147483647;margin:0;padding:12px 16px;max-height:50vh;overflow:auto;color:#ff5555;background:#000;font:13px/1.4 monospace;white-space:pre-wrap;word-break:break-word;";
@@ -34,7 +57,9 @@ window.addEventListener("unhandledrejection", (ev) => {
 if (!document.getElementById("mp-web-error")) showBootError(ev.reason);
 });
 try {
-const mod = await import('./days_of_the_broken_bridge.js');
+const __mpModPromise = window.__mpModulePromise || import("./days_of_the_broken_bridge.js");
+const mod = await __mpModPromise;
+await (window.__mpPreload || Promise.resolve());
 const init = mod && mod.default;
 if (typeof init !== "function") {
 throw new Error("missing default wasm init export in ./days_of_the_broken_bridge.js");
@@ -43,6 +68,89 @@ await init();
 } catch (err) {
 showBootError(err);
 }
+</script>
+<script id="mp-boot-preload">
+(function () {
+  var ASSETS = ["assets/atlases/backgrounds.atlas.json", "assets/atlases/backgrounds.atlas.rgba", "assets/atlases/portraits.atlas.json", "assets/atlases/portraits.atlas.rgba", "assets/fonts/arabic_main.msdf.json", "assets/fonts/arabic_main.msdf.rgba", "assets/shaders/tension_vignette.wgsl"];
+  var overlay = document.getElementById("mp-loading");
+  var fill = document.getElementById("mp-loading-fill");
+  var text = document.getElementById("mp-loading-text");
+  var loadedFiles = 0, loadedBytes = 0, totalBytes = 0;
+  var modulePromise = import("./days_of_the_broken_bridge.js");
+  modulePromise.catch(function () {});
+  window.__mpModulePromise = modulePromise;
+
+  function update() {
+    var pct;
+    if (totalBytes > 0) {
+      pct = Math.min(99, Math.floor((loadedBytes / totalBytes) * 100));
+    } else {
+      pct = Math.floor((loadedFiles / Math.max(1, ASSETS.length)) * 100);
+    }
+    if (fill) fill.style.width = pct + "%";
+    if (text) {
+      var mb = (loadedBytes / 1048576).toFixed(1);
+      text.textContent = "جارٍ التحميل… " + loadedFiles + "/" + ASSETS.length + " (" + mb + " MB)";
+    }
+  }
+
+  function fetchAsset(path) {
+    return fetch(path).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status + " for " + path);
+      var len = Number(res.headers.get("content-length") || "0");
+      if (len > 0) totalBytes += len;
+      if (res.body && res.body.getReader) {
+        var reader = res.body.getReader();
+        function pump() {
+          return reader.read().then(function (chunk) {
+            if (chunk.done) return;
+            loadedBytes += chunk.value ? chunk.value.byteLength : 0;
+            update();
+            return pump();
+          });
+        }
+        return pump();
+      }
+      return res.arrayBuffer().then(function (buf) {
+        loadedBytes += buf.byteLength;
+        update();
+      });
+    }).then(function () {
+      loadedFiles += 1;
+      update();
+    });
+  }
+
+  window.__mpPreload = Promise.allSettled(ASSETS.map(fetchAsset)).then(function (results) {
+    var failed = results.filter(function (r) { return r.status === "rejected"; });
+    if (failed.length > 0) {
+      console.warn("[mp] preload issues:", failed.length);
+    }
+    if (fill) fill.style.width = "100%";
+    if (text) text.textContent = "جارٍ تهيئة المحرك…";
+  });
+
+  function hideOverlay(immediate) {
+    if (!overlay) return;
+    if (immediate) {
+      overlay.remove();
+      return;
+    }
+    overlay.classList.add("mp-hidden");
+    setTimeout(function () { if (overlay) overlay.remove(); }, 450);
+  }
+  function checkState() {
+    var state = document.documentElement.getAttribute("data-mp-state");
+    if (state === "ready") hideOverlay(false);
+    else if (state === "error") hideOverlay(true);
+  }
+  new MutationObserver(checkState).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-mp-state"]
+  });
+  checkState();
+  update();
+})();
 </script>
 </body>
 </html>

@@ -212,6 +212,9 @@ cargo run -p days-of-the-broken-bridge-host
 
 # بناء نسخة Android (Release APK + AAB)
 mp build android --release --apk --aab --json
+
+# بناء نسخة الويب (تنظيف الأصول غير المستخدمة + شاشة تحميل فورية)
+python3 tools/build_web.py
 ```
 
 > [!TIP]
