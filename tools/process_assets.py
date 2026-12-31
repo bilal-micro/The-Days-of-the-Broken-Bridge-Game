@@ -8,20 +8,18 @@ PNGs under assets/processed/, and optionally invokes `mp bake atlas`.
 
 Exact integer grids:
   backgrounds: 180x400 -> Image.NEAREST x2 -> 360x800 RGB
-  portraits:    64x64  -> Image.NEAREST x4 -> 256x256 RGBA
+  portraits:   128x128 -> Image.NEAREST x2 -> 256x256 RGBA
 """
 from __future__ import annotations
 
 import argparse
-from collections import Counter
-import math
-import random
+from collections import Counter, deque
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageEnhance, ImageOps
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_BG = ROOT / "assets" / "raw" / "backgrounds"
@@ -33,168 +31,22 @@ ATLAS_DIR = ROOT / "assets" / "atlases"
 BG_GRID = (180, 400)
 BG_SIZE = (360, 800)  # exact x2 integer upscale; drawn at 3x -> 1080x2400
 
-PORTRAIT_GRID = (64, 64)
-PORTRAIT_SIZE = (256, 256)  # exact x4 integer upscale; square Stardew bust
+PORTRAIT_GRID = (128, 128)
+PORTRAIT_SIZE = (256, 256)  # exact x2 integer upscale; crisp Stardew bust
 
-# Native bespoke Stardew backgrounds that already carry their final palette.
-NATIVE_STARDEW_BGS = {"bg_clinic"}
-
-# Per-scene 1960s Warm Rural Egypt Stardew palettes for legacy background plates.
-# Replaces dark horror green with cozy, clearly readable Stardew color ramps.
-BG_PALETTES: dict[str, list[tuple[float, tuple[int, int, int]]]] = {
-    "bg_station_rain": [
-        (0.00, (34, 42, 62)),
-        (0.28, (58, 72, 98)),
-        (0.55, (104, 114, 134)),
-        (0.78, (186, 152, 108)),
-        (1.00, (244, 218, 162)),
-    ],
-    "bg_audit_office": [
-        (0.00, (54, 36, 26)),
-        (0.30, (108, 74, 48)),
-        (0.58, (168, 126, 82)),
-        (0.82, (216, 184, 132)),
-        (1.00, (246, 232, 198)),
-    ],
-    "bg_mail_room": [
-        (0.00, (58, 34, 28)),
-        (0.28, (118, 68, 46)),
-        (0.56, (182, 122, 74)),
-        (0.82, (226, 180, 120)),
-        (1.00, (250, 228, 182)),
-    ],
-    "bg_water_tower": [
-        (0.00, (52, 34, 50)),
-        (0.28, (112, 66, 68)),
-        (0.56, (186, 114, 72)),
-        (0.80, (232, 164, 96)),
-        (1.00, (252, 220, 154)),
-    ],
-    "bg_courtyard": [
-        (0.00, (74, 48, 34)),
-        (0.28, (134, 92, 62)),
-        (0.55, (188, 144, 96)),
-        (0.80, (226, 194, 144)),
-        (1.00, (248, 234, 200)),
-    ],
-    "bg_director_office": [
-        (0.00, (48, 32, 24)),
-        (0.30, (98, 66, 44)),
-        (0.58, (156, 118, 78)),
-        (0.82, (206, 174, 124)),
-        (1.00, (242, 224, 184)),
-    ],
-    "bg_locomotive_shed": [
-        (0.00, (48, 42, 44)),
-        (0.30, (92, 78, 68)),
-        (0.58, (152, 124, 92)),
-        (0.82, (208, 176, 124)),
-        (1.00, (246, 224, 174)),
-    ],
-    "bg_canal_night": [
-        (0.00, (26, 34, 60)),
-        (0.30, (48, 64, 102)),
-        (0.58, (86, 108, 146)),
-        (0.82, (150, 170, 198)),
-        (1.00, (226, 232, 240)),
-    ],
-    "bg_fire_archive": [
-        (0.00, (46, 24, 28)),
-        (0.28, (118, 44, 34)),
-        (0.55, (188, 86, 44)),
-        (0.80, (236, 150, 66)),
-        (1.00, (254, 224, 146)),
-    ],
+# All 10 backgrounds are native bespoke Stardew Valley-style plates carrying their final palette.
+NATIVE_STARDEW_BGS = {
+    "bg_audit_office",
+    "bg_canal_night",
+    "bg_clinic",
+    "bg_courtyard",
+    "bg_director_office",
+    "bg_fire_archive",
+    "bg_locomotive_shed",
+    "bg_mail_room",
+    "bg_station_rain",
+    "bg_water_tower",
 }
-
-
-def _sample_ramp(t: float, stops: list[tuple[float, tuple[int, int, int]]]) -> tuple[int, int, int]:
-    x = max(0.0, min(1.0, t))
-    for i in range(len(stops) - 1):
-        a_pos, a_col = stops[i]
-        b_pos, b_col = stops[i + 1]
-        if a_pos <= x <= b_pos:
-            u = 0.0 if b_pos == a_pos else (x - a_pos) / (b_pos - a_pos)
-            u = u * u * (3.0 - 2.0 * u)
-            return (
-                int(round(a_col[0] + (b_col[0] - a_col[0]) * u)),
-                int(round(a_col[1] + (b_col[1] - a_col[1]) * u)),
-                int(round(a_col[2] + (b_col[2] - a_col[2]) * u)),
-            )
-    return stops[-1][1]
-
-
-def _regrade_stardew_bg(small: Image.Image, stem: str) -> Image.Image:
-    """Lift dark legacy plates into a cozy, readable 1960s Egypt Stardew palette."""
-    stops = BG_PALETTES[stem]
-    # Auto-contrast + gamma lift so dark horror corridors become bright & readable.
-    gray = ImageOps.autocontrast(small.convert("L"), cutoff=2)
-    lut = [_sample_ramp((i / 255.0) ** 0.78, stops) for i in range(256)]
-    w, h = gray.size
-    gpx = gray.load()
-    out = Image.new("RGB", (w, h))
-    opx = out.load()
-    for y in range(h):
-        for x in range(w):
-            opx[x, y] = lut[gpx[x, y]]
-
-    # Subtle cozy atmospheric accents (kerosene glow / stars / rain / embers).
-    if stem == "bg_station_rain":
-        # Warm lantern pool upper-center + gentle pixel rain streaks
-        rng = random.Random(1966)
-        for y in range(h):
-            for x in range(w):
-                d = math.hypot((x - w * 0.50) / (w * 0.42), (y - h * 0.34) / (h * 0.24))
-                glow = max(0.0, 1.0 - d) ** 2.0
-                if glow > 0.04:
-                    r, g, b = opx[x, y]
-                    opx[x, y] = (
-                        min(255, int(r + 68 * glow)),
-                        min(255, int(g + 44 * glow)),
-                        min(255, int(b + 12 * glow)),
-                    )
-        for _ in range(85):
-            rx = rng.randint(4, w - 5)
-            ry = rng.randint(4, h - 14)
-            length = rng.randint(4, 9)
-            for k in range(length):
-                nx, ny = rx - (k // 3), ry + k
-                if 0 <= nx < w and 0 <= ny < h:
-                    r, g, b = opx[nx, ny]
-                    opx[nx, ny] = (min(255, r + 34), min(255, g + 38), min(255, b + 46))
-    elif stem == "bg_canal_night":
-        # Crisp twinkling pixel stars in the upper sky
-        rng = random.Random(1967)
-        for _ in range(42):
-            sx = rng.randint(4, w - 5)
-            sy = rng.randint(6, int(h * 0.38))
-            opx[sx, sy] = (242, 240, 224)
-    elif stem in {"bg_audit_office", "bg_mail_room", "bg_director_office", "bg_water_tower"}:
-        # Warm amber lamp / golden sunset window glow
-        cx = 0.68 if stem in {"bg_audit_office", "bg_water_tower"} else 0.50
-        cy = 0.30
-        for y in range(h):
-            for x in range(w):
-                d = math.hypot((x - w * cx) / (w * 0.48), (y - h * cy) / (h * 0.26))
-                glow = max(0.0, 1.0 - d) ** 2.2
-                if glow > 0.05:
-                    r, g, b = opx[x, y]
-                    opx[x, y] = (
-                        min(255, int(r + 48 * glow)),
-                        min(255, int(g + 32 * glow)),
-                        min(255, int(b + 10 * glow)),
-                    )
-    elif stem == "bg_fire_archive":
-        # Cozy dramatic pixel embers rising
-        rng = random.Random(1968)
-        for _ in range(60):
-            ex = rng.randint(6, w - 7)
-            ey = rng.randint(20, h - 20)
-            opx[ex, ey] = (254, 212, 112)
-            if ey + 1 < h:
-                opx[ex, ey + 1] = (232, 114, 52)
-
-    return out
 
 
 def _quantize_no_dither(rgb: Image.Image, colors: int = 48) -> Image.Image:
@@ -203,8 +55,126 @@ def _quantize_no_dither(rgb: Image.Image, colors: int = 48) -> Image.Image:
     return pal.convert("RGB")
 
 
-def _strip_uniform_bg(im: Image.Image, tolerance: int = 44) -> Image.Image:
-    """If a portrait lacks real transparency, flood-fill remove its border color."""
+def _exterior_transparent_mask(px, w: int, h: int) -> list[list[bool]]:
+    """4-connected BFS mask of transparent pixels reachable from TOP/LEFT/RIGHT edges only.
+
+    Never seeds from the bottom edge so shirts/coats meeting y=h-1 cannot be eaten upward.
+    """
+    ext = [[False] * w for _ in range(h)]
+    q: deque[tuple[int, int]] = deque()
+    for x in range(w):
+        if px[x, 0][3] == 0 and not ext[0][x]:
+            ext[0][x] = True
+            q.append((x, 0))
+    for y in range(h):
+        for x in (0, w - 1):
+            if px[x, y][3] == 0 and not ext[y][x]:
+                ext[y][x] = True
+                q.append((x, y))
+    while q:
+        cx, cy = q.popleft()
+        for nx, ny in ((cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)):
+            if 0 <= nx < w and 0 <= ny < h and not ext[ny][nx] and px[nx, ny][3] == 0:
+                ext[ny][nx] = True
+                q.append((nx, ny))
+    return ext
+
+
+def _remove_stray_islands(rgba: Image.Image) -> Image.Image:
+    """Keep only the primary connected opaque silhouette; erase stray floating specks."""
+    w, h = rgba.size
+    px = rgba.load()
+    vis = [[False] * w for _ in range(h)]
+    best_comp: list[tuple[int, int]] = []
+    for y in range(h):
+        for x in range(w):
+            if px[x, y][3] > 0 and not vis[y][x]:
+                comp: list[tuple[int, int]] = []
+                q: deque[tuple[int, int]] = deque([(x, y)])
+                vis[y][x] = True
+                while q:
+                    cx, cy = q.popleft()
+                    comp.append((cx, cy))
+                    for nx, ny in ((cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)):
+                        if 0 <= nx < w and 0 <= ny < h and not vis[ny][nx] and px[nx, ny][3] > 0:
+                            vis[ny][nx] = True
+                            q.append((nx, ny))
+                if len(comp) > len(best_comp):
+                    best_comp = comp
+    keep = [[False] * w for _ in range(h)]
+    for cx, cy in best_comp:
+        keep[cy][cx] = True
+    for y in range(h):
+        for x in range(w):
+            if px[x, y][3] > 0 and not keep[y][x]:
+                px[x, y] = (0, 0, 0, 0)
+    return rgba
+
+
+def _fill_interior_holes(rgba: Image.Image, seal_bottom_span: bool = True) -> Image.Image:
+    """Restore any enclosed transparent holes (and bottom torso notches) to solid alpha=255."""
+    w, h = rgba.size
+    px = rgba.load()
+
+    # Optional: seal concave bottom-edge torso notches between the leftmost & rightmost bottom opaque px.
+    if seal_bottom_span:
+        xs = [x for x in range(w) if px[x, h - 1][3] > 0]
+        if len(xs) >= 2:
+            lo, hi = xs[0], xs[-1]
+            # Seed temporary opaque barrier along bottom span so interior BFS seals notches.
+            barrier = [(x, h - 1) for x in range(lo, hi + 1) if px[x, h - 1][3] == 0]
+            for bx, by in barrier:
+                px[bx, by] = (0, 0, 0, 255)
+            ext = _exterior_transparent_mask(px, w, h)
+            for bx, by in barrier:
+                px[bx, by] = (0, 0, 0, 0)
+        else:
+            ext = _exterior_transparent_mask(px, w, h)
+    else:
+        ext = _exterior_transparent_mask(px, w, h)
+
+    holes: set[tuple[int, int]] = set()
+    for y in range(h):
+        for x in range(w):
+            if px[x, y][3] == 0 and not ext[y][x]:
+                holes.add((x, y))
+
+    if not holes:
+        return rgba
+
+    # If a hole pixel still carries real non-black RGB, restore alpha directly; otherwise inpaint iteratively.
+    to_inpaint: set[tuple[int, int]] = set()
+    for hx, hy in holes:
+        r, g, b, _ = px[hx, hy]
+        if (r, g, b) != (0, 0, 0):
+            px[hx, hy] = (r, g, b, 255)
+        else:
+            to_inpaint.add((hx, hy))
+
+    # Iterative boundary-inward neighbor median/mean fill so clothing colors propagate seamlessly.
+    while to_inpaint:
+        filled_now: list[tuple[int, int, tuple[int, int, int, int]]] = []
+        for hx, hy in to_inpaint:
+            nbs = []
+            for nx, ny in ((hx - 1, hy), (hx + 1, hy), (hx, hy - 1), (hx, hy + 1)):
+                if 0 <= nx < w and 0 <= ny < h and px[nx, ny][3] == 255:
+                    nbs.append(px[nx, ny][:3])
+            if nbs:
+                n = len(nbs)
+                r = sum(c[0] for c in nbs) // n
+                g = sum(c[1] for c in nbs) // n
+                b = sum(c[2] for c in nbs) // n
+                filled_now.append((hx, hy, (r, g, b, 255)))
+        if not filled_now:
+            break
+        for hx, hy, col in filled_now:
+            px[hx, hy] = col
+            to_inpaint.discard((hx, hy))
+    return rgba
+
+
+def _strip_uniform_bg(im: Image.Image, tolerance: int = 36) -> Image.Image:
+    """Border-seeded flood-fill from TOP/LEFT/RIGHT edges ONLY + hole fill + speck cleanup."""
     rgba = im.convert("RGBA")
     w, h = rgba.size
     px = rgba.load()
@@ -216,7 +186,8 @@ def _strip_uniform_bg(im: Image.Image, tolerance: int = 44) -> Image.Image:
             for x in range(w):
                 r, g, b, a = px[x, y]
                 px[x, y] = (r, g, b, 255 if a >= 128 else 0)
-        return rgba
+        rgba = _remove_stray_islands(rgba)
+        return _fill_interior_holes(rgba, seal_bottom_span=True)
 
     # Sample TOP and upper LEFT/RIGHT border pixels (avoid shoulders along bottom edge).
     border_samples = []
@@ -247,29 +218,31 @@ def _strip_uniform_bg(im: Image.Image, tolerance: int = 44) -> Image.Image:
         db = c[2] - bg_b
         return (dr * dr + dg * dg + db * db) <= tol_sq
 
+    # Seed 4-connected BFS ONLY from TOP, LEFT, and RIGHT borders (never bottom edge!).
     visited = [[False] * w for _ in range(h)]
-    stack: list[tuple[int, int]] = []
+    q: deque[tuple[int, int]] = deque()
     for x in range(w):
-        for y in (0, h - 1):
-            if is_bg(px[x, y]):
-                visited[y][x] = True
-                stack.append((x, y))
+        if is_bg(px[x, 0]):
+            visited[0][x] = True
+            q.append((x, 0))
     for y in range(h):
         for x in (0, w - 1):
             if not visited[y][x] and is_bg(px[x, y]):
                 visited[y][x] = True
-                stack.append((x, y))
+                q.append((x, y))
 
-    while stack:
-        cx, cy = stack.pop()
+    while q:
+        cx, cy = q.popleft()
         r, g, b, _ = px[cx, cy]
         px[cx, cy] = (r, g, b, 0)
         for nx, ny in ((cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)):
             if 0 <= nx < w and 0 <= ny < h and not visited[ny][nx]:
                 if is_bg(px[nx, ny]):
                     visited[ny][nx] = True
-                    stack.append((nx, ny))
-    return rgba
+                    q.append((nx, ny))
+
+    rgba = _remove_stray_islands(rgba)
+    return _fill_interior_holes(rgba, seal_bottom_span=True)
 
 
 def process_background(src: Path, dst: Path, colors: int = 56) -> None:
@@ -287,11 +260,7 @@ def process_background(src: Path, dst: Path, colors: int = 56) -> None:
         im = im.crop((0, top, w, top + new_h))
     # Snap onto exact 180x400 pixel grid.
     small = im.resize(BG_GRID, Image.Resampling.BOX)
-    if src.stem not in NATIVE_STARDEW_BGS and src.stem in BG_PALETTES:
-        small = _regrade_stardew_bg(small, src.stem)
-        if colors > 0:
-            small = _quantize_no_dither(small, colors=32)
-    elif colors > 0:
+    if colors > 0:
         small = _quantize_no_dither(small, colors=colors)
     out = small.resize(BG_SIZE, Image.Resampling.NEAREST)
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -310,9 +279,9 @@ def process_portrait(src: Path, dst: Path, colors: int = 40) -> None:
     nw = max(1, int(round(cropped.width * scale)))
     nh = max(1, int(round(cropped.height * scale)))
 
-    # Separate RGB and Alpha using NEAREST so crisp outlines and eye highlights stay razor sharp.
-    rgb_small = cropped.convert("RGB").resize((nw, nh), Image.Resampling.NEAREST)
-    a_small = cropped.getchannel("A").resize((nw, nh), Image.Resampling.NEAREST)
+    # Downsample RGB and Alpha with BOX so crisp eyes, glasses, mustaches, and expressions survive intact.
+    rgb_small = cropped.convert("RGB").resize((nw, nh), Image.Resampling.BOX)
+    a_small = cropped.getchannel("A").resize((nw, nh), Image.Resampling.BOX)
 
     if colors > 0:
         rgb_small = _quantize_no_dither(rgb_small, colors=colors)
@@ -329,6 +298,8 @@ def process_portrait(src: Path, dst: Path, colors: int = 40) -> None:
                 r, g, b = px_rgb[x, y]
                 px_out[ox + x, oy + y] = (r, g, b, 255)
 
+    grid = _remove_stray_islands(grid)
+    grid = _fill_interior_holes(grid, seal_bottom_span=True)
     out = grid.resize(PORTRAIT_SIZE, Image.Resampling.NEAREST)
     dst.parent.mkdir(parents=True, exist_ok=True)
     out.save(dst, format="PNG", optimize=True)

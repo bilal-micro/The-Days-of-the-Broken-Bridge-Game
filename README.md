@@ -242,7 +242,7 @@ python3 tools/build_web.py
 جميع أصول اللعبة محفوظة محلياً داخل المستودع (دون أي روابط خارجية وقت التشغيل)، وتفاصيلها الكاملة موثقة في [assets/CREDITS.md](assets/CREDITS.md):
 
 - **البورتريهات (24 ملفاً):** مصممة خصيصاً للعبة «أيام الجسر المقطوع» بأسلوب `16-bit Pixel Art` لريف مصر في الستينيات.
-- **الخلفيات (10 ملفات):** خلفية العيادة (`bg_clinic`) مصممة خصيصاً للعبة، وبقية الخلفيات معاد تدرجها وتحويلها شبكياً من مجموعة *Horror Interior Backgrounds Free CC0* (رخصة CC0 1.0 Universal) إلى ألوان دافئة متناسقة مع البيئة الريفية المصرية.
+- **الخلفيات (10 ملفات):** جميع الخلفيات العشر (`bg_audit_office`, `bg_canal_night`, `bg_clinic`, `bg_courtyard`, `bg_director_office`, `bg_fire_archive`, `bg_locomotive_shed`, `bg_mail_room`, `bg_station_rain`, `bg_water_tower`) مصممة خصيصاً للعبة بأسلوب `16-bit Pixel Art` لريف مصر في الستينيات.
 - **الخط:** *Noto Naskh Arabic* (Regular) برخصة **SIL Open Font License 1.1 (OFL-1.1)**، ومقصوص للمحارف المستخدمة فقط.
 - **الصوت:** مُولّد برمجياً بالكامل وقت التشغيل عبر `mp_audio` دون أي مقاطع صوتية خارجية.
 

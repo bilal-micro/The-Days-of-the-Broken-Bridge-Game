@@ -2,7 +2,7 @@
 
 All assets in this project are stored locally in the repository (zero runtime external
 URLs) and processed deterministically by `tools/process_assets.py` onto exact integer
-pixel grids (`64×64 → 256×256` RGBA for portraits, `180×400 → 360×800` RGB for
+pixel grids (`128×128 → 256×256` RGBA for portraits, `180×400 → 360×800` RGB for
 backgrounds) with `Image.NEAREST` upscaling.
 
 ## Character Portraits (24 files: 8 characters × 3 expressions)
@@ -13,15 +13,13 @@ backgrounds) with `Image.NEAREST` upscaling.
 
 ## Atmospheric Backgrounds (10 files)
 
-- **`bg_clinic`:** Bespoke 16-bit Stardew Valley-style pixel art created specifically for
-  *Days of the Broken Bridge* (`assets/raw/backgrounds/bg_clinic.jpg`).
-- **Remaining 9 backgrounds (`bg_station_rain`, `bg_audit_office`, `bg_mail_room`,
-  `bg_water_tower`, `bg_courtyard`, `bg_director_office`, `bg_locomotive_shed`,
-  `bg_canal_night`, `bg_fire_archive`):** Base plates derived from *Horror Interior
-  Backgrounds Free CC0* by The Outlander (CC0 1.0 Universal), heavily regraded and
-  pixel-gridded into cozy 1960s Warm Rural Egypt Stardew Valley palettes with per-scene
-  atmospheric lighting in `tools/process_assets.py` (ready for drop-in replacement once
-  bespoke plates are added to `NATIVE_STARDEW_BGS`).
+- **Style:** Bespoke 16-bit Stardew Valley-style pixel art (1960s rural Upper Egypt).
+- **Generation:** All 10 backgrounds (`bg_audit_office`, `bg_canal_night`, `bg_clinic`,
+  `bg_courtyard`, `bg_director_office`, `bg_fire_archive`, `bg_locomotive_shed`,
+  `bg_mail_room`, `bg_station_rain`, `bg_water_tower`) were created specifically for
+  *Days of the Broken Bridge* (`assets/raw/backgrounds/*.jpg`) and listed in
+  `NATIVE_STARDEW_BGS` in `tools/process_assets.py`, replacing all prior CC0 *Horror
+  Interior Backgrounds* base plates.
 
 ## Font
 
