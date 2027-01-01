@@ -68,6 +68,12 @@ Style: 9:16 vertical portrait 16-bit Stardew Valley-style pixel art matching `bg
 | `ending_05` | `assets/raw/endings/ending_05.png` | الدَّين المؤجَّل | Hushed misty morning at the edge of the repaired stone canal bridge; a neatly folded gray wool overcoat and a closed leather notebook resting silently on the stone parapet, calm pale-blue water and rising morning fog beneath. |
 | `ending_06` | `assets/raw/endings/ending_06.png` | الميزان المستقيم | Warm golden-orange sunset beneath the sandstone railway water tower; two silhouettes/figures peacefully sharing tea on the stone terrace, a gleaming repaired brass pocket watch catching the last golden sunbeam, soft peaceful horizon over date palms. |
 
+**Current Asset Status (as of 2027-01-01 15:02):**
+- **Part 1 (Base 24 portraits):** ✅ 24/24 complete, baked & verified (`0` holes, `0` islands, `0` semi-transparent pixels).
+- **Part 2 (`nervous` + `happy` extras):** ✅ 16/16 complete & staged in `assets/raw/portraits_extra/` (40/40 total emotions done!).
+- **Part 3 (Scene outfits):** 2/8 complete (`yusuf_night_neutral`, `yusuf_fire_neutral`); 6 remaining (`yusuf_rain_neutral`, `{kamal,mansour,rustum,salem}_rain_neutral`, `hassan_night_neutral`).
+- **Part 4 (Main 6 ending covers):** 4/6 complete (`ending_01`, `ending_02`, `ending_04`, `ending_06`); 2 remaining (`ending_03`, `ending_05`).
+
 ## (c) Acceptance Criteria
 1. All images are `1024×1024` RGB PNG on a flat solid sage-green background matching `*_neutral.png`.
 2. Zero text, zero numbers, zero UI frames, zero cropped heads.
