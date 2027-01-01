@@ -256,7 +256,7 @@ pub const UI_MODAL_AXES_HDR_LOGICAL: &str = "ﺍﻟﻤﻴﺰﺍﻥ ﺍﻟﻨﻔ�
 pub const UI_MODAL_TIMEOUT_CHOICE_LOGICAL: &str = "ﻧﻔﺪ ﺍﻟﻮﻗﺖ ﻓﻲ ﻟﺤﻈﺔ ﺃﺯﻣﺔ";
 pub const UI_MODAL_NO_CHOICES_LOGICAL: &str = "ﺗﻢ ﺍﻟﻮﺻﻮﻝ ﻗﺒﻞ ﺣﻔﻆ ﺗﻔﺎﺻﻴﻞ ﺍﻟﻘﺮﺍﺭﺍﺕ.";
 pub fn timer_seconds_label(secs: u8) -> &'static str {
-    match secs.min(16) {
+    match secs.min(35) {
         0 => "ﺙ 0",
         1 => "ﺙ 1",
         2 => "ﺙ 2",
@@ -274,6 +274,25 @@ pub fn timer_seconds_label(secs: u8) -> &'static str {
         14 => "ﺙ 14",
         15 => "ﺙ 15",
         16 => "ﺙ 16",
+        17 => "ﺙ 17",
+        18 => "ﺙ 18",
+        19 => "ﺙ 19",
+        20 => "ﺙ 20",
+        21 => "ﺙ 21",
+        22 => "ﺙ 22",
+        23 => "ﺙ 23",
+        24 => "ﺙ 24",
+        25 => "ﺙ 25",
+        26 => "ﺙ 26",
+        27 => "ﺙ 27",
+        28 => "ﺙ 28",
+        29 => "ﺙ 29",
+        30 => "ﺙ 30",
+        31 => "ﺙ 31",
+        32 => "ﺙ 32",
+        33 => "ﺙ 33",
+        34 => "ﺙ 34",
+        35 => "ﺙ 35",
         _ => "",
     }
 }
@@ -3543,8 +3562,8 @@ pub static S03_CHOICES: &[ChoiceDef] = &[
 ];
 
 pub static S03_TIMER: TimerDef = TimerDef {
-    seconds: 16,
-    warning_seconds: 4,
+    seconds: 32,
+    warning_seconds: 6,
     tension_profile: TensionProfile::Amber,
     label: "...ﺪﻔﻨﻳ ﺖﻗﻮﻟﺍ",
     outcome: TimeoutOutcomeDef {
@@ -3821,8 +3840,8 @@ pub static S05_CHOICES: &[ChoiceDef] = &[
 ];
 
 pub static S05_TIMER: TimerDef = TimerDef {
-    seconds: 15,
-    warning_seconds: 4,
+    seconds: 30,
+    warning_seconds: 6,
     tension_profile: TensionProfile::Amber,
     label: "...ﺪﻔﻨﻳ ﺖﻗﻮﻟﺍ",
     outcome: TimeoutOutcomeDef {
@@ -4078,8 +4097,8 @@ pub static S07_CHOICES: &[ChoiceDef] = &[
 ];
 
 pub static S07_TIMER: TimerDef = TimerDef {
-    seconds: 14,
-    warning_seconds: 4,
+    seconds: 28,
+    warning_seconds: 6,
     tension_profile: TensionProfile::Amber,
     label: "...ﺪﻔﻨﻳ ﺖﻗﻮﻟﺍ",
     outcome: TimeoutOutcomeDef {
@@ -5685,8 +5704,8 @@ pub static S16_CHOICES: &[ChoiceDef] = &[
 ];
 
 pub static S16_TIMER: TimerDef = TimerDef {
-    seconds: 12,
-    warning_seconds: 4,
+    seconds: 26,
+    warning_seconds: 6,
     tension_profile: TensionProfile::Amber,
     label: "...ﺪﻔﻨﻳ ﺖﻗﻮﻟﺍ",
     outcome: TimeoutOutcomeDef {
@@ -5793,8 +5812,8 @@ pub static S17_CHOICES: &[ChoiceDef] = &[
 ];
 
 pub static S17_TIMER: TimerDef = TimerDef {
-    seconds: 10,
-    warning_seconds: 4,
+    seconds: 24,
+    warning_seconds: 6,
     tension_profile: TensionProfile::Fire,
     label: "...ﺪﻔﻨﻳ ﺖﻗﻮﻟﺍ",
     outcome: TimeoutOutcomeDef {

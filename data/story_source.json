@@ -1068,8 +1068,8 @@
         }
       ],
       "timer": {
-        "seconds": 16,
-        "warning_seconds": 4,
+        "seconds": 32,
+        "warning_seconds": 6,
         "tension_profile": "amber",
         "label": "الوقت ينفد...",
         "fx": {
@@ -1381,8 +1381,8 @@
         }
       ],
       "timer": {
-        "seconds": 15,
-        "warning_seconds": 4,
+        "seconds": 30,
+        "warning_seconds": 6,
         "tension_profile": "amber",
         "label": "الوقت ينفد...",
         "fx": {
@@ -1664,8 +1664,8 @@
         }
       ],
       "timer": {
-        "seconds": 14,
-        "warning_seconds": 4,
+        "seconds": 28,
+        "warning_seconds": 6,
         "tension_profile": "amber",
         "label": "الوقت ينفد...",
         "fx": {
@@ -3337,8 +3337,8 @@
         }
       ],
       "timer": {
-        "seconds": 12,
-        "warning_seconds": 4,
+        "seconds": 26,
+        "warning_seconds": 6,
         "tension_profile": "amber",
         "label": "الوقت ينفد...",
         "fx": {
@@ -3585,8 +3585,8 @@
         ]
       },
       "timer": {
-        "seconds": 10,
-        "warning_seconds": 4,
+        "seconds": 24,
+        "warning_seconds": 6,
         "tension_profile": "fire",
         "label": "الوقت ينفد...",
         "fx": {

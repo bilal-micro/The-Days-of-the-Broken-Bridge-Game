@@ -419,9 +419,10 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     for name, text in ui_logical.items():
         log_vis = shaper.logical(text, name)
         w(f"pub const {name}: &str = {rs(log_vis)};")
+    max_timer_secs = max([35] + [int(sc["timer"]["seconds"]) for sc in scenes if "timer" in sc])
     w("pub fn timer_seconds_label(secs: u8) -> &'static str {")
-    w("    match secs.min(16) {")
-    for n in range(0, 17):
+    w(f"    match secs.min({max_timer_secs}) {{")
+    for n in range(0, max_timer_secs + 1):
         lbl = shaper.single(f"{n} {meta['timer_seconds_suffix']}", f"timer seconds {n}")
         w(f"        {n} => {rs(lbl)},")
     w('        _ => "",')
@@ -1270,9 +1271,12 @@ def build_baked(story: dict, shaper: Shaper) -> dict:
     out["timer_default_label"] = (
         shaper.single(first_timer["label"], "baked timer label", 1) if first_timer else ""
     )
+    max_timer_secs = max(
+        [35] + [int(sc["timer"]["seconds"]) for sc in story["scenes"] if "timer" in sc]
+    )
     out["timer_seconds_labels"] = [
         shaper.single(f"{n} {meta['timer_seconds_suffix']}", f"baked timer seconds {n}")
-        for n in range(0, 17)
+        for n in range(0, max_timer_secs + 1)
     ]
     for para in story["about_lines"]:
         out["about_lines"] += shaper.wrap(para, "baked about", MAX_ABOUT_LINES)
