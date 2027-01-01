@@ -458,7 +458,7 @@ fn sync_journal(app: &mut GameApp, rt: &Runtime) {
 }
 
 fn sync_dossier(app: &mut GameApp, rt: &Runtime) {
-    let per_page = world::dossier_per_page(rt.font_scale_pct);
+    let per_page = crate::layout::metrics(app).dossier_per_page(rt.font_scale_pct);
     let total_pages = story::DOSSIER_COUNT.div_ceil(per_page) + 1;
     let page = rt.dossier_page.min(total_pages - 1);
     world::apply_dossier_page(

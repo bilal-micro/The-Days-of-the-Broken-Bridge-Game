@@ -6,6 +6,7 @@
 mod audio;
 mod endings_gallery;
 mod generated;
+mod layout;
 mod rtl;
 mod runtime;
 mod settings;

@@ -56,7 +56,7 @@ impl CrisisTimer {
             profile: story::TensionProfile::Amber,
             total: 0.0,
             remaining: 0.0,
-            warning: 4,
+            warning: 6,
             active: false,
             recovering: false,
             recovery_t: 0,

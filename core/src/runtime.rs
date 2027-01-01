@@ -119,6 +119,7 @@ pub struct Runtime {
     modal_drag_last_y: f32,
     modal_drag_accum: f32,
     clock_fn: HostClockFn,
+    layout: &'static crate::layout::LayoutMetrics,
 }
 
 fn default_clock_fn() -> Option<(i64, Option<i32>)> {
@@ -128,6 +129,7 @@ fn default_clock_fn() -> Option<(i64, Option<i32>)> {
 impl Runtime {
     pub fn new(app: &mut GameApp) -> Self {
         let map = UiMap::build(app);
+        let layout = crate::layout::metrics(app);
         storage::request_initial(app);
         let state = GameState::new_run(0, false);
         let beats = BeatFilter::for_beats(story::SCENES[0].beats, &state);
@@ -174,6 +176,7 @@ impl Runtime {
             modal_drag_last_y: 0.0,
             modal_drag_accum: 0.0,
             clock_fn: default_clock_fn,
+            layout,
         };
         rt.absorb_storage(app);
         rt
@@ -777,19 +780,20 @@ impl Runtime {
 
     fn build_modal_cache(&self, slot_idx: usize) -> ModalCache {
         let def = &story::ENDINGS[slot_idx];
+        let m = self.layout;
         let s = (self.font_scale_pct.clamp(85, 130) as f32) / 100.0;
-        let title_size = world::MODAL_TITLE_BASE_SIZE * s;
-        let ts_size = world::MODAL_TS_BASE_SIZE * s;
-        let body_size = world::MODAL_BODY_BASE_SIZE * s;
-        let visible_rows = world::modal_visible_rows(self.font_scale_pct);
+        let title_size = m.modal_title_base_size * s;
+        let ts_size = m.modal_ts_base_size * s;
+        let body_size = m.modal_body_base_size * s;
+        let visible_rows = m.modal_visible_rows;
 
         if let Some(record) = self.reached_endings.get(def.id) {
             let has_portrait = !def.portrait.is_empty();
             let portrait = has_portrait.then_some((def.portrait, def.portrait_expr));
             let header_max_w = if has_portrait {
-                world::MODAL_PORTRAIT_INNER_W
+                m.modal_portrait_inner_w
             } else {
-                world::NOTEBOOK_MAX_WIDTH
+                m.notebook_max_width
             };
             let title_lines = rtl::wrap_rtl_for_width(def.title_logical, header_max_w, title_size);
 
@@ -827,7 +831,7 @@ impl Runtime {
                 );
                 body_lines.extend(rtl::wrap_rtl_for_width(
                     &journey_line,
-                    world::NOTEBOOK_MAX_WIDTH,
+                    m.notebook_max_width,
                     body_size,
                 ));
             }
@@ -839,14 +843,14 @@ impl Runtime {
                 );
                 body_lines.extend(rtl::wrap_rtl_for_width(
                     &count_line,
-                    world::NOTEBOOK_MAX_WIDTH,
+                    m.notebook_max_width,
                     body_size,
                 ));
             }
             for para in def.body_logical {
                 body_lines.extend(rtl::wrap_rtl_for_width(
                     para,
-                    world::NOTEBOOK_MAX_WIDTH,
+                    m.notebook_max_width,
                     body_size,
                 ));
             }
@@ -854,7 +858,7 @@ impl Runtime {
             body_lines.push(String::new());
             body_lines.extend(rtl::wrap_rtl_for_width(
                 story::UI_MODAL_CHOICES_HDR_LOGICAL,
-                world::NOTEBOOK_MAX_WIDTH,
+                m.notebook_max_width,
                 body_size,
             ));
             let mut rendered_choice = false;
@@ -863,7 +867,7 @@ impl Runtime {
                     let bullet = format!("«{lbl}»");
                     body_lines.extend(rtl::wrap_rtl_for_width(
                         &bullet,
-                        world::NOTEBOOK_MAX_WIDTH,
+                        m.notebook_max_width,
                         body_size,
                     ));
                     rendered_choice = true;
@@ -872,7 +876,7 @@ impl Runtime {
             if !rendered_choice {
                 body_lines.extend(rtl::wrap_rtl_for_width(
                     story::UI_MODAL_NO_CHOICES_LOGICAL,
-                    world::NOTEBOOK_MAX_WIDTH,
+                    m.notebook_max_width,
                     body_size,
                 ));
             }
@@ -881,7 +885,7 @@ impl Runtime {
                 body_lines.push(String::new());
                 body_lines.extend(rtl::wrap_rtl_for_width(
                     story::UI_MODAL_AXES_HDR_LOGICAL,
-                    world::NOTEBOOK_MAX_WIDTH,
+                    m.notebook_max_width,
                     body_size,
                 ));
                 for axis in 0..4u8 {
@@ -901,14 +905,19 @@ impl Runtime {
                         );
                         body_lines.extend(rtl::wrap_rtl_for_width(
                             &axis_line,
-                            world::NOTEBOOK_MAX_WIDTH,
+                            m.notebook_max_width,
                             body_size,
                         ));
                     }
                 }
             }
 
-            endings_gallery::append_unlocked_extras(&mut body_lines, record, body_size);
+            endings_gallery::append_unlocked_extras(
+                &mut body_lines,
+                record,
+                body_size,
+                m.notebook_max_width,
+            );
 
             ModalCache {
                 slot_idx,
@@ -924,11 +933,12 @@ impl Runtime {
         } else {
             let title_q = masked_qmark_count(def.id, "title", def.title.chars().count());
             let title_lines =
-                rtl::wrap_qmarks_for_width(title_q, world::MODAL_PORTRAIT_INNER_W, title_size);
+                rtl::wrap_qmarks_for_width(title_q, m.modal_portrait_inner_w, title_size);
             let ts_q = masked_qmark_count(def.id, "timestamp", 31);
             let timestamp_lines =
-                rtl::wrap_qmarks_for_width(ts_q, world::MODAL_PORTRAIT_INNER_W, ts_size);
-            let body_lines = endings_gallery::locked_body_lines(def, body_size);
+                rtl::wrap_qmarks_for_width(ts_q, m.modal_portrait_inner_w, ts_size);
+            let body_lines =
+                endings_gallery::locked_body_lines(def, body_size, m.notebook_max_width);
             ModalCache {
                 slot_idx,
                 is_locked: true,
@@ -1118,7 +1128,7 @@ impl Runtime {
             }
             Action::DossierNext => {
                 if self.screen == Screen::Dossier {
-                    let per_page = world::dossier_per_page(self.font_scale_pct);
+                    let per_page = self.layout.dossier_per_page(self.font_scale_pct);
                     let total = story::DOSSIER_COUNT.div_ceil(per_page) + 1;
                     if self.dossier_page + 1 < total {
                         self.dossier_page += 1;
@@ -1510,6 +1520,12 @@ impl Runtime {
     }
 
     pub fn tick(&mut self, app: &mut GameApp) {
+        let active_layout = crate::layout::metrics(app);
+        if !std::ptr::eq(self.layout, active_layout) {
+            self.layout = active_layout;
+            self.widget_ids = UiMap::build(app).pairs;
+            self.ui_dirty = true;
+        }
         self.absorb_storage(app);
         let back = app.consume_back_press() || app.is_key_just_pressed("Escape");
         let mut back_consumed = false;
@@ -1524,10 +1540,11 @@ impl Runtime {
         let mut tapped = false;
         if !back_consumed && !clicked {
             if self.screen == Screen::Endings && self.ending_modal != EndingModalState::Closed {
+                let modal_body_bottom_y = self.layout.modal_body_bottom_y;
                 for touch in app.touch_events() {
                     match touch.phase {
                         TouchPhase::Down => {
-                            if touch.y <= 1980.0 {
+                            if touch.y <= modal_body_bottom_y {
                                 self.modal_drag_active = true;
                                 self.modal_drag_last_y = touch.y;
                                 self.modal_drag_accum = 0.0;
@@ -1556,8 +1573,10 @@ impl Runtime {
                     }
                 }
             } else if self.screen == Screen::Game {
+                let m = self.layout;
                 for touch in app.touch_events() {
-                    let in_chrome = touch.y <= 164.0 || (1476.0..=1560.0).contains(&touch.y);
+                    let in_chrome = touch.y <= m.top_bar_bottom_y
+                        || (m.dialogue_nav_top_y..=m.dialogue_nav_bottom_y).contains(&touch.y);
                     if matches!(touch.phase, TouchPhase::Up) && !in_chrome {
                         tapped = true;
                     }
