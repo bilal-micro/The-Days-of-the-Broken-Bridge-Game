@@ -66,8 +66,34 @@ fn desktop_wall_clock() -> Option<(i64, Option<i32>)> {
     Some((unix_secs, local_tz_offset_min(unix_secs)))
 }
 
+fn inject_desktop_scene(args: &mut Vec<String>) {
+    if args
+        .iter()
+        .any(|arg| arg == "--scene" || arg == "--phone-frame")
+    {
+        return;
+    }
+    let root = args
+        .iter()
+        .position(|arg| arg == "--path")
+        .and_then(|idx| args.get(idx + 1))
+        .map(PathBuf::from)
+        .or_else(|| {
+            std::env::current_exe()
+                .ok()
+                .and_then(|exe| exe.parent().map(PathBuf::from))
+                .filter(|dir| dir.join("mindpalace.toml").is_file())
+        })
+        .unwrap_or_else(|| PathBuf::from("."));
+    let candidate = root.join("main_desktop.scene.json");
+    if candidate.is_file() {
+        args.push("--scene".to_owned());
+        args.push(candidate.to_string_lossy().into_owned());
+    }
+}
+
 fn main() -> ExitCode {
-    let args: Vec<String> = std::env::args().skip(1).collect();
+    let mut args: Vec<String> = std::env::args().skip(1).collect();
     if args.is_empty() {
         set_host_clock(Some(desktop_wall_clock));
         let root = std::env::current_exe()
@@ -75,15 +101,17 @@ fn main() -> ExitCode {
             .and_then(|exe| exe.parent().map(PathBuf::from))
             .filter(|dir| dir.join("mindpalace.toml").is_file())
             .unwrap_or_else(|| PathBuf::from("."));
-        let default_args = vec![
+        let mut default_args = vec![
             "preview".to_owned(),
             "--path".to_owned(),
             root.to_string_lossy().into_owned(),
         ];
+        inject_desktop_scene(&mut default_args);
         return mp_runner::host::run_with_args::<DaysOfTheBrokenBridge>(&default_args);
     }
     if args.first().map(|s| s.as_str()) == Some("preview") {
         set_host_clock(Some(desktop_wall_clock));
+        inject_desktop_scene(&mut args);
     } else {
         set_host_clock(None);
     }

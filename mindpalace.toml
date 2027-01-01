@@ -23,3 +23,6 @@ version_name = "0.1.0"
 
 [sim]
 default_seed = 42
+
+[web]
+exclude_assets = ["assets/raw", "assets/processed"]

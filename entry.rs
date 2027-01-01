@@ -92,8 +92,26 @@ mod wasm_clock_bridge {
 }
 
 #[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
+fn viewport_is_landscape() -> bool {
+    let global = js_sys::global();
+    let width = js_sys::Reflect::get(&global, &wasm_bindgen::JsValue::from_str("innerWidth"))
+        .ok()
+        .and_then(|value| value.as_f64())
+        .unwrap_or(0.0);
+    let height = js_sys::Reflect::get(&global, &wasm_bindgen::JsValue::from_str("innerHeight"))
+        .ok()
+        .and_then(|value| value.as_f64())
+        .unwrap_or(0.0);
+    width > 0.0 && height > 0.0 && (width / height) >= 1.15
+}
+
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
 #[wasm_bindgen::prelude::wasm_bindgen(start)]
 pub fn start() -> Result<(), wasm_bindgen::JsValue> {
     days_of_the_broken_bridge_core::set_host_clock(Some(wasm_clock_bridge::wasm_wall_clock));
-    mp_web::start_2d(DaysOfTheBrokenBridge)
+    let mut options = mp_web::WebOptions::default();
+    if viewport_is_landscape() {
+        options.manifest_path = "mp_web_desktop.json".to_owned();
+    }
+    mp_web::start_2d_with_options(DaysOfTheBrokenBridge, options)
 }
