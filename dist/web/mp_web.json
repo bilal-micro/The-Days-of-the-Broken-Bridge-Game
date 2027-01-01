@@ -12,6 +12,8 @@
     "main.scene.json",
     "assets/atlases/backgrounds.atlas.json",
     "assets/atlases/backgrounds.atlas.rgba",
+    "assets/atlases/endings.atlas.json",
+    "assets/atlases/endings.atlas.rgba",
     "assets/atlases/portraits.atlas.json",
     "assets/atlases/portraits.atlas.rgba",
     "assets/fonts/arabic_main.msdf.json",

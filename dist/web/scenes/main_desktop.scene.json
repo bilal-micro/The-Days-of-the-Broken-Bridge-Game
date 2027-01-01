@@ -1612,13 +1612,13 @@
    "components": {
     "ScreenSpace": {},
     "Transform": {
-     "x": 1420.0,
-     "y": 169.0
+     "x": 460.0,
+     "y": 53.0
     },
     "ShapeSdf": {
      "shape": "rounded_rect",
      "size": [
-      860.0,
+      820.0,
       58.0
      ],
      "corner_radius": 16.0,
@@ -1651,8 +1651,8 @@
    "components": {
     "ScreenSpace": {},
     "Transform": {
-     "x": 1836.0,
-     "y": 169.0
+     "x": 856.0,
+     "y": 53.0
     },
     "ShapeSdf": {
      "shape": "rounded_rect",
@@ -1684,8 +1684,8 @@
    "components": {
     "ScreenSpace": {},
     "Transform": {
-     "x": 1810.0,
-     "y": 170.0
+     "x": 830.0,
+     "y": 54.0
     },
     "TextMsdf": {
      "font": "../assets/fonts/arabic_main.msdf.json",
@@ -1708,8 +1708,8 @@
    "components": {
     "ScreenSpace": {},
     "Transform": {
-     "x": 1810.0,
-     "y": 198.0
+     "x": 830.0,
+     "y": 82.0
     },
     "TextMsdf": {
      "font": "../assets/fonts/arabic_main.msdf.json",
@@ -1732,8 +1732,8 @@
    "components": {
     "ScreenSpace": {},
     "Transform": {
-     "x": 1810.0,
-     "y": 226.0
+     "x": 830.0,
+     "y": 110.0
     },
     "TextMsdf": {
      "font": "../assets/fonts/arabic_main.msdf.json",
