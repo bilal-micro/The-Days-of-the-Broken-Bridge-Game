@@ -556,3 +556,181 @@ fn narrative_cohesion_backstory_order_and_first_person_dialogue() {
         "scene_15 must introduce boat ({boat_idx}) before motive beats ({first_motive_idx})"
     );
 }
+
+#[test]
+fn crisis_timer_visuals_shrink_shift_and_reset_on_choice_and_timeout() {
+    use crate::runtime::Runtime;
+    use crate::world;
+    use mp_runtime::prelude::*;
+
+    fn build_app() -> GameApp {
+        let scene: mp_schema::Scene =
+            serde_json::from_str(include_str!("../../main.scene.json")).expect("valid scene");
+        GameApp::from_scene(scene, 42).expect("build app")
+    }
+    fn advance_to_choices(rt: &mut Runtime, app: &mut GameApp) {
+        let mut guard = 0;
+        while !rt.choices_visible() && guard < 200 {
+            rt.beat_next(app);
+            rt.tick(app);
+            guard += 1;
+        }
+        assert!(rt.choices_visible(), "choices never became visible");
+        rt.tick(app);
+    }
+    fn runtime_on_scene_two() -> (GameApp, Runtime) {
+        let mut app = build_app();
+        let mut rt = Runtime::new(&mut app);
+        rt.start_new_game(&mut app);
+        advance_to_choices(&mut rt, &mut app);
+        rt.choose_visible(&mut app, 0);
+        advance_to_choices(&mut rt, &mut app);
+        rt.choose_visible(&mut app, 0);
+        advance_to_choices(&mut rt, &mut app);
+        assert_eq!(rt.state.scene, 2);
+        (app, rt)
+    }
+    fn fill_state(app: &GameApp) -> (f32, [f32; 4]) {
+        let fill = app
+            .world()
+            .get::<&ShapeSdf>(StableId::new(world::ENTITY_TIMER_FILL))
+            .unwrap();
+        (fill.size[0], fill.fill)
+    }
+    fn scrim_state(app: &GameApp) -> ([f32; 4], [f32; 4], f32) {
+        let scrim = app
+            .world()
+            .get::<&ShapeSdf>(StableId::new(world::ENTITY_MOOD_SCRIM))
+            .unwrap();
+        (scrim.fill, scrim.border, scrim.border_width)
+    }
+    fn assert_baseline(app: &GameApp, ctx: &str) {
+        let (_, fill_col) = fill_state(app);
+        assert_eq!(fill_col[3], 0.0, "{ctx}: timer fill must hide");
+        let (scrim_fill, scrim_border, scrim_width) = scrim_state(app);
+        assert_eq!(scrim_fill[3], 0.0, "{ctx}: scrim center alpha must reset");
+        assert_eq!(scrim_border[3], 0.0, "{ctx}: scrim edge alpha must reset");
+        assert_eq!(scrim_width, 0.0, "{ctx}: scrim border width must reset");
+        let bg = app
+            .world()
+            .get::<&SpriteRenderer>(StableId::new(world::ENTITY_BG))
+            .unwrap();
+        assert_eq!(bg.color, [1.0, 1.0, 1.0, 1.0], "{ctx}: BG tint must reset");
+        let bg_tr = app
+            .world()
+            .get::<&Transform>(StableId::new(world::ENTITY_BG))
+            .unwrap();
+        let bg_base = crate::layout::metrics(app).bg_base;
+        assert_eq!((bg_tr.x, bg_tr.y), bg_base, "{ctx}: shake must reset");
+        let portrait = app
+            .world()
+            .get::<&SpriteRenderer>(StableId::new(world::ENTITY_PORTRAIT))
+            .unwrap();
+        assert_eq!(
+            [portrait.color[0], portrait.color[1], portrait.color[2]],
+            [1.0, 1.0, 1.0],
+            "{ctx}: portrait tint must reset"
+        );
+    }
+
+    // Choice-selection transition out of the timed scene resets all tension.
+    let (mut app, mut rt) = runtime_on_scene_two();
+    assert!(rt.timer.is_active());
+    let mid_ticks =
+        (story::SCENES[2].timer.expect("scene_02 timer").seconds as usize * 60 / 4).max(60);
+    for _ in 0..mid_ticks {
+        rt.tick(&mut app);
+    }
+    assert!(rt.timer.urgency() > 0.2, "timer must advance mid-countdown");
+    let (mid_fill, mid_col) = fill_state(&app);
+    let (mid_sf, mid_sb, mid_sw) = scrim_state(&app);
+    assert!(mid_fill > 0.0 && mid_col[3] > 0.0);
+    assert!(mid_sf[3] > 0.0 && mid_sb[3] > 0.0 && mid_sw == 220.0);
+    rt.choose_visible(&mut app, 0);
+    rt.tick(&mut app);
+    assert_eq!(rt.state.scene, 3, "choice must advance to untimed scene_03");
+    for _ in 0..(crate::timer::RECOVERY_TICKS + 4) {
+        rt.tick(&mut app);
+    }
+    assert_eq!(rt.timer.urgency(), 0.0);
+    assert_baseline(&app, "after choice");
+
+    // Timeout commit also resets all tension on untimed scene_03.
+    let (mut app, mut rt) = runtime_on_scene_two();
+    rt.tick(&mut app);
+    assert!(rt.timer.is_active());
+    let (width_0, col_0) = fill_state(&app);
+    let (fill_0, border_0, _) = scrim_state(&app);
+    let ratio_0 = col_0[0] / col_0[1].max(1e-4);
+    let mut prev_width = width_0;
+    let mut prev_u = rt.timer.urgency();
+    let mut prev_fill = fill_0[3];
+    let mut prev_border = border_0[3];
+
+    let timer_total = story::SCENES[2].timer.expect("scene_02 timer").seconds as usize;
+    let steps = timer_total.saturating_sub(2);
+    for step in 1..=steps {
+        for _ in 0..60 {
+            rt.tick(&mut app);
+        }
+        let (w, col) = fill_state(&app);
+        let (sf, sb, sw) = scrim_state(&app);
+        assert!(
+            w < prev_width,
+            "timer fill width must shrink monotonically at step {step}: {w} >= {prev_width}"
+        );
+        assert!(col[3] > 0.0, "timer fill must stay visible at step {step}");
+        let u = rt.timer.urgency();
+        assert!(u > prev_u, "urgency must increase at step {step}");
+        assert_eq!(sw, 220.0, "scrim border width must stay active");
+        assert!(
+            sf[3] > 0.0 && sb[3] > 0.0,
+            "scrim tint must be visible at step {step}"
+        );
+        // Pulses add a bounded decaying component inside each stage; the
+        // underlying stage tension must never fall below the pre-step level.
+        assert!(
+            sf[3] >= prev_fill - 0.12,
+            "scrim center alpha collapsed at step {step}"
+        );
+        assert!(
+            sb[3] >= prev_border - 0.22,
+            "scrim edge alpha collapsed at step {step}"
+        );
+        prev_width = w;
+        prev_u = u;
+        prev_fill = sf[3];
+        prev_border = sb[3];
+    }
+    let (width_end, col_end) = fill_state(&app);
+    let (fill_end, border_end, _) = scrim_state(&app);
+    assert!(
+        width_end < width_0 * 0.35,
+        "bar must visibly shrink over time"
+    );
+    assert!(
+        col_end[0] / col_end[1].max(1e-4) > ratio_0 + 0.5,
+        "timer color must shift toward crimson"
+    );
+    assert!(col_end[1] < col_0[1] - 0.1 && col_end[2] < col_0[2] - 0.03);
+    assert!(
+        fill_end[3] > fill_0[3] && border_end[3] > border_0[3],
+        "scrim alpha must intensify as urgency grows"
+    );
+
+    let mut guard = 0;
+    while rt.state.scene == 2 && guard < timer_total * 60 + 200 {
+        rt.tick(&mut app);
+        guard += 1;
+    }
+    assert_eq!(
+        rt.state.scene, 3,
+        "timeout must advance to untimed scene_03"
+    );
+    for _ in 0..5 {
+        rt.tick(&mut app);
+    }
+    assert_eq!(rt.timer.urgency(), 0.0);
+    assert_eq!(rt.timer.flash_alpha(), 0.0);
+    assert_baseline(&app, "after timeout");
+}

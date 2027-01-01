@@ -2281,8 +2281,8 @@ fn notifications_counters_toast_and_fresh_badges_work_end_to_end() {
         "toast bottom {bottom} must stay above portrait top (~447)"
     );
     assert!(
-        bg_tr.y - bg_sh.size[1] * 0.5 >= 170.0,
-        "toast top must stay below top_bar (164)"
+        bg_tr.y - bg_sh.size[1] * 0.5 >= crate::world::TOP_BAR_BOTTOM_Y + 16.0,
+        "toast top must stay below top_bar bottom (180)"
     );
     let mut visible_lines = 0usize;
     for &id in &ENTITY_NOTIFY_LINES {
@@ -3698,4 +3698,133 @@ fn scene_ui_and_entity_budgets_stay_within_engine_caps() {
     walk(&scene["ui"]["root"], &mut widgets, &mut texts);
     assert!(widgets <= 256, "UI widgets {widgets} > 256");
     assert!(texts <= 128, "UI texts {texts} > 128");
+}
+
+#[test]
+fn pre_motive_dossier_renders_rtl_ordered_unknown_text() {
+    use crate::world::{DOSSIER_BODY_BASE_SIZE, ENTITY_JOURNAL_BODIES, NOTEBOOK_MAX_WIDTH};
+
+    let mut app = GameApp::from_scene(scene(), 42).expect("build app");
+    let mut rt = crate::runtime::Runtime::new(&mut app);
+    rt.start_new_game(&mut app);
+    assert_eq!(rt.state.motive, 0, "scene_00 starts with no chosen motive");
+
+    rt.open_dossier(&mut app);
+    assert_eq!(rt.screen, crate::state::Screen::Dossier);
+    rt.tick(&mut app);
+
+    let expected_lines = crate::rtl::wrap_rtl_for_width(
+        story::UI_MOTIVE_UNKNOWN,
+        NOTEBOOK_MAX_WIDTH,
+        DOSSIER_BODY_BASE_SIZE,
+    );
+    assert_eq!(
+        expected_lines.len(),
+        1,
+        "unknown motive copy fits on one line"
+    );
+    assert_eq!(
+        expected_lines[0],
+        crate::rtl::reorder_rtl_line(story::UI_MOTIVE_UNKNOWN)
+    );
+    assert_ne!(
+        expected_lines[0],
+        story::UI_MOTIVE_UNKNOWN,
+        "pre-shaped logical string must be reordered to visual RTL order"
+    );
+    let body = app
+        .world()
+        .get::<&TextMsdf>(StableId::new(ENTITY_JOURNAL_BODIES[0]))
+        .expect("dossier body slot 1");
+    assert_eq!(body.text, expected_lines[0]);
+    assert!(body.color[3] > 0.5);
+}
+
+#[test]
+fn landscape_dialogue_six_lines_at_130_fits_above_nav_row() {
+    let m = &crate::layout::LANDSCAPE;
+    let s = 1.3f32;
+    let card_top = m.dialogue_card_center.1 - m.dialogue_card_size[1] * 0.5;
+    let card_bottom = m.dialogue_card_center.1 + m.dialogue_card_size[1] * 0.5;
+    for has_portrait in [true, false] {
+        let line_size = m.dialogue_line_size(has_portrait, 130);
+        let speaker_y = m.speaker_y(s);
+        let accent_y = speaker_y + m.dialogue_accent_y_offset * s;
+        let (y0, step) = m.dialogue_line_layout(6, s, accent_y);
+        let first_center = y0;
+        let last_center = y0 + 5.0 * step;
+        let first_top = first_center - line_size * 0.5;
+        let last_bottom = last_center + line_size * 0.5;
+        assert!(
+            speaker_y - m.dialogue_speaker_base_size * s * 0.5 >= card_top,
+            "speaker overlaps dialogue card top"
+        );
+        assert!(
+            first_top > speaker_y,
+            "first dialogue line overlaps speaker"
+        );
+        assert!(
+            last_bottom <= m.dialogue_nav_top_y - 8.0,
+            "6-line dialogue at 130% (portrait={has_portrait}) bottom {last_bottom} overlaps nav top {}",
+            m.dialogue_nav_top_y
+        );
+        assert!(
+            last_bottom < card_bottom,
+            "6-line dialogue escapes dialogue card bottom"
+        );
+    }
+    // Landscape two-column split and left-stage framing invariants.
+    assert_eq!(m.panel_mask_center, (1420.0, 540.0));
+    assert_eq!(m.panel_mask_size, [1000.0, 1080.0]);
+    assert!(m.portrait_base.0 < 920.0);
+    assert!(m.mood_scrim_center.0 + m.mood_scrim_size[0] * 0.5 <= 920.0);
+    assert!(m.dialogue_card_center.0 - m.dialogue_card_size[0] * 0.5 >= 920.0);
+}
+
+#[test]
+fn dialogue_nav_row_sits_inside_dialogue_card_with_clearance() {
+    let raw = include_str!("../../main.scene.json");
+    let scene_json: serde_json::Value = serde_json::from_str(raw).expect("main.scene.json");
+    let entities = scene_json["root_entities"].as_array().expect("entities");
+    let find = |name: &str| -> &serde_json::Value {
+        entities
+            .iter()
+            .find(|e| e["name"].as_str() == Some(name))
+            .unwrap_or_else(|| panic!("missing entity {name}"))
+    };
+    let card = find("dialogue_card");
+    let card_y = card["components"]["Transform"]["y"].as_f64().unwrap();
+    let card_h = card["components"]["ShapeSdf"]["size"][1].as_f64().unwrap();
+    let inner = find("dialogue_card_inner");
+    let inner_y = inner["components"]["Transform"]["y"].as_f64().unwrap();
+    let inner_h = inner["components"]["ShapeSdf"]["size"][1].as_f64().unwrap();
+    let nav_top = crate::world::DIALOGUE_NAV_TOP_Y as f64;
+    let nav_bottom = crate::world::DIALOGUE_NAV_BOTTOM_Y as f64;
+    let card_bottom = card_y + card_h * 0.5;
+    let inner_bottom = inner_y + inner_h * 0.5;
+    assert!(
+        nav_top > card_y - card_h * 0.5 && nav_bottom < inner_bottom,
+        "nav row must sit fully inside the dialogue card"
+    );
+    assert!(
+        inner_bottom - nav_bottom >= 24.0,
+        "inner card clearance below nav row must be >= 24px"
+    );
+    assert!(card_bottom - nav_bottom >= 36.0);
+
+    // 6-line dialogue at max 130% font scale stays clear above the nav row.
+    let s = 1.3f32;
+    let speaker_y = 1112.0f32;
+    let accent_y = speaker_y + 20.0 * s;
+    let y0 = accent_y + 42.0;
+    let step = 52.0f32;
+    let last_center = y0 + 5.0 * step;
+    for has_portrait in [true, false] {
+        let line_size = crate::world::dialogue_line_size(has_portrait, 130);
+        let last_bottom = last_center + line_size * 0.5;
+        assert!(
+            last_bottom <= nav_top as f32 - 8.0,
+            "6-line dialogue at 130% (portrait={has_portrait}) bottom {last_bottom} overlaps nav top {nav_top}"
+        );
+    }
 }

@@ -130,19 +130,20 @@ fn part_a_regression_assertions() {
 #[test]
 fn crisis_timer_stages_ticks_expiry_recovery_and_pause() {
     let def = story::SCENES[2].timer.expect("scene_02 timer");
+    let total = def.seconds as f32;
     let mut t = CrisisTimer::new();
     assert_eq!(t.step(true, true, false), TimerEvent::None);
     t.arm(2, def);
     assert_eq!(t.armed_scene(), Some(2));
     assert!(t.is_armed_for(2));
-    assert_eq!(t.remaining_secs_ceil(), 16);
+    assert_eq!(t.remaining_secs_ceil(), def.seconds);
     assert_eq!(t.urgency(), 0.0);
 
     // Reveal / earlier beats: cannot tick -> frozen and calm.
     for _ in 0..120 {
         assert_eq!(t.step(true, false, false), TimerEvent::None);
     }
-    assert_eq!(t.remaining(), 16.0);
+    assert_eq!(t.remaining(), total);
     assert_eq!(t.urgency(), 0.0);
 
     // Quiet reading mode cancels immediately.
@@ -160,7 +161,7 @@ fn crisis_timer_stages_ticks_expiry_recovery_and_pause() {
         p.step(true, true, false);
     }
     let held = p.remaining();
-    assert!(held < 16.0);
+    assert!(held < total);
     for _ in 0..120 {
         assert_eq!(p.step(true, true, true), TimerEvent::None);
     }
@@ -171,7 +172,7 @@ fn crisis_timer_stages_ticks_expiry_recovery_and_pause() {
     let mut critical_seen = false;
     let mut expired_seen = false;
     let mut committed = false;
-    for _ in 0..(16 * 60 + 40) {
+    for _ in 0..(def.seconds as usize * 60 + 40) {
         match t.step(true, true, false) {
             TimerEvent::Tick => ticks += 1,
             TimerEvent::UrgentTick => {
@@ -233,8 +234,9 @@ fn runtime_timer_fairness_lockout_pause_quiet_mode_and_save_reset() {
     assert!(rt.timer.is_active());
     assert_eq!(rt.timer.armed_scene(), Some(2));
     assert!(rt.timer_visible());
+    let total = story::SCENES[2].timer.expect("scene_02 timer").seconds as f32;
     let remaining_start = rt.timer.remaining();
-    assert!(remaining_start > 15.5 && remaining_start <= 16.0);
+    assert!(remaining_start > total - 0.5 && remaining_start <= total);
 
     // Overlay pause: Journal/Dossier freezes remaining time.
     rt.open_dossier(&mut app);
@@ -252,7 +254,7 @@ fn runtime_timer_fairness_lockout_pause_quiet_mode_and_save_reset() {
         rt.tick(&mut app);
     }
     let before_back = rt.timer.remaining();
-    assert!(before_back < 15.5);
+    assert!(before_back < total - 0.5);
     rt.beat_prev(&mut app);
     assert!(!rt.choices_visible());
     for _ in 0..120 {
@@ -265,7 +267,7 @@ fn runtime_timer_fairness_lockout_pause_quiet_mode_and_save_reset() {
     let after_return = rt.timer.remaining();
     assert!(after_return <= before_back + 1e-3);
     assert!(
-        after_return < 15.5,
+        after_return < total - 0.5,
         "timer must not reset on back-navigation"
     );
 
@@ -279,12 +281,12 @@ fn runtime_timer_fairness_lockout_pause_quiet_mode_and_save_reset() {
     rt.tick(&mut app);
     assert!(rt.timer.is_active());
     assert!(
-        rt.timer.remaining() > 15.5,
+        rt.timer.remaining() > total - 0.5,
         "re-enable arms from full duration"
     );
 
     // Expiration lockout: late choice click ignored, then commit advances once.
-    for _ in 0..(16 * 60 + 2) {
+    for _ in 0..(total as usize * 60 + 2) {
         rt.tick(&mut app);
     }
     assert!(rt.timer.is_expired());
@@ -315,7 +317,7 @@ fn runtime_timer_fairness_lockout_pause_quiet_mode_and_save_reset() {
     for _ in 0..240 {
         rt2.tick(&mut app2);
     }
-    assert!(rt2.timer.remaining() < 12.5);
+    assert!(rt2.timer.remaining() < total - 3.5);
     storage::persist_save(&mut app2, &rt2.state);
     let mut rt3 = crate::runtime::Runtime::new(&mut app2);
     assert!(rt3.continue_game(&mut app2));
@@ -324,7 +326,7 @@ fn runtime_timer_fairness_lockout_pause_quiet_mode_and_save_reset() {
     rt3.tick(&mut app2);
     assert!(rt3.timer.is_active());
     assert!(
-        rt3.timer.remaining() > 15.5,
+        rt3.timer.remaining() > total - 0.5,
         "continue_game must reset crisis timer to full duration"
     );
 }
@@ -371,15 +373,21 @@ fn tension_visuals_track_timer_and_restore_baseline() {
         fade.fill[3]
     };
 
+    let scrim_state = |app: &GameApp| {
+        let scrim = app
+            .world()
+            .get::<&ShapeSdf>(StableId::new(world::ENTITY_MOOD_SCRIM))
+            .unwrap();
+        (scrim.fill, scrim.border, scrim.border_width)
+    };
+
     // Calm baseline.
     tension::apply_visual_tension(&mut app, &timer);
     assert_eq!(bg_color(&app), [1.0, 1.0, 1.0, 1.0]);
-    let mat = app
-        .entity_material(StableId::new(world::ENTITY_MOOD_SCRIM))
-        .expect("mood scrim material");
-    assert_eq!(mat.params[6], 0.0);
-    assert_eq!(mat.params[7], 0.0);
-    assert_eq!(mat.params[11], 0.0);
+    let (fill, border, border_width) = scrim_state(&app);
+    assert_eq!(fill[3], 0.0);
+    assert_eq!(border[3], 0.0);
+    assert_eq!(border_width, 0.0);
 
     // Mounting stage dims background, fades in vignette and shrinks timer bar.
     timer.arm(2, def);
@@ -391,10 +399,9 @@ fn tension_visuals_track_timer_and_restore_baseline() {
         bg_color(&app)[0] < 1.0,
         "background must dim during countdown"
     );
-    let mat = app
-        .entity_material(StableId::new(world::ENTITY_MOOD_SCRIM))
-        .unwrap();
-    assert!(mat.params[6] > 0.0 || mat.params[7] > 0.0);
+    let (fill, border, border_width) = scrim_state(&app);
+    assert!(border[3] > 0.0 || fill[3] > 0.0);
+    assert_eq!(border_width, 220.0);
     let (fill_col, fill_size) = fill_state(&app);
     assert!(fill_col[3] > 0.0);
     assert!(fill_size[0] < 880.0 && fill_size[0] > 0.0);
@@ -403,7 +410,7 @@ fn tension_visuals_track_timer_and_restore_baseline() {
 
     // Critical stage: micro-shake on BG/portrait/timer entities only.
     let mut guard = 0;
-    while timer.stage() != TensionStage::Critical && guard < 1200 {
+    while timer.stage() != TensionStage::Critical && guard < (def.seconds as usize) * 60 + 200 {
         timer.step(true, true, false);
         guard += 1;
     }
@@ -425,12 +432,10 @@ fn tension_visuals_track_timer_and_restore_baseline() {
         timer.step(true, true, false);
     }
     tension::apply_visual_tension(&mut app, &timer);
-    let mat = app
-        .entity_material(StableId::new(world::ENTITY_MOOD_SCRIM))
-        .unwrap();
+    let (fill, border, _) = scrim_state(&app);
     assert!(
-        mat.params[11] > 0.0,
-        "expiration flash must be on mood scrim"
+        fill[3] > 0.3 && border[3] > 0.0,
+        "expiration flash must brighten the mood scrim fill"
     );
     assert_eq!(
         fade_alpha(&app),
@@ -446,20 +451,19 @@ fn tension_visuals_track_timer_and_restore_baseline() {
     tension::apply_visual_tension(&mut app, &timer);
     assert_eq!(bg_color(&app), [1.0, 1.0, 1.0, 1.0]);
     assert_eq!(bg_xy(&app), (540.0, 1200.0));
-    let mat = app
-        .entity_material(StableId::new(world::ENTITY_MOOD_SCRIM))
-        .unwrap();
-    assert_eq!(mat.params[6], 0.0);
-    assert_eq!(mat.params[7], 0.0);
-    assert_eq!(mat.params[11], 0.0);
+    let (fill, border, border_width) = scrim_state(&app);
+    assert_eq!(fill[3], 0.0);
+    assert_eq!(border[3], 0.0);
+    assert_eq!(border_width, 0.0);
     assert_eq!(fill_state(&app).0[3], 0.0);
 }
 
 #[test]
 fn timeout_advancing_to_untimed_scene_resets_tension_baseline() {
     let (mut app, mut rt) = runtime_on_scene_two();
+    let total = story::SCENES[2].timer.expect("scene_02 timer").seconds as usize;
     let mut ticks = 0;
-    while rt.state.scene == 2 && ticks < 16 * 60 + 120 {
+    while rt.state.scene == 2 && ticks < total * 60 + 120 {
         rt.tick(&mut app);
         ticks += 1;
     }
@@ -488,24 +492,27 @@ fn timeout_advancing_to_untimed_scene_resets_tension_baseline() {
         .get::<&SpriteRenderer>(StableId::new(world::ENTITY_PORTRAIT))
         .unwrap()
         .color;
-    let mat = app
-        .entity_material(StableId::new(world::ENTITY_MOOD_SCRIM))
-        .expect("mood scrim material");
+    let scrim = app
+        .world()
+        .get::<&ShapeSdf>(StableId::new(world::ENTITY_MOOD_SCRIM))
+        .expect("mood scrim shape");
     assert_eq!(bg_color, [1.0, 1.0, 1.0, 1.0]);
     assert_eq!((bg_tr.x, bg_tr.y), (540.0, 1200.0));
     assert_eq!(
         [portrait_color[0], portrait_color[1], portrait_color[2]],
         [1.0, 1.0, 1.0]
     );
-    assert_eq!(mat.params[6], 0.0, "edge scrim alpha must be 0");
-    assert_eq!(mat.params[7], 0.0, "center scrim alpha must be 0");
-    assert_eq!(mat.params[11], 0.0, "flash alpha must be 0");
-    assert_eq!(mat.params[12], 0.0, "pulse must be 0");
+    assert_eq!(scrim.fill[3], 0.0, "center flash/tint alpha must be 0");
+    assert_eq!(scrim.border[3], 0.0, "edge scrim alpha must be 0");
+    assert_eq!(
+        scrim.border_width, 0.0,
+        "scrim border width must reset to 0"
+    );
 
     // Recovery also converges to calm even while choices_visible() is false.
     let mut rec_timer = CrisisTimer::new();
     rec_timer.arm(2, story::SCENES[2].timer.expect("scene_02 timer"));
-    for _ in 0..480 {
+    for _ in 0..((total * 60 * 3) / 5).max(60) {
         rec_timer.step(true, true, false);
     }
     assert!(rec_timer.urgency() > 0.4);
@@ -516,7 +523,9 @@ fn timeout_advancing_to_untimed_scene_resets_tension_baseline() {
     assert_eq!(rec_timer.urgency(), 0.0);
     assert!(rec_timer.is_calm());
 
-    // Timer bar track and fill stay dead-center on canvas X = 540.0.
+    // Timer bar track and fill stay horizontally centered in the active layout,
+    // clear below the dialogue nav row.
+    let m = crate::layout::metrics(&app);
     let track_tr = app
         .world()
         .get::<&Transform>(StableId::new(world::ENTITY_TIMER_TRACK))
@@ -525,6 +534,30 @@ fn timeout_advancing_to_untimed_scene_resets_tension_baseline() {
         .world()
         .get::<&Transform>(StableId::new(world::ENTITY_TIMER_FILL))
         .unwrap();
-    assert_eq!(track_tr.x, 540.0);
-    assert_eq!(fill_tr.x, 540.0);
+    let track_shape = app
+        .world()
+        .get::<&ShapeSdf>(StableId::new(world::ENTITY_TIMER_TRACK))
+        .unwrap();
+    let fill_shape = app
+        .world()
+        .get::<&ShapeSdf>(StableId::new(world::ENTITY_TIMER_FILL))
+        .unwrap();
+    assert_eq!(track_tr.x, m.timer_track_x);
+    assert_eq!(fill_tr.x, m.timer_track_x);
+    assert_eq!(track_tr.y, m.timer_track_y);
+    assert_eq!(fill_tr.y, m.timer_track_y);
+    assert_eq!(track_shape.size, [m.timer_track_w, 18.0]);
+    assert_eq!(fill_shape.size[1], m.timer_fill_h);
+    assert_eq!(m.top_bar_bottom_y, 180.0);
+    assert_eq!(m.dialogue_nav_top_y, 1486.0);
+    assert_eq!(m.dialogue_nav_bottom_y, 1566.0);
+    assert_eq!(m.notify_card_top, 198.0);
+    assert!(
+        track_tr.y - track_shape.size[1] * 0.5 > m.dialogue_nav_bottom_y,
+        "timer bar must sit clear below dialogue nav row"
+    );
+    assert_eq!(world::TOP_BAR_BOTTOM_Y, 180.0);
+    assert_eq!(world::DIALOGUE_NAV_TOP_Y, 1486.0);
+    assert_eq!(world::DIALOGUE_NAV_BOTTOM_Y, 1566.0);
+    assert_eq!(world::NOTIFY_CARD_TOP, 198.0);
 }
