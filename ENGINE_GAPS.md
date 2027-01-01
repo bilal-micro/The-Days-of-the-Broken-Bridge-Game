@@ -42,7 +42,7 @@ It exists so maintainers can:
 | G19 | Packaging | Scene JSON prefix/duplicate path mismatch with `mp_host.json` | Medium | `tools/build_scene.py`, `mp_host.json` |
 | G20 | Android | `< 5 MB` base APK gate; `cdylib`-only; debug-sign bypass | High | `Cargo.toml`, `tools/package_release.py` |
 | G21 | Packaging | Linux → Windows cross-compile leaks; raw assets staged | Medium | `tools/package_release.py` |
-| G22 | Rendering | Custom `Material2d` shader requires CPU `ShapeSdf` fallback | Low | `core/src/tension.rs`, `assets/shaders/tension_vignette.wgsl` |
+| G22 | Rendering | `Material2d` missing on Web/Android/`mp snap` and ignores `z_layer` on Desktop; `mp_ui` `safe_area` not applied to world entities | Low | `core/src/tension.rs`, `assets/shaders/tension_vignette.wgsl` |
 | G23 | UI / Text | `v0.21.0` lacks runtime UI font-scale mutations & per-button `font_size` | Medium | `tools/build_scene.py`, `core/src/{ui,runtime}.rs` |
 
 ---
@@ -312,15 +312,18 @@ It exists so maintainers can:
 - **Trade-offs / Risks:** Depends on a specific Android NDK version (`28.2.13676358`) for `clang-cl`; staging exclusion list must be updated whenever new raw asset types are added.
 - **Suggested engine fix:** Provide an official cross-compile toolchain container or documented `cargo xwin` setup and a `mp export --stage` command that copies only runtime assets.
 
-### G22 — Custom `Material2d` shader requires CPU `ShapeSdf` fallback
-- **Gap:** Custom `Material2d` shaders are not guaranteed available on every target/backend; when the material handle is absent, the effect silently disappears.
-- **Impact:** Mood vignette/scrim effect would vanish on backends without custom material support, breaking readability/mood.
-- **Current workaround:** `tension::apply_mood_scrim` checks `app.entity_material(...)`; when unavailable it falls back to animating `ShapeSdf` border width (`220.0`) and fill alpha, reproducing the vignette with CPU-side shapes.
+### G22 — `Material2d` is not dispatched on all targets and ignores `z_layer` draw order on Desktop
+- **Gap:** `Material2d` shaders are only recorded by the desktop host (`material_draw::record_material_quads`), and there they are drawn after `renderer2d.record(...)` — ignoring the entity's `z_layer`. `mp_web`, `mp_android`, and `mp snap` (`HeadlessRenderer`) do not render `Material2d` at all.
+- **Impact:** A `Material2d` mood vignette vanished on Web/Android/`mp snap` (where the CPU fallback was skipped whenever `entity_material(...)` was `Some`), and on Desktop the shader tinted over the dialogue card (`z_layer = 6.0`) and timer bar (`z_layer = 10.0`) despite declaring `z_layer = 4.5`.
+- **Current workaround:** Entity 12 (`mood_scrim`) no longer carries a `Material2d` component. `tension::apply_mood_scrim` drives its `ShapeSdf` directly (`fill`, `border`, `border_width = 220.0`, baseline reset to zeros) so the vignette/flash renders identically on Desktop, Web, Android, and `mp snap`, and respects `z_layer = 4.5` behind the dialogue card and timer bar. `assets/shaders/tension_vignette.wgsl` is retained for a future engine fix but is unreferenced by the scene.
+- **Related `mp_ui` safe-area behavior:** `mp_ui` applies `safe_area.top` padding to the UI root only, not to world-space `ShapeSdf` entities. On notched phones the UI `top_bar` can shift down while world-space overlays (`mood_scrim`, `journal_frame`, `dialogue_card`, `notify_*`) stay at design coordinates; the scene layout now leaves `18px` between `top_bar` and the toast (`NOTIFY_CARD_TOP = 198.0`) and `24px` inner / `36px` outer clearance below `dialogue_nav_row` inside `dialogue_card` to absorb small insets. Large notches (> 24px logical) still require an upstream engine fix to offset world-space entities by `safe_area`.
 - **Evidence:**
-  - `core/src/tension.rs` L68 (`apply_mood_scrim`), L71–L157 (material check + fallback)
-  - `assets/shaders/tension_vignette.wgsl` (L1–L10, `fs_material`)
-- **Trade-offs / Risks:** Two visual code paths to maintain; fallback vignette differs subtly from shader output; `ShapeSdf` fallback costs more overdraw.
-- **Suggested engine fix:** Guarantee `Material2d` availability on supported targets or expose a capability query (`supports_materials()`) so games can branch explicitly.
+  - `core/src/tension.rs` (`apply_mood_scrim`)
+  - `tools/build_scene.py` (entity 12 `mood_scrim`, `TOP_BAR_H`, `DIALOGUE_CARD_H`)
+  - `mp_desktop/src/lib.rs` L1105–L1121 (`record_material_quads` ordering)
+  - `assets/shaders/tension_vignette.wgsl`
+- **Trade-offs / Risks:** The `ShapeSdf` vignette is a flat 220px border band plus center tint rather than a smooth radial falloff; it costs more overdraw but is backend-agnostic. If `Material2d` lands with proper `z_layer` sorting and cross-backend support, entity 12 can be reverted to the shader.
+- **Suggested engine fix:** Dispatch `Material2d` through the layered renderer on every backend (respecting `z_layer`) and expose a capability query (`supports_materials()`), plus offset world-space screen entities by UI `safe_area` insets.
 
 ### G23 — `mp_runtime v0.21.0` lacks runtime UI widget font scaling & per-button font size
 - **Gap:** `UiMutations` / `UiValue` in `mp_runtime v0.21.0` expose only `ui_set_label`, `ui_set_toggle`, `ui_set_slider`, `ui_set_scroll_offset`, `ui_set_modal_open`, `ui_set_visible`, `ui_set_disabled`, and `ui_set_color`. There is no `ui_set_font_scale` or `ui_set_font_size`. `ButtonDef` in `mp_schema` has no per-button font size, and every UI button renders with `(ui.theme.font_size * ui.theme.font_scale).max(1.0)` through `draw_label(..., wrap: false, ellipsis: true, min_scale: 0.5)`.

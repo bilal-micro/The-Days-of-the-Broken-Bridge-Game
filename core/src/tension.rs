@@ -4,16 +4,9 @@ use mp_runtime::prelude::*;
 use mp_schema::SpriteRenderer;
 
 use crate::generated::story_shaped as story;
+use crate::layout;
 use crate::timer::CrisisTimer;
 use crate::world;
-
-const BG_BASE: (f32, f32) = (540.0, 1200.0);
-const PORTRAIT_BASE: (f32, f32) = (540.0, 735.0);
-const TIMER_TRACK_X: f32 = 540.0;
-const TIMER_TRACK_Y: f32 = 1637.0;
-const TIMER_TRACK_W: f32 = 880.0;
-const TIMER_FILL_MAX_W: f32 = TIMER_TRACK_W - 6.0;
-const TIMER_FILL_H: f32 = 8.0;
 
 fn lerp3(a: [f32; 3], b: [f32; 3], t: f32) -> [f32; 3] {
     let t = t.clamp(0.0, 1.0);
@@ -66,16 +59,10 @@ fn set_transform_xy(app: &mut GameApp, id: u64, x: f32, y: f32) {
 }
 
 fn apply_mood_scrim(app: &mut GameApp, timer: &CrisisTimer) {
+    let m = layout::metrics(app);
     let u = timer.urgency();
     let flash = timer.flash_alpha();
     if u <= 0.0001 && flash <= 0.0001 {
-        if app
-            .entity_material(StableId::new(world::ENTITY_MOOD_SCRIM))
-            .is_some()
-        {
-            app.set_material_params(StableId::new(world::ENTITY_MOOD_SCRIM), [0.0; 16]);
-            return;
-        }
         if let Ok(mut shape) = app
             .world_mut()
             .get::<&mut ShapeSdf>(StableId::new(world::ENTITY_MOOD_SCRIM))
@@ -87,37 +74,10 @@ fn apply_mood_scrim(app: &mut GameApp, timer: &CrisisTimer) {
         return;
     }
     let pulse = timer.pulse();
-    let (stage1, stage2, flash_col) = profile_colors(timer.profile());
+    let (stage1, stage2, _flash_col) = profile_colors(timer.profile());
     let tint = lerp3(stage1, stage2, smooth((u - 0.35) / 0.55));
-    let inner = 0.35 - 0.25 * u;
-    let outer = 0.95 - 0.15 * u;
     let edge_alpha = 0.55 * u + 0.20 * pulse * if u > 0.5 { 1.0 } else { 0.0 };
     let center_alpha = 0.16 * u + 0.08 * pulse;
-    let params = [
-        tint[0],
-        tint[1],
-        tint[2],
-        1.0,
-        inner,
-        outer,
-        edge_alpha.clamp(0.0, 1.0),
-        center_alpha.clamp(0.0, 1.0),
-        flash_col[0],
-        flash_col[1],
-        flash_col[2],
-        flash.clamp(0.0, 1.0),
-        pulse.clamp(0.0, 1.0),
-        0.0,
-        0.0,
-        0.0,
-    ];
-    if app
-        .entity_material(StableId::new(world::ENTITY_MOOD_SCRIM))
-        .is_some()
-    {
-        app.set_material_params(StableId::new(world::ENTITY_MOOD_SCRIM), params);
-        return;
-    }
     if let Ok(mut shape) = app
         .world_mut()
         .get::<&mut ShapeSdf>(StableId::new(world::ENTITY_MOOD_SCRIM))
@@ -129,11 +89,13 @@ fn apply_mood_scrim(app: &mut GameApp, timer: &CrisisTimer) {
             (center_alpha + flash).clamp(0.0, 1.0),
         ];
         shape.border = [tint[0], tint[1], tint[2], edge_alpha.clamp(0.0, 1.0)];
-        shape.border_width = 220.0;
+        shape.border_width = m.mood_scrim_border_w;
     }
 }
 
 fn apply_timer_bar(app: &mut GameApp, timer: &CrisisTimer, shake: (f32, f32)) {
+    let m = layout::metrics(app);
+    let fill_max_w = (m.timer_track_w - 6.0).max(1.0);
     let visible = timer.is_active() || timer.is_expired() || timer.is_recovering();
     let fade = if !visible {
         0.0
@@ -154,8 +116,8 @@ fn apply_timer_bar(app: &mut GameApp, timer: &CrisisTimer, shake: (f32, f32)) {
     set_transform_xy(
         app,
         world::ENTITY_TIMER_TRACK,
-        TIMER_TRACK_X + ox,
-        TIMER_TRACK_Y + oy,
+        m.timer_track_x + ox,
+        m.timer_track_y + oy,
     );
 
     let fraction = if timer.is_active() && !timer.is_expired() && timer.total() > 0.0 {
@@ -163,28 +125,29 @@ fn apply_timer_bar(app: &mut GameApp, timer: &CrisisTimer, shake: (f32, f32)) {
     } else {
         0.0
     };
-    let width = TIMER_FILL_MAX_W * fraction;
+    let width = fill_max_w * fraction;
     let color = bar_color(timer.urgency(), timer.profile(), timer.pulse());
     let fill_alpha = if width >= 1.0 { fade } else { 0.0 };
     if let Ok(mut fill) = app
         .world_mut()
         .get::<&mut ShapeSdf>(StableId::new(world::ENTITY_TIMER_FILL))
     {
-        fill.size = [width.max(1.0), TIMER_FILL_H];
+        fill.size = [width.max(1.0), m.timer_fill_h];
         fill.fill = [color[0], color[1], color[2], fill_alpha];
         fill.border = [0.0, 0.0, 0.0, 0.0];
     }
-    // Keep fill symmetrically centered inside the track around TIMER_TRACK_X.
+    // Keep fill symmetrically centered inside the track around its layout X.
     set_transform_xy(
         app,
         world::ENTITY_TIMER_FILL,
-        TIMER_TRACK_X + ox,
-        TIMER_TRACK_Y + oy,
+        m.timer_track_x + ox,
+        m.timer_track_y + oy,
     );
 }
 
 /// Apply the current timer-driven visual tension to the world entities.
 pub fn apply_visual_tension(app: &mut GameApp, timer: &CrisisTimer) {
+    let m = layout::metrics(app);
     let u = timer.urgency();
     let is_baseline = u <= 0.0001 && timer.flash_alpha() <= 0.0001;
     let shake = if is_baseline {
@@ -211,7 +174,7 @@ pub fn apply_visual_tension(app: &mut GameApp, timer: &CrisisTimer) {
     {
         bg.color = bg_color;
     }
-    set_transform_xy(app, world::ENTITY_BG, BG_BASE.0 + ox, BG_BASE.1 + oy);
+    set_transform_xy(app, world::ENTITY_BG, m.bg_base.0 + ox, m.bg_base.1 + oy);
 
     let portrait_alpha = app
         .world()
@@ -238,8 +201,8 @@ pub fn apply_visual_tension(app: &mut GameApp, timer: &CrisisTimer) {
     set_transform_xy(
         app,
         world::ENTITY_PORTRAIT,
-        PORTRAIT_BASE.0 + ox,
-        PORTRAIT_BASE.1 + oy,
+        m.portrait_base.0 + ox,
+        m.portrait_base.1 + oy,
     );
 
     apply_mood_scrim(app, timer);
