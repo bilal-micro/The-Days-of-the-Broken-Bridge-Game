@@ -35,25 +35,28 @@
 | النوع | العدد | الشبكة الأساسية | الحجم الناتج | التنسيق | التكميم اللوني الافتراضي |
 |---|---|---|---|---|---|
 | الخلفيات | `10` | `180×400` | `360×800` (×2، وتُرسم ×3 لتملأ `1080×2400`) | RGB | `56` لوناً (بلا dithering) |
-| البورتريهات | `24` (8 شخصيات × 3 تعبيرات) | `128×128` | `256×256` (×2) | RGBA | `40` لوناً (بلا dithering) |
+| البورتريهات | `48` (8 شخصيات × 5 تعبيرات + 8 أزياء مشاهد) | `128×128` | `256×256` (×2) | RGBA | `40` لوناً (بلا dithering) |
+| أغلفة النهايات | `6` (`ending_01`–`ending_06`) | `180×400` | `360×800` (×2) | RGB | `56` لوناً (بلا dithering) |
 
 ### خيارات التشغيل
-- `python3 tools/process_assets.py`: معالجة جميع الخلفيات والـ 24 بورتريهاً.
-- `python3 tools/process_assets.py --bake`: المعالجة ثم استدعاء `mp bake atlas` لحزم وفحص أطلسَي `backgrounds` و`portraits` (`--max-size 2048 --padding 2 --extrude 1`).
+- `python3 tools/process_assets.py`: معالجة جميع الخلفيات والـ 48 بورتريهاً وأغلفة النهايات الستة.
+- `python3 tools/process_assets.py --bake`: المعالجة ثم استدعاء `mp bake atlas` لحزم وفحص أطالس `backgrounds` و`portraits` و`endings` (`--max-size 2048 --padding 2 --extrude 1`).
 - `python3 tools/process_assets.py --skip-process --bake`: إعادة حزم الأطالس فقط من المخرجات الجاهزة.
 - `python3 tools/process_assets.py --pilot`: اختبار المعالجة على أصلَين تجريبيَين فقط (`amina_neutral` و`bg_clinic`).
 - `python3 tools/process_assets.py --no-quantize`: تجاوز التكميم اللوني.
 
 ### الأصول البصرية المعتمدة
 - جميع الخلفيات الـ 10 (`bg_audit_office`, `bg_canal_night`, `bg_clinic`, `bg_courtyard`, `bg_director_office`, `bg_fire_archive`, `bg_locomotive_shed`, `bg_mail_room`, `bg_station_rain`, `bg_water_tower`) مصممة خصيصاً للعبة بلوحاتها النهائية ومُدرجة في `NATIVE_STARDEW_BGS` دون إعادة تدرّج قسرية.
-- البورتريهات الـ 24 (للشخصيات: `amina`, `hassan`, `kamal`, `mansour`, `rustum`, `salem`, `tariq`, `yusuf`) تحمل ثلاثة تعبيرات موحّدة: `neutral`, `intense`, `troubled`.
+- البورتريهات الـ 48 (للشخصيات: `amina`, `hassan`, `kamal`, `mansour`, `rustum`, `salem`, `tariq`, `yusuf`) تشمل خمسة تعبيرات أساسية (`neutral`, `intense`, `troubled`, `nervous`, `happy` = 40) بالإضافة إلى 8 أزياء مشاهد (`rain`, `night`, `fire`).
+- أغلفة النهايات الستة (`ending_01`–`ending_06`) تُعرض كخلفية لشاشة النهاية وفي معرض النهايات عند فتح النهاية.
 
 ---
 
 ## 3. الخطوط والأطالس الناتجة
 
 - **`assets/atlases/backgrounds.atlas.{json,rgba}`** — أطلس الخلفيات العشر.
-- **`assets/atlases/portraits.atlas.{json,rgba}`** — أطلس البورتريهات الـ 24.
+- **`assets/atlases/portraits.atlas.{json,rgba}`** — أطلس البورتريهات الـ 48.
+- **`assets/atlases/endings.atlas.{json,rgba}`** — أطلس أغلفة النهايات الستة.
 - **`assets/fonts/arabic_main.{msdf.json,msdf.png,msdf.rgba,ttf}`** — خط *Noto Naskh Arabic* (رخصة OFL-1.1) مقصوصاً ومحزوماً كـ MSDF يغطي المحارف المستخدمة فعلياً في `tools/chars_used.txt`.
 
 > للاطلاع على كامل تفاصيل الرخص ونسبة الأصول، راجع [assets/CREDITS.md](../../assets/CREDITS.md).
