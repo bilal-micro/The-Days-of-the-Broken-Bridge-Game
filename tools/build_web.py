@@ -21,6 +21,11 @@ DIST_WEB = ROOT / "dist" / "web"
 BACKDROP = "#2b1b11"
 DEFAULT_DESIGN_W = 1080
 DEFAULT_DESIGN_H = 2400
+LANDSCAPE_DESIGN_W = 1920
+LANDSCAPE_DESIGN_H = 1080
+LANDSCAPE_THRESHOLD = 1.15
+DESKTOP_SCENE = "main_desktop.scene.json"
+DESKTOP_MANIFEST = "mp_web_desktop.json"
 ASSET_PREFIX = "assets/"
 ASSET_REF_RE = re.compile(r"(?:assets/[A-Za-z0-9_./-]+)")
 
@@ -77,16 +82,16 @@ def add_sidecar_images(asset: str, keep: set[str]) -> None:
             keep.add(rel.as_posix())
 
 
-def runtime_keep_list(manifest: dict) -> list[str]:
-    scene_rel = manifest.get("scene")
-    if not isinstance(scene_rel, str) or not (DIST_WEB / scene_rel).is_file():
+def scene_asset_list(scene_rel: str) -> list[str]:
+    scene_path = DIST_WEB / scene_rel
+    if not scene_path.is_file():
         raise SystemExit(f"error: scene file missing from web build: {scene_rel!r}")
 
-    scene = json.loads((DIST_WEB / scene_rel).read_text(encoding="utf-8"))
+    scene = json.loads(scene_path.read_text(encoding="utf-8"))
     strings: set[str] = set()
     collect_strings(scene, strings)
 
-    keep: set[str] = {scene_rel}
+    keep: set[str] = set()
     for value in strings:
         if ASSET_REF_RE.fullmatch(value):
             keep.add(value)
@@ -99,14 +104,18 @@ def runtime_keep_list(manifest: dict) -> list[str]:
 
     missing = sorted(asset for asset in keep if not (DIST_WEB / asset).is_file())
     if missing:
-        raise SystemExit("error: runtime assets referenced by scene are missing from build:\n  " + "\n  ".join(missing))
+        raise SystemExit(
+            f"error: runtime assets referenced by {scene_rel} are missing from build:\n  "
+            + "\n  ".join(missing)
+        )
+    return sorted(asset for asset in keep if asset.startswith(ASSET_PREFIX))
 
-    for asset in keep:
-        if asset.startswith(ASSET_PREFIX) and not (DIST_WEB / asset).is_file():
-            raise SystemExit(f"error: asset listed in manifest does not exist: {asset}")
 
-    ordered = sorted(asset for asset in keep if asset.startswith(ASSET_PREFIX))
-    return [scene_rel, *ordered]
+def runtime_keep_list(manifest: dict) -> list[str]:
+    scene_rel = manifest.get("scene")
+    if not isinstance(scene_rel, str) or not (DIST_WEB / scene_rel).is_file():
+        raise SystemExit(f"error: scene file missing from web build: {scene_rel!r}")
+    return [scene_rel, *scene_asset_list(scene_rel)]
 
 
 def prune_unused_assets(keep: list[str]) -> tuple[int, int]:
@@ -130,11 +139,18 @@ def prune_unused_assets(keep: list[str]) -> tuple[int, int]:
     return removed_files, removed_bytes
 
 
-def rewrite_manifest(keep: list[str]) -> None:
+def rewrite_manifest(assets: list[str]) -> None:
     manifest_path = DIST_WEB / "mp_web.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    manifest["assets"] = keep
+    portrait_scene = manifest.get("scene", "main.scene.json")
+    manifest["assets"] = [portrait_scene, *assets]
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    desktop = dict(manifest)
+    desktop["scene"] = DESKTOP_SCENE
+    desktop["assets"] = [DESKTOP_SCENE, *assets]
+    (DIST_WEB / DESKTOP_MANIFEST).write_text(
+        json.dumps(desktop, indent=2) + "\n", encoding="utf-8"
+    )
 
 
 LOADING_HTML = """<div id="mp-loading" role="status" aria-live="polite">
@@ -162,9 +178,9 @@ html, body, #mindpalace-canvas { background: #2b1b11 !important; }
 """
 
 
-def read_design_size() -> tuple[int, int]:
-    width, height = DEFAULT_DESIGN_W, DEFAULT_DESIGN_H
-    for scene_path in (DIST_WEB / "main.scene.json", ROOT / "main.scene.json"):
+def read_design_size(scene_rel: str, fallback: tuple[int, int]) -> tuple[int, int]:
+    width, height = fallback
+    for scene_path in (DIST_WEB / scene_rel, ROOT / scene_rel):
         try:
             scene = json.loads(scene_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
@@ -283,14 +299,30 @@ def wrap_canvas(html: str) -> str:
     return html[:canvas_match.start()] + wrapped + html[canvas_match.end():]
 
 
-def build_viewport_sync_script(design_w: int, design_h: int) -> str:
+def build_viewport_sync_script(
+    portrait_w: int, portrait_h: int, landscape_w: int, landscape_h: int
+) -> str:
     return f"""<script id="mp-viewport-sync">
 (function () {{
-  var DESIGN_W = {design_w};
-  var DESIGN_H = {design_h};
+  var PORTRAIT_W = {portrait_w};
+  var PORTRAIT_H = {portrait_h};
+  var LANDSCAPE_W = {landscape_w};
+  var LANDSCAPE_H = {landscape_h};
   var stage = document.getElementById("mp-stage");
   var canvas = document.getElementById("mindpalace-canvas");
   if (!stage || !canvas) return;
+
+  // Lock the canonical aspect ratio once at page boot so browser resizes never stretch the canvas.
+  var boot_vv = window.visualViewport;
+  var boot_vw = window.innerWidth || (boot_vv ? boot_vv.width : PORTRAIT_W);
+  var boot_vh = window.innerHeight || (boot_vv ? boot_vv.height : PORTRAIT_H);
+  var IS_LANDSCAPE = boot_vh > 0 && (boot_vw / boot_vh) >= {LANDSCAPE_THRESHOLD};
+  var DESIGN_W = IS_LANDSCAPE ? LANDSCAPE_W : PORTRAIT_W;
+  var DESIGN_H = IS_LANDSCAPE ? LANDSCAPE_H : PORTRAIT_H;
+  window.__mpIsLandscape = IS_LANDSCAPE;
+  window.__mpDesignW = DESIGN_W;
+  window.__mpDesignH = DESIGN_H;
+  canvas.style.aspectRatio = DESIGN_W + " / " + DESIGN_H;
 
   function fit() {{
     var vv = window.visualViewport;
@@ -457,11 +489,14 @@ def inject_loading_ui(keep: list[str]) -> None:
         )
     html = re.sub(r'\n*<script id="mp-viewport-sync">.*?</script>[ \t]*\n*', "", html, flags=re.DOTALL)
 
-    design_w, design_h = read_design_size()
+    design_w, design_h = read_design_size("main.scene.json", (DEFAULT_DESIGN_W, DEFAULT_DESIGN_H))
+    landscape_w, landscape_h = read_design_size(
+        DESKTOP_SCENE, (LANDSCAPE_DESIGN_W, LANDSCAPE_DESIGN_H)
+    )
     html = patch_head(html, design_w, design_h)
     html = wrap_canvas(html)
 
-    assets = [asset for asset in keep if asset != "main.scene.json"]
+    assets = [asset for asset in keep if asset.startswith(ASSET_PREFIX)]
     import_match = re.search(r"import\((['\"])([^'\"]+\.js)\1\)", html)
     entry_js = import_match.group(2) if import_match else "days_of_the_broken_bridge.js"
 
@@ -473,7 +508,7 @@ def inject_loading_ui(keep: list[str]) -> None:
         "</body>",
         build_boot_script(assets, entry_js).rstrip("\n")
         + "\n"
-        + build_viewport_sync_script(design_w, design_h)
+        + build_viewport_sync_script(design_w, design_h, landscape_w, landscape_h)
         + "\n</body>",
         1,
     )
@@ -506,13 +541,20 @@ def main() -> int:
 
     manifest = json.loads((DIST_WEB / "mp_web.json").read_text(encoding="utf-8"))
     before_count = len(manifest.get("assets", []))
-    keep = runtime_keep_list(manifest)
+    desktop_source = ROOT / DESKTOP_SCENE
+    if not desktop_source.is_file():
+        raise SystemExit(f"error: {desktop_source} not found; run python3 tools/build_scene.py")
+    shutil.copy2(desktop_source, DIST_WEB / DESKTOP_SCENE)
+    portrait_assets = scene_asset_list(manifest.get("scene", "main.scene.json"))
+    desktop_assets = scene_asset_list(DESKTOP_SCENE)
+    assets = sorted(set(portrait_assets) | set(desktop_assets))
+    keep = ["main.scene.json", DESKTOP_SCENE, *assets]
     removed_files, removed_bytes = prune_unused_assets(keep)
-    rewrite_manifest(keep)
+    rewrite_manifest(assets)
     write_manifest()
-    inject_loading_ui(keep)
+    inject_loading_ui(assets)
 
-    print(f"[build_web] manifest assets: {before_count} -> {len(keep)}")
+    print(f"[build_web] manifest assets: {before_count} -> {len(assets)} shared")
     print(f"[build_web] pruned files: {removed_files} ({removed_bytes / 1048576:.2f} MB)")
     print("[build_web] kept assets:")
     for asset in keep:

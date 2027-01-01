@@ -485,6 +485,7 @@ name = "days-of-the-broken-bridge"
 version = "0.1.0"
 dependencies = [
  "days-of-the-broken-bridge-core",
+ "js-sys",
  "libc",
  "log",
  "mindpalace-android",

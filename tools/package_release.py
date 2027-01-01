@@ -64,8 +64,14 @@ def stage_runtime_assets(dest: Path) -> None:
         shutil.rmtree(dest)
     dest.mkdir(parents=True, exist_ok=True)
 
-    for rel in ("mindpalace.toml", "mp_host.json", "main.scene.json"):
-        shutil.copy2(ROOT / rel, dest / rel)
+    for rel in (
+        "mindpalace.toml",
+        "mp_host.json",
+        "main.scene.json",
+        "main_desktop.scene.json",
+    ):
+        if (ROOT / rel).is_file():
+            shutil.copy2(ROOT / rel, dest / rel)
 
     scenes_dest = dest / "scenes"
     scenes_dest.mkdir(parents=True, exist_ok=True)
