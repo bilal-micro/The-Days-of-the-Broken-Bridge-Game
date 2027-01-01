@@ -15,7 +15,6 @@
     "assets/atlases/portraits.atlas.json",
     "assets/atlases/portraits.atlas.rgba",
     "assets/fonts/arabic_main.msdf.json",
-    "assets/fonts/arabic_main.msdf.rgba",
-    "assets/shaders/tension_vignette.wgsl"
+    "assets/fonts/arabic_main.msdf.rgba"
   ]
 }

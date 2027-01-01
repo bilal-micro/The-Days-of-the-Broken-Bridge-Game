@@ -130,27 +130,6 @@
      ],
      "border_width": 0.0,
      "z_layer": 4.5
-    },
-    "Material2d": {
-     "shader": "../assets/shaders/tension_vignette.wgsl",
-     "params": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-     ]
     }
    }
   },
@@ -200,13 +179,13 @@
     "ScreenSpace": {},
     "Transform": {
      "x": 540.0,
-     "y": 1310.0
+     "y": 1326.0
     },
     "ShapeSdf": {
      "shape": "rounded_rect",
      "size": [
       1000.0,
-      520.0
+      552.0
      ],
      "corner_radius": 20.0,
      "fill": [
@@ -239,13 +218,13 @@
     "ScreenSpace": {},
     "Transform": {
      "x": 540.0,
-     "y": 1310.0
+     "y": 1326.0
     },
     "ShapeSdf": {
      "shape": "rounded_rect",
      "size": [
       976.0,
-      496.0
+      528.0
      ],
      "corner_radius": 14.0,
      "fill": [
@@ -593,7 +572,7 @@
      "shape": "rounded_rect",
      "size": [
       984.0,
-      1780.0
+      1764.0
      ],
      "corner_radius": 18.0,
      "fill": [
@@ -632,7 +611,7 @@
      "shape": "rounded_rect",
      "size": [
       960.0,
-      1756.0
+      1740.0
      ],
      "corner_radius": 12.0,
      "fill": [
@@ -1634,7 +1613,7 @@
     "ScreenSpace": {},
     "Transform": {
      "x": 540.0,
-     "y": 236.0
+     "y": 242.0
     },
     "ShapeSdf": {
      "shape": "rounded_rect",
@@ -1673,7 +1652,7 @@
     "ScreenSpace": {},
     "Transform": {
      "x": 1004.0,
-     "y": 236.0
+     "y": 242.0
     },
     "ShapeSdf": {
      "shape": "rounded_rect",
@@ -1706,12 +1685,12 @@
     "ScreenSpace": {},
     "Transform": {
      "x": 982.0,
-     "y": 236.0
+     "y": 240.0
     },
     "TextMsdf": {
      "font": "../assets/fonts/arabic_main.msdf.json",
      "text": ".",
-     "size": 30.0,
+     "size": 32.0,
      "color": [
       0.549,
       0.1529,
@@ -1730,12 +1709,12 @@
     "ScreenSpace": {},
     "Transform": {
      "x": 982.0,
-     "y": 274.0
+     "y": 278.0
     },
     "TextMsdf": {
      "font": "../assets/fonts/arabic_main.msdf.json",
      "text": ".",
-     "size": 28.0,
+     "size": 30.0,
      "color": [
       0.1333,
       0.0863,
@@ -1754,12 +1733,12 @@
     "ScreenSpace": {},
     "Transform": {
      "x": 982.0,
-     "y": 312.0
+     "y": 316.0
     },
     "TextMsdf": {
      "font": "../assets/fonts/arabic_main.msdf.json",
      "text": ".",
-     "size": 28.0,
+     "size": 30.0,
      "color": [
       0.1333,
       0.0863,
@@ -1778,15 +1757,15 @@
     "ScreenSpace": {},
     "Transform": {
      "x": 540.0,
-     "y": 1637.0
+     "y": 1686.0
     },
     "ShapeSdf": {
      "shape": "rounded_rect",
      "size": [
       880.0,
-      14.0
+      18.0
      ],
-     "corner_radius": 7.0,
+     "corner_radius": 9.0,
      "fill": [
       0.24,
       0.15,
@@ -1811,13 +1790,13 @@
     "ScreenSpace": {},
     "Transform": {
      "x": 540.0,
-     "y": 1637.0
+     "y": 1686.0
     },
     "ShapeSdf": {
      "shape": "rounded_rect",
      "size": [
       8.0,
-      8.0
+      12.0
      ],
      "corner_radius": 4.0,
      "fill": [
@@ -2100,7 +2079,7 @@
       {
        "type": "stack",
        "direction": "column",
-       "gap": 8,
+       "gap": 10,
        "children": [
         {
          "type": "stack",
@@ -2151,39 +2130,39 @@
           {
            "type": "text",
            "text": "ﺢﻠﻤﻟﺍ ﻱﺩﺍﻭ ﻰﻟﺇ ﺓﺮﻫﺎﻘﻟﺍ ﺭﺎﻄﻗ",
-           "size": 24,
+           "size": 30,
            "width": 370,
-           "height": 48,
+           "height": 58,
            "name": "location_label"
           },
           {
            "type": "text",
            "text": "ﻉﻮﻄﻘﻤﻟﺍ ﺮﺴﺠﻟﺍ :ﻝﻭﻷﺍ ﻞﺼﻔﻟﺍ",
-           "size": 24,
+           "size": 30,
            "width": 400,
-           "height": 48,
+           "height": 58,
            "name": "act_label"
           },
           {
            "type": "text",
            "text": "21 ﻦﻣ 01 ﻡﻮﻴﻟﺍ",
-           "size": 26,
+           "size": 30,
            "width": 230,
-           "height": 48,
+           "height": 58,
            "name": "day_label"
           }
          ],
          "width": 1024,
-         "height": 48
+         "height": 62
         }
        ],
        "width": 1080,
-       "height": 164,
+       "height": 180,
        "padding": [
         28,
-        18,
+        16,
         28,
-        14
+        16
        ],
        "fill": [
         0.949,
@@ -2212,7 +2191,7 @@
        "gap": 0,
        "children": [],
        "width": 1080,
-       "height": 1318
+       "height": 1306
       },
       {
        "type": "stack",
@@ -2224,15 +2203,15 @@
          "name": "beat_next_btn",
          "label": "ﻲﻟﺎﺘﻟﺍ",
          "width": 250,
-         "height": 68,
+         "height": 80,
          "disabled": false
         },
         {
          "type": "text",
          "text": "",
-         "size": 28,
+         "size": 32,
          "width": 404,
-         "height": 68,
+         "height": 80,
          "name": "beat_counter_label"
         },
         {
@@ -2240,12 +2219,12 @@
          "name": "beat_prev_btn",
          "label": "ﻖﺑﺎﺴﻟﺍ",
          "width": 250,
-         "height": 68,
+         "height": 80,
          "disabled": false
         }
        ],
        "width": 1080,
-       "height": 68,
+       "height": 80,
        "padding": [
         72,
         0,
@@ -2260,7 +2239,7 @@
        "gap": 0,
        "children": [],
        "width": 1080,
-       "height": 26
+       "height": 50
       },
       {
        "type": "stack",
@@ -2278,27 +2257,27 @@
            "gap": 0,
            "children": [],
            "width": 200,
-           "height": 40
+           "height": 44
           },
           {
            "type": "text",
            "text": "...ﺪﻔﻨﻳ ﺖﻗﻮﻟﺍ",
-           "size": 26,
+           "size": 28,
            "width": 480,
-           "height": 40,
+           "height": 44,
            "name": "timer_label"
           },
           {
            "type": "text",
            "text": "ﺙ 16",
-           "size": 26,
+           "size": 28,
            "width": 200,
-           "height": 40,
+           "height": 44,
            "name": "timer_seconds_label"
           }
          ],
          "width": 1000,
-         "height": 48,
+         "height": 52,
          "padding": [
           40,
           4,
@@ -2323,7 +2302,7 @@
         }
        ],
        "width": 1080,
-       "height": 48,
+       "height": 52,
        "padding": [
         40,
         0,
@@ -2338,13 +2317,13 @@
        "gap": 0,
        "children": [],
        "width": 1080,
-       "height": 26,
+       "height": 36,
        "name": "timer_bar_spacer"
       },
       {
        "type": "stack",
        "direction": "column",
-       "gap": 16,
+       "gap": 14,
        "children": [
         {
          "type": "stack",
@@ -2354,14 +2333,14 @@
           {
            "type": "text",
            "text": "ﻚﻔﻗﻮﻣ ﺮﺘﺧﺍ",
-           "size": 32,
+           "size": 34,
            "width": 952,
-           "height": 46,
+           "height": 48,
            "name": "choices_hint"
           }
          ],
          "width": 1000,
-         "height": 62,
+         "height": 64,
          "padding": [
           24,
           8,
@@ -2389,7 +2368,7 @@
          "name": "choice_1",
          "label": "",
          "width": 1000,
-         "height": 130,
+         "height": 126,
          "disabled": false
         },
         {
@@ -2397,7 +2376,7 @@
          "name": "choice_2",
          "label": "",
          "width": 1000,
-         "height": 130,
+         "height": 126,
          "disabled": false
         },
         {
@@ -2405,7 +2384,7 @@
          "name": "choice_3",
          "label": "",
          "width": 1000,
-         "height": 130,
+         "height": 126,
          "disabled": false
         },
         {
@@ -2413,17 +2392,17 @@
          "name": "choice_4",
          "label": "",
          "width": 1000,
-         "height": 130,
+         "height": 126,
          "disabled": false
         }
        ],
        "width": 1080,
-       "height": 682,
+       "height": 648,
        "padding": [
         40,
-        14,
+        12,
         40,
-        14
+        12
        ],
        "name": "choices_wrap"
       },
@@ -2433,7 +2412,7 @@
        "gap": 0,
        "children": [],
        "width": 1080,
-       "height": 68
+       "height": 48
       }
      ],
      "width": 1080,
@@ -2523,7 +2502,7 @@
         {
          "type": "text",
          "text": "",
-         "size": 30,
+         "size": 32,
          "width": 352,
          "height": 88,
          "name": "journal_page_label"
@@ -2553,7 +2532,7 @@
      "height": 2400,
      "padding": [
       48,
-      88,
+      74,
       48,
       64
      ],
@@ -2636,7 +2615,7 @@
         {
          "type": "text",
          "text": "",
-         "size": 30,
+         "size": 32,
          "width": 352,
          "height": 88,
          "name": "dossier_page_label"
@@ -2666,7 +2645,7 @@
      "height": 2400,
      "padding": [
       48,
-      88,
+      74,
       48,
       64
      ],
@@ -2746,7 +2725,7 @@
      "height": 2400,
      "padding": [
       48,
-      88,
+      74,
       48,
       64
      ],
@@ -3090,7 +3069,7 @@
      "height": 2400,
      "padding": [
       48,
-      88,
+      74,
       48,
       64
      ],
@@ -3241,7 +3220,7 @@
      "height": 2400,
      "padding": [
       48,
-      88,
+      74,
       48,
       64
      ],
@@ -3324,7 +3303,7 @@
         {
          "type": "text",
          "text": "",
-         "size": 30,
+         "size": 32,
          "width": 352,
          "height": 88,
          "name": "ending_modal_scroll_label"
@@ -3354,7 +3333,7 @@
      "height": 2400,
      "padding": [
       48,
-      88,
+      74,
       48,
       64
      ],
@@ -3454,7 +3433,7 @@
         {
          "type": "text",
          "text": "",
-         "size": 30,
+         "size": 32,
          "width": 352,
          "height": 88,
          "name": "ending_page_label"
@@ -3501,7 +3480,7 @@
      "height": 2400,
      "padding": [
       48,
-      52,
+      48,
       48,
       64
      ],

@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "project_id": "com.mindpalace.days_of_the_broken_bridge",
+  "scene": "main_desktop.scene.json",
+  "seed": 42,
+  "scripting": false,
+  "ads": false,
+  "billing": false,
+  "play_games": false,
+  "backend": "auto",
+  "assets": [
+    "main_desktop.scene.json",
+    "assets/atlases/backgrounds.atlas.json",
+    "assets/atlases/backgrounds.atlas.rgba",
+    "assets/atlases/portraits.atlas.json",
+    "assets/atlases/portraits.atlas.rgba",
+    "assets/fonts/arabic_main.msdf.json",
+    "assets/fonts/arabic_main.msdf.rgba"
+  ]
+}

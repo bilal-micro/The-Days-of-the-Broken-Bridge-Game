@@ -139,7 +139,7 @@ showBootError(err);
 </script>
 <script id="mp-boot-preload">
 (function () {
-  var ASSETS = ["assets/atlases/backgrounds.atlas.json", "assets/atlases/backgrounds.atlas.rgba", "assets/atlases/portraits.atlas.json", "assets/atlases/portraits.atlas.rgba", "assets/fonts/arabic_main.msdf.json", "assets/fonts/arabic_main.msdf.rgba", "assets/shaders/tension_vignette.wgsl"];
+  var ASSETS = ["assets/atlases/backgrounds.atlas.json", "assets/atlases/backgrounds.atlas.rgba", "assets/atlases/portraits.atlas.json", "assets/atlases/portraits.atlas.rgba", "assets/fonts/arabic_main.msdf.json", "assets/fonts/arabic_main.msdf.rgba"];
   var overlay = document.getElementById("mp-loading");
   var fill = document.getElementById("mp-loading-fill");
   var text = document.getElementById("mp-loading-text");
@@ -222,11 +222,25 @@ showBootError(err);
 </script>
 <script id="mp-viewport-sync">
 (function () {
-  var DESIGN_W = 1080;
-  var DESIGN_H = 2400;
+  var PORTRAIT_W = 1080;
+  var PORTRAIT_H = 2400;
+  var LANDSCAPE_W = 1920;
+  var LANDSCAPE_H = 1080;
   var stage = document.getElementById("mp-stage");
   var canvas = document.getElementById("mindpalace-canvas");
   if (!stage || !canvas) return;
+
+  // Lock the canonical aspect ratio once at page boot so browser resizes never stretch the canvas.
+  var boot_vv = window.visualViewport;
+  var boot_vw = window.innerWidth || (boot_vv ? boot_vv.width : PORTRAIT_W);
+  var boot_vh = window.innerHeight || (boot_vv ? boot_vv.height : PORTRAIT_H);
+  var IS_LANDSCAPE = boot_vh > 0 && (boot_vw / boot_vh) >= 1.15;
+  var DESIGN_W = IS_LANDSCAPE ? LANDSCAPE_W : PORTRAIT_W;
+  var DESIGN_H = IS_LANDSCAPE ? LANDSCAPE_H : PORTRAIT_H;
+  window.__mpIsLandscape = IS_LANDSCAPE;
+  window.__mpDesignW = DESIGN_W;
+  window.__mpDesignH = DESIGN_H;
+  canvas.style.aspectRatio = DESIGN_W + " / " + DESIGN_H;
 
   function fit() {
     var vv = window.visualViewport;
