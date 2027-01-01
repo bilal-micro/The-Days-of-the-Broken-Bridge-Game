@@ -1119,8 +1119,8 @@ def build_landscape_scene(b: dict, asset_prefix: str) -> dict:
     notify_entities = [
         entity(92, "notify_bg", {
             "ScreenSpace": {},
-            "Transform": {"x": 1420.0, "y": 169.0},
-            "ShapeSdf": {"shape": "rounded_rect", "size": [860.0, 58.0],
+            "Transform": {"x": 460.0, "y": 53.0},
+            "ShapeSdf": {"shape": "rounded_rect", "size": [820.0, 58.0],
                          "corner_radius": 16.0,
                          "fill": [PARCHMENT[0], PARCHMENT[1], PARCHMENT[2], 0.0],
                          "border": [WOOD_DARK[0], WOOD_DARK[1], WOOD_DARK[2], 0.0],
@@ -1130,7 +1130,7 @@ def build_landscape_scene(b: dict, asset_prefix: str) -> dict:
         }),
         entity(93, "notify_accent", {
             "ScreenSpace": {},
-            "Transform": {"x": 1836.0, "y": 169.0},
+            "Transform": {"x": 856.0, "y": 53.0},
             "ShapeSdf": {"shape": "rounded_rect", "size": [8.0, 32.0],
                          "corner_radius": 4.0,
                          "fill": [BRICK[0], BRICK[1], BRICK[2], 0.0],
@@ -1141,7 +1141,7 @@ def build_landscape_scene(b: dict, asset_prefix: str) -> dict:
     for i in range(3):
         notify_entities.append(entity(94 + i, f"notify_line_{i + 1}", {
             "ScreenSpace": {},
-            "Transform": {"x": 1810.0, "y": 170.0 + i * 28.0},
+            "Transform": {"x": 830.0, "y": 54.0 + i * 28.0},
             "TextMsdf": {"font": font_path, "text": ".", "size": 20.0 if i == 0 else 18.0,
                          "color": [BRICK[0], BRICK[1], BRICK[2], 0.0] if i == 0 else [INK_BROWN[0], INK_BROWN[1], INK_BROWN[2], 0.0],
                          "z_layer": 22.0, "align": "right"},

@@ -422,7 +422,7 @@
     {
      "speaker": "yusuf",
      "portrait": "yusuf",
-     "expr": "troubled",
+     "expr": "nervous",
      "variant": "motive_family",
      "lines": [
       "ﺔﺛﻼﺛ ﻝﻼﺧ ﻚﻨﻋ ﺭﻮﻣﺄﻤﻟﺍ ﺮﻳﺮﻘﺗ ﺐﻠﻄﺗ ﻢﻠﻈﺘﻟﺍ ﺔﻨﺠﻟ»",
@@ -2329,7 +2329,7 @@
     {
      "speaker": "",
      "portrait": "tariq",
-     "expr": "troubled",
+     "expr": "nervous",
      "variant": "tariq_spy",
      "lines": [
       "ﺭﺎﺨﺒﺑ ﺕﻼﺋﺎﻌﻟﺍ ﻞﺋﺎﺳﺭ ﺢﺘﻔﻳ ﻕﺭﺎﻃ ﺪﺟﺄﻓ ﺓﺄﺠﻓ ﻞﺧﺩﺃ",
@@ -2339,7 +2339,7 @@
     {
      "speaker": "tariq",
      "portrait": "tariq",
-     "expr": "troubled",
+     "expr": "nervous",
      "variant": "tariq_spy",
      "lines": [
       "ﺖﺒﺘﻛ !ﻒﺳﻮﻳ ﺫﺎﺘﺳﺃ ﺎﻳ ﻥﺎﻣﺃ ﺔﻓﺮﻌﻤﻟﺍ ﻥﺇ ﺖﻠﻗ ﻱﺬﻟﺍ ﺖﻧﺃ",
@@ -3823,7 +3823,7 @@
     {
      "speaker": "yusuf",
      "portrait": "yusuf",
-     "expr": "troubled",
+     "expr": "nervous",
      "variant": "motive_peace",
      "lines": [
       "ﺞﻴﺠﻀﻟﺍﻭ ﻖﻴﻘﺤﺘﻟﺍ ﻦﻣ ﺎﺑﺍﻮﺑﺃ ﺢﺘﻔﺘﺳ ﺔﻠﻣﺎﻜﻟﺍ ﺓﺩﺎﻬﺸﻟﺍ",

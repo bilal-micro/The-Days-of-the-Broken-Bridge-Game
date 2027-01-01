@@ -115,7 +115,13 @@ def runtime_keep_list(manifest: dict) -> list[str]:
     scene_rel = manifest.get("scene")
     if not isinstance(scene_rel, str) or not (DIST_WEB / scene_rel).is_file():
         raise SystemExit(f"error: scene file missing from web build: {scene_rel!r}")
-    return [scene_rel, *scene_asset_list(scene_rel)]
+    assets = set(scene_asset_list(scene_rel))
+    # Dynamic ending covers atlas is swapped onto ENTITY_BG / ENTITY_MODAL_PORTRAIT at runtime.
+    endings_atlas = "assets/atlases/endings.atlas.json"
+    if (DIST_WEB / endings_atlas).is_file():
+        assets.add(endings_atlas)
+        add_sidecar_images(endings_atlas, assets)
+    return [scene_rel, *sorted(a for a in assets if a.startswith(ASSET_PREFIX))]
 
 
 def prune_unused_assets(keep: list[str]) -> tuple[int, int]:
@@ -547,7 +553,13 @@ def main() -> int:
     shutil.copy2(desktop_source, DIST_WEB / DESKTOP_SCENE)
     portrait_assets = scene_asset_list(manifest.get("scene", "main.scene.json"))
     desktop_assets = scene_asset_list(DESKTOP_SCENE)
-    assets = sorted(set(portrait_assets) | set(desktop_assets))
+    shared = set(portrait_assets) | set(desktop_assets)
+    # Dynamic ending covers atlas is swapped onto ENTITY_BG / ENTITY_MODAL_PORTRAIT at runtime.
+    endings_atlas = "assets/atlases/endings.atlas.json"
+    if (DIST_WEB / endings_atlas).is_file():
+        shared.add(endings_atlas)
+        add_sidecar_images(endings_atlas, shared)
+    assets = sorted(a for a in shared if a.startswith(ASSET_PREFIX))
     keep = ["main.scene.json", DESKTOP_SCENE, *assets]
     removed_files, removed_bytes = prune_unused_assets(keep)
     rewrite_manifest(assets)
