@@ -14,7 +14,9 @@ Source of truth for the game's UI/UX, visual tokens, typography, RTL behavior, a
 
 - **Mood:** 1960s rural Egyptian station in the rain — warm parchment paper, aged walnut wood, deep espresso ink, brick-red accent (`#8C271E`).
 - **Imagery:** Pixel-art backgrounds (`bg_station_rain`, `bg_clinic`, etc.) and 24 character portraits from `assets/atlases/`; title screen leaves the rainy station/bridge art unobstructed in the middle. No external/hotlinked imagery at runtime.
-- **Aspect & canvas:** Fixed portrait logical canvas `1080 × 2400`; all screens authored at this size. Desktop letterboxes; mobile fills viewport. Background image grid `360×800` drawn at `3×`; portraits `256×256`.
+- **Aspect & canvas:** Dual authored layouts sharing one runtime/story engine:
+  - **Portrait (`1080 × 2400`)**: mobile and Android (`mp_host.json` → `scenes/main.scene.json`). Background grid `360×800` drawn at `3×`; portraits `256×256` at `2.25×`.
+  - **Landscape (`1920 × 1080`)**: widescreen web (`vw / vh >= 1.15`, manifest locked at boot) and native desktop. Two-column RTL frame: `920px` left visual stage (cover-cropped background ~`2.6×`, portrait `2.25×`, left-framed mood scrim) + `1000px` right reading/decision parchment panel backed by an opaque z-layered `ENTITY_JOURNAL_BG` mask. No extra root entities (`64 / 64` cap preserved).
 - **No dry text-only pages:** Title card + showcase bridge art + parchment buttons; notebook pages use real parchment frame, dividers, header rules, and live text rendered over the station art.
 
 ## 3. Color & Surface Tokens (60/30/10)
@@ -50,16 +52,19 @@ Source of truth for the game's UI/UX, visual tokens, typography, RTL behavior, a
   - Body/world text: dialogue `46–48 × scale`, journal `38 × scale`, dossier `36 × scale`, ending summary `38 × scale`, glossary/about `34 × scale`; modal title `36 × scale`, body `34 × scale`, timestamp `24 × scale`.
   - UI buttons: baked `ui.theme.font_size = 46` via MindPalace label rendering (`>= 46px` logical at base, auto-shrink only beyond available width).
   - Tiny metadata (timestamps, footer card): `24–30px` logical inside dedicated boxes; never below readable floor for primary reading text.
+- **Landscape 1080p typography (1:1 on 1080p monitors):** UI button/theme font `26px`; HUD/meta and timer labels `20–22px`; dialogue speaker `24px`, dialogue lines `26–28px`; notebook headers `26px`, notebook bodies `22–24px`; modal titles `28px`. Six-line dialogue at `130%` remains clear above the docked dialogue nav row inside the `920×404` card.
 - **RTL conventions:** Authored column order is top-to-bottom; stepper rows use `+` (increment) on the visual left and `−` (decrement) on the visual right to mirror Arabic reading direction (Ambience, SFX, Font Size all match). Page navigation rows use Next on visual left, Prev on visual right; labels are authored pre-shaped. Numbers stay LTR inside shaped labels (`100%`).
 - **Interpolation:** UI progress uses `{{n}}` template in `story_source.json`; runtime formats with `format!`/lookup tables (`volume_pct_label`, `font_scale_label`, `timer_seconds_label`). No string concatenation of raw Arabic.
 
 ## 5. Layout, Safe Areas & Responsive Rules
 
 - **Mobile `<768px`:** Portrait `1080×2400` logical frame fills screen; touch targets `>= 180px` logical height for title main buttons (passes `mp snap --matrix` `48dp` phone_9_16 gate; 184px used), `>= 44px` logical minimum elsewhere where feasible; main content avoids top 164px game chrome and bottom safe margins.
-- **Desktop `>=1024px`:** Same canvas letterboxed preserving aspect; no separate desktop-only screen layouts. Text/controls keep touch-safe sizing.
+- **Desktop `>=1024px` / landscape web:** `1920×1080` two-column RTL scene (`main_desktop.scene.json`): Title/Gameplay render a `1000px` reading panel on the right and a `920px` living visual stage on the left; Journal/Dossier/About/Settings/Endings/Ending Report render in a centered `1560×920` parchment notebook frame; Endings gallery uses a `3×2` grid. Web selects `mp_web_desktop.json` when `vw/vh >= 1.15` at page boot and locks its aspect ratio for the session; native desktop host boots the desktop scene directly. Android remains strictly portrait.
+- **Crisis timer durations:** Five base crisis scenes use `32 / 30 / 28 / 26 / 24` seconds with a `6s` critical warning window; runtime labels cover `0..=35` seconds.
 - **Title Screen (current):** padding `[56,150,56,64]`, gap `18`. Title card (`968` wide, `405` tall) at `y=150..555`, derived from shared `TITLE_CARD_*` constants and mirrored into `title_card_bg` entity (`y=352.5`, size `[968,405]`). Bridge showcase spacer `512px`. Five main buttons (`184px` tall, gap `18`): `start_btn` (center y≈1195), `continue_btn` (1397), `endings_btn` (1599), `footer_btn` (`عن القصة`, 1801), `settings_btn` (2003). `footer_card` (`76px` tall, `y=2159..2235`) sits below all buttons; no font controls on Title.
 - **Settings Screen:** Over world notebook frame; `settings_screen` padding `[48,88,48,64]`. Three uniform stepper rows (`220 / 512 / 220` wide, `112` tall, gap `16`): Ambience, SFX, Font Size (`font_inc_btn`, `font_size_wrap`/`font_size_label` percentage, `font_dec_btn`). Font Size has a symmetric `"حجم الخط"` header label above it. Below: mute toggle, crisis timer toggle, close button.
-- **Game Screen:** top bar `164px` (4 buttons row `234/266/244/232` at baked 46px to fit `الشخصيات: 7` badge), dialogue card center `y=1310`, choices block `y~1807..2311`. Chooser rows full-width `1000×130`.
+- **Game Screen (portrait):** top bar `164px` (4 buttons row `234/266/244/232` at baked 46px to fit `الشخصيات: 7` badge), dialogue card center `y=1310`, choices block `y~1807..2311`. Chooser rows full-width `1000×130`.
+- **Game Screen (landscape):** right panel top bar `128px` (`920px` inner row + metadata), dialogue card `920×404` centered at `(1420, 342)` with nav row at `y=466..518`, timer label row `y=556..596` + centered bar `y=618`, choices panel `y=640..1048` (hint `40px` + four `920×84` buttons, `8px` gaps).
 - **Other screens:** Journal/Dossier/About/Endings/Ending screen share the world-space parchment notebook frame (`journal_frame` `984×1780` center y=1110, inner `960×1756`). Screen UI padding `[48,88,48,64]`, gap `16`, 16:9-safe full-width buttons.
 
 ## 6. Motion & Interaction
