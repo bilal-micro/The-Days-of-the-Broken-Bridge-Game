@@ -3074,18 +3074,21 @@ fn unlocked_modal_timestamp_fallback_optional_portrait_and_reach_summary() {
         crate::state::EndingModalState::Unlocked(no_portrait_idx)
     );
     let cache_np = rt.modal_cache.as_ref().unwrap();
-    assert!(!cache_np.show_portrait_box);
+    assert!(cache_np.show_portrait_box);
+    assert!(cache_np.cover_frame.is_some());
     assert!(cache_np.portrait.is_none());
     let sprite_np = app
         .world()
         .get::<&mp_schema::SpriteRenderer>(StableId::new(crate::world::ENTITY_MODAL_PORTRAIT))
         .unwrap();
-    assert_eq!(sprite_np.color[3], 0.0);
+    assert!(sprite_np.color[3] > 0.5);
+    assert!(sprite_np.atlas.ends_with("endings.atlas.json"));
+    assert_eq!(sprite_np.frame, story::ENDINGS[no_portrait_idx].id);
     let box_np = app
         .world()
         .get::<&mp_schema::ShapeSdf>(StableId::new(crate::world::ENTITY_AXIS_TRACKS[0]))
         .unwrap();
-    assert_eq!(box_np.fill[3], 0.0);
+    assert!(box_np.fill[3] > 0.9);
 }
 
 #[test]

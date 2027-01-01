@@ -28,6 +28,7 @@ pub struct ModalCache {
     pub slot_idx: usize,
     pub is_locked: bool,
     pub show_portrait_box: bool,
+    pub cover_frame: Option<&'static str>,
     pub portrait: Option<(&'static str, u8)>,
     pub title_lines: Vec<String>,
     pub timestamp_lines: Vec<String>,
@@ -543,7 +544,7 @@ impl Runtime {
         self.dossier_fresh_mask = 0;
         self.clear_notify(app);
         world::set_journal_visible(app, false);
-        world::set_bg(app, story_engine::ending_def(number).bg);
+        world::set_ending_bg(app, number);
         world::show_portrait(app, "", 0);
         world::set_dialogue_visible(app, false);
         self.has_save = false;
@@ -790,11 +791,7 @@ impl Runtime {
         if let Some(record) = self.reached_endings.get(def.id) {
             let has_portrait = !def.portrait.is_empty();
             let portrait = has_portrait.then_some((def.portrait, def.portrait_expr));
-            let header_max_w = if has_portrait {
-                m.modal_portrait_inner_w
-            } else {
-                m.notebook_max_width
-            };
+            let header_max_w = m.modal_portrait_inner_w;
             let title_lines = rtl::wrap_rtl_for_width(def.title_logical, header_max_w, title_size);
 
             // Records saved without `reached_tz_offset_min` (`None`) render explicitly as UTC (`offset = 0`).
@@ -922,7 +919,8 @@ impl Runtime {
             ModalCache {
                 slot_idx,
                 is_locked: false,
-                show_portrait_box: has_portrait,
+                show_portrait_box: true,
+                cover_frame: Some(def.id),
                 portrait,
                 title_lines,
                 timestamp_lines,
@@ -943,6 +941,7 @@ impl Runtime {
                 slot_idx,
                 is_locked: true,
                 show_portrait_box: true,
+                cover_frame: None,
                 portrait: None,
                 title_lines,
                 timestamp_lines,

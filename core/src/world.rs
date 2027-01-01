@@ -4,6 +4,7 @@
 use mp_runtime::prelude::*;
 use mp_schema::SpriteRenderer;
 
+use crate::art;
 use crate::generated::story_shaped as story;
 use crate::layout;
 use crate::rtl;
@@ -79,18 +80,46 @@ const COL_WOOD_BORDER: [f32; 4] = [0.3608, 0.2275, 0.1294, 0.92];
 const COL_EMPTY: [f32; 4] = [0.0, 0.0, 0.0, 0.0];
 const COL_PLACEHOLDER: [f32; 4] = [0.1333, 0.0863, 0.0549, 0.0];
 
+pub fn current_scene_bg(app: &GameApp) -> String {
+    app.world()
+        .get::<&SpriteRenderer>(StableId::new(ENTITY_BG))
+        .ok()
+        .filter(|sp| sp.frame.starts_with("bg_"))
+        .map(|sp| sp.frame.clone())
+        .unwrap_or_default()
+}
+
 pub fn set_bg(app: &mut GameApp, frame: &str) {
     if let Ok(mut sprite) = app
         .world_mut()
         .get::<&mut SpriteRenderer>(StableId::new(ENTITY_BG))
     {
+        let next_atlas = art::atlas_with_prefix(&sprite.atlas, art::BG_ATLAS_FILE);
+        if sprite.atlas != next_atlas {
+            sprite.atlas = next_atlas;
+        }
         sprite.frame.clear();
         sprite.frame.push_str(frame);
     }
 }
 
+pub fn set_ending_bg(app: &mut GameApp, ending_num: u8) {
+    if let Ok(mut sprite) = app
+        .world_mut()
+        .get::<&mut SpriteRenderer>(StableId::new(ENTITY_BG))
+    {
+        let next_atlas = art::atlas_with_prefix(&sprite.atlas, art::ENDINGS_ATLAS_FILE);
+        if sprite.atlas != next_atlas {
+            sprite.atlas = next_atlas;
+        }
+        sprite.frame.clear();
+        sprite.frame.push_str(art::ending_cover_frame(ending_num));
+    }
+}
+
 pub fn show_portrait(app: &mut GameApp, portrait: &str, expr: u8) {
     let has_portrait = !portrait.is_empty();
+    let bg = current_scene_bg(app);
     if let Ok(mut sprite) = app
         .world_mut()
         .get::<&mut SpriteRenderer>(StableId::new(ENTITY_PORTRAIT))
@@ -98,16 +127,11 @@ pub fn show_portrait(app: &mut GameApp, portrait: &str, expr: u8) {
         if !has_portrait {
             sprite.color = [1.0, 1.0, 1.0, 0.0];
         } else {
-            let suffix = match expr {
-                1 => "intense",
-                2 => "troubled",
-                _ => "neutral",
-            };
+            let resolved = art::resolve_portrait_frame(portrait, &bg, expr);
+            let tint = art::scene_portrait_tint(&bg);
             sprite.frame.clear();
-            sprite.frame.push_str(portrait);
-            sprite.frame.push('_');
-            sprite.frame.push_str(suffix);
-            sprite.color = [1.0, 1.0, 1.0, 1.0];
+            sprite.frame.push_str(&resolved);
+            sprite.color = [tint[0], tint[1], tint[2], 1.0];
         }
     }
     // Expand narration typography across the full inner parchment width when no portrait is shown.
@@ -1592,6 +1616,7 @@ pub fn modal_visible_rows(_font_scale_pct: u8) -> usize {
 pub struct EndingModalRenderData<'a> {
     pub is_locked: bool,
     pub show_portrait_box: bool,
+    pub cover_frame: Option<&'static str>,
     pub portrait: Option<(&'a str, u8)>,
     pub title_lines: &'a [String],
     pub timestamp_lines: &'a [String],
@@ -1642,12 +1667,7 @@ pub fn apply_ending_modal(app: &mut GameApp, data: &EndingModalRenderData<'_>, f
                 }
                 set_text(app, id, story::UI_LOCKED_PORTRAIT_MASK, COL_MUTED);
             }
-        } else if let Some((portrait, expr)) = data.portrait {
-            let suffix = match expr {
-                1 => "intense",
-                2 => "troubled",
-                _ => "neutral",
-            };
+        } else if let Some(cover_frame) = data.cover_frame {
             if let Ok(mut tr) = app
                 .world_mut()
                 .get::<&mut Transform>(StableId::new(ENTITY_MODAL_PORTRAIT))
@@ -1661,6 +1681,33 @@ pub fn apply_ending_modal(app: &mut GameApp, data: &EndingModalRenderData<'_>, f
                 .world_mut()
                 .get::<&mut SpriteRenderer>(StableId::new(ENTITY_MODAL_PORTRAIT))
             {
+                let next_atlas = art::atlas_with_prefix(&sprite.atlas, art::ENDINGS_ATLAS_FILE);
+                if sprite.atlas != next_atlas {
+                    sprite.atlas = next_atlas;
+                }
+                sprite.frame.clear();
+                sprite.frame.push_str(cover_frame);
+                sprite.color = [1.0, 1.0, 1.0, 1.0];
+            }
+        } else if let Some((portrait, expr)) = data.portrait {
+            let suffix = art::expr_suffix(expr);
+            if let Ok(mut tr) = app
+                .world_mut()
+                .get::<&mut Transform>(StableId::new(ENTITY_MODAL_PORTRAIT))
+            {
+                tr.x = m.modal_portrait_sprite_center.0;
+                tr.y = m.modal_portrait_sprite_center.1;
+                tr.scale_x = 0.72;
+                tr.scale_y = 0.72;
+            }
+            if let Ok(mut sprite) = app
+                .world_mut()
+                .get::<&mut SpriteRenderer>(StableId::new(ENTITY_MODAL_PORTRAIT))
+            {
+                let next_atlas = art::atlas_with_prefix(&sprite.atlas, art::PORTRAITS_ATLAS_FILE);
+                if sprite.atlas != next_atlas {
+                    sprite.atlas = next_atlas;
+                }
                 sprite.frame.clear();
                 sprite.frame.push_str(portrait);
                 sprite.frame.push('_');

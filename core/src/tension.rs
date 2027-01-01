@@ -3,6 +3,7 @@
 use mp_runtime::prelude::*;
 use mp_schema::SpriteRenderer;
 
+use crate::art;
 use crate::generated::story_shaped as story;
 use crate::layout;
 use crate::timer::CrisisTimer;
@@ -176,19 +177,20 @@ pub fn apply_visual_tension(app: &mut GameApp, timer: &CrisisTimer) {
     }
     set_transform_xy(app, world::ENTITY_BG, m.bg_base.0 + ox, m.bg_base.1 + oy);
 
+    let tint = art::scene_portrait_tint(&world::current_scene_bg(app));
     let portrait_alpha = app
         .world()
         .get::<&SpriteRenderer>(StableId::new(world::ENTITY_PORTRAIT))
         .map(|sp| sp.color[3])
         .unwrap_or(0.0);
     let portrait_color = if is_baseline {
-        [1.0, 1.0, 1.0, portrait_alpha]
+        [tint[0], tint[1], tint[2], portrait_alpha]
     } else {
         let p_dim = 1.0 - 0.10 * u;
         [
-            p_dim.clamp(0.0, 1.0),
-            (p_dim * (1.0 - 0.02 * u)).clamp(0.0, 1.0),
-            (p_dim * (1.0 - 0.05 * u)).clamp(0.0, 1.0),
+            (tint[0] * p_dim).clamp(0.0, 1.0),
+            (tint[1] * p_dim * (1.0 - 0.02 * u)).clamp(0.0, 1.0),
+            (tint[2] * p_dim * (1.0 - 0.05 * u)).clamp(0.0, 1.0),
             portrait_alpha,
         ]
     };

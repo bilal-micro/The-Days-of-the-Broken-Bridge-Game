@@ -266,6 +266,11 @@ fn sync_endings(app: &mut GameApp, rt: &Runtime) {
     let render = EndingModalRenderData {
         is_locked: cache.is_locked,
         show_portrait_box: cache.show_portrait_box,
+        cover_frame: if cache.is_locked {
+            None
+        } else {
+            cache.cover_frame
+        },
         portrait: if cache.is_locked {
             None
         } else {

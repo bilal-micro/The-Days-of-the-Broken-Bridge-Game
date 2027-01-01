@@ -3,6 +3,7 @@
 //! A deterministic 1960s Egyptian realist interactive narrative built on
 //! MindPalace Engine. All Arabic strings are pre-shaped at build time and
 //! rendered through a single baked MSDF font.
+mod art;
 mod audio;
 mod endings_gallery;
 mod generated;
@@ -18,6 +19,8 @@ mod timer;
 mod ui;
 mod world;
 
+#[cfg(test)]
+mod art_tests;
 #[cfg(test)]
 mod crisis_runtime_tests;
 #[cfg(test)]
