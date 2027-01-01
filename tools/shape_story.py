@@ -513,7 +513,7 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     w(f"pub const UI_NOTIFY_PERSON_ONE: &str = {rs(shaper.logical('تحديث ملف:', 'notify person one'))};")
     w(f"pub const UI_NOTIFY_PERSON_MANY: &str = {rs(shaper.logical('تحديث الشخصيات:', 'notify person many'))};")
 
-    expr_ids_ep = {"neutral": 0, "intense": 1, "troubled": 2}
+    expr_ids_ep = {"neutral": 0, "intense": 1, "troubled": 2, "nervous": 3, "happy": 4}
     # Order of 6 numbered endings: ending_01..ending_06 (index = number - 1)
     by_num = {e["number"]: e for e in endings}
     for n in range(1, 7):
@@ -961,7 +961,7 @@ def emit(story: dict, shaper: Shaper) -> tuple[str, dict]:
     }
     ruler_ids = {"": 0, "kamal_committee": 1, "mansour_shadow": 2, "balanced_council": 3, "rustum_retained": 4}
     tariq_ids = {"": 0, "zealot": 1, "spy": 2, "principled": 3, "broken": 4}
-    expr_ids = {"neutral": 0, "intense": 1, "troubled": 2}
+    expr_ids = {"neutral": 0, "intense": 1, "troubled": 2, "nervous": 3, "happy": 4}
 
     def emit_beats_choices(var_prefix: str, beats_data: list, choices_data: list, label_prefix: str):
         w(f"pub static {var_prefix}_BEATS: &[BeatDef] = &[")

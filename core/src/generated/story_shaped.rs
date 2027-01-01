@@ -901,7 +901,7 @@ pub static ENDING_06_EPI_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "yusuf",
-        expr: 0,
+        expr: 4,
         variant: "any",
         text: "ﻋﻨﺪ ﺍﻟﻐﺮﻭﺏ ﺍﻟﺬﻫﺒﻲ ﺗﺤﺖ ﺑﺮﺝ ﺍﻟﻤﻴﺎﻩ، ﺟﻠﺲ ﺑﻬﺪﻭﺀ ﻣﻊ ﺍﻟﺸﻴﺦ ﺣﺴﻦ. ﻭﻓﻲ ﻳﺪﻩ ﻛﺎﻧﺖ ﺳﺎﻋﺔ ﺍﻟﺠﻴﺐ ﺍﻟﻤﺮﻣﻤﺔ ﺗﺪﻕ ﺑﺜﺒﺎﺕ ﻟﻠﻤﺮﺓ ﺍﻷﻭﻟﻰ.",
     },
@@ -3304,7 +3304,7 @@ pub static S02_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "yusuf",
         portrait: "yusuf",
-        expr: 2,
+        expr: 3,
         variant: "motive_family",
         text: "«ﻟﺠﻨﺔ ﺍﻟﺘﻈﻠﻢ ﺗﻄﻠﺐ ﺗﻘﺮﻳﺮ ﺍﻟﻤﺄﻣﻮﺭ ﻋﻨﻚ ﺧﻼﻝ ﺛﻼﺛﺔ ﺃﺳﺎﺑﻴﻊ ﻭﺇﻻ ﺍﻋﺘﻤﺪ ﻓﺼﻠﻚ.» ﺃﻃﻮﻱ ﺍﻟﻮﺭﻗﺔ ﻭﻳﺪﻱ ﺗﺮﺗﺠﻒ؛ ﺑﻴﺘﻨﺎ ﻭﻋﻼﺝ ﺃﻣﻲ ﺍﻵﻥ ﺭﻫﻴﻨﺔ ﻫﺬﻩ ﺍﻟﻤﺤﻄﺔ.",
     },
@@ -4958,14 +4958,14 @@ pub static S13_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "",
         portrait: "tariq",
-        expr: 2,
+        expr: 3,
         variant: "tariq_spy",
         text: "ﺃﺩﺧﻞ ﻓﺠﺄﺓ ﻓﺄﺟﺪ ﻃﺎﺭﻕ ﻳﻔﺘﺢ ﺭﺳﺎﺋﻞ ﺍﻟﻌﺎﺋﻼﺕ ﺑﺒﺨﺎﺭ ﺍﻟﺸﺎﻱ، ﻭﻳﺴﺠﻞ ﺃﺳﺮﺍﺭﻫﻢ ﻓﻲ ﻛﺮﺍﺳﺔ ﺻﻐﻴﺮﺓ ﺑﻴﺪ ﺛﺎﺑﺘﺔ.",
     },
     BeatDef {
         speaker: "tariq",
         portrait: "tariq",
-        expr: 2,
+        expr: 3,
         variant: "tariq_spy",
         text: "ﺃﻧﺖ ﺍﻟﺬﻱ ﻗﻠﺖ ﺇﻥ ﺍﻟﻤﻌﺮﻓﺔ ﺃﻣﺎﻥ ﻳﺎ ﺃﺳﺘﺎﺫ ﻳﻮﺳﻒ! ﻛﺘﺒﺖ ﻛﻞ ﻣﺎ ﻳﻘﻮﻟﻮﻧﻪ ﻋﻦ ﺍﻟﻤﺨﺰﻥ ﻭﻋﻨﻚ، ﻭﻟﻦ ﻳﺨﺪﻋﻨﺎ ﺃﺣﺪ.",
     },
@@ -6233,7 +6233,7 @@ pub static S20_BEATS: &[BeatDef] = &[
     BeatDef {
         speaker: "yusuf",
         portrait: "yusuf",
-        expr: 2,
+        expr: 3,
         variant: "motive_peace",
         text: "ﺍﻟﺸﻬﺎﺩﺓ ﺍﻟﻜﺎﻣﻠﺔ ﺳﺘﻔﺘﺢ ﺃﺑﻮﺍﺑﺎ ﻣﻦ ﺍﻟﺘﺤﻘﻴﻖ ﻭﺍﻟﻀﺠﻴﺞ ﻋﻠﻰ ﻫﺬﻩ ﺍﻟﻤﺤﻄﺔ؛ ﻫﻞ ﻳﺴﺘﺤﻖ ﺍﻟﺴﻼﻡ ﺃﻥ ﺃﻓﺘﺢ ﻛﻞ ﻫﺬﺍ ﺍﻟﻮﺟﻊ ﺍﻵﻥ؟",
     },

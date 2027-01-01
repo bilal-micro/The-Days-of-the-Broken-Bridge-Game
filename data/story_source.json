@@ -492,7 +492,7 @@
           {
             "speaker": "",
             "portrait": "yusuf",
-            "expr": "neutral",
+            "expr": "happy",
             "text": "عند الغروب الذهبي تحت برج المياه، جلس بهدوء مع الشيخ حسن. وفي يده كانت ساعة الجيب المرممة تدق بثبات للمرة الأولى."
           }
         ]
@@ -811,7 +811,7 @@
         {
           "speaker": "yusuf",
           "portrait": "yusuf",
-          "expr": "troubled",
+          "expr": "nervous",
           "variant": "motive_family",
           "text": "«لجنة التظلّم تطلب تقرير المأمور عنك خلال ثلاثة أسابيع وإلا اعتُمد فصلك.» أطوي الورقة ويدي ترتجف؛ بيتنا وعلاج أمي الآن رهينة هذه المحطة."
         },
@@ -2574,14 +2574,14 @@
         {
           "speaker": "",
           "portrait": "tariq",
-          "expr": "troubled",
+          "expr": "nervous",
           "variant": "tariq_spy",
           "text": "أدخل فجأة فأجد طارق يفتح رسائل العائلات ببخار الشاي، ويسجل أسرارهم في كراسة صغيرة بيد ثابتة."
         },
         {
           "speaker": "tariq",
           "portrait": "tariq",
-          "expr": "troubled",
+          "expr": "nervous",
           "variant": "tariq_spy",
           "text": "أنت الذي قلتَ إن المعرفة أمان يا أستاذ يوسف! كتبتُ كل ما يقولونه عن المخزن وعنك، ولن يخدعنا أحد."
         },
@@ -3935,7 +3935,7 @@
         {
           "speaker": "yusuf",
           "portrait": "yusuf",
-          "expr": "troubled",
+          "expr": "nervous",
           "variant": "motive_peace",
           "text": "الشهادة الكاملة ستفتح أبواباً من التحقيق والضجيج على هذه المحطة؛ هل يستحق السلام أن أفتح كل هذا الوجع الآن؟"
         },
