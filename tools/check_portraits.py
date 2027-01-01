@@ -72,6 +72,16 @@ def main() -> int:
     if not paths:
         print(f"ERROR: no portraits found in {PORTRAITS_DIR}", file=sys.stderr)
         return 1
+    required = {
+        f"{char}_{expr}"
+        for char in ("amina", "hassan", "kamal", "mansour", "rustum", "salem", "tariq", "yusuf")
+        for expr in ("neutral", "intense", "troubled", "nervous", "happy")
+    }
+    present = {p.stem for p in paths}
+    missing = sorted(required - present)
+    if missing:
+        print(f"ERROR: missing base portraits: {', '.join(missing)}", file=sys.stderr)
+        return 1
 
     dims_by_char: dict[str, set[tuple[int, int]]] = {}
     errors: list[str] = []

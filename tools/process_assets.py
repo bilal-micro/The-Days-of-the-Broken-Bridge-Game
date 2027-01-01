@@ -24,9 +24,14 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 RAW_BG = ROOT / "assets" / "raw" / "backgrounds"
 RAW_PORTRAIT = ROOT / "assets" / "raw" / "portraits"
+RAW_ENDINGS = ROOT / "assets" / "raw" / "endings"
 OUT_BG = ROOT / "assets" / "processed" / "backgrounds"
 OUT_PORTRAIT = ROOT / "assets" / "processed" / "portraits"
+OUT_ENDINGS = ROOT / "assets" / "processed" / "endings"
 ATLAS_DIR = ROOT / "assets" / "atlases"
+
+CHARACTERS = ("amina", "hassan", "kamal", "mansour", "rustum", "salem", "tariq", "yusuf")
+BASE_EXPRS = ("neutral", "intense", "troubled", "nervous", "happy")
 
 BG_GRID = (180, 400)
 BG_SIZE = (360, 800)  # exact x2 integer upscale; drawn at 3x -> 1080x2400
@@ -307,7 +312,11 @@ def process_portrait(src: Path, dst: Path, colors: int = 40) -> None:
 
 def bake_atlases(mp: str) -> None:
     ATLAS_DIR.mkdir(parents=True, exist_ok=True)
-    atlases = [("backgrounds", OUT_BG, "2048"), ("portraits", OUT_PORTRAIT, "1536")]
+    atlases = [
+        ("backgrounds", OUT_BG, "2048"),
+        ("portraits", OUT_PORTRAIT, "2048"),
+        ("endings", OUT_ENDINGS, "2048"),
+    ]
     for name, src_dir, max_size in atlases:
         cmd = [
             mp, "bake", "atlas", str(src_dir),
@@ -349,11 +358,27 @@ def main() -> int:
         for src in bgs:
             process_background(src, OUT_BG / f"{src.stem}.png", colors=bg_colors)
         portraits = sorted(RAW_PORTRAIT.glob("*.png"))
-        if len(portraits) != 24:
-            raise SystemExit(f"expected 24 raw portraits (8x3), found {len(portraits)}")
+        stem_set = {p.stem for p in portraits}
+        missing = [
+            f"{char}_{expr}"
+            for char in CHARACTERS
+            for expr in BASE_EXPRS
+            if f"{char}_{expr}" not in stem_set
+        ]
+        if missing:
+            raise SystemExit(f"missing required base portraits ({len(missing)}): {', '.join(missing)}")
         for src in portraits:
+            parts = src.stem.split("_")
+            if len(parts) not in (2, 3) or parts[0] not in CHARACTERS or parts[-1] not in BASE_EXPRS:
+                raise SystemExit(f"unexpected portrait filename format: {src.name}")
             process_portrait(src, OUT_PORTRAIT / f"{src.stem}.png", colors=p_colors)
-        print(f"processed {len(bgs)} backgrounds + {len(portraits)} portraits")
+        endings = sorted(RAW_ENDINGS.glob("ending_*.jpg")) + sorted(RAW_ENDINGS.glob("ending_*.png"))
+        endings = sorted({p.stem: p for p in endings}.values(), key=lambda p: p.stem)
+        if len(endings) != 6:
+            raise SystemExit(f"expected 6 raw ending covers (ending_01..06), found {len(endings)}")
+        for src in endings:
+            process_background(src, OUT_ENDINGS / f"{src.stem}.png", colors=bg_colors)
+        print(f"processed {len(bgs)} backgrounds + {len(portraits)} portraits + {len(endings)} ending covers")
     if args.bake:
         mp = shutil.which("mp") or str(Path.home() / ".cargo" / "bin" / "mp")
         bake_atlases(mp)
