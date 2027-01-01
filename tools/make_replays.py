@@ -8,6 +8,7 @@ screens, journal and ending resolution deterministically.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import math
 from pathlib import Path
@@ -56,10 +57,22 @@ PATHS = {
     "ending_05": [0, 1, 1, 2, 1, 0, 2, 1, 2, 0, 3, 0, 2, 1, 2, 0, 0, 0, 0, 2, 0],
 }
 
-CHOICE_Y = [1807, 1953, 2099, 2245]
-ADVANCE_XY = (540, 700)
-START_XY = (540, 1195)
-ABOUT_CLOSE_XY = (540, 2085)
+LAYOUTS = {
+    "portrait": {
+        "choice_y": [1857, 1997, 2137, 2277],
+        "advance_xy": (540, 700),
+        "start_xy": (540, 1195),
+        "about_close_xy": (540, 2071),
+        "choice_x": 540,
+    },
+    "landscape": {
+        "choice_y": [730, 822, 914, 1006],
+        "advance_xy": (1420, 300),
+        "start_xy": (1420, 502),
+        "about_close_xy": (960, 950),
+        "choice_x": 1420,
+    },
+}
 REVEAL_SPEED = 2
 
 
@@ -191,10 +204,16 @@ def tap(events, tick, x, y):
     return tick + 2
 
 
-def build_replay(picks):
+def build_replay(picks, layout="portrait", stop_after_scene=None):
+    coords = LAYOUTS[layout]
+    choice_y = coords["choice_y"]
+    advance_xy = coords["advance_xy"]
+    start_xy = coords["start_xy"]
+    about_close_xy = coords["about_close_xy"]
+    choice_x = coords["choice_x"]
     events = []
-    tap(events, 5, *START_XY)  # opens first-time intro (About) when intro_seen == false
-    enter_tick = tap(events, 15, *ABOUT_CLOSE_XY)  # closes About, persists intro_seen, starts game
+    tap(events, 5, *start_xy)  # opens first-time intro (About) when intro_seen == false
+    enter_tick = tap(events, 15, *about_close_xy)  # closes About, persists intro_seen, starts game
     st = {
         "justice": 0, "insight": 0, "boundaries": 0, "human": 0,
         "kamal": 0, "mansour": 0, "ruler": 0, "tariq": 0, "motive": 0,
@@ -218,9 +237,9 @@ def build_replay(picks):
             reveal_ticks = math.ceil(total / REVEAL_SPEED)
             tap_tick = enter_tick + reveal_ticks + 8
             if bi < len(beats) - 1:
-                enter_tick = tap(events, tap_tick, *ADVANCE_XY)
+                enter_tick = tap(events, tap_tick, *advance_xy)
             else:
-                tap(events, tap_tick, *ADVANCE_XY)
+                tap(events, tap_tick, *advance_xy)
                 visible_pairs = [
                     (orig_i, c) for orig_i, c in enumerate(active_src["choices"])
                     if requires_ok(c.get("requires", ""), st)
@@ -229,7 +248,7 @@ def build_replay(picks):
                     f"scene {scene_idx} ({src_scene['id']}): pick {pick} of {len(visible_pairs)}"
                 )
                 click_tick = tap_tick + 10
-                click_up_tick = tap(events, click_tick, 540, CHOICE_Y[pick])
+                click_up_tick = tap(events, click_tick, choice_x, choice_y[pick])
                 orig_idx, chosen = visible_pairs[pick]
                 st["last_choice"] = orig_idx
                 fx = chosen["effects"]
@@ -251,6 +270,9 @@ def build_replay(picks):
                     st["flags"] &= ~FLAGS[fl]
                 if scene_idx == 16 and alt:
                     st["flags"] |= FLAGS["saved_people_in_fire"] | FLAGS["s16_prevented"]
+                if stop_after_scene is not None and scene_idx >= stop_after_scene:
+                    ending_determined = click_up_tick + 80
+                    break
                 if scene_idx == 15 and flag(st["flags"], "escape_night"):
                     ending_determined = click_up_tick + 60
                     break
@@ -265,15 +287,32 @@ def build_replay(picks):
 
 
 def main():
+    ap = argparse.ArgumentParser(description="Generate deterministic MindPalace replay fixtures")
+    ap.add_argument("--layout", choices=["portrait", "landscape"], default="portrait")
+    args = ap.parse_args()
     out_dir = ROOT / "tests" / "replays"
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest = {}
-    for name, picks in PATHS.items():
-        events, end_tick = build_replay(picks)
-        (out_dir / f"{name}.json").write_text(json.dumps(events, indent=1) + "\n", encoding="utf-8")
-        manifest[name] = {"end_tick": end_tick, "events": len(events["events"])}
-        print(name, "end_tick", end_tick, "events", len(events["events"]))
-    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
+    if args.layout == "portrait":
+        for name, picks in PATHS.items():
+            events, end_tick = build_replay(picks, "portrait")
+            (out_dir / f"{name}.json").write_text(
+                json.dumps(events, indent=1) + "\n", encoding="utf-8"
+            )
+            manifest[name] = {"end_tick": end_tick, "events": len(events["events"])}
+            print(name, "end_tick", end_tick, "events", len(events["events"]))
+
+    picks = PATHS["ending_06"]
+    events, end_tick = build_replay(picks, "landscape", stop_after_scene=2)
+    (out_dir / "desktop_smoke.json").write_text(
+        json.dumps(events, indent=1) + "\n", encoding="utf-8"
+    )
+    print("desktop_smoke", "end_tick", end_tick, "events", len(events["events"]))
+    if args.layout == "portrait":
+        manifest["desktop_smoke"] = {"end_tick": end_tick, "events": len(events["events"])}
+        (out_dir / "manifest.json").write_text(
+            json.dumps(manifest, indent=1) + "\n", encoding="utf-8"
+        )
 
 
 if __name__ == "__main__":

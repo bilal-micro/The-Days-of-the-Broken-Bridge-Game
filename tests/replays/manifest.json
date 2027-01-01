@@ -22,5 +22,9 @@
  "ending_05": {
   "end_tick": 6947,
   "events": 258
+ },
+ "desktop_smoke": {
+  "end_tick": 1510,
+  "events": 52
  }
 }
